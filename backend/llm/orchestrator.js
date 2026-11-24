@@ -34,6 +34,7 @@ const fakeData = {
 
 // this is the built message from dbConnection
 const promptData = {
+    // name needed
     godName: 'Zeus',
     godDesc: 'King of the gods and ruler of the sky and thunder.',
     godPersonality: 'Aloof, Almighty',
@@ -48,7 +49,7 @@ const promptData = {
         { role: 'user', content: 'What are you the king of?' },
         { role: 'assistant', content: 'I am the king of Olympus.' }
     ],
-    newMessage: 'What do you think of Posiedon?'
+    newMessage: 'Whats your favourite plant?'
 }
 
 
