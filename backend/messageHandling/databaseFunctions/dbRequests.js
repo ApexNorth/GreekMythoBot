@@ -4,17 +4,16 @@ function getGodDetails () {
 
 // get name and age
 function getUserDetails () {
-
 }
 
 
 // get favour score
-function favourScore () {
+function getFavourScore () {
 }
 
 
 // get last 5 messages
-function conversationHistory () {
+function getConversationHistory () {
 }
 
 
@@ -30,6 +29,11 @@ function saveGodResponse() {
 
 
 module.exports = {
+    saveUserMessage,
+    getGodDetails,
+    getUserDetails,
+    getFavourScore,
+    getConversationHistory,
     saveUserMessage,
     saveGodResponse
 }
