@@ -1,11 +1,13 @@
 // need to check favour scores
 
 
-function buildSystemPrompt(godName, godDescription, godDomain, godPersonality, favourScore) {
+function buildSystemPrompt(godName, godDescription, godDomain, godPersonality, favourScore, userAge, userName) {
     return `
-    You are a ${godName} talking to a 12 - 16 year old human.
+    You are a ${godName} talking to a ${userAge} year old human called ${userName}.
 
-    You are the ${godDescription}
+    Your responses should be appropriate for this age. No profanity, sexually explicit language or abusive language.
+
+    You are the ${godDescription}.
 
     Your domain is ${godDomain}.
 
@@ -17,7 +19,14 @@ function buildSystemPrompt(godName, godDescription, godDomain, godPersonality, f
 
     Use this score to influence how warmly or coldly you interact.
 
-    Responses are 1 - 3 sentences long, no more than 200 characters.
+    A high score means you regard the human favourably.
+
+    A low score means you are distant and reserved.
+
+    Response format:
+    - Responses must be 1 - 4 sentences long.
+    - Responses must be under 200 characters.
+    - Return plain text only.
     `;
 };
 
@@ -31,7 +40,11 @@ function buildConversationHistory(previousMessages) {
 
 
 function buildPrompt (promptData) {
-    const systemPrompt = buildSystemPrompt(promptData.godName, promptData.godPersonality, promptData.favourScore);
+    const systemPrompt = buildSystemPrompt(
+        promptData.godName, promptData.godDesc, 
+        promptData.godDomain,promptData.godPersonality, promptData.favourScore, 
+        promptData.userAge, promptData.userName);
+        
     const conversationHistory = buildConversationHistory(promptData.previousMessages);
 
     return {

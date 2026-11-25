@@ -2,6 +2,11 @@
 function getGodDetails () {
 }
 
+// get name and age
+function getUserDetails () {
+
+}
+
 
 // get favour score
 function favourScore () {

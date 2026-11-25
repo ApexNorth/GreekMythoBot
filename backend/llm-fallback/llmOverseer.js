@@ -1,7 +1,8 @@
-const {openai, model, sendMessage} = require('./apiConnection');
-const {buildPrompt} = require('./promptBuilder');
-const {saveUserMessage, saveGodMessage} = require('./dbConnection')
-const {getFallbackResponse} = require('./placeholderFallback')
+const { openai, model, sendMessage } = require('./apiConnection');
+const { buildPrompt } = require('./promptBuilder');
+const { saveUserMessage, saveGodResponse } = require('./dbConnection')
+const { getFallbackResponse } = require('./fallbackResponses')
+const { checkGodMessage, checkUserMessage } = require('./messageCheck')
 
 // Gets the message from server.js
 
@@ -32,9 +33,13 @@ const fakeData = {
 };
 
 
+// Call here to database functions
+
+
 // this is the built message from dbConnection
 const promptData = {
-    // name needed
+    userName: 'Rob',
+    userAge: 13,
     godName: 'Zeus',
     godDesc: 'King of the gods and ruler of the sky and thunder.',
     godPersonality: 'Aloof, Almighty',
@@ -49,21 +54,38 @@ const promptData = {
         { role: 'user', content: 'What are you the king of?' },
         { role: 'assistant', content: 'I am the king of Olympus.' }
     ],
-    newMessage: 'Whats your favourite plant?'
+    newMessage: ''
 }
 
 
-async function runPrompt(promptData) {
-    if (promptData.newMessage.trim() === '' || promptData.newMessage.length > 200) {
-        // fallback here
+async function runLLM(promptData) {
+    // Validate User Message
+    if (!checkUserMessage(promptData.newMessage)) {
+        console.log(getFallbackResponse(promptData.godName)) // change to endpoint (return)
     }
-    else {
-        const completedPrompt = buildPrompt(promptData);
-        const returnedMessage = await sendMessage(completedPrompt)
-        console.log(returnedMessage.output_text)
+
+    // Build prompt
+    const completedPrompt = buildPrompt(promptData);
+
+    // Contact LLM
+    const godResponse = await sendMessage(completedPrompt)
+
+    // Check API response
+    if (godResponse === null) {
+        console.log(getFallbackResponse(promptData.godName)) // change to endpoint (return)
     }
-}
 
-runPrompt(promptData);
+    // Validate reply
+    if (!checkGodMessage(godResponse.output_text)) {
+        console.log(getFallbackResponse(promptData.godName)) // change to endpoint (return)
+    }
 
-// console.log(completedPrompt)
+    // DATABASE UPDATE HERE
+
+    console.log(godResponse.output_text)
+};
+
+
+
+
+runLLM(promptData);

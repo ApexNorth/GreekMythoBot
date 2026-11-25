@@ -23,6 +23,7 @@ async function sendMessage(completedPrompt) {
         
     } catch (error) {
         console.error('ChatGPT error:', error.message)
+        return null;
     }
 }
 
