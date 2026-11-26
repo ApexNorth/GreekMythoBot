@@ -2,7 +2,7 @@ const { getFavourScore } = require('../databaseFunctions/dbRequests');
 const { runLLM } = require('../llm-fallback/llmOverseer')
 const { checkIntent } = require('./intentChecker')
 const { buildResponse } = require('./responseBuilder')
-const { godResponses } = require('./godResponse')
+const { godResponses } = require('./godResponses/godResponse')
 const { checkUserMessage } = require('./validateMessages')
 const { getFallbackResponse } = require('../llm-fallback/fallbackResponses')
 
@@ -41,7 +41,7 @@ const promptData = {
 
 async function runChat(userMessage) {
 
-    const favourLevel = 20;
+    const favourLevel = 'high';
     const godName = 'zeus';
 
     ////////////
@@ -77,4 +77,4 @@ async function runChat(userMessage) {
     return response
 }
 
-runChat(userMessage).then(console.log)
+runChat(userMessage).then(console.log) /// should return to server.js endpoint

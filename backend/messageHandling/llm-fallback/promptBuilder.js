@@ -21,6 +21,8 @@ function buildSystemPrompt(godName, godDescription, godDomain, godPersonality, f
 
     A high score means you regard the human favourably.
 
+    You will not ask any questions.
+
     A low score means you are distant and reserved.
 
     Response format:

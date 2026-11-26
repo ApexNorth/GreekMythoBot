@@ -23,8 +23,8 @@ const { checkLLMResponse } = require('../chatLogic/validateMessages')
 
 
 
-// Call here to database functions
-
+// Call here to database functions, then send object into runLLM
+// function promptDBRequest(userID, godID)
 
 async function runLLM(promptData) {
 

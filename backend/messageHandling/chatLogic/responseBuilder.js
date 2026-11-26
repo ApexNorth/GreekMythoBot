@@ -1,4 +1,4 @@
-const { godResponses } = require("./godResponse")
+const { godResponses } = require("./godResponses/godResponse")
 
 
 function getFavourLevel(favourScore) {
@@ -18,8 +18,12 @@ function getFavourLevel(favourScore) {
 
 
 function buildResponse(godName, intent, favourLevel) {
-    return godResponses[godName][intent][favourLevel];
+    const response =  godResponses[godName][intent][favourLevel];
 
+    // Some responses are arrays, picking random one here
+    if (Array.isArray(response)) {
+        const randomIndex = Math.floor(Math.round() * response.length)
+    }
 }
 
 

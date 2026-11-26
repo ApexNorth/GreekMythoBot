@@ -1,5 +1,7 @@
 function checkUserMessage(userMessage) {
-    if (userMessage.trim() === '' || userMessage.length > 200) {
+    if (typeof userMessage !== 'string' ||
+        userMessage.trim() === '' || 
+        userMessage.length > 200) {
         return false;
     }
     else {
