@@ -18,16 +18,36 @@ function getFavourLevel(favourScore) {
 
 
 function buildResponse(godName, intent, favourLevel) {
-    const response =  godResponses[godName][intent][favourLevel];
+    const response =  godResponses[godName].default[intent][favourLevel];
 
     // Some responses are arrays, picking random one here
-    if (Array.isArray(response)) {
-        const randomIndex = Math.floor(Math.round() * response.length)
-    }
+    if (Array.isArray(response.message)) {
+        const randomIndex = Math.floor(Math.random() * response.message.length);
+        return {
+            message: response.message[randomIndex],
+            nextState: response.nextState
+        };
+    };
+    return response;
+};
+
+
+function buildConversationResponse(godName, conversationState, intent, favourLevel) {
+    const response = godResponses[godName].conversationFlows[conversationState][intent][favourLevel];
+    
+    if(Array.isArray(response.message)) {
+        const randomIndex = Math.floor(Math.random() * response.message.length);
+        return {
+            message: response.message[randomIndex],
+            nextState: response.nextState
+        };
+    };
+    return response;
 }
 
 
 module.exports = {
     getFavourLevel,
-    buildResponse
-}
+    buildResponse,
+    buildConversationResponse
+};

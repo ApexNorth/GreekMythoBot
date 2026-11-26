@@ -17,7 +17,7 @@ function getConversationHistory () {
 }
 
 
-// save users message with user id, god id, who sent it
+// save users message with user id, god id, messageState, who sent it
 function saveUserMessage() {
 }
 

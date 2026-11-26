@@ -38,7 +38,7 @@ function buildConversationHistory(previousMessages) {
         role: message.role,
         content: message.content
     }));
-}
+};
 
 
 function buildPrompt (promptData) {
@@ -60,7 +60,7 @@ function buildPrompt (promptData) {
             }
         ]
     };
-}
+};
 
 
 module.exports = {

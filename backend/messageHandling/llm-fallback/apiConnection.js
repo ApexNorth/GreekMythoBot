@@ -5,7 +5,9 @@ const OpenAI = require('openai');
 
 // Creating client with key
 const openai = new OpenAI({
-    apiKey: process.env.apiKey
+    apiKey: process.env.apiKey,
+    maxRetries: 0,
+    timeout: 5000
 });
 
 const model = 'gpt-5.5';

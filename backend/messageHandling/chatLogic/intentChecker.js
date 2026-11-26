@@ -1,23 +1,45 @@
-const { intents } = require('./intents');
+const { intents, intentWeights } = require('./intents');
 
 // This is to identify the intent of a users message
-// looks for any combination, 'Hi' triggers on 'History'...not good 
+
 function checkIntent(message) {
     message = message.toLowerCase();
 
-    // Looping through itent objects, the words inside each intent
+    const matchedIntents = [];
+
+    // Looping through itent objects, and the words inside each intent
     for (const [intent, keywords] of Object.entries(intents)) {
         for (const keyword of keywords) {
-            if (message.includes(keyword)) {
-                return intent;
+            // word boundaries ('history' doesn't trigger 'hi')
+            const word = new RegExp(`\\b${keyword}\\b`);
+
+            if(word.test(message)) {
+                matchedIntents.push(intent);
+                break; // stops adding same intent twice
             }
         }
     }
-    return null
-}
+    
+    // return null if no matches
+    if (matchedIntents.length === 0) {
+        return null;
+    };
 
+    // loop to decide highest intent weight
+    let highestWeight = 0;
+    let highestIntent = '';
 
+    for (const intent of matchedIntents) {
+        const weight = intentWeights[intent];
 
+        if (weight > highestWeight) {
+            highestWeight = weight;
+            highestIntent = intent;
+        };
+    };
+
+    return highestIntent;
+};
 
 module.exports = {
     checkIntent

@@ -31,25 +31,30 @@ async function runLLM(promptData) {
     // Build prompt
     const completedPrompt = buildPrompt(promptData);
 
-    // Contact LLM
-    const godResponse = await sendMessage(completedPrompt)
+    // attempt LLM twice, then fallback
+    const maxAttempts = 2;
 
-    // Check API response
-    if (godResponse === null) {
-        return getFallbackResponse(promptData.godName)
+    for (let attempt = 0; attempt < maxAttempts; attempt++) {
+        // contact LLM
+        const godResponse = await sendMessage(completedPrompt);
+
+        // check API response
+        if (godResponse === null) {
+            continue;
+        }
+
+        // check LLM response
+        if (!checkLLMResponse(godResponse.output_text)) {
+            continue;
+        }
+
+        ////// db update here
+        return godResponse.output_text;
     }
-
-    // Validate reply
-    if (!checkLLMResponse(godResponse.output_text)) {
-        return getFallbackResponse(promptData.godName)
-    }
-
-    // DATABASE UPDATE HERE
-
-    return godResponse.output_text
+    return getFallbackResponse(promptData.godName);
 };
 
 
 module.exports = {
     runLLM
-}
+};
