@@ -31,7 +31,6 @@ function buildResponse(godName, intent, favourLevel) {
     return response;
 };
 
-
 function buildConversationResponse(godName, conversationState, intent, favourLevel) {
     const response = godResponses[godName].conversationFlows[conversationState][intent][favourLevel];
     

@@ -1,15 +1,17 @@
-const { intents, intentWeights } = require('./intents');
+const { intents } = require('./intents');
 
 // This is to identify the intent of a users message
 
 function checkIntent(message) {
-    message = message.toLowerCase();
+    // cleaning message, lowercase, removing punctuation, trimming
+    message = message.toLowerCase().replace(/['’]/g, '').replace(/[^\w\s]/g, ' ').replace(/\s+/g, ' ').trim();
+
 
     const matchedIntents = [];
 
     // Looping through itent objects, and the words inside each intent
-    for (const [intent, keywords] of Object.entries(intents)) {
-        for (const keyword of keywords) {
+    for (const [intent, data] of Object.entries(intents)) {
+        for (const keyword of data.keywords) {
             // word boundaries ('history' doesn't trigger 'hi')
             const word = new RegExp(`\\b${keyword}\\b`);
 
@@ -27,10 +29,10 @@ function checkIntent(message) {
 
     // loop to decide highest intent weight
     let highestWeight = 0;
-    let highestIntent = '';
+    let highestIntent = null;
 
     for (const intent of matchedIntents) {
-        const weight = intentWeights[intent];
+        const weight = intents[intent].weight;
 
         if (weight > highestWeight) {
             highestWeight = weight;

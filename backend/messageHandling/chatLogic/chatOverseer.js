@@ -7,12 +7,6 @@ const { checkUserMessage } = require('./validateMessages')
 const { getFallbackResponse } = require('../llm-fallback/fallbackResponses')
 const { checkState } = require('./conversationStates/checkState');
 
-// fake data
-const userMessage = {
-    userID: 'nick',
-    godID: 'zeus',
-    message: "i'm great"
-};
 
 // fake prompt
 const promptData = {
@@ -34,16 +28,21 @@ const promptData = {
     ],
     newMessage: 'im great'
 };
+
+// fake message from front end
+const userMessage = {
+    userID: 'nick',
+    godID: 'zeus',
+    message: "tell me a legend",
+    nextState: null
+};
 /////////////////////
-
-
 
 
 async function runChat(userMessage) {
     // fake data
     const favourLevel = 'high';
     const godName = 'zeus';
-    const conversationState = null;
 
     ////////////
     /// DB requests for info here
@@ -60,35 +59,60 @@ async function runChat(userMessage) {
 
     // God refuses to respond
     if (favourLevel === null) {
-        return godResponses[godName].default.refusal;
+        const response = godResponses[godName].default.refusal;
+        // update db
+        return response.message;
+    }   
+
+    // if conversation state is found
+    if (userMessage.nextState != null) {
+
+        const stateIntent = checkState(
+            userMessage.message,
+            userMessage.nextState
+        );
+
+        if (userMessage.nextState === 'awaitingLLMConfirm') {
+
+            if (stateIntent === 'yes') {
+                return await runLLM(promptData);
+            }
+
+            if (stateIntent === 'no') {
+                return {
+                    message: 'So be it, mortal.',
+                    nextState: null
+                };
+            }
+        } else if (stateIntent !== null) {
+
+            const response = buildConversationResponse(
+                godName,
+                userMessage.nextState,
+                stateIntent,
+                favourLevel
+            );
+
+            return response;
+        }
     }
 
-    // checking conversationState
-    if (conversationState !== null) {
-        // Checking intent of message
-        const stateIntent = checkState(userMessage.message, conversationState); 
-
-        // If no intent found, send to llm
-        if (stateIntent !== null) {
-            return buildConversationResponse(godName, conversationState, stateIntent,favourLevel);
-        };
-    };
-
-    // check default intent
+    // Check default intent
     const intent = checkIntent(userMessage.message);
 
-    // if no intent found, send to LLM
+    // No recognised intent
     if (intent === null) {
-        const llmMessage = await runLLM(promptData);
-        return llmMessage;
-    };
+        return godResponses[godName].default.llmFallback;
+    }
 
-    // build default response
+    // Build default response
     const response = buildResponse(godName, intent, favourLevel);
+
+    // Update DB
     return response;
 }
 
-runChat(userMessage).then(console.log) /// should return to server.js endpoint
+runChat(userMessage).then(console.log) /// this is just to see the output
 
 module.exports = {
     runChat

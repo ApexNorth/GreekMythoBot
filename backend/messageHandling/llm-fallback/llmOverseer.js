@@ -48,10 +48,15 @@ async function runLLM(promptData) {
             continue;
         }
 
-        ////// db update here
-        return godResponse.output_text;
-    }
-    return getFallbackResponse(promptData.godName);
+        return {
+            message: godResponse.output_text,
+            nextState: null
+        };
+    };
+    return {
+        message: getFallbackResponse(promptData.godName),
+        nextState: null
+    };
 };
 
 
