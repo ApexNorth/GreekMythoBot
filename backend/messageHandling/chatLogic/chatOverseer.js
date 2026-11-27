@@ -33,7 +33,7 @@ const promptData = {
 const userMessage = {
     userID: 'nick',
     godID: 'zeus',
-    message: "tell me a legend",
+    message: "tell me a something crazy",
     nextState: null
 };
 /////////////////////

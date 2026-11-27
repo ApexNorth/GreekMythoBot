@@ -53,10 +53,7 @@ async function runLLM(promptData) {
             nextState: null
         };
     };
-    return {
-        message: getFallbackResponse(promptData.godName),
-        nextState: null
-    };
+    return getFallbackResponse(promptData.godName);
 };
 
 

@@ -11,6 +11,8 @@ const intents = {
     domain: {
         weight: 3, keywords: ['god of','goddess of','domain','what do you rule','what do you control','what do you govern']
     },
+    family: {weight: 2, keywords: ['family','family members','family tree','relatives','related to','your parents','ancestry','ancestors','descendants','lineage']
+    },
     father: {
         weight: 3, keywords: ['father','dad','daddy']
     },
