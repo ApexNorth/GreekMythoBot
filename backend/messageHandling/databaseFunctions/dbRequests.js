@@ -34,7 +34,6 @@ module.exports = {
     getUserDetails,
     getFavourScore,
     getConversationHistory,
-    getConversationState,
     saveUserMessage,
     saveGodResponse
 }

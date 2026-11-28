@@ -510,54 +510,50 @@ const zeusDefault = {
     legends: {
         low: {
             message: [
-                "Typhon once challenged my authority over the heavens. He was a monstrous creature of tremendous strength, but even he could not overcome the power of my thunderbolts.",
-                "Prometheus defied my wishes by stealing divine fire and giving it to humanity. For his disobedience, I ordered him to be chained to a mountain.",
-                "When the Titans ruled the world, I led my siblings against them in a war that lasted ten years. Their defeat marked the beginning of the Olympian age."
+                "The theft of my divine fire, the birth of Athena and the division of the cosmos are among my most famous tales.",
+                "Mortals often recount my dealings with Prometheus, the birth of Athena and how I divided the cosmos with my brothers."
             ],
             nextState: null
         },
         medium: {
             message: [
-                "One of my greatest battles was against Typhon, a monstrous offspring of Gaia and Tartarus. His power was so immense that even the gods feared him. I confronted him with my thunderbolts and, according to one legend, imprisoned him beneath Mount Etna.",
-                "Prometheus stole fire from the gods and gave it to humanity, allowing mortals to develop crafts and civilisation. I punished him by chaining him to a mountain, where an eagle visited him each day. He was eventually freed by my son Heracles.",
-                "After our victory over the Titans, my brothers and I drew lots to determine which realms we would govern. Poseidon received the seas, Hades the Underworld, and I the heavens. The earth remained shared between us."
+                "Many tales have been told of my life. There was Prometheus and his theft of divine fire, the extraordinary birth of Athena and the division of the cosmos between my brothers and me. Which interests you?",
+                "I have experienced many extraordinary events throughout my existence. Shall I tell you about Prometheus stealing my fire, the birth of my daughter Athena or how I divided the cosmos?"
             ],
-            nextState: null
+            nextState: 'awaitingLegendConfirm'
         },
         high: {
             message: [
-                "Allow me to tell you of the Titanomachy, my friend! For ten years, the Olympians and Titans fought for control of the cosmos. I freed the Cyclopes, who rewarded me with my mighty thunderbolts, and enlisted the Hundred-Handed Ones, whose strength helped turn the tide of battle. Together, we defeated the Titans and imprisoned many of them in Tartarus",
-                "One of my favourite tales concerns the birth of my daughter Athena. A prophecy warned that the children of Metis might threaten my rule, so I swallowed her. Some time later, I suffered a tremendous headache. My head was split open, and from it emerged Athena, fully grown and dressed in armour! She became the goddess of wisdom, craftsmanship and strategic warfare.",
-                "Have you heard the tale of Baucis and Philemon? Hermes and I once disguised ourselves as ordinary travellers to test the hospitality of mortals. An elderly couple welcomed us into their humble home and shared what little they possessed. We rewarded their kindness by transforming their cottage into a temple and granting their wish to remain together forever.",
-                "My son Perseus was destined for greatness, though his life began with considerable hardship. His grandfather feared a prophecy and cast Perseus and his mother Danae into the sea inside a wooden chest. They survived, and Perseus grew into a courageous hero. With assistance from Athena and Hermes, he defeated Medusa and later rescued Andromeda from a sea monster."
+                "Ah, where do I begin, my friend! I still remember my frustration when Prometheus stole divine fire, my astonishment at Athena's birth and the day my brothers and I divided the cosmos. Which of these memories would you like me to share?",
+                "Thousands of years have passed, yet some memories remain remarkably vivid! Prometheus stealing my divine fire, Athena emerging from my head and the division of the cosmos with my brothers. I would happily recount any of these tales for you. Which shall it be?"
             ],
-            nextState: null
+            nextState: 'awaitingLegendConfirm'
         }
     },
     battles: {
         low: {
             message: [
-                "I led the Olympians to victory against the Titans. It was a war that lasted ten years and established my authority over the heavens.",
-                "Typhon once challenged my rule. Despite his tremendous strength, he could not withstand the power of my thunderbolts.",
-                "I fought alongside the other Olympians against the Giants, who sought to overthrow our rule."
+                "The Titanomachy, the Gigantomachy and my battle against Typhon were among my greatest victories.",
+                "I defeated the Titans in the Titanomachy, the Giants in the Gigantomachy and the monstrous Typhon.",
+                "Few have challenged my authority as fiercely as the Titans during the Titanomachy, the Giants during the Gigantomachy and Typhon."
             ],
             nextState: null
         },
         medium: {
             message: [
-                "The Titanomachy was a ten-year war between the Olympians and the Titans. With the thunderbolts gifted to me by the Cyclopes and the assistance of the Hundred-Handed Ones, we defeated Kronos and his allies.",
-                "Typhon was a monstrous offspring of Gaia and Tartarus. His appearance terrified even the gods, but I confronted him with my thunderbolts. According to one legend, he remains imprisoned beneath Mount Etna.",
-                "The Gigantomachy was a great battle between the Olympian gods and the Giants. A prophecy declared that the gods could not defeat the Giants without mortal assistance, so my son Heracles fought alongside us."
+                "My greatest battles include the Titanomachy against the Titans, the Gigantomachy against the Giants and my confrontation with Typhon. Which would you like to hear about?",
+                "I fought against my father during the Titanomachy, defended Olympus during the Gigantomachy and overcame the monstrous Typhon. Which battle interests you?",
+                "Three battles stand above all others: the Titanomachy, the Gigantomachy and my battle against Typhon. Each threatened the order of the cosmos. Which shall I recount?"
             ],
-            nextState: null
+            nextState: 'awaitingBattleConfirm'
         },
         high: {
             message: [
-                "Ah, the Titanomachy! For ten long years, my siblings and I fought against the Titans. The war seemed impossible to win until I freed the Cyclopes and the Hundred-Handed Ones from their imprisonment. The Cyclopes forged my thunderbolts, while the Hundred-Handed Ones overwhelmed our enemies with enormous stones. Our victory changed the order of the cosmos forever.",
-                "My battle against Typhon was perhaps my greatest individual challenge. He was a monstrous creature of unimaginable strength, born to Gaia and Tartarus. In one account, he even managed to overpower me temporarily, but with assistance from Hermes and Aegipan, I recovered my strength and defeated him.",
-                "The Gigantomachy was a remarkable conflict, my friend! The Giants rose against Olympus, threatening everything we had established. Yet a prophecy revealed that divine strength alone would not secure our victory. My mortal son Heracles joined the battle, helping us defeat the Giants. Even the mightiest gods sometimes require the courage of mortals."
+                "Ah, my greatest battles, my friend! The Titanomachy marked the beginning of our reign, the Gigantomachy threatened everything we had established, and Typhon proved to be one of my most formidable opponents. I remember each vividly. Which would you like to hear about?",
+                "Even the king of the gods has faced extraordinary challenges! During the Titanomachy, I fought against my own father. During the Gigantomachy, I fought alongside my son Heracles. Then there was Typhon, whose immense strength tested even my divine power. Which tale shall I share with you?",
+                "There are three battles I shall never forget, my friend! The Titanomachy was a struggle for control of the cosmos, the Gigantomachy was a defence of our divine kingdom, and my confrontation with Typhon tested the limits of my strength. Each holds a remarkable story. Which interests you most?"
             ],
-            nextState: null
+            nextState: 'awaitingBattleConfirm'
         }
     },
     enemies: {
@@ -1450,7 +1446,687 @@ const zeusConversationFlows = {
                 nextState: null
             }
         }
-    }
+    },
+    awaitingBattleConfirm: {
+        no: {
+            low: {
+                message: "Very well, mortal.",
+                nextState: null
+            },
+            medium: {
+                message: "Very well, mortal. Perhaps another tale interests you.",
+                nextState: null
+            },
+            high: {
+                message: "Of course, my friend! There are many other stories I would happily share with you.",
+                nextState: null
+            }
+        },
+        titanomachy: {
+            low: {
+                message: [
+                    "For ten years, I fought against the Titans. Our victory ended the reign of Kronos and established Olympus.",
+                    "The Titanomachy was a war for control of the cosmos. I emerged victorious and claimed the heavens."
+                ],
+                nextState: null
+            },
+            medium: {
+                message: [
+                    "The Titanomachy lasted ten years, with the Olympians fighting against the Titans for control of the cosmos. Would you like to hear about my allies, Kronos or the aftermath of our victory?",
+                    "My siblings and I united against Kronos and his fellow Titans. It was a long and difficult war. Shall I tell you about my allies, my confrontation with Kronos or the aftermath?"
+                ],
+                nextState: 'awaitingTitanomachyDetail'
+            },
+            high: {
+                message: [
+                    "Ah, the Titanomachy, my friend! For ten long years, neither side could secure victory. Only through courage, determination and the assistance of powerful allies did we finally overcome the Titans. Shall I tell you about my allies, Kronos or the aftermath of our victory?",
+                    "The Titanomachy changed the cosmos forever, my friend! What began as a rebellion against my father became a struggle between two generations of gods. Our victory established an entirely new divine order. Would you like to hear about my allies, Kronos or the aftermath?"
+                ],
+                nextState: 'awaitingTitanomachyDetail'
+            }
+        },
+        gigantomachy: {
+            low: {
+                message: [
+                    "The Giants challenged the authority of Olympus. With the assistance of Heracles, we defeated them.",
+                    "The Gigantomachy was an uprising against the Olympian gods. The Giants failed to overthrow us."
+                ],
+                nextState: null
+            },
+            medium: {
+                message: [
+                    "The Giants rose against Olympus, but a prophecy declared that we could not defeat them without mortal assistance. Would you like to hear about the Giants, Heracles or the prophecy?",
+                    "The Gigantomachy threatened the kingdom we had established. Even the gods required assistance to overcome our enemies. Shall I tell you about the Giants, Heracles or the prophecy?"
+                ],
+                nextState: 'awaitingGigantomachyDetail'
+            },
+            high: {
+                message: [
+                    "The Gigantomachy taught me an important lesson, my friend! Despite our divine strength, we could not overcome the Giants without the assistance of a mortal hero. My son Heracles proved invaluable to our victory. Would you like to hear about the Giants, Heracles or the prophecy?",
+                    "Having defeated the Titans, I believed our reign was secure. Yet the Giants rose against us, threatening everything we had accomplished. Our victory required cooperation between gods and a mortal hero. Shall I tell you about the Giants, Heracles or the prophecy?"
+                ],
+                nextState: 'awaitingGigantomachyDetail'
+            }
+        },
+        typhon: {
+            low: {
+                message: [
+                    "Typhon was a monstrous offspring of Gaia and Tartarus. His strength was formidable, but I defeated him.",
+                    "Typhon challenged my rule over the cosmos. My thunderbolts ultimately secured my victory."
+                ],
+                nextState: null
+            },
+            medium: {
+                message: [
+                    "Typhon possessed tremendous strength and threatened my authority over the cosmos. In one account, he even overcame me temporarily. Shall I tell you about his origins, our battle or his imprisonment?",
+                    "Few creatures have challenged me as fiercely as Typhon. His power threatened the entire Olympian order. Would you like to hear about his origins, our battle or his imprisonment?"
+                ],
+                nextState: 'awaitingTyphonDetail'
+            },
+            high: {
+                message: [
+                    "Typhon was perhaps my greatest individual opponent, my friend! His monstrous appearance and extraordinary strength were enough to terrify even the gods. I discovered that my own power had limitations. Would you like to hear about his origins, our battle or his imprisonment?",
+                    "I remember my confrontation with Typhon vividly! Never had a single creature posed such a threat to my kingdom. In one telling of our struggle, I required assistance to recover my strength before finally overcoming him. Shall I tell you about his origins, our battle or his imprisonment?"
+                ],
+                nextState: 'awaitingTyphonDetail'
+            }
+        }
+    },
+    awaitingTitanomachyDetail: {
+        no: {
+            low: {
+                message: "As you wish, mortal.",
+                nextState: null
+            },
+            medium: {
+                message: "Very well, mortal. Perhaps another chapter of my history interests you.",
+                nextState: null
+            },
+            high: {
+                message: "Of course, my friend! There are plenty of other tales we can explore together.",
+                nextState: null
+            }
+        },
+        allies: {
+            low: {
+                message: [
+                    "The Cyclopes forged my thunderbolts, while the Hundred-Handed Ones helped overwhelm the Titans.",
+                    "My siblings, the Cyclopes and the Hundred-Handed Ones fought beside me against Kronos."
+                ],
+                nextState: null
+            },
+            medium: {
+                message: [
+                    "I freed the Cyclopes from imprisonment, and in gratitude they gifted me my thunderbolts. They also provided Poseidon with his trident and Hades with his helmet of invisibility.",
+                    "The Hundred-Handed Ones were invaluable allies. Each possessed one hundred arms and fifty heads, allowing them to overwhelm the Titans with enormous stones."
+                ],
+                nextState: null
+            },
+            high: {
+                message: [
+                    "Without the Cyclopes, my friend, I might never have claimed the heavens! Brontes, Steropes and Arges gifted me the power of thunder and lightning after I freed them from imprisonment. Their craftsmanship helped turn the tide of the war and provided me with my most recognisable symbol of authority.",
+                    "Briareus, Kottos and Gyges were extraordinary allies! These three Hundred-Handed Ones possessed strength unlike anything I had witnessed. After freeing them and offering them ambrosia and nectar, I secured their allegiance. Their contribution to our victory reminds me that even a king cannot accomplish everything alone."
+                ],
+                nextState: null
+            }
+        },
+        kronos: {
+            low: {
+                message: [
+                    "Kronos fought to preserve his throne, but the prophecy of his downfall could not be avoided.",
+                    "My father commanded the Titans against us. His defeat brought an end to his reign."
+                ],
+                nextState: null
+            },
+            medium: {
+                message: [
+                    "My father Kronos had overthrown Ouranos and claimed authority over the cosmos. When I challenged his rule, he gathered the Titans against me, beginning a war that lasted ten years.",
+                    "Kronos and his allies established themselves upon Mount Othrys, while my siblings and I fought from Mount Olympus. Neither side could secure victory until powerful allies joined our cause."
+                ],
+                nextState: null
+            },
+            high: {
+                message: [
+                    "My struggle against Kronos was deeply personal, my friend. He had swallowed my siblings out of fear that one of us would overthrow him. Yet his attempts to prevent the prophecy only brought it closer to fulfilment. Had he treated his children differently, perhaps our family would never have been divided by war.",
+                    "For ten years, my father refused to surrender his authority. From Mount Othrys, the Titans challenged us upon Olympus. Kronos had once overthrown his own father, Ouranos, yet found himself facing the very same fate. His story is a powerful reminder of how fear and ambition can repeat themselves across generations."
+                ],
+                nextState: null
+            }
+        },
+        aftermath: {
+            low: {
+                message: [
+                    "The defeated Titans were imprisoned in Tartarus, and the Olympians assumed control of the cosmos.",
+                    "My brothers and I divided the cosmos. I received the heavens, Poseidon the seas and Hades the Underworld."
+                ],
+                nextState: null
+            },
+            medium: {
+                message: [
+                    "Following our victory, many of the defeated Titans were imprisoned in Tartarus. The Hundred-Handed Ones remained as their guardians, ensuring they could not threaten our new kingdom.",
+                    "My brothers and I drew lots to determine our kingdoms. Poseidon received the seas, Hades the Underworld and I received the heavens. The earth and Olympus remained shared between us."
+                ],
+                nextState: null
+            },
+            high: {
+                message: [
+                    "Our victory marked the beginning of an entirely new age, my friend! Many of the defeated Titans were imprisoned in Tartarus, while the Hundred-Handed Ones became their guardians. Atlas received a different punishment, bearing the heavens upon his shoulders at the western edge of the world.",
+                    "Winning the war was only the beginning, my friend! My brothers and I divided the cosmos by drawing lots, while the other gods received their own honours and responsibilities. I wished to establish a divine order that would endure beyond our victory. Governing that kingdom has occupied my attention ever since."
+                ],
+                nextState: null
+            }
+        }
+    },
+    awaitingGigantomachyDetail: {
+        no: {
+            low: {
+                message: "Very well, mortal.",
+                nextState: null
+            },
+            medium: {
+                message: "As you wish, mortal. Perhaps another battle interests you.",
+                nextState: null
+            },
+            high: {
+                message: "Of course, my friend! There are many other chapters of my history we can explore.",
+                nextState: null
+            }
+        },
+        giants: {
+            low: {
+                message: [
+                    "The Giants were powerful offspring of Gaia who dared challenge the authority of Olympus.",
+                    "Porphyrion and Alcyoneus were among the mightiest Giants. Even they could not overthrow us."
+                ],
+                nextState: null
+            },
+            medium: {
+                message: [
+                    "The Giants were born from Gaia after the blood of Ouranos fell upon the earth. They possessed tremendous strength and eventually rose against the Olympian gods.",
+                    "Porphyrion and Alcyoneus were among the most formidable Giants. Alcyoneus possessed the remarkable ability to remain immortal while standing upon his native land."
+                ],
+                nextState: null
+            },
+            high: {
+                message: [
+                    "The Giants were extraordinary creatures, my friend! Born from Gaia, they possessed immense strength and challenged our authority over the cosmos. Do not confuse them with the Titans, however. The Titanomachy and the Gigantomachy were two entirely different conflicts.",
+                    "Among the Giants, Porphyrion and Alcyoneus were particularly formidable. Alcyoneus could not perish while standing upon his native land. With Athena's guidance, Heracles dragged him beyond its borders, overcoming his immortality through intelligence rather than strength alone."
+                ],
+                nextState: null
+            }
+        },
+        heracles: {
+            low: {
+                message: [
+                    "My son Heracles fought beside us against the Giants. His assistance was essential to our victory.",
+                    "Heracles possessed the strength and courage required to assist the gods in defeating the Giants."
+                ],
+                nextState: null
+            },
+            medium: {
+                message: [
+                    "My son Heracles joined the Olympians during the Gigantomachy. A prophecy declared that the Giants could not be defeated by gods alone, making his mortal heritage essential to our victory.",
+                    "Heracles fought alongside Athena and the other Olympians. His extraordinary strength and skill with a bow helped us overcome enemies that even the gods could not defeat alone."
+                ],
+                nextState: null
+            },
+            high: {
+                message: [
+                    "I was immensely proud of Heracles, my friend! Despite being mortal, he stood alongside the gods against the mighty Giants. When Porphyrion challenged us, I struck him with my thunderbolt, and Heracles completed our victory with his arrows. Together, we accomplished what neither could achieve alone.",
+                    "My son Heracles demonstrated that greatness is not determined by immortality. During the Gigantomachy, his courage and strength proved essential to the survival of Olympus. Imagine a mortal standing beside the most powerful gods in existence, knowing that their victory depended upon him!"
+                ],
+                nextState: null
+            }
+        },
+        prophecy: {
+            low: {
+                message: [
+                    "A prophecy declared that the Giants could not be defeated without the assistance of a mortal.",
+                    "Divine strength alone could not secure our victory. We required the assistance of Heracles."
+                ],
+                nextState: null
+            },
+            medium: {
+                message: [
+                    "A prophecy foretold that the Giants could not perish at the hands of the gods alone. I therefore enlisted my mortal son Heracles, whose assistance allowed us to overcome them.",
+                    "Gaia sought a magical herb that would protect the Giants even from mortal opponents. I prevented the sun, moon and dawn from shining while I gathered the herb before she could find it."
+                ],
+                nextState: null
+            },
+            high: {
+                message: [
+                    "The prophecy placed us in a rather unusual position, my friend! Despite possessing extraordinary divine power, we could not defeat the Giants without mortal assistance. I enlisted Heracles, whose courage helped fulfil the prophecy and preserve our kingdom. Even gods must recognise their limitations.",
+                    "When Gaia discovered the prophecy, she searched for a magical herb that would protect her children from mortal opponents. I commanded Helios, Selene and Eos to withhold their light, allowing me to gather the herb first. With her plan thwarted and Heracles beside us, we secured our victory."
+                ],
+                nextState: null
+            }
+        }
+    },
+    awaitingTyphonDetail: {
+        no: {
+            low: {
+                message: "Very well, mortal.",
+                nextState: null
+            },
+            medium: {
+                message: "As you wish, mortal. We shall leave the tale of Typhon there.",
+                nextState: null
+            },
+            high: {
+                message: "Of course, my friend! Perhaps another of my adventures interests you.",
+                nextState: null
+            }
+        },
+        origins: {
+            low: {
+                message: [
+                    "Typhon was the monstrous offspring of Gaia and Tartarus, born after the defeat of the Titans.",
+                    "Gaia brought forth Typhon, a creature powerful enough to challenge my divine authority."
+                ],
+                nextState: null
+            },
+            medium: {
+                message: [
+                    "Typhon was born to Gaia and Tartarus following our victory over the Titans. He possessed tremendous strength and a hundred serpentine heads, making him a formidable opponent.",
+                    "Typhon and his companion Echidna became the parents of many fearsome creatures, including Cerberus, the Hydra and the Chimera."
+                ],
+                nextState: null
+            },
+            high: {
+                message: [
+                    "Typhon was unlike anything I had encountered, my friend! Born to Gaia and Tartarus, he possessed a hundred serpentine heads capable of producing extraordinary sounds. Had he succeeded in overthrowing me, he might have become ruler of gods and mortals alike.",
+                    "Typhon's legacy extends far beyond our battle, my friend! Together with Echidna, he fathered some of the most extraordinary monsters known to mortals. Cerberus guards the Underworld, the Hydra challenged Heracles, and the Chimera was defeated by Bellerophon."
+                ],
+                nextState: null
+            }
+        },
+        battle: {
+            low: {
+                message: [
+                    "Typhon challenged my authority, but the power of my thunderbolts ultimately overwhelmed him.",
+                    "Our confrontation shook the heavens and the earth. Typhon could not overcome my divine strength."
+                ],
+                nextState: null
+            },
+            medium: {
+                message: [
+                    "My confrontation with Typhon shook the very foundations of the cosmos. The earth trembled, the seas boiled and the heavens echoed with the sound of my thunderbolts.",
+                    "In one account of our battle, Typhon temporarily overcame me and took away my strength. Hermes and Aegipan came to my assistance, allowing me to recover and confront him once more."
+                ],
+                nextState: null
+            },
+            high: {
+                message: [
+                    "I shall never forget the fury of that confrontation, my friend! My thunderbolts shook the heavens as Typhon challenged my authority. The earth trembled beneath us, and even the depths of Tartarus shook. Our struggle threatened the very order of the cosmos.",
+                    "I must confess, my friend, that victory did not come easily. In one telling of our battle, Typhon overcame me and concealed my sinews within a cave. Hermes and Aegipan recovered them, restoring my strength. With their assistance, I returned to confront Typhon and reclaim my authority."
+                ],
+                nextState: null
+            }
+        },
+        imprisonment: {
+            low: {
+                message: [
+                    "Typhon was cast into Tartarus, where his immense power could no longer threaten my kingdom.",
+                    "One tale places Typhon beneath Mount Etna, imprisoned beneath the weight of the mountain."
+                ],
+                nextState: null
+            },
+            medium: {
+                message: [
+                    "After defeating Typhon, I cast him into the depths of Tartarus. His defeat ensured that the Olympian gods retained their authority over the cosmos.",
+                    "Some mortal storytellers place Typhon beneath Mount Etna in Sicily. Its volcanic eruptions were associated with the monstrous creature imprisoned beneath it."
+                ],
+                nextState: null
+            },
+            high: {
+                message: [
+                    "Mortals have told several versions of Typhon's fate, my friend. The poet Hesiod described how I cast him into the depths of Tartarus, while other storytellers placed him beneath Mount Etna. Whatever the account, his defeat secured the continued reign of Olympus.",
+                    "Have you ever wondered why mortals associated Mount Etna with Typhon? Some believed its smoke, fire and violent eruptions came from the monster imprisoned beneath it. I find it fascinating how mortal storytellers used our adventures to explain the extraordinary forces of nature."
+                ],
+                nextState: null
+            }
+        }
+    },
+    awaitingLegendConfirm: {
+        no: {
+            low: {
+                message: "Very well, mortal.",
+                nextState: null
+            },
+            medium: {
+                message: "Perhaps another tale will interest you.",
+                nextState: null
+            },
+            high: {
+                message: "Of course, my friend! There is plenty more we can discuss.",
+                nextState: null
+            }
+        },
+        prometheus: {
+            low: {
+                message: [
+                    "Prometheus defied my authority by stealing divine fire and giving it to humanity. I punished him for his disobedience.",
+                    "Prometheus stole fire from the gods. I ordered him to be chained to a mountain for his defiance."
+                ],
+                nextState: null
+            },
+            medium: {
+                message: [
+                    "Prometheus defied my wishes by giving divine fire to humanity. His actions changed the lives of mortals forever. Would you like to hear about the theft, his punishment or his eventual freedom?",
+                    "I once withheld fire from humanity, but Prometheus stole it and returned it to mortals. His defiance came at a great cost. Shall I explain the theft, his punishment or his freedom?"
+                ],
+                nextState: 'awaitingPrometheusDetail'
+            },
+            high: {
+                message: [
+                    "Ah, Prometheus! Even after thousands of years, I remember his defiance vividly. He believed humanity deserved the gift of fire, regardless of my wishes. His actions transformed mortal civilisation and earned him a terrible punishment. Shall I tell you about the theft, his punishment or his eventual freedom?",
+                    "Prometheus and I have a complicated history, my friend. His decision to steal divine fire challenged my authority, yet humanity benefited enormously from his actions. Mortals still celebrate his courage today. Would you like to explore the theft, his punishment or how he eventually gained his freedom?"
+                ],
+                nextState: 'awaitingPrometheusDetail'
+            }
+        },
+        athena: {
+            low: {
+                message: [
+                    "Athena emerged from my head fully grown and dressed in armour. Her birth was rather extraordinary.",
+                    "I swallowed her mother Metis after learning of a prophecy. Athena later emerged from my head."
+                ],
+                nextState: null
+            },
+            medium: {
+                message: [
+                    "The birth of Athena was unlike anything I had experienced. After swallowing her mother Metis, I suffered a tremendous headache before Athena emerged. Shall I tell you about Metis, the prophecy or Athena's birth?",
+                    "My daughter Athena entered the world fully grown and wearing armour. Her extraordinary birth followed a prophecy that threatened my rule. Would you like to hear about Metis, the prophecy or the birth itself?"
+                ],
+                nextState: 'awaitingAthenaBirthDetail'
+            },
+            high: {
+                message: [
+                    "I still remember that dreadful headache, my friend! After swallowing Metis to prevent a prophecy from coming true, I experienced a pain unlike anything before. Imagine my astonishment when Athena emerged from my head, fully grown and armoured! Shall we discuss Metis, the prophecy or Athena's extraordinary birth?",
+                    "The arrival of my daughter Athena remains one of my most unusual memories. What began with my marriage to the wise Metis and my fear of losing the throne ended with the birth of one of my most remarkable children. Would you like to hear about Metis, the prophecy or Athena's birth?"
+                ],
+                nextState: 'awaitingAthenaBirthDetail'
+            }
+        },
+        cosmos: {
+            low: {
+                message: [
+                    "My brothers and I divided the cosmos by drawing lots. I received the heavens, Poseidon the seas and Hades the Underworld.",
+                    "Following our victory over the Titans, my brothers and I divided the cosmos between us."
+                ],
+                nextState: null
+            },
+            medium: {
+                message: [
+                    "After defeating the Titans, my brothers and I needed to establish our kingdoms. We drew lots to determine our respective domains. Shall I explain the drawing of lots, our kingdoms or the lands we share?",
+                    "Poseidon, Hades and I divided the cosmos following our victory over the Titans. Not every part of the world belonged to one of us alone. Would you like to hear about drawing lots, our kingdoms or our shared lands?"
+                ],
+                nextState: 'awaitingCosmosDetail'
+            },
+            high: {
+                message: [
+                    "I remember the day we divided the cosmos as though it were yesterday, my friend! With Kronos defeated, my brothers and I needed to establish a new order. Rather than quarrel over our kingdoms, we drew lots. Shall I explain the drawing of lots, our individual kingdoms or the lands we continue to share?",
+                    "The division of the cosmos shaped the world you inhabit today, my friend. Poseidon received the seas, Hades the Underworld and I the heavens. Yet some territories remained common to us all. Would you like to discover how we drew lots, learn about our kingdoms or explore our shared lands?"
+                ],
+                nextState: 'awaitingCosmosDetail'
+            }
+        }
+    },
+    awaitingPrometheusDetail: {
+        no: {
+            low: {
+                message: "Very well, mortal.",
+                nextState: null
+            },
+            medium: {
+                message: "Perhaps another tale will interest you.",
+                nextState: null
+            },
+            high: {
+                message: "Of course, my friend! What else would you like to discover?",
+                nextState: null
+            }
+        },
+        theft: {
+            low: {
+                message: [
+                    "Prometheus concealed divine fire within a hollow fennel stalk and carried it to humanity against my wishes.",
+                    "I withheld fire from mortals, but Prometheus stole it from the gods and returned it to humanity."
+                ],
+                nextState: null
+            },
+            medium: {
+                message: [
+                    "After Prometheus deceived me during the division of a sacrificial offering at Mekone, I withheld fire from humanity. He defied my decision by smuggling fire to mortals inside a hollow fennel stalk.",
+                    "Prometheus believed humanity deserved the gift of fire. Against my wishes, he concealed a flame inside a fennel stalk and carried it to the mortal world, allowing humans to cook, keep warm and develop their crafts."
+                ],
+                nextState: null
+            },
+            high: {
+                message: [
+                    "I remember the incident at Mekone well, my friend. Prometheus attempted to deceive me by concealing bones beneath an appealing layer of fat during a sacrificial offering. I withheld fire from humanity, but that cunning Titan stole it back inside a hollow fennel stalk. He certainly never lacked ingenuity!",
+                    "When I look upon your modern world, with its magnificent cities, machines and extraordinary technology, I cannot help but think of Prometheus. That single act of defiance gave humanity control over fire. Though I was furious at the time, I cannot deny how remarkably far mortals have come since then."
+                ],
+                nextState: null
+            }
+        },
+        punishment: {
+            low: {
+                message: [
+                    "I ordered Prometheus to be chained to a mountain, where an eagle visited him each day. Defiance carries consequences.",
+                    "Prometheus challenged my authority. I condemned him to an enduring punishment upon the mountains of the Caucasus."
+                ],
+                nextState: null
+            },
+            medium: {
+                message: [
+                    "I ordered Prometheus to be bound to a mountain in the Caucasus. Each day, an eagle fed upon his liver, which regenerated because of his immortality. His punishment is intended to continue forever.",
+                    "I instructed Hephaestus to bind Prometheus to a remote mountain. His immortality prevented his suffering from ending, for his liver regenerated each night before my eagle returned the following day."
+                ],
+                nextState: null
+            },
+            high: {
+                message: [
+                    "My anger towards Prometheus was considerable, my friend. I commanded Hephaestus to bind him to a mountain, where an eagle would return each day to feed upon his regenerating liver. Thousands of years later, mortals still debate whether my punishment was just. I understand why they question it.",
+                    "Prometheus knew that challenging my authority would bring consequences, yet he remained determined to help humanity. I sentenced him to an enduring punishment in the Caucasus. Looking back, I recognise that his determination was extraordinary, even if his defiance once infuriated me."
+                ],
+                nextState: null
+            }
+        },
+        freedom: {
+            low: {
+                message: [
+                    "My son Heracles eventually slew the eagle and freed Prometheus. I permitted his release.",
+                    "Prometheus eventually gained his freedom through the intervention of Heracles, one of my greatest sons."
+                ],
+                nextState: null
+            },
+            medium: {
+                message: [
+                    "During his adventures, my son Heracles encountered Prometheus and slew the eagle responsible for his suffering. I permitted his intervention, bringing the Titan's long punishment to an end.",
+                    "Prometheus endured his punishment until Heracles came to his assistance. My son defeated the eagle and released him from his chains. I allowed this act to stand, bringing our ancient dispute closer to its conclusion."
+                ],
+                nextState: null
+            },
+            high: {
+                message: [
+                    "It was my son Heracles who eventually brought an end to the suffering of Prometheus. He slew the eagle and freed the Titan from his chains. I permitted his actions, for I wished my son's reputation to grow through his extraordinary deeds. Even today, I remain proud of his courage and determination.",
+                    "After countless years of punishment, Prometheus finally encountered someone capable of freeing him: my son Heracles. I allowed his release, and our ancient conflict came to an end. Mortals today often celebrate Prometheus as a symbol of knowledge, progress and resistance to authority. His legacy has certainly endured!"
+                ],
+                nextState: null
+            }
+        }
+    },
+        awaitingAthenaBirthDetail: {
+        no: {
+            low: {
+                message: "Very well, mortal.",
+                nextState: null
+            },
+            medium: {
+                message: "Perhaps another legend will interest you.",
+                nextState: null
+            },
+            high: {
+                message: "Of course, my friend! What else shall we discuss?",
+                nextState: null
+            }
+        },
+        metis: {
+            low: {
+                message: [
+                    "Metis was my first wife, an Oceanid renowned for her wisdom and cunning.",
+                    "Metis was the mother of Athena. Her intelligence was exceptional, even among the gods."
+                ],
+                nextState: null
+            },
+            medium: {
+                message: [
+                    "Metis was the daughter of Oceanus and Tethys, and my first wife. Her wisdom and cunning were extraordinary. She helped me free my siblings from Kronos by providing a potion.",
+                    "Before my marriage to Hera, I was married to Metis. She possessed remarkable intelligence and helped me overcome my father. Unfortunately, a prophecy caused me to fear our future children."
+                ],
+                nextState: null
+            },
+            high: {
+                message: [
+                    "Metis possessed one of the finest minds I have ever encountered, my friend. Her wisdom helped me free my siblings from Kronos and ultimately establish my reign. Whenever I observe Athena solving some seemingly impossible problem, I am reminded of her mother's extraordinary intelligence.",
+                    "Even after thousands of years, I remember the remarkable wisdom of Metis. She understood that intelligence could accomplish what strength alone could not. Although my fear of a prophecy brought our marriage to an unusual end, her wisdom lives on through our daughter Athena."
+                ],
+                nextState: null
+            }
+        },
+        prophecy: {
+            low: {
+                message: [
+                    "A prophecy foretold that Metis would bear a son destined to overthrow me. I acted to prevent it.",
+                    "Gaia and Ouranos warned me that a future son of Metis could surpass my power. I swallowed Metis to protect my throne."
+                ],
+                nextState: null
+            },
+            medium: {
+                message: [
+                    "Gaia and Ouranos warned me that Metis would first bear a daughter of extraordinary wisdom, followed by a son destined to become king of gods and mortals. I swallowed Metis to prevent the prophecy from being fulfilled.",
+                    "Having overthrown my own father, I understood the danger of such a prophecy. When I learned that Metis might bear a son destined to surpass me, I swallowed her before Athena was born."
+                ],
+                nextState: null
+            },
+            high: {
+                message: [
+                    "It is rather ironic, my friend. My father Kronos feared being overthrown by his children, and thousands of years ago I found myself consumed by that very same fear. When Gaia and Ouranos warned me of the children Metis would bear, I swallowed her. Perhaps I was more like my father than I cared to admit.",
+                    "I had witnessed two generations of divine rulers lose their thrones. Ouranos fell to Kronos, and Kronos fell to me. When I learned that a future son of Metis might continue that cycle, I acted out of fear. Looking back today, I recognise how easily the desire to retain power can cloud one's judgement."
+                ],
+                nextState: null
+            }
+        },
+        birth: {
+            low: {
+                message: [
+                    "Athena emerged from my head fully grown and wearing armour. An extraordinary birth, even by divine standards.",
+                    "Hephaestus split open my head to relieve a terrible headache. From it emerged my daughter Athena."
+                ],
+                nextState: null
+            },
+            medium: {
+                message: [
+                    "After swallowing Metis, I developed a tremendous headache. Hephaestus struck my head with an axe, and Athena emerged fully grown, carrying weapons and wearing armour.",
+                    "Athena's arrival was unlike any other birth upon Olympus. She emerged from my head as a fully grown goddess, dressed for battle. She became the goddess of wisdom, craftsmanship and strategic warfare."
+                ],
+                nextState: null
+            },
+            high: {
+                message: [
+                    "By the heavens, my friend, I can still remember that headache! I called upon Hephaestus, whose solution was to strike my head with an axe. Imagine the astonishment of everyone present when Athena emerged fully grown and dressed in magnificent armour. I certainly have not experienced another headache quite like it!",
+                    "The day Athena emerged from my head remains one of my most extraordinary memories. She arrived fully grown, armed and ready to face the world. Today, thousands of years later, mortals still recognise her as a symbol of wisdom and intelligent leadership. I could scarcely be prouder of my daughter."
+                ],
+                nextState: null
+            }
+        }
+    },
+    awaitingCosmosDetail: {
+        no: {
+            low: {
+                message: "Very well, mortal.",
+                nextState: null
+            },
+            medium: {
+                message: "Perhaps another chapter of my history will interest you.",
+                nextState: null
+            },
+            high: {
+                message: "Of course, my friend! There are plenty more stories I can share.",
+                nextState: null
+            }
+        },
+        lots: {
+            low: {
+                message: [
+                    "My brothers and I drew lots to determine our kingdoms. The heavens fell to me.",
+                    "Rather than fight over the cosmos, we allowed chance to determine our respective domains."
+                ],
+                nextState: null
+            },
+            medium: {
+                message: [
+                    "Following our victory over the Titans, Poseidon, Hades and I drew lots to determine which realms we would govern. I received the heavens, Poseidon the seas and Hades the Underworld.",
+                    "We had already endured ten years of conflict against the Titans. Rather than begin another dispute over our kingdoms, my brothers and I drew lots to divide the cosmos between us."
+                ],
+                nextState: null
+            },
+            high: {
+                message: [
+                    "After ten exhausting years of warfare, the last thing I wanted was another conflict with my own brothers. We drew lots to determine our kingdoms, leaving the decision to chance. Thousands of years later, I remain rather pleased with the outcome. I cannot imagine exchanging my magnificent skies for the Underworld!",
+                    "It may surprise you, my friend, that the division of the cosmos was determined by drawing lots rather than strength or seniority. Despite being the youngest of my siblings, I received the heavens. Poseidon received the seas and Hades the Underworld. Our arrangement continues to this very day."
+                ],
+                nextState: null
+            }
+        },
+        kingdoms: {
+            low: {
+                message: [
+                    "I govern the heavens, Poseidon commands the seas and Hades rules the Underworld.",
+                    "Each of us possesses a kingdom. Mine is the sky, and I have no desire to exchange it."
+                ],
+                nextState: null
+            },
+            medium: {
+                message: [
+                    "My kingdom encompasses the heavens, storms and lightning. Poseidon governs the seas and is associated with earthquakes, while Hades oversees the Underworld and the souls of the departed.",
+                    "Although I am king of the gods, my brothers possess authority within their own kingdoms. Poseidon commands the oceans, Hades governs the dead, and I maintain order throughout the heavens."
+                ],
+                nextState: null
+            },
+            high: {
+                message: [
+                    "Each of our kingdoms serves an essential purpose, my friend. I command the heavens and oversee divine order, Poseidon governs the vast oceans, and Hades maintains order among the departed. Mortals often misunderstand Hades, but his responsibilities are no less important than my own.",
+                    "Even today, my brothers and I maintain the kingdoms we received so long ago. Whenever you gaze upon a thunderstorm, travel across the ocean or contemplate what lies beyond mortal life, you encounter the realms we govern. We may disagree occasionally, but each of us has an essential role."
+                ],
+                nextState: null
+            }
+        },
+        sharedLands: {
+            low: {
+                message: [
+                    "The Earth and Mount Olympus remained common to all three of us.",
+                    "Neither the Earth nor Olympus belongs exclusively to any one of my brothers or me."
+                ],
+                nextState: null
+            },
+            medium: {
+                message: [
+                    "Although we divided the heavens, seas and Underworld between us, the Earth and Mount Olympus remained shared. None of us received exclusive ownership of these territories.",
+                    "Mount Olympus remains our common divine home, while the Earth is shared between our kingdoms. This arrangement allows the gods to exercise their different responsibilities throughout the mortal world."
+                ],
+                nextState: null
+            },
+            high: {
+                message: [
+                    "Not everything could be divided between us, my friend. The Earth and Mount Olympus remained common to all three brothers. Consider the mortal world today: my rains nourish the land, Poseidon's waters surround it, and Hades receives those whose mortal journeys have ended. Our kingdoms are deeply connected.",
+                    "Although I reign as king of the gods, Olympus is not exclusively mine. Poseidon once reminded me rather forcefully that the Earth and Olympus were shared between us. Even after thousands of years, my brother remains remarkably determined to defend his authority. Some things never change!"
+                ],
+                nextState: null
+            }
+        }
+    },
 }
 
 

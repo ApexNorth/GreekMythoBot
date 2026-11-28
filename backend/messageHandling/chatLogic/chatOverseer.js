@@ -5,7 +5,7 @@ const { buildResponse,buildConversationResponse  } = require('./responseBuilder'
 const { godResponses } = require('./godResponses/godResponse')
 const { checkUserMessage } = require('./validateMessages')
 const { getFallbackResponse } = require('../llm-fallback/fallbackResponses')
-const { checkState } = require('./conversationStates/checkState');
+const { checkStateIntent } = require('./conversationStates/checkStateIntent');
 
 
 // fake prompt
@@ -33,8 +33,8 @@ const promptData = {
 const userMessage = {
     userID: 'nick',
     godID: 'zeus',
-    message: "sure",
-    nextState: 'awaitingFatherConfirm'
+    message: "tell me a legend",
+    nextState: null
 };
 /////////////////////
 
@@ -48,7 +48,7 @@ async function runChat(userMessage) {
 
     ////////////
     /// DB requests for info here
-    /// get god name, get username, get favourScore, get conversationState
+    /// get god name, get username, get favourScore
     ////////////
 
     // const favourScore = getFavourScore(userID, godID);
@@ -70,7 +70,7 @@ async function runChat(userMessage) {
     if (userMessage.nextState != null) {
 
         /** Getting intent of message */
-        const stateIntent = checkState(
+        const stateIntent = checkStateIntent(
             userMessage.message,
             userMessage.nextState,
             godName

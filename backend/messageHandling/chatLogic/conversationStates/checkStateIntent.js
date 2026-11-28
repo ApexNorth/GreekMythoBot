@@ -3,7 +3,7 @@ const { sharedStates, uniqueStates } = require('./conversationStates');
 
 /** Function to find a response based on the state */
 
-function checkState (message, currentState, godName) {
+function checkStateIntent (message, currentState, godName) {
     /**  cleaning message, lowercase, removing punctuation, trimming */
     message = message.toLowerCase().replace(/['’]/g, '').replace(/[^\w\s]/g, ' ').replace(/\s+/g, ' ').trim();
 
@@ -29,5 +29,5 @@ function checkState (message, currentState, godName) {
 };
 
 module.exports = {
-    checkState
+    checkStateIntent
 }
