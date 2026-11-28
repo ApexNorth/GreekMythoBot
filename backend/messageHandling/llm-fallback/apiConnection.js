@@ -7,7 +7,7 @@ const OpenAI = require('openai');
 const openai = new OpenAI({
     apiKey: process.env.apiKey,
     maxRetries: 0,
-    timeout: 5000
+    timeout: 4000
 });
 
 const model = 'gpt-5.5';

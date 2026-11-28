@@ -26,15 +26,15 @@ const promptData = {
         { role: 'user', content: 'What are you the king of?' },
         { role: 'assistant', content: 'I am the king of Olympus.' }
     ],
-    newMessage: 'im great'
+    newMessage: 'sah dude'
 };
 
 // fake message from front end
 const userMessage = {
     userID: 'nick',
     godID: 'zeus',
-    message: "tell me about hercules",
-    nextState: 'awaitingAthenaBirthDetail'
+    message: 'yes',
+    nextState: null
 };
 /////////////////////
 
@@ -67,6 +67,7 @@ async function runChat(userMessage) {
     }   
 
     /** If conversation state is found */
+    /** In this order, it also lets the user drop out of the conversation tree back to defaults */
     if (userMessage.nextState != null) {
 
         /** Getting intent of message */
@@ -90,6 +91,7 @@ async function runChat(userMessage) {
                 };
             }
         } 
+
         /** If state intent found */
         else if (stateIntent !== null) {
             /** build response */

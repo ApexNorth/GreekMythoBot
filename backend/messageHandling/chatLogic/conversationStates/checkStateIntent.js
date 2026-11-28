@@ -5,7 +5,7 @@ const { godResponses } = require('../godResponses/godResponses')
 
 function checkStateIntent (message, currentState, godName) {
     /**  cleaning message, lowercase, removing punctuation, trimming */
-    message = message.toLowerCase().replace(/['’]/g, '').replace(/[^\w\s]/g, ' ').replace(/\s+/g, ' ').trim();
+    message = message.toLowerCase().replace(/[^\w\s]/g, '').replace(/\s+/g, ' ').trim();;
 
     /**  Look for state in uniqueStates, then sharedStates*/
     const state = godResponses[godName]?.uniqueStates?.[currentState] ?? sharedStates[currentState];

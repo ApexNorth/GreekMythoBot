@@ -3,8 +3,8 @@ const { intents } = require('./intents');
 /** This function identifies an intent from the users message */
 
 function checkIntent(message) {
-    /** cleaning message, lowercase, removing punctuation, trimming */
-    message = message.toLowerCase().replace(/['’]/g, '').replace(/[^\w\s]/g, ' ').replace(/\s+/g, ' ').trim();
+    /** cleaning message, lowercase, removing punctuation, replaces multiple spaces with 1 space, and trims */
+    message = message.toLowerCase().replace(/[^\w\s]/g, '').replace(/\s+/g, ' ').trim();
 
 
     const matchedIntents = [];
