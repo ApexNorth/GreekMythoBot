@@ -1,8 +1,9 @@
 # Testing log: George's pages
 
 This is a record of how we check that George's pages do what our requirements say. It
-will cover the **Registration, Log in, Forgot password, Reset password, Navbar, Homepage
-and Profile** pages, added one page (or a few small ones) at a time.
+covers the **Registration, Log in, Forgot password, Reset password, Navbar, Homepage,
+Profile, profile pictures and Quiz** pages, added in batches, plus Lighthouse scores,
+security checks, the problems we found and a final summary at the end.
 
 Each test says which requirement it checks (the FE / NFR numbers from
 `Frontend_requirements.docx`), what we did, what should happen and what actually happened.
@@ -36,11 +37,15 @@ Each test says which requirement it checks (the FE / NFR numbers from
 | Profile | 27 November 2026 | `feature/profile-pictures`, commit `f7fdb03` | 13 | 13 | None |
 | Profile pictures | 27 November 2026 | `feature/profile-pictures`, commit `f7fdb03` | 8 | 8 | None |
 | Quiz | 27 November 2026 | `feature/profile-pictures`, commit `f7fdb03` | 22 | 22 | None |
+| Re-check on `main` after merging | 29 November 2026 | `main`, commit `57d1fab` | 8 | 8 | None |
+| **Total** | | | **105** | **104** | **1 (F3)** |
 
 Registration was tested on the branch where all of George's pages are joined together
 with Nora's god selection and chat, so everything was tested working together. From
 24 November we test `main`, because the Log in pages have now been merged into it.
-The navbar, the homepage, the Profile page and the quiz aren't in `main` yet (it still has the old
+On 28 November everything was merged into `main`, so the last part of testing (29
+November) re-checks the merged pages on `main` itself. Before that, the navbar, the
+homepage, the Profile page and the quiz weren't in `main` yet (it still has the old
 row of links and an empty Home page), so on 27 November they were tested on
 `feature/profile-pictures`, the branch where they sit together with Nora's gods page, the
 quiz and profile pictures.
@@ -67,6 +72,7 @@ by using these special test details:
 | Profile | Address ending `?test=offline` / `?test=junk` / `?test=new` | Server down / a broken reply / a brand new player |
 | Profile pictures | Saving while the address ends `?test=offline` / `?test=junk` | Server down / a broken reply |
 | Quiz | Address ending `?test=offline` / `?test=junk` | Server down / a broken reply |
+| Register (on `main` from 28 Nov) | Email `taken@example.com` | The test script answers "not added" |
 | Quiz | Hermes's quiz | Starts with both of today's tries used, to show "Come back tomorrow" |
 | Quiz | "Reset for demo" (under "Come back tomorrow") | Gives that god's 2 tries back. Only there while the pretend server is on |
 
@@ -295,3 +301,143 @@ day.
 ![After a right answer: the answer marked "✓ Right answer", +5 favour and a "Did you know?" fact](screenshots/quiz-right.jpg)
 
 ![The results: 3 out of 4, the favour change and the gift Zeus gave](screenshots/quiz-results.jpg)
+
+---
+
+## Re-check on `main` after merging (29 November)
+
+**Tested:** 29 November 2026, on `main`, commit `57d1fab`
+
+When everything was merged into `main` on 28 November, Log in and Register were joined with
+Alex's server code, and profile pictures started being saved as numbers (0 owl ... 5 phoenix)
+to match the database. These tests check those changes on `main` itself. The server can't
+run on our test Mac (port 5000 is taken by the Mac's AirPlay Receiver), so for Log in and
+Register the test script answers with the same replies Alex's routes send.
+
+| ID | What we checked | What we did | What should happen | What happened | Result | By hand |
+|---|---|---|---|---|---|---|
+| M1 | Register works with Alex's server code | Filled in the form with the right captcha | The clouds open with a welcome, then the gods page; the server gets what it expects | "Welcome, Demo_Player!", then the gods page; the server was sent username, pass, email, dob and date | ✅ | |
+| M2 | Wrong captcha | Typed a wrong captcha | "That code isn't right." | Exactly that | ✅ | |
+| M3 | Email already used | Used `taken@example.com` | "That email already has an account." | Exactly that | ✅ | |
+| M4 | Log in works with Alex's server code | Logged in with the right details | "Welcome back!", then the gods page | Exactly that | ✅ | |
+| M5 | Wrong details | Used `wrong@example.com` | "That email or password isn't right." | Exactly that | ✅ | |
+| M6 | NFR-06: server down on Log in | Used `offline@example.com` | "We can't reach the server right now..." | Exactly that | ✅ | |
+| M7 | Profile pictures saved as numbers | Saved the hero helmet, logged out and in again | The saved number comes back as the same picture | The hero helmet came back in the navbar | ✅ | |
+| M8 | The new navbar replaced the old row of links | Looked at the top of the page on `main` | The navbar, no old "Home / Chat / Registration / Login" links | Only the navbar | ✅ | |
+
+---
+
+## Lighthouse scores
+
+**Tested:** 29 November 2026, on `main`, commit `57d1fab`, phone mode
+
+Lighthouse is a checker built into Chrome. It scores a page out of 100 for accessibility
+(can everyone use it?), best practices (is it built safely and properly?) and SEO (can
+search engines understand it?). Pages you need to log in for were checked in "snapshot"
+mode after logging in, because reloading the page logs you out.
+
+| Page | Accessibility | Best Practices | SEO |
+|---|---|---|---|
+| Homepage | **100** | 96 | 83 |
+| Registration | **100** | 96 | 83 |
+| Log in | **100** | 96 | 83 |
+| Forgot password | **100** | 96 | 83 |
+| Reset password | **100** | 96 | 83 |
+| Profile (logged in) | **100** | **100** | 67 |
+| Quiz (logged in, on a question) | **100** | **100** | 67 |
+| Gods page (Nora's page, for comparison) | 98 | **100** | 67 |
+
+- **Why Best Practices is 96, not 100 (it was 100 on 22 November):** Lighthouse counts an
+  error in the browser on every page. It comes from a test line in `Chat.jsx` on `main`
+  that tries to save a test chat message to the server whenever the site loads. With no
+  server running, that fails. It isn't part of our pages, so we've passed it on (see
+  Problems found). Snapshot mode doesn't count it, which is why Profile and Quiz show 100.
+- **Why SEO isn't 100:** the same three things on every page, all for the whole website:
+  no short description of the site for search engines, and no proper `robots.txt` or
+  `llms.txt` file. Pages behind a login score lower in snapshot mode. A small whole-site
+  job for later.
+- **The gods page (98):** it has no "main" landmark, which screen readers use to jump to
+  the main content. It's Nora's page, so we've passed it on.
+
+---
+
+## Security checks
+
+**Checked:** 29 November 2026, all the front-end code on `main` (`frontend/src`)
+
+| What we checked | Requirement | Result |
+|---|---|---|
+| Text typed by players is never turned into page code (no `dangerouslySetInnerHTML`) | NFR-10 | ✅ None anywhere. Test L9 also proves it in the browser |
+| Passwords are never saved in the browser (no `localStorage` or `sessionStorage`) | NFR-14 | ✅ None anywhere, and tests R14 and L8 found the browser's storage empty |
+| No passwords, API keys or secrets written in the code | NFR-11 | ✅ None |
+| Errors shown on the page, never with pop-up boxes (`alert()`) | Team rule | ✅ None in our pages. ⚠️ One unused test function in `App.jsx` still contains `alert()` (Alex's) |
+| No leftover debugging messages (`console.log`) | Code quality | ✅ None in our code. ⚠️ Leftover test messages from the server connection: "time test" in Register, the test line in `Chat.jsx`, and the server helpers log what they send |
+| Every place the backend will connect is marked `TODO BACKEND` | Team rule | ✅ 22 markers across 10 files |
+
+---
+
+## Problems found
+
+### Still open
+
+| ID | Where | Problem | What happens next |
+|---|---|---|---|
+| F3 | Forgot password | It shows "Something went wrong" when an email has no account, but the real message for accounts that exist. So it could be used to find out who has an account | Ours to fix: always show "If ... has an account, we've sent it a link". Then test F3 again |
+| Lighthouse | Every page | A test line in `Chat.jsx` tries to save a chat message on every page load and causes a browser error | Passed to Alex |
+| Lighthouse | Gods page | No "main" landmark | Passed to Nora |
+
+### Fixed since the first run
+
+- **The gods page scrolled sideways on small phones** (found on 22 November): fixed in
+  Nora's new gods page. Tests N4 and Q20 found no sideways scrolling.
+
+### Bugs we found and fixed while building
+
+Testing didn't only happen at the end. We checked every push as we built it, and these are
+the problems that turned up and got fixed along the way:
+
+| Found in | Problem | How it was fixed |
+|---|---|---|
+| Registration (the first version) | The captcha always failed, because the check was being given nothing to compare | Fixed in commit `a904bcc` |
+| Registration (the first version) | Typing an email with no @ made the page crash | The email check was rewritten in commit `5362451` |
+| Registration (the first version) | Every box had the same id and the password was shown as plain text | `SingleInput` got its own id per box and a password type in commit `509ae6f` |
+| Registration (the first version) | Errors popped up in `alert()` boxes | Messages appear on the page instead (commit `a904bcc`), then under each box (commit `5362451`) |
+| Navbar | The links were pale purple on a pale sky, which was hard to read (1.72 to 1, needs 4.5 to 1) | The new navbar uses dark text on cream |
+| Homepage | The oak wreath picture wasn't centred | The pictures were re-cut around the artwork |
+| Profile | The section headings turned almost white in dark mode | They now always use the dark colour |
+| Profile | Two god pictures (Atlas, Prometheus) had their faces cut off | Re-cut around the faces |
+| Quiz | Going straight from one god's quiz to another (for example with the Back button) kept the first quiz's answers and score | Each god now starts a fresh quiz (test Q22) |
+| Quiz | The angry-god warning's tinted background dropped the text contrast to about 4.4 to 1 | The tint was removed (now 5.3 to 1, test Q21) |
+| Profile pictures | The database stores the picture as a number, but the pages used names | The pages now turn each picture into its number when talking to the server (commit `41b9802`, test M7) |
+| Log in, Register | When merging into `main`, both pages clashed with Alex's server code | Alex's code was kept exactly, with our layout and "go to the gods page" added (commit `b0984c6`, tests M1-M8) |
+
+---
+
+## What we haven't tested yet
+
+- **The real server.** Log in and Register were tested with the same replies Alex's routes
+  send, because the server can't run on our test Mac (AirPlay uses port 5000). The quiz,
+  Profile and profile pictures still use the pretend server until the backend routes and a
+  login session exist. All of these need testing again with real accounts.
+- **Staying logged in after a refresh.** Refreshing the page logs you out at the moment.
+  Keeping you logged in needs a login session on the server.
+- **Other browsers.** We only used Chrome. Safari (iPhone) and Firefox should get a quick
+  check before the deadline.
+- **A real screen reader.** Lighthouse checks the labels and descriptions, but nobody has
+  gone through the pages with VoiceOver yet.
+- **Real people.** The UX document plans user testing (register, pick a god, chat, give a
+  gift, check the profile). That's a team task once chat and gifts are finished.
+
+---
+
+## Final summary
+
+- **105 tests** across 9 pages and the merged `main`, **104 passed**. Every page was also
+  checked by hand on its key tests (the "By hand" column).
+- **Accessibility:** 100 in Lighthouse on all our pages, keyboard-only use works
+  everywhere, contrast is above 4.5 to 1, and "reduce motion" is respected.
+- **Phones to big screens:** no sideways scrolling from 360 to 1920 pixels on any page.
+- **Security:** nothing typed by players is turned into page code, no passwords are saved
+  in the browser, and there are no secrets in the code.
+- **One problem in our pages:** F3 on Forgot password, which is ours to fix next. The other
+  problems found are in other parts of the project and have been passed on.
