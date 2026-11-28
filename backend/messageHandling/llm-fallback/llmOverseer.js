@@ -2,7 +2,7 @@ const { sendMessage } = require('./apiConnection');
 const { buildPrompt } = require('./promptBuilder');
 const { saveUserMessage, saveGodResponse } = require('../databaseFunctions/dbRequests')
 const { getFallbackResponse } = require('./fallbackResponses')
-const { checkLLMResponse } = require('../chatLogic/validateMessages')
+const { validateLLMResponse } = require('../chatLogic/validateMessages')
 
 // Gets the message from server.js
 
@@ -44,7 +44,7 @@ async function runLLM(promptData) {
         }
 
         // check LLM response
-        if (!checkLLMResponse(godResponse.output_text)) {
+        if (!validateLLMResponse(godResponse.output_text)) {
             continue;
         }
 

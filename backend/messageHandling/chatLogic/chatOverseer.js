@@ -2,8 +2,8 @@ const { getFavourScore } = require('../databaseFunctions/dbRequests');
 const { runLLM } = require('../llm-fallback/llmOverseer')
 const { checkIntent } = require('./intentChecker')
 const { buildResponse,buildConversationResponse  } = require('./responseBuilder')
-const { godResponses } = require('./godResponses/godResponse')
-const { checkUserMessage } = require('./validateMessages')
+const { godResponses } = require('./godResponses/godResponses')
+const { validateUserMessage } = require('./validateMessages')
 const { getFallbackResponse } = require('../llm-fallback/fallbackResponses')
 const { checkStateIntent } = require('./conversationStates/checkStateIntent');
 
@@ -33,8 +33,8 @@ const promptData = {
 const userMessage = {
     userID: 'nick',
     godID: 'zeus',
-    message: "tell me a legend",
-    nextState: null
+    message: "tell me about hercules",
+    nextState: 'awaitingAthenaBirthDetail'
 };
 /////////////////////
 
@@ -55,13 +55,13 @@ async function runChat(userMessage) {
     // const favourLevel = getFavourLevel(favourScore);
 
     /** Check user message, length and not empty */
-    if (!checkUserMessage(userMessage.message)) {
+    if (!validateUserMessage(userMessage.message)) {
         return getFallbackResponse(godName)
     }
 
     /** God refuses to respond */
     if (favourLevel === null) {
-        const response = godResponses[godName].default.refusal;
+        const response = godResponses[godName].defaultResponses.refusal;
         // update db
         return response
     }   
@@ -109,7 +109,7 @@ async function runChat(userMessage) {
 
     /** No recognised intent, LLM fallback */
     if (intent === null) {
-        return godResponses[godName].default.llmFallback;
+        return godResponses[godName].defaultResponses.llmFallback;
     };
 
     /** Build default response */

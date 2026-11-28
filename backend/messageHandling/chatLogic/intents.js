@@ -24,7 +24,7 @@ const intents = {
         weight: 3, keywords: ['brother','brothers','sister','sisters','siblings','sibling']
     },
     children: {
-        weight: 3, keywords: ['children','child','your kids','your kid','offspring','son','sons','daughter','daughters']
+        weight: 3, keywords: ['children','your kids','your kid','offspring','son','sons','daughter','daughters']
     },
     powers: {
         weight: 3, keywords: ['power','powers','ability','abilities','superpowers','how powerful','how strong','what can you do']

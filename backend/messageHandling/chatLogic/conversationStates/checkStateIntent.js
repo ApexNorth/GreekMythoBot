@@ -1,5 +1,5 @@
-const { sharedStates, uniqueStates } = require('./conversationStates');
-
+const { sharedStates } = require('./sharedStates');
+const { godResponses } = require('../godResponses/godResponses')
 
 /** Function to find a response based on the state */
 
@@ -8,7 +8,7 @@ function checkStateIntent (message, currentState, godName) {
     message = message.toLowerCase().replace(/['’]/g, '').replace(/[^\w\s]/g, ' ').replace(/\s+/g, ' ').trim();
 
     /**  Look for state in uniqueStates, then sharedStates*/
-    const state = uniqueStates[godName]?.[currentState]?? sharedStates[currentState];
+    const state = godResponses[godName]?.uniqueStates?.[currentState] ?? sharedStates[currentState];
 
     if (!state) {
         return null;

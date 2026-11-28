@@ -1,4 +1,4 @@
-const { godResponses } = require("./godResponses/godResponse")
+const { godResponses } = require("./godResponses/godResponses")
 
 
 /** Function to categories a favour score */
@@ -22,7 +22,7 @@ function getFavourLevel(favourScore) {
 /**  Function to build a default response */
 
 function buildResponse(godName, intent, favourLevel) {
-    const response =  godResponses[godName].default[intent][favourLevel];
+    const response =  godResponses[godName].defaultResponses[intent][favourLevel];
 
     /** Most responses are arrays. Picks a random entry */
     if (Array.isArray(response.message)) {
