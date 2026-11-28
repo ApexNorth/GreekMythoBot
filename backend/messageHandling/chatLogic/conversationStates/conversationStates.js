@@ -7,8 +7,9 @@ const confirmation = {
 
 
 
+/** States are passed back with messages if the conversation can continue, this matches a keyword to an existing state */
 
-const conversationStates = {
+const sharedStates = {
     awaitingUserMood: {
         positive: ['good','great','happy','amazing'],
         negative: ['bad','badly','sad', 'upset','terrible','not ok','not okay'],
@@ -28,21 +29,26 @@ const conversationStates = {
     awaitingSiblingConfirm: confirmation,
     awaitingChildrenConfirm: confirmation,
     awaitingLLMConfirm: confirmation,
-
-    // THESE ARE THE UNIQUE ONES PER GOD
-    awaitingFamilyConfirm: {
-        no: ['no', 'nope', 'nah', 'not really', 'no thanks'],
-        poseidon: ['poseidon','posiedon'],
-        hades: ['hades'],
-        hera: ['hera','wife'],
-        demeter: ['demeter'],
-        hestia: ['hestia'],
-        rhea: ['rhea','mother','mum','mom'],
-        kronos: ['kronos','cronos','kronus','father','dad']
-    }
 };
+
+/** These are unique per god, states are shared, but trigger words are different */
+const uniqueStates = {
+    zeus: {
+        awaitingFamilyConfirm: {
+            no: ['no', 'nope', 'nah', 'not really', 'no thanks'],
+            poseidon: ['poseidon','posiedon'],
+            hades: ['hades'],
+            hera: ['hera','wife'],
+            demeter: ['demeter'],
+            hestia: ['hestia'],
+            rhea: ['rhea','mother','mum','mom'],
+            kronos: ['kronos','cronos','kronus','father','dad']
+        }
+    }
+}
 
 
 module.exports = {
-    conversationStates,
+    sharedStates,
+    uniqueStates
 }

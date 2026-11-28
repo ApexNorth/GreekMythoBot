@@ -33,11 +33,13 @@ const promptData = {
 const userMessage = {
     userID: 'nick',
     godID: 'zeus',
-    message: "tell me a something crazy",
-    nextState: null
+    message: "sure",
+    nextState: 'awaitingFatherConfirm'
 };
 /////////////////////
 
+
+/** This function is called by the endpoint and handles all chat logic */
 
 async function runChat(userMessage) {
     // fake data
@@ -52,26 +54,29 @@ async function runChat(userMessage) {
     // const favourScore = getFavourScore(userID, godID);
     // const favourLevel = getFavourLevel(favourScore);
 
-    // Check user message, length and not empty
+    /** Check user message, length and not empty */
     if (!checkUserMessage(userMessage.message)) {
         return getFallbackResponse(godName)
     }
 
-    // God refuses to respond
+    /** God refuses to respond */
     if (favourLevel === null) {
         const response = godResponses[godName].default.refusal;
         // update db
-        return response.message;
+        return response
     }   
 
-    // if conversation state is found
+    /** If conversation state is found */
     if (userMessage.nextState != null) {
 
+        /** Getting intent of message */
         const stateIntent = checkState(
             userMessage.message,
-            userMessage.nextState
+            userMessage.nextState,
+            godName
         );
-
+        
+        /** Catching LLM request */
         if (userMessage.nextState === 'awaitingLLMConfirm') {
 
             if (stateIntent === 'yes') {
@@ -84,8 +89,10 @@ async function runChat(userMessage) {
                     nextState: null
                 };
             }
-        } else if (stateIntent !== null) {
-
+        } 
+        /** If state intent found */
+        else if (stateIntent !== null) {
+            /** build response */
             const response = buildConversationResponse(
                 godName,
                 userMessage.nextState,
@@ -95,25 +102,26 @@ async function runChat(userMessage) {
 
             return response;
         }
-    }
+    };
 
-    // Check default intent
+    /** No state, find default intent */
     const intent = checkIntent(userMessage.message);
 
-    // No recognised intent
+    /** No recognised intent, LLM fallback */
     if (intent === null) {
         return godResponses[godName].default.llmFallback;
-    }
+    };
 
-    // Build default response
+    /** Build default response */
     const response = buildResponse(godName, intent, favourLevel);
 
     // Update DB
+
     return response;
-}
+};
 
 runChat(userMessage).then(console.log) /// this is just to see the output
 
 module.exports = {
     runChat
-}
+};

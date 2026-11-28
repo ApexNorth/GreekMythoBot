@@ -1,3 +1,7 @@
+
+
+/** Function to validate a user message (not empty, not a string, not greater than 200 chars) */
+
 function checkUserMessage(userMessage) {
     if (typeof userMessage !== 'string' ||
         userMessage.trim() === '' || 
@@ -9,6 +13,8 @@ function checkUserMessage(userMessage) {
     }
 }
 
+
+/** Function for same checks on LLM response */
 
 function checkLLMResponse (godResponse) {
     if (typeof godResponse !== 'string' || // response is a string

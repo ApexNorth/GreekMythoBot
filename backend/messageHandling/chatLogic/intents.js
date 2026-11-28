@@ -1,5 +1,5 @@
 
-// This stores recognisable keywords
+/** This stores recognisable keywords */
 
 const intents = {
     greeting: {
@@ -11,7 +11,8 @@ const intents = {
     domain: {
         weight: 3, keywords: ['god of','goddess of','domain','what do you rule','what do you control','what do you govern']
     },
-    family: {weight: 2, keywords: ['family','family members','family tree','relatives','related to','your parents','ancestry','ancestors','descendants','lineage']
+    family: {
+        weight: 2, keywords: ['family','family members','family tree','relatives','related to','your parents','ancestry','ancestors','descendants','lineage']
     },
     father: {
         weight: 3, keywords: ['father','dad','daddy']
@@ -90,9 +91,6 @@ const intents = {
     },
     weaknesses: {
         weight: 3, keywords: ['weakness','weaknesses','your fears','afraid of','scared of','your fear','what do you fear','vulnerable']
-    },
-    relationships: {
-        weight: 3, keywords: ['get along','other gods','relationship','relationships','what do you think of','how do you feel about']
     },
     duties: {
         weight: 3, keywords: ['what do you do','what do you do all day','what do you do every day','daily routine','daily life','daily activities','duties','responsibilities','your job','your role','how do you spend your time','what keeps you busy']

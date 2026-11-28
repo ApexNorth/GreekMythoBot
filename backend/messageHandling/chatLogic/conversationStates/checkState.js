@@ -1,15 +1,20 @@
-const { conversationStates } = require('./conversationStates');
+const { sharedStates, uniqueStates } = require('./conversationStates');
 
-function checkState (message, currentState) {
-    message = message.toLowerCase();
 
-    const state = conversationStates[currentState];
+/** Function to find a response based on the state */
+
+function checkState (message, currentState, godName) {
+    /**  cleaning message, lowercase, removing punctuation, trimming */
+    message = message.toLowerCase().replace(/['’]/g, '').replace(/[^\w\s]/g, ' ').replace(/\s+/g, ' ').trim();
+
+    /**  Look for state in uniqueStates, then sharedStates*/
+    const state = uniqueStates[godName]?.[currentState]?? sharedStates[currentState];
 
     if (!state) {
         return null;
     }
 
-    // Looping through itent objects, and the words inside each intent
+    /** Looping through itent objects, and the words inside each intent */
     for (const [intent, keywords] of Object.entries(state)) {
         for (const keyword of keywords) {
             // word boundaries ('history' doesn't trigger 'hi')

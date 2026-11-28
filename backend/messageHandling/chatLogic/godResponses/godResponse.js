@@ -18,7 +18,7 @@ const { themis } = require('./themis');
 const { zeus } = require('./zeus/zeus');
 
 
-// Add all god pages here
+/** This pulls also god responses into one object */
 
 
 const godResponses = {

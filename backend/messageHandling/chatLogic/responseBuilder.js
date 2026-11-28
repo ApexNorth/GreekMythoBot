@@ -1,6 +1,8 @@
 const { godResponses } = require("./godResponses/godResponse")
 
 
+/** Function to categories a favour score */
+
 function getFavourLevel(favourScore) {
     if (favourScore === 0) {
         return null
@@ -17,10 +19,12 @@ function getFavourLevel(favourScore) {
 }
 
 
+/**  Function to build a default response */
+
 function buildResponse(godName, intent, favourLevel) {
     const response =  godResponses[godName].default[intent][favourLevel];
 
-    // Some responses are arrays, picking random one here
+    /** Most responses are arrays. Picks a random entry */
     if (Array.isArray(response.message)) {
         const randomIndex = Math.floor(Math.random() * response.message.length);
         return {
@@ -30,6 +34,9 @@ function buildResponse(godName, intent, favourLevel) {
     };
     return response;
 };
+
+
+/** Function to build a conversation branch response */
 
 function buildConversationResponse(godName, conversationState, intent, favourLevel) {
     const response = godResponses[godName].conversationFlows[conversationState][intent][favourLevel];

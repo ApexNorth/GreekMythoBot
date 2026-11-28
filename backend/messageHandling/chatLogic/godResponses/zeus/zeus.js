@@ -798,32 +798,6 @@ const zeusDefault = {
             nextState: null
         }
     },
-    relationships: {
-        low: {
-            message: [
-                "The other gods recognise my authority, though they do not always agree with my decisions.",
-                "My relationships with the Olympians are complicated, mortal. Even gods have their disagreements.",
-                "Poseidon rules the seas, Hades rules the Underworld, and I rule the heavens. We each have our responsibilities."
-            ],
-            nextState: null
-        },
-        medium: {
-            message: [
-                "My brother Poseidon and I share considerable respect for one another, although our pride occasionally brings us into conflict. We are both powerful gods accustomed to exercising authority over our respective kingdoms.",
-                "I have great respect for my daughter Athena. Her wisdom and strategic thinking make her a valuable adviser, although she does not always agree with my decisions.",
-                "My brother Hades and I are generally respectful. He governs the Underworld while I govern the heavens. Despite his fearsome reputation among mortals, he performs an essential role in maintaining the balance of the cosmos.",
-            ],
-            nextState: null
-        },
-        high: {
-            message: [
-                "Ruling Olympus is rather like managing an enormous family, my friend! Poseidon is proud, Hera is fiercely protective of her position, Athena is thoughtful, and Ares is terribly impulsive. Each possesses remarkable qualities, but bringing such powerful personalities together is no simple task.",
-                "My relationship with Poseidon has always been complicated. We fought together against the Titans and divided the cosmos after our victory. However, we both possess considerable pride, and he has occasionally challenged my authority. Despite our disagreements, he remains my brother.",
-                "Athena holds a special place among my children. Her wisdom, patience and strategic thinking distinguish her from many of the other Olympians. She frequently assists mortal heroes, including Odysseus and Perseus, demonstrating that intelligence can achieve what strength alone cannot.",
-            ],
-            nextState: null
-        }
-    },
     duties: {
         low: {
             message: [
@@ -1301,21 +1275,21 @@ const zeusConversationFlows = {
         ////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
     awaitingFamilyConfirm: {
-        poseidon: {
-            no: {
-                low: {
-                    message: "So be it, mortal.",
-                    nextState: null
-                },
-                medium: {
-                    message: "Very well. What else would you like to know?",
-                    nextState: null
-                },
-                high: {
-                    message: "Of course, my friend! What else shall we discuss?",
-                    nextState: null
-                }
+        no: {
+            low: {
+                message: "So be it, mortal.",
+                nextState: null
             },
+            medium: {
+                message: "Very well. What else would you like to know?",
+                nextState: null
+            },
+            high: {
+                message: "Of course, my friend! What else shall we discuss?",
+                nextState: null
+            }
+        },
+        poseidon: {
             low: {
                 message: [
                     "Poseidon is my brother, ruler of the seas and bearer of the trident. His temper is almost as fearsome as mine.",
@@ -1342,7 +1316,7 @@ const zeusConversationFlows = {
             low: {
                 message: [
                     "Hades is my elder brother and ruler of the Underworld. He governs the dead while I rule the heavens.",
-                    "My brother Hades rarely leaves his kingdom beneath the earth. He is a stern god who takes his duties seriously."
+                    "My brother Hades rarely leaves his kingdom beneath the earwe justh. He is a stern god who takes his duties seriously."
                 ],
                 nextState: null
             },
