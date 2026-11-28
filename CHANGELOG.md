@@ -1,5 +1,30 @@
+# Changelog: The Descent (GreekMythoBot)
 
-# Changelog
+All notable changes to this project, newest first. Dates are in
+day month year. Each entry says what changed and why, in plain English.
+
+Headings to use under each date: **Added** (new things), **Changed**
+(existing things that work differently), **Fixed** (mistakes put right),
+**Removed** (things taken out).
+
+---
+
+## 29 November 2026: Testing log, batch 5 Lighthouse, security and the final summary (George)
+
+**Added**
+- A re-check on `main` after everything was merged (8 tests, M1-M8, all passed): Log in and
+  Register with Alex's server code, profile pictures saved as numbers, and the new navbar.
+- Lighthouse scores for every page on `main` (accessibility 100 on all our pages), the
+  security checks, the problems found (still open, fixed, and fixed while building), what we
+  haven't tested yet, and a final summary: 105 tests, 104 passed (F3 is the one to fix).
+
+**Changed**
+- The testing log's intro and summary now cover all the pages, including profile pictures
+  and the quiz.
+
+**Fixed**
+- The intro at the top of this CHANGELOG (the title and which headings to use) went missing
+  when the front end was merged into `main` on 28 November. It's back.
 
 ## 28 November 2026: Profile pictures saved as numbers, like the database (George)
 
