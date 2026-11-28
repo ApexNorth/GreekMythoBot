@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {Link} from 'react-router-dom';
+import {Link, useNavigate} from 'react-router-dom';
 import SingleInput from '../components/SingleInput.jsx';
 import CloudGate from '../components/CloudGate.jsx';
 import FormCard from '../components/FormCard.jsx';
@@ -33,8 +33,8 @@ async function sendLogin(details){
 /*
 
 
-/** Login page: the form a player with an account fills in to log in (email + password). */
-function Login(){
+/** Login page: the form a player with an account fills in to log in (email + password). onLogin runs when it works. */
+function Login({onLogin = () => {}}){
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState({});
@@ -42,6 +42,7 @@ function Login(){
   const [username, setUsername] = useState('');
   const [isOpen, setIsOpen] = useState(false);
   const [isSending, setIsSending] = useState(false);
+  const navigate = useNavigate();
 
   // Runs when Log in is clicked (or Enter is pressed): checks both boxes, then sends them.
   const handleSubmit = async (e) => {
@@ -68,7 +69,10 @@ function Login(){
         // Only use the name if the server sent a real piece of text (NFR-12)
         setUsername(typeof reply.username === 'string' ? reply.username : '');
         setIsOpen(true);
-        // TODO: go to the Travel screen after the clouds open (that page isn't built yet).
+        onLogin();
+        // Navigate to god selection after the cloud animation
+        const waitTime = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1000 : 3000;
+        setTimeout(() => navigate('/travel'), waitTime);
       } else{
         // Don't say which one was wrong, so nobody can find out which emails have accounts
         setMessage("That email or password isn't right. Check them and try again.");
