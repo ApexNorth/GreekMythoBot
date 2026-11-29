@@ -31,6 +31,7 @@ Each test is linked to the relevant backend requirement.
 | Conversation States | 15 | 11 | 4 |
 | LLM Integration | 15 | 11 | 1 |
 | Database Integration | | | |
+| API Endpoint | 12 | 12 | 0 |
 | Non-Functional Requirements | | | |
 
 ---
@@ -38,11 +39,10 @@ Each test is linked to the relevant backend requirement.
 ---
 ## Message Validation
 
-
 | ID | Requirement | Test | Test Data | Expected Result | Actual Result | Status |
 |---|---|---|---|---|---|---|
 | MV-01 | BE-18 | Send an empty message | '' | Fallback response returned | Fallback | ✅ |
-| MV-02 | BE-18 | Send a message over 200 characters | 200 Z's | Fallback response returned | Fallback | ✅ |
+| MV-02 | BE-18 | Send a message over 200 characters | 201 Z's | Fallback response returned | Fallback | ✅ |
 | MV-03 | BE-18 | Send a message that does not contain a string | 12345 | Fallback response returned | Fallback | ✅ |
 
 ---
@@ -59,10 +59,9 @@ Each test is linked to the relevant backend requirement.
 | IR-06 | BE-21 | Sending a message with 2 different keywords | 'Hello who is your father?' | Father response | Greeting response | ❌ |
 | IR-07 | BE-22 | Intent weights are correct | "Hello, who are you?" | Identity response | Identity response | ✅ |
 | IR-08 | BE-22 | Intent weights are correct | "Thanks, tell me about your battles" | Battle response | battle response | ✅ |
-| IR-09 | BE-21 | Unknown intents are passed to LLM | 'abcdefgh' | LLM request | LLM request | ✅ |
+| IR-09 | BE-21 | Unknown intents are passed to LLM | 'abcdefgh' | LLM offer | LLM offer | ✅ |
 | IR-10 | BE-21 | Send a message containing repeated keywords| 'HELLO hello HeLlO' | Greeting returned once | Greeting returned once | ✅ |
 | IR-11 | BE-21 | Send a message with the same intent weights | 'Tell me about your mother and father' | Mother responses | Mother response | ✅ |
-| IR-12 | BE-26
 
 ---
 
@@ -106,11 +105,10 @@ Each test is linked to the relevant backend requirement.
 
 ## Conversation States
 
-
 | ID | Requirement | Test | Test Data | Expected Result | Actual Result | Status |
 |---|---|---|---|---|---|---|
 | CS-01 | BE-24 | Ask zeus how he is | 'how are you?' | Mood response with _awaitingUserMood_ | Mood response with _awaitingUserMood_ | ✅ |
-| CS-02 | BE-23 | Respond with 'good' during _awaitingUserMood_ | 'Im good thanks' | Positive mood response | Positive mood response | ❌ |
+| CS-02 | BE-23 | Respond with 'good' during _awaitingUserMood_ | 'Im good thanks' | Positive mood response | LLM fallback | ❌ |
 | CS-03 | BE-23 | Respond with 'bad' during _awaitingUserMood_ | 'Im doing pretty bad actually' | Negative mood response | Negative mood response | ✅ |
 | CS-04 | BE-24 | Complete a conversation branch | Conversation branch exhausted | Final response and state = _null_ | Final response and state = _null_| ✅ |
 | CS-05 | BE-23 | Respond with 'yes' during _awaitingUserConfirm_ | 'Yes' during Father response | More information on Father | More information on Father | ✅ |
@@ -132,7 +130,6 @@ Send a message that doesnt match anything
 ---
 
 ## LLM Integration
-
 
 | ID | Requirement | Test | Test Data | Expected Result | Actual Result | Status |
 |---|---|---|---|---|---|---|
@@ -157,14 +154,42 @@ Send a message that doesnt match anything
 
 ## Database Integration
 
-
 | ID | Requirement | Test | Test Data | Expected Result | Actual Result | Status |
 |---|---|---|---|---|---|---|
 
 ---
 
-## Non-Functional Requirements
+## API Endpoint Testing
+### Test were conducted through the PowerShell terminal. The Express server was started using _node server.js_, and JSON files were sent directly to the POST endpoint using _Invoke-RestMethod_. This allowed me to test the chatbot API independently of the frontend. An example can be see here:
 
+    $body = @{
+        userID = "nick",
+        godID = "zeus",
+        message = "Hello",
+        nextState = $null
+    } | ConvertTo-Json
+
+    Invoke-RestMethod -Uri "http://localhost:5000/api/chat/message" -Method POST -ContentType "application/json" -Body $body
+
+| ID | Requirement | Test | Test Data | Expected Result | Actual Result | Status |
+|---|---|---|---|---|---|---|
+| API-01 | BE-24 | Send a valid message and receive a JSON response | 'Hello' | Greeting Response | Greeting response | ✅ |
+| API-02 | BE-23 | Start a conversation state | 'Tell me about your family' | state = _awaitingFamilyConfirm_ | state = _awaitingFamilyConfirm | ✅ |
+| API-03 | BE-23 | Send a valid message in a conversation state | message = 'tell me about Rhea' during _awaitingFamilyConfirm_ | Rhea response | Rhea response | ✅ |
+| API-04 | BE-18 | Send an empty message | message = "" | Fallback response | Fallback response | ✅ |
+| API-05 | BE-25 | Send an unrecognised message | message = "abcdefg" | LLM fallback | LLM fallback | ✅ |
+| API-06 | BE-25 | Accept the LLM offer | message = 'yes' | LLM called and relevent response given | Relevant response returned | ✅ |
+| API-07 | BENF-04 | Consistent format is returned | Messagees from all avenues sent (default, conversation states, LLM, and default fallback) | All responses returned in correct format | Format is consistent across all avenues | ✅ |
+| API-08 | BENF-03 | Send an incorrectly formed request without crashing | 'Message' has been removed from the JSON | Fallback response | Fallback response | ✅ |
+| API-09 | BENF-03 | Send another message after previous test to ensure server hasn't crashed | 'Hello' | Greeting response | Greeting response | ✅ |
+| API-10 | BENF-01 | System should respond within 2 seconds to non-LLM requests| Different messages sent 20 times | All under 2 secs | Average response 0.26 secs. Max response was 0.42 seconds | ✅ |
+| API-11 | BENF-03 | Send a GET requestion to the POST endpoint | Invoke-RestMethod - Uri "http://localhost:5000/api/chat/message" -Method GET | Express rejects the request | Request rejected | ✅ |
+| API-12 | BENF-03 | Send another message after previous test to ensure server hasn't crashed | 'Helllo' | Greeting response | Greeting response | ✅ |
+| | | | | | | |
+| | | | | | | |
+
+
+## Non-Functional Requirements
 
 | ID | Requirement | Test | Test Data | Expected Result | Actual Result | Status |
 |---|---|---|---|---|---|---|
@@ -180,11 +205,11 @@ Send a message that doesnt match anything
 | IR-06 | 'Hello who is your father?' triggers greeting and not Father response| Added weights to intents, higher weights are returned | ✅ |
 | FL-02 | Unrecognised word sent with 0 favour triggered LLM, should have triggered Refusal| 0 favour check has been moved to top of runChat(). Returns before anything else can execute | ✅ |
 | FL-07 | Favour level of 70 returned High favour level response, should have been Medium response| Fixed missing = sign (medium <= 70) | ✅ |
-| CS-02 | System crashed when 'im good thanks' was sent to _awaitingUserMood_| _awaitingUserMood_ was nested inside another state | ✅ |
+| CS-02 | System called LLM when 'im good thanks' was sent to _awaitingUserMood_| _awaitingUserMood_ was nested inside another state | ✅ |
 | CS-10 | LLM is called when unrecognised keyword is given during a conversation state | Reordered runChat(). State intent is checked first, then default intents, THEN LLM is called if both return null | ✅ |
 | CS-14 | LLM fallback instead of Typhon prison response when 'P!R:I<S"O/N' entered during _awaitingTyphonDetail_ | Same solution as IR-03 above | ✅ |
-| LI-10 | Simulated timeout on LLM reached 20 seconds before fallback response triggered | set maxRetries = 0 and timeout = 4000 in apiConnection(). Implemented FOR loop in llmOverseer to try twice before returning fallback response (BE-28 requires a response within 8 seconds) | ✅ |
-| CS-15 | System crashed when 'titan' was sent to _awaitingBattleConfirm_ | Nesting issues again, as with CS-02 | ✅ |
+| LI-11 | Simulated timeout on LLM reached 20 seconds before fallback response triggered | set maxRetries = 0 and timeout = 4000 in apiConnection(). Implemented FOR loop in llmOverseer to try twice before returning fallback response (BE-28 requires a response within 8 seconds) | ✅ |
+| CS-15 | System called LLM when 'titan' was sent to _awaitingBattleConfirm_ | Nesting issues again, as with CS-02 | ✅ |
 | | | | |
 | | | | |
 

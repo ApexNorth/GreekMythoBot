@@ -33,7 +33,7 @@ const promptData = {
 const userMessage = {
     userID: 'nick',
     godID: 'zeus',
-    message: 'yes',
+    message: 'tell me about your father',
     nextState: null
 };
 /////////////////////
@@ -122,7 +122,6 @@ async function runChat(userMessage) {
     return response;
 };
 
-runChat(userMessage).then(console.log) /// this is just to see the output
 
 module.exports = {
     runChat
