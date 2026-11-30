@@ -9,6 +9,22 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 30 November 2026: Homepage refresh, step 4: what you can do now (George)
+
+**Added**
+- A "Test what you know" card for the quiz, with an example question. The quiz is one of the
+  game's biggest features but the homepage never mentioned it.
+- A "Choose your companion" card showing the six profile pictures, so new players can see they
+  pick a picture instead of uploading a photo.
+
+**Changed**
+- The "Give gifts" and "Win their favour" cards now use pictures of Alex's real gifts (a ruby
+  ring, a scroll, a pearl and a laurel wreath) instead of the early placeholders (apples, honey,
+  pomegranates and an oak wreath), which aren't gifts in the game.
+
+**Removed**
+- The four placeholder gift pictures, since nothing uses them any more.
+
 ## 30 November 2026: Homepage refresh, step 3: all 18 gods (George)
 
 **Changed**

@@ -8,14 +8,15 @@ import olympusMountains from '../assets/home/olympus-mountains.webp';
 import olympusCliffs from '../assets/home/olympus-cliffs.webp';
 import titansRuins from '../assets/home/titans-ruins.webp';
 import primordialsNight from '../assets/home/primordials-night.webp';
-import giftApples from '../assets/home/gift-apples.webp';
-import giftHoney from '../assets/home/gift-honey.webp';
-import giftPomegranate from '../assets/home/gift-pomegranate.webp';
-import oakWreath from '../assets/home/oak-wreath.webp';
+import {giftPicture} from '../utils/giftPictures.js';
+import {avatars, avatarPicture} from '../data/avatars.js';
 import './Home.css';
 
 // Round portraits of all 18 gods (the same ones the Profile page uses)
 const godPictures = import.meta.glob('../assets/profile/*.webp', {eager: true, import: 'default'});
+
+// Three of Alex's 43 gifts, shown on the "Give gifts" card
+const showcaseGifts = ['Cut Ruby Ring', 'Illuminated Philosophy Scroll', 'Rare Black Tahitian Pearl'];
 
 // The three ages of the gods under "Meet the gods", each with its own world behind it
 // (same gods and pictures as the god selection page)
@@ -177,17 +178,17 @@ function Home(){
 
             <article className="feature-card">
               <div className="feature-picture feature-gifts" aria-hidden="true">
-                <img src={giftApples} alt="" width="80" height="80" loading="lazy"/>
-                <img src={giftHoney} alt="" width="80" height="80" loading="lazy"/>
-                <img src={giftPomegranate} alt="" width="80" height="80" loading="lazy"/>
+                {showcaseGifts.map((name) => (
+                  <img key={name} src={giftPicture(name)} alt="" width="84" height="84" loading="lazy"/>
+                ))}
               </div>
               <h3>Give gifts</h3>
-              <p>Golden apples, honey, pomegranates... Every god loves different things. Choose the wrong gift and they won't be happy!</p>
+              <p>Ruby rings, ancient scrolls, rare pearls... There are 43 gifts, and every god loves different things. Choose the wrong gift and they won't be happy!</p>
             </article>
 
             <article className="feature-card">
               <div className="feature-picture feature-favour" aria-hidden="true">
-                <img src={oakWreath} alt="" width="64" height="64" loading="lazy"/>
+                <img src={giftPicture('Gilded Laurel Wreath')} alt="" width="84" height="84" loading="lazy"/>
                 <div className="favour-meter">
                   <span className="favour-meter-label">Zeus's favour</span>
                   <span className="favour-meter-bar"><span className="favour-meter-fill"></span></span>
@@ -195,6 +196,28 @@ function Home(){
               </div>
               <h3>Win their favour</h3>
               <p>Your friendship with each god grows with what you say and give. Annoy them too much and they'll stop talking to you!</p>
+            </article>
+
+            <article className="feature-card">
+              {/* Example quiz question with the right answer ticked */}
+              <div className="feature-picture feature-quiz" aria-hidden="true">
+                <p className="quiz-example-question">What is Zeus the god of?</p>
+                <p className="quiz-example-choice">The sea</p>
+                <p className="quiz-example-choice quiz-example-right">✓ The sky and thunder</p>
+                <p className="quiz-example-choice">The Underworld</p>
+              </div>
+              <h3>Test what you know</h3>
+              <p>Every god has a short quiz about their myths. Right answers win their favour, and 3 out of 4 earns you a gift.</p>
+            </article>
+
+            <article className="feature-card">
+              <div className="feature-picture feature-companions" aria-hidden="true">
+                {avatars.map((avatar) => (
+                  <img key={avatar.id} src={avatarPicture(avatar.id)} alt="" width="60" height="60" loading="lazy"/>
+                ))}
+              </div>
+              <h3>Choose your companion</h3>
+              <p>Pick your profile picture: an owl, a pegasus, a Cerberus pup, a dolphin, a hero's helmet or a phoenix. No photos needed.</p>
             </article>
 
             <article className="feature-card">

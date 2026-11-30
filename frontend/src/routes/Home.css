@@ -442,6 +442,46 @@
   background: var(--gold);
 }
 
+/* Quiz: a question with three answers, the right one ticked in green (like the Quiz page) */
+.feature-quiz {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.feature-card .quiz-example-question {
+  margin-bottom: 2px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.feature-card .quiz-example-choice {
+  padding: 4px 12px;
+  font-size: 0.9rem;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+}
+
+.feature-card .quiz-example-right {
+  color: #9fe0a8;
+  border-color: #9fe0a8;
+  background: rgba(159, 224, 168, 0.12);
+}
+
+/* Companions: the six profile pictures, wrapping onto two rows on phones */
+.feature-companions {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.feature-companions img {
+  width: 60px;
+  height: 60px;
+  border: 2px solid var(--card-border);
+  border-radius: 50%;
+}
+
 /* Travel: a peek at Olympus through a round window */
 .feature-travel img {
   width: 116px;
