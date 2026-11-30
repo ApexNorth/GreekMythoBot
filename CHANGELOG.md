@@ -9,6 +9,18 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 30 November 2026: Homepage refresh, step 2: the same look as the rest of the site (George)
+
+**Changed**
+- The homepage now uses Nora's navy and gold look from the Gods page and the chat, so the whole
+  site feels like one game. Before, it was still in the old cream and terracotta.
+  - The cards are see-through navy with a thin gold border.
+  - The headings are gold Georgia, each with the gold line and star underneath.
+  - The buttons are gold and dark pills, and the bands are navy with the gold Greek key.
+  - The Titans and Primordials cards use their own colours, like on the Gods page.
+- All the text still passes the 4.5:1 contrast check, even where a card sits on the brightest
+  part of a picture.
+
 ## 30 November 2026: Homepage refresh, step 1: small fixes (George)
 
 **Fixed**
