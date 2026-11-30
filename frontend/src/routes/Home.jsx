@@ -14,6 +14,9 @@ import giftPomegranate from '../assets/home/gift-pomegranate.webp';
 import oakWreath from '../assets/home/oak-wreath.webp';
 import './Home.css';
 
+// Round portraits of all 18 gods (the same ones the Profile page uses)
+const godPictures = import.meta.glob('../assets/profile/*.webp', {eager: true, import: 'default'});
+
 // The three ages of the gods under "Meet the gods", each with its own world behind it
 // (same gods and pictures as the god selection page)
 const godEras = [
@@ -25,7 +28,14 @@ const godEras = [
     god: zeus,
     godText: 'Zeus holding lightning bolts, with an eagle on his shoulder',
     story: 'High above the clouds, Zeus and the Olympian gods rule the world from their shining palaces on Mount Olympus. Each one looks after something different, from the sea to wisdom to love.',
-    gods: ['Zeus', 'Athena', 'Poseidon', 'Aphrodite', 'Ares', 'Hermes'],
+    gods: [
+      {id: 'zeus', name: 'Zeus', role: 'King of the gods'},
+      {id: 'athena', name: 'Athena', role: 'Goddess of wisdom'},
+      {id: 'poseidon', name: 'Poseidon', role: 'God of the sea'},
+      {id: 'aphrodite', name: 'Aphrodite', role: 'Goddess of love'},
+      {id: 'ares', name: 'Ares', role: 'God of war'},
+      {id: 'hermes', name: 'Hermes', role: 'Messenger of the gods'},
+    ],
     artStyle: 'red-figure pottery',
   },
   {
@@ -36,7 +46,14 @@ const godEras = [
     god: kronos,
     godText: 'Kronos holding a scythe and an hourglass, with broken chains on his wrists',
     story: 'Before the Olympians, the giant Titans ruled the world. Their king, Kronos, ruled over a golden age, until his son Zeus rose up and fought him for the throne.',
-    gods: ['Kronos', 'Rhea', 'Atlas', 'Prometheus', 'Hyperion', 'Themis'],
+    gods: [
+      {id: 'kronos', name: 'Kronos', role: 'King of the Titans'},
+      {id: 'rhea', name: 'Rhea', role: 'Mother of the gods'},
+      {id: 'atlas', name: 'Atlas', role: 'Holds up the sky'},
+      {id: 'prometheus', name: 'Prometheus', role: 'Gave fire to people'},
+      {id: 'hyperion', name: 'Hyperion', role: 'Titan of light'},
+      {id: 'themis', name: 'Themis', role: 'Titan of justice'},
+    ],
     artStyle: 'black-figure pottery',
   },
   {
@@ -47,7 +64,14 @@ const godEras = [
     god: chaos,
     godText: 'Chaos, a swirling figure in purple and gold holding a glowing orb',
     story: 'Before the gods and the Titans, there was only Chaos. Then came the very first gods: Gaia the Earth, Nyx the Night and Tartarus, the deep, dark pit below the world.',
-    gods: ['Chaos', 'Gaia', 'Nyx', 'Ouranos', 'Tartarus', 'Chronos'],
+    gods: [
+      {id: 'chaos', name: 'Chaos', role: 'The first of all'},
+      {id: 'gaia', name: 'Gaia', role: 'The Earth'},
+      {id: 'nyx', name: 'Nyx', role: 'The Night'},
+      {id: 'ouranos', name: 'Ouranos', role: 'The sky'},
+      {id: 'tartarus', name: 'Tartarus', role: 'The deep, dark pit'},
+      {id: 'chronos', name: 'Chronos', role: 'Time itself'},
+    ],
     artStyle: 'geometric patterns',
   },
 ];
@@ -113,8 +137,17 @@ function Home(){
               <p className="god-era-family">{era.family}</p>
               <h3 id={`${era.id}-title`}>{era.title}</h3>
               <p>{era.story}</p>
-              <ul className="god-era-names" role="list">
-                {era.gods.map((name) => <li key={name}>{name}</li>)}
+              {/* Every god in this age: portrait, name and what they're the god of */}
+              <ul className="god-era-gods" role="list">
+                {era.gods.map((god) => (
+                  <li key={god.id}>
+                    <img src={godPictures[`../assets/profile/${god.id}.webp`]} alt="" width="56" height="56" loading="lazy"/>
+                    <span>
+                      <strong>{god.name}</strong>
+                      {god.role}
+                    </span>
+                  </li>
+                ))}
               </ul>
               <p className="god-era-style">Art style: {era.artStyle}</p>
             </div>

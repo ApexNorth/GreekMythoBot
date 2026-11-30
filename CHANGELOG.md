@@ -9,6 +9,15 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 30 November 2026: Homepage refresh, step 3: all 18 gods (George)
+
+**Changed**
+- "Meet the gods" now shows every god, not just Zeus, Kronos and Chaos. Each age's card
+  lists its six gods with a round portrait, their name and one line on what they're the god of
+  (e.g. "Poseidon, God of the sea"). Before, 15 of the 18 were just names, so visitors couldn't
+  see who they'd be talking to. The portraits are the same small pictures the Profile page uses,
+  so nothing new is downloaded.
+
 ## 30 November 2026: Homepage refresh, step 2: the same look as the rest of the site (George)
 
 **Changed**
