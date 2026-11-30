@@ -1,5 +1,322 @@
+# Changelog: The Descent (GreekMythoBot)
 
-# Changelog
+All notable changes to this project, newest first. Dates are in
+day month year. Each entry says what changed and why, in plain English.
+
+Headings to use under each date: **Added** (new things), **Changed**
+(existing things that work differently), **Fixed** (mistakes put right),
+**Removed** (things taken out).
+
+---
+
+## 29 November 2026: Testing log, batch 5 Lighthouse, security and the final summary (George)
+
+**Added**
+- A re-check on `main` after everything was merged (8 tests, M1-M8, all passed): Log in and
+  Register with Alex's server code, profile pictures saved as numbers, and the new navbar.
+- Lighthouse scores for every page on `main` (accessibility 100 on all our pages), the
+  security checks, the problems found (still open, fixed, and fixed while building), what we
+  haven't tested yet, and a final summary: 105 tests, 104 passed (F3 is the one to fix).
+
+**Changed**
+- The testing log's intro and summary now cover all the pages, including profile pictures
+  and the quiz.
+
+**Fixed**
+- The intro at the top of this CHANGELOG (the title and which headings to use) went missing
+  when the front end was merged into `main` on 28 November. It's back.
+
+## 28 November 2026: Profile pictures saved as numbers, like the database (George)
+
+**Changed**
+- Alex's database stores the profile picture as a number (`user.avatar`, starting at 0), so
+  the pages now turn each picture into its number when talking to the server: 0 owl,
+  1 pegasus, 2 Cerberus pup, 3 dolphin, 4 hero helmet, 5 phoenix. Inside the pages the
+  pictures keep their names, so nothing looks different.
+- Saving now goes to Alex's route, `POST /api/user/changeAvatar`, and understands its reply
+  (`{updated: true, avatar}`). The pretend server replies the same way. Until the login
+  gives the page a userID, the real route can't be used yet (`TODO BACKEND` note).
+- A number the server doesn't know shows the owl instead of breaking the page (NFR-12).
+
+**Tested**
+- Saving a new picture, the navbar picture, logging out and in again (the saved number comes
+  back as the right picture), and the "couldn't save" messages.
+
+## 27 November 2026: Quiz step 4c: questions for the Primordials (George)
+
+**Added**
+- Quizzes for Chaos, Chronos, Gaia, Nyx, Tartarus and Ouranos (4 questions each, 3 answers,
+  a "Did you know?" fact after each), on the Primordials' night-sky background. With this,
+  every god on the Gods page has a quiz, so no player sees "There's no quiz for ... yet".
+
+**Tested**
+- Took each quiz from its Quiz button: every right answer is marked right, and a good score
+  gives a gift from that god's group (e.g. Gaia: Stones, Nyx: Obsidian).
+
+## 27 November 2026: Quiz step 4b: questions for the Titans (George)
+
+**Added**
+- Quizzes for Atlas, Hyperion, Kronos, Prometheus, Rhea and Themis (4 questions each,
+  3 answers, a "Did you know?" fact after each), on the Titans' background. Plain English
+  for players aged 13 and up, from the best-known myths.
+
+**Changed**
+- Took out the line in the step 4a entry saying the Titans and Primordials would wait for
+  the team to decide which gods stay: we're writing quizzes for every god now.
+
+**Tested**
+- Took each quiz from its Quiz button: every right answer is marked right, and a good score
+  gives a gift from that god's group (e.g. Atlas: Relics, Themis: Incense).
+
+## 27 November 2026: Quiz step 4a: questions for Aphrodite, Athena and Poseidon (George)
+
+**Added**
+- Quizzes for Aphrodite, Athena and Poseidon (4 questions each, 3 answers, a "Did you know?"
+  fact after every answer), so all six Olympians now have a quiz. Written in plain English
+  for players aged 13 and up, from the best-known myths. Each god gives gifts from their own
+  gift group (Aphrodite: Gems, Athena: Scrolls, Poseidon: Pearls).
+
+**Tested**
+- Took each quiz from its Quiz button on the Gods page: every right answer is marked right,
+  and a good score gives a gift from that god's group.
+
+## 27 November 2026: Quiz step 3b: styles for tries and gifts (George)
+
+**Added**
+- Styles for the new quiz parts, in Nora's look: the angry-god warning in a coral outline,
+  "Tries left today" in gold, the gift in a gold-bordered box with its picture, and
+  "Reset for demo" as a small underlined link under "Back to the gods".
+- Buttons look faded and can't be clicked while the server is answering (NFR-09).
+
+**Tested**
+- Contrast at least 4.5:1 on the new text (the coral warning has no tinted background,
+  which would have dropped it to about 4.4:1). No sideways scrolling at 360 or 1920px.
+
+## 27 November 2026: Quiz step 3a: tries, scoring and gifts (George)
+
+**Added**
+- Gifts: get 3 or more of the 4 questions right and the god gives you a gift from their own
+  gift group (Alex's list, e.g. Zeus gives Gold, Ares gives Weapons), picked at random from
+  the ones you don't have yet. The results show its picture and name, and it appears on
+  your Profile. If you already have them all, the results say so.
+- 2 tries per god per day (George's rule). A try counts when you press "Start quiz", so
+  quitting halfway doesn't give a free retry. The start screen says how many are left,
+  and after 2 tries the page says "Come back tomorrow".
+- "Reset for demo" under "Come back tomorrow", so all of this can be shown in a demo. It
+  only appears while the pretend server is on and goes away with the real server.
+- Angry gods (favour 0) can still be quizzed: the start screen says the god is angry and
+  that doing well is how to win back their favour.
+- The score is added up by the server, not the browser, and each question only counts
+  once (so nobody can farm favour). Where the real server goes: `TODO BACKEND` notes for
+  `GET /api/quiz/info`, `POST /api/quiz/start` and `POST /api/quiz/finish`.
+- `data/gifts.js` (which gift group each god likes, and the gifts in each group, copied
+  from the database) and `utils/giftPictures.js` (finds a gift's picture by its name,
+  now shared by Profile and the Quiz instead of living in Profile).
+
+**Fixed**
+- Going straight from one god's quiz to another (e.g. with the browser's Back button)
+  kept the first quiz's answers and score. Each god now starts a fresh quiz.
+
+**Tested**
+- Every case with the pretend server: winning gifts, owning every gift, a low score, an
+  angry god, no tries left + reset, a god without a quiz yet, and the server being
+  unreachable at the start and at the end (the player can try again).
+## 26 November 2026: Profile pictures step 3: your picture in the navbar (George)
+
+**Changed**
+- The navbar's Profile link now shows the player's own round picture instead of the
+  plain person icon. It changes as soon as a new picture is saved on Profile.
+- `App.jsx` (shared file, a few lines): remembers the player's picture next to
+  "logged in", asks for it after logging in or signing up, and goes back to the owl on
+  log out. Where the real server goes: `TODO BACKEND` (the login reply should send the
+  player's picture).
+
+**Tested**
+- The new picture shows in the navbar after saving, and is still there after logging out
+  and back in. Keyboard focus ring and the "Profile" name for screen readers unchanged.
+
+## 26 November 2026: Profile pictures step 2: changing your picture (George)
+
+**Added**
+- A "Change picture" button on Profile. It opens the 6 pictures with their names; the
+  player picks one and clicks "Save picture", or "Cancel" (or Escape) to leave it as it
+  was. The picked picture gets a tick and an outline, so it doesn't rely on colour alone.
+- Works with the keyboard: the arrow keys move between pictures, and the focus goes back
+  to "Change picture" when the picker closes (NFR-03).
+- Messages: "Picture changed to <name>.", "We couldn't save your picture. Please try
+  again." and "We can't reach the server right now..." (the picker stays open so the
+  player can try again). The button says "Saving..." and can't be clicked twice (NFR-09).
+- Pretend server saves the picture so it stays changed while you move around the site.
+  Where the real server goes: `TODO BACKEND: POST /api/user/avatar { avatar }`.
+
+**Tested**
+- Saving, Cancel and Escape; the two error messages (with `?test=offline` and
+  `?test=junk`); 3 pictures across on 360px phones and 6 on wide screens, no sideways
+  scrolling at 360 or 1920px.
+
+## 26 November 2026: Profile pictures step 1: your picture on Profile (George)
+
+**Added**
+- 6 profile pictures for players to choose from (owl, pegasus, Cerberus pup, dolphin,
+  hero helmet and phoenix), in the site's Greek pottery style and on round medallions.
+  None of them are gods, and players can't upload their own photos, so we never handle
+  pictures of under-18s (ICO Children's Code, NFR-13). Only the picture's name (e.g.
+  "owl") is saved.
+- `data/avatars.js`: the list of pictures, with the owl as the starting picture for new
+  players. Anything else the server sends is ignored and the owl is shown (NFR-12).
+- Profile shows the player's picture above "Hello, <name>!". The pretend server sends it
+  with the rest of the profile.
+
+## 26 November 2026: Pictures for all 43 gifts (George)
+
+**Added**
+- A picture for every gift in Alex's list (43, in `frontend/src/assets/gifts/`), drawn in
+  the same Greek pottery sticker style as the rest of the site. Each file is named after
+  the gift (e.g. "Worn Copper Coin" -> `worn-copper-coin.webp`), so Profile shows them
+  straight away and the quiz can use them when it starts giving gifts.
+- Shrunk to small WebP files (about 10 KB each, 408 KB in total instead of 44 MB) so
+  pages stay quick to load.
+
+## 26 November 2026: Quiz step 2c: the Quiz page in Nora's look (George)
+
+**Added**
+- `Quiz.css`: the Quiz page now looks like Nora's Gods page (navy card, gold border,
+  Georgia headings, gold pill buttons) on her background for the god's age, so the two
+  pages match. Answers are big rounded boxes that are easy to tap on phones.
+- The god's favour bar is gold on navy, under the god's name. It slides to its new size
+  after each answer (it just jumps if the player has turned on reduced motion, NFR-04).
+- The right answer gets a green border and the wrong pick a coral one, as well as the
+  words "Right answer" / "Your answer", so it doesn't rely on colour alone.
+
+**Tested**
+- All text on the card has a contrast of at least 5.3:1 (needs 4.5:1), with visible
+  focus rings on the answers and buttons.
+- No sideways scrolling at 360, 768, 1440 and 1920px. No errors in the console.
+
+## 26 November 2026: Quiz step 2b: the Quiz page (George)
+
+**Added**
+- A Quiz page for each god at `/quiz/<god>` (logged-in players only). It starts with the
+  god's picture, how much the god likes you and a Start button, then asks 4 questions
+  one at a time, each with 3 answers. After each answer it shows "Correct!" or "Not
+  quite.", marks the right answer (and yours, if it was wrong) and gives a short "Did
+  you know?" fact, so players learn something either way.
+- The god's favour is shown as a word ("Neutral", "Likes you"...), a bar out of 100 and
+  the number, and it changes straight after every answer (George asked for this). The
+  feedback says what happened, e.g. "+5 favour. Zeus now likes you!" or "Ares's favour
+  can't go any lower." The results show your score and how the favour changed overall.
+- Messages for when the favour can't load or an answer can't be sent, so the page never
+  breaks (NFR-06, NFR-12). "Check answer" says "Checking..." and can't be clicked twice.
+
+**Changed**
+- The Quiz button on each god card on the Gods page now opens that god's quiz (it was
+  greyed out). It also gets a hover and focus colour like the Chat button. Nora agreed.
+
+**Tested**
+- Zeus goes from 64 (Neutral) to 69 (Likes you) with one right answer; angry Ares stays
+  at 0 on a wrong answer and goes to 5 on a right one; Profile shows the new numbers.
+- Works with just a keyboard: Tab to an answer, arrow keys to change it, Enter to check,
+  and the focus moves to "Next question" and then to the next question's heading.
+  "Pick an answer first." shows if you check without choosing.
+- `?test=offline` shows the can't-reach-server messages. No errors in the console.
+
+## 26 November 2026: Quiz step 2a: quiz questions and favour rules (George)
+
+**Added**
+- Questions for Zeus, Ares and Hermes (`data/quizzes.js`): 4 each, 3 answers to choose
+  from, and a short "Did you know?" fact for after answering. The other 15 gods come in a
+  later step.
+- The pretend server can now give one god's favour and mark a quiz answer. A right
+  answer gives +5 favour and a wrong one takes 3 away, always staying between 0 and 100
+  (agreed 26 Nov). The new favour is saved, so Profile shows it too. With the real server,
+  marking the answer and saving the favour happen on the server (`TODO BACKEND`).
+
+**Changed**
+- The words for how a god feels about you ("Likes you", "Neutral", "Dislikes you",
+  "Angry") moved from the Profile page into `utils/relationship.js`, so the Quiz page
+  uses exactly the same words and limits.
+
+## 26 November 2026: Quiz step 1: Profile joins Nora's branch, one pretend server (George)
+
+**Changed**
+- The quiz is built on Nora's new Gods page (`feature/god-selection-redesign`), so the
+  Profile page was brought into that branch. It merged in with no clashes.
+- The Profile page's pretend server moved into `utils/demoServer.js`, which the Quiz will
+  share. That way, when a quiz changes a god's favour or gives you a gift, Profile shows
+  it straight away in the demo.
+- The pretend replies now use the same names as Alex's database (`godName`, `favor`,
+  `giftName`, `groupName`), so connecting the real server later needs fewer changes.
+- The demo starts with gods in every mood (Zeus nearly "Likes you", Ares angry) and four
+  gifts from Alex's gift list instead of the old made-up ones (honey, pomegranate...).
+- Gift pictures are now found by the gift's name (e.g. `assets/gifts/worn-copper-coin.webp`),
+  ready for the new gift art. Until then gifts show the gift box icon.
+
+**Tested**
+- Profile still shows the normal, new-player (`?test=new`), server-down (`?test=offline`)
+  and broken-reply (`?test=junk`) states, with no errors in the console.
+
+## 21 November 2026: Profile page step 4: Log out and final checks (George)
+
+**Added**
+- A Log out button at the bottom of the Profile page (FE-04). It works the same as the
+  navbar's Log out: you go back to the homepage and the navbar shows Log in and Register
+  again. It also shows when the profile fails to load, so you can always log out.
+
+**Removed**
+- The Chat button on each god. Players should go to the gods page (the Gods link in the
+  navbar) to choose who to chat with, so the profile is only for seeing how you're
+  getting on with them.
+
+**Fixed**
+- The "Relationships" and "Gifts" headings were almost invisible in dark mode, because
+  the shared `index.css` makes headings light in dark mode. They now always use the
+  dark text colour (NFR-02).
+
+**Tested**
+- No sideways scrolling at 360, 390, 768, 1440 and 1920px. Usable with just a keyboard
+  (Tab to the profile icon, Enter, Tab to Log out) with a visible focus ring. Lighthouse
+  (phone, logged in): Accessibility 100, Best Practices 100.
+
+## 21 November 2026: Profile page step 3: gifts (George)
+
+**Added**
+- A Gifts section at the bottom of the Profile page, like the bottom row of the
+  Figma wireframe. It lists the gifts on the player's profile (PROFILE.gifts in the
+  ERD), each with its name and type (`gift_name`, `gift_type`).
+- Honey, pomegranate, golden apples and oak wreath reuse the small pictures from the
+  homepage. Any other gift gets a simple gift box icon, so a new gift from the server
+  never shows a broken picture.
+- Players with no gifts see "No gifts yet."
+
+## 20 November 2026: Profile page step 2: relationships (George)
+
+**Added**
+- The Profile page now shows how the player is getting on with every god (FE-32),
+  grouped into Olympians, Titans and Primordials in the same order as God Selection.
+- Each god has a round picture, their name, a feather icon with a word and a bar out
+  of 100: **Likes you** (67-100), **Neutral** (34-66), **Dislikes you** (1-33) or
+  **Angry: won't talk to you** (0, matching the Gifts flowchart). Gods the player
+  hasn't met yet say **Not met yet**. The word means it doesn't rely on colour alone.
+- A Chat button on each god opens their chat. Angry gods have no Chat button, because
+  they won't talk to you.
+- New players see "You haven't met any gods yet" with a link to choose a god.
+- 18 small round god pictures (128px WebP, 176 KB in total) made from the god
+  artwork, so the page doesn't load the 2 MB originals.
+
+**Changed**
+- The profile card is wider (960px) so the gods sit in two columns on big screens.
+
+## 20 November 2026: Profile page step 1 (George)
+
+**Added**
+- A Profile page at `/profile` (FE-31), opened from the round profile icon in the
+  navbar. Only logged-in players can open it; anyone else is sent to Log in, the same
+  as god selection and chat. Until now the icon led to an empty page.
+- It greets the player by name and shows a message while it loads. If the server
+  can't be reached or sends back something strange, it says so with a Try again button
+  instead of showing a blank page (NFR-06, NFR-12).
+- Until the server is ready, a pretend server answers (`TODO BACKEND: GET /api/profile`).
+  Its reply uses the names from our database plan (ERD) so the backend can match it.
 
 ## 20 November 2026
 
@@ -39,6 +356,88 @@
 - No sideways scrolling and the navbar stays on one line at 360, 768, 1440 and
   1920px, logged in and logged out. Lighthouse (phone): Accessibility 100, Best
   Practices 100. The old nav-link contrast problem is gone.
+
+## 27 November 2026: Testing log, quiz batch (George)
+
+**Added**
+- A quiz section in `docs/testing/testing-log.md`: 22 tests covering the whole quiz, from
+  the Quiz button to the gift: right and wrong answers, favour (including never going below
+  0), gifts, two tries a day, "Come back tomorrow" and the demo reset, the server being down
+  or sending something broken, keyboard only, reduced motion, screen sizes and contrast.
+  All passed. Plus three screenshots.
+- Tested on `feature/profile-pictures` (commit `f7fdb03`), because the quiz isn't in `main`
+  yet. The pretend-server table now lists the quiz test addresses, Hermes and the reset.
+- Seven of the tests (Q4, Q6, Q7, Q10, Q14, Q18, Q19) were also checked by hand on 27 November.
+
+## 27 November 2026: Testing log, batch 4 Profile and profile pictures (George)
+
+**Added**
+- Batch 4 of `docs/testing/testing-log.md`: 13 tests for the Profile page and 8 for profile
+  pictures, all passed, plus two screenshots. Tested on `feature/profile-pictures` (commit
+  `f7fdb03`), because Profile isn't in `main` yet.
+- Since the first run on 22 November, Profile shares its pretend server with the quiz, every
+  gift has a picture, and players can change their profile picture, so the tests were
+  updated and new ones added (PR13: quiz results show on Profile, PP1-PP8: profile pictures).
+- The pretend-server table now lists the Profile test addresses and the demo log in.
+- Seven of the tests (PR1, PR3, PR11, PP2, PP3, PP4, PP5) were also checked by hand on 27 November.
+
+## 27 November 2026: Testing log, batch 3 Navbar and Homepage (George)
+
+**Added**
+- Batch 3 of `docs/testing/testing-log.md`: 6 tests for the navbar and 7 for the
+  homepage, all passed, plus two screenshots. The navbar and homepage aren't in `main`
+  yet, so they were tested on `feature/profile-pictures` (commit `f7fdb03`), where they
+  sit with Nora's gods page, the quiz and profile pictures. The log says so.
+- Since the first run on 22 November, the navbar now shows your profile picture and the
+  quiz page is locked when logged out too, so those tests were updated. The gods page no
+  longer scrolls sideways on small phones.
+- Six of the tests (N2, N5, N6, H2, H3, H6) were also checked by hand on 27 November.
+
+## 27 November 2026: Testing log, batch 2 Log in, Forgot and Reset password (George)
+
+**Added**
+- Batch 2 of `docs/testing/testing-log.md`: 22 tests for the Log in, Forgot password
+  and Reset password pages, run on `main` (commit `3259205`) now that these pages are
+  merged. 21 passed. One failed: Forgot password now gives a different message when an
+  email has no account, so it needs fixing and testing again. Plus two screenshots.
+  First run on 24 November, run again on 27 November before uploading (same results);
+  the six checks marked "By hand" were done by hand on 27 November.
+- A "Front end only" note in "How we test": the log checks what the pages do in the
+  browser, not the server or database, so it's clear what the results cover.
+
+**Changed**
+- The pretend-server table now explains that Log in and Forgot password are connected to
+  the server code, so the test script answers in the server's place for those tests.
+
+## 27 November 2026: User flow diagrams (George)
+
+**Added**
+- `Documentation/Graphs/User flow/`: five user flow diagrams (PDF) showing how a player moves
+  around the website, for the report and so everyone on the team can see the whole journey:
+  1. Whole website overview (logged out and logged in)
+  2. Signing up
+  3. Logging in and forgotten password
+  4. Once you're logged in (Gods page, Chat, Quiz, Profile, profile pictures, navbar)
+  5. Taking a quiz (tries, questions, favour, gifts, come back tomorrow)
+- They were checked against the code on 27 November: every page, button and message in them
+  matches the site (quiz and profile pictures as on `feature/quiz` and
+  `feature/profile-pictures`).
+
+## 22 November 2026: Testing log, batch 1 Registration (George)
+
+**Added**
+- `docs/testing/testing-log.md`, a record of how George's pages are tested
+  against the requirements (FE / NFR numbers), plus a screenshot. This first batch
+  covers the Registration page: 19 tests, all passed, 6 of them also checked by
+  hand. The other pages will be added in later batches, so the testing can be
+  followed step by step and each batch is tested on the day it goes up.
+
+## 22 November 2026: Registration page, captcha (Alex)
+
+**Added**
+- Captcha now uses a function to generate a 6-digit code that comprises of 
+  a random lowercase, uppercase and number. 
+
 
 ## 19 November 2026: Registration page, minimum age 13 (George)
 
