@@ -9,6 +9,18 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 30 November 2026: New look, step 3: the Profile page (George)
+
+**Changed**
+- The Profile card is now see-through navy with a thin gold border, Nora's Greek key corners and
+  a gold Georgia "Profile" with her lightning divider underneath, like the other pages.
+- Each god's row and each gift is a dark navy box with a thin gold border. The god names are
+  gold, the favour bars are gold on a dark track (like the chat's favour bar), and happy gods get
+  a gold feather. Angry gods (like Ares) are marked in light coral so they still stand out.
+- The picture picker matches: dark tiles, with the chosen picture in a gold outline and a tick.
+  "Change picture" and "Cancel" are dark pills with a gold border, and "Save" and "Log out" are gold
+  pills. The error and loading messages use the same navy box as the form pages.
+
 ## 30 November 2026: New look, step 2: Log in, Register, Forgot and Reset password (George)
 
 **Changed**

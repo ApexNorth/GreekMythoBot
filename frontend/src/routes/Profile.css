@@ -1,4 +1,4 @@
-/* Page: Mount Olympus behind a cream card. flex: 1 fills the space under the navbar */
+/* Page: Mount Olympus behind a navy card. flex: 1 fills the space under the navbar */
 .profile-page {
   flex: 1;
   box-sizing: border-box;
@@ -6,30 +6,40 @@
   flex-direction: column;
   align-items: center;
   padding: 32px 16px;
-  color: #1a1412;
-  color-scheme: light;
-  background: #f6d7b8 url('../assets/clouds/olympus.webp') center / cover;
+  color: #f8eddb;
+  color-scheme: dark;
+  background: #1c2742 url('../assets/clouds/olympus.webp') center / cover;
 }
 
-/* Card: cream panel, thick black outline, thin terracotta line inside (same look as the form cards) */
+/* Card: see-through navy with a thin gold border and Greek key corners (same look as the form cards) */
 .profile-card {
+  position: relative;
   width: 100%;
   max-width: 960px;
   box-sizing: border-box;
   padding: 32px;
   text-align: center;
-  background: #f2e6d0;
-  border: 3px solid #1a1412;
-  border-radius: 24px;
-  box-shadow: inset 0 0 0 6px #f2e6d0, inset 0 0 0 8px #d9774a;
+  background: rgba(59, 73, 97, 0.94);
+  border: 2px solid #b59b65;
+  border-radius: 12px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+}
+
+/* Gold Georgia headings, like the Gods page and the chat */
+.profile-card h1,
+.profile-card h2,
+.profile-card h3,
+.profile-card h4 {
+  font-family: Georgia, 'Times New Roman', serif;
+  letter-spacing: 0.5px;
 }
 
 .profile-card h1 {
-  margin: 0 0 12px;
-  font-size: 2rem;
+  margin: 0;
+  font-size: 2.2rem;
+  font-weight: 700;
   line-height: 1.2;
-  letter-spacing: normal;
-  color: #1a1412;
+  color: #e9c56b;
 }
 
 .profile-hello {
@@ -48,14 +58,15 @@
   width: 120px;
   height: 120px;
   margin: 0 auto 8px;
+  border: 2px solid #b59b65;
   border-radius: 50%;
 }
 
-/* Light pill button (Change picture, Cancel): cream with a black outline */
+/* Second button (Change picture, Cancel): dark pill with a gold border (Nora's second button) */
 .profile-button.profile-button-light {
   margin-top: 8px;
-  color: #1a1412;
-  background: #fffaf0;
+  color: #f8eddb;
+  background: #151a2a;
 }
 
 /* Saved / couldn't save message under the picture (takes no space when empty) */
@@ -69,7 +80,7 @@
 }
 
 .avatar-message-error {
-  color: #9a2a12;
+  color: #ffc2b8;
 }
 
 /* Picture picker: the 6 pictures in a grid (3 across on phones, 6 on wide screens) */
@@ -107,9 +118,9 @@
   gap: 4px;
   padding: 8px 4px;
   font-size: 0.95rem;
-  background: #fffaf0;
-  border: 3px solid transparent;
-  border-radius: 16px;
+  background: rgba(21, 26, 42, 0.6);
+  border: 2px solid transparent;
+  border-radius: 12px;
   cursor: pointer;
 }
 
@@ -127,13 +138,15 @@
 }
 
 .avatar-option:hover {
-  border-color: #d9774a;
+  border-color: #b59b65;
 }
 
-/* Picked picture: black outline and a tick, so it's not shown by colour alone */
+/* Picked picture: gold outline and a tick, so it's not shown by colour alone */
 .avatar-option:has(input:checked) {
-  border-color: #1a1412;
-  background: #f6d7b8;
+  color: #e9c56b;
+  font-weight: 700;
+  border-color: #e9c56b;
+  background: #2b3350;
 }
 
 .avatar-option:has(input:checked) span::before {
@@ -141,7 +154,7 @@
 }
 
 .avatar-option:has(input:focus-visible) {
-  outline: 3px solid #1a1412;
+  outline: 3px solid #ffda77;
   outline-offset: 3px;
 }
 
@@ -167,65 +180,70 @@
   margin: 0 0 16px;
   padding: 10px 12px;
   text-align: left;
-  background: #fffaf0;
-  border-left: 4px solid #d9774a;
+  background: rgba(21, 26, 42, 0.6);
+  border-left: 4px solid #e9c56b;
   border-radius: 6px;
 }
 
-/* Black pill button that turns terracotta on hover (same as the form buttons) */
+/* Gold pill button that gets lighter on hover (same as the form buttons) */
 .profile-button {
   min-height: 44px;
   padding: 10px 28px;
   font: inherit;
   font-weight: 700;
-  color: #f2e6d0;
-  background: #1a1412;
-  border: 3px solid #1a1412;
+  color: #1c2130;
+  background: #e5b94c;
+  border: 2px solid #d4af37;
   border-radius: 999px;
   cursor: pointer;
   transition: background 0.2s, color 0.2s;
 }
 
-.profile-button:hover,
+.profile-button:hover {
+  background: #ffda77;
+}
+
 .profile-button.profile-button-light:hover {
-  color: #1a1412;
-  background: #d9774a;
+  background: #2b3350;
+  border-color: #ffda77;
 }
 
 .profile-button:focus-visible {
-  outline: 3px solid #1a1412;
+  outline: 3px solid #ffda77;
   outline-offset: 3px;
 }
 
-/* Links inside the card: bold with a terracotta underline (same as the form cards) */
+/* Links inside the card: bold gold with a gold underline (same as the form cards) */
 .profile-card a {
   font-weight: 700;
-  color: #1a1412;
-  text-decoration-color: #d9774a;
+  color: #e9c56b;
+  text-decoration-color: #e9c56b;
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }
 
 .profile-card a:focus-visible {
-  outline: 3px solid #1a1412;
+  outline: 3px solid #ffda77;
   outline-offset: 3px;
   border-radius: 4px;
 }
 
-/* "Relationships" heading between two lines, like the wireframe */
+/* "Relationships" heading between two thin gold lines, like the wireframe */
 .profile-section h2 {
   margin: 24px 0 8px;
-  padding: 6px 0;
-  font-size: 1.5rem;
-  color: #1a1412;
-  border-top: 3px solid #1a1412;
-  border-bottom: 3px solid #1a1412;
+  padding: 8px 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #e9c56b;
+  border-top: 1px solid #b59b65;
+  border-bottom: 1px solid #b59b65;
 }
 
 /* Group headings (Olympians, Titans, Primordials) */
 .god-group-block h3 {
   margin: 20px 0 12px;
   font-size: 1.25rem;
+  color: #e6c990;
 }
 
 /* Gods: one column on phones, two side by side when there's room */
@@ -245,15 +263,15 @@
   gap: 12px;
   padding: 10px 12px;
   text-align: left;
-  background: #fffaf0;
-  border: 2px solid #1a1412;
-  border-radius: 16px;
+  background: rgba(21, 26, 42, 0.6);
+  border: 1px solid #b59b65;
+  border-radius: 8px;
 }
 
 .god-row-picture {
   flex-shrink: 0;
-  background: #f2e6d0;
-  border: 3px solid #1a1412;
+  background: #182238;
+  border: 2px solid #b59b65;
   border-radius: 50%;
 }
 
@@ -264,7 +282,8 @@
 
 .god-row-info h4 {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: 1.1rem;
+  color: #e9c56b;
 }
 
 .god-row-word,
@@ -278,48 +297,48 @@
 .god-row-word svg {
   flex-shrink: 0;
   fill: none;
-  stroke: #1a1412;
+  stroke: #e9c56b;
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-/* Happy gods get a terracotta feather; angry gods get dark red words */
+/* Happy gods get a gold feather; angry gods get light coral words (readable on navy) */
 .god-row-like .god-row-word svg {
-  fill: #d9774a;
+  fill: #e9c56b;
 }
 
 .god-row-angry {
-  border-color: #8a2b1a;
+  border-color: #ffc2b8;
 }
 
 .god-row-angry .god-row-word {
   font-weight: 700;
-  color: #8a2b1a;
+  color: #ffc2b8;
 }
 
-/* Bar out of 100: black outline, terracotta fill */
+/* Bar out of 100: dark track with a gold fill, like the chat's favour bar */
 .god-row-level meter {
   flex: 1;
   height: 12px;
   appearance: none;
-  background: #f2e6d0;
-  border: 2px solid #1a1412;
+  background: #182238;
+  border: 1px solid #b59b65;
   border-radius: 999px;
   overflow: hidden;
 }
 
 .god-row-level meter::-webkit-meter-bar {
-  background: #f2e6d0;
+  background: #182238;
   border: none;
 }
 
 .god-row-level meter::-webkit-meter-optimum-value {
-  background: #d9774a;
+  background: #e9c56b;
 }
 
 .god-row-level meter::-moz-meter-bar {
-  background: #d9774a;
+  background: #e9c56b;
 }
 
 .god-row-level span {
@@ -331,7 +350,7 @@
 .profile-logout {
   margin-top: 28px;
   padding-top: 20px;
-  border-top: 3px solid #1a1412;
+  border-top: 1px solid #b59b65;
 }
 
 /* Gifts: equal-width cards, one per line on phones, up to four side by side on big screens */
@@ -350,15 +369,15 @@
   gap: 10px;
   padding: 8px 16px 8px 8px;
   text-align: left;
-  background: #fffaf0;
-  border: 2px solid #1a1412;
+  background: rgba(21, 26, 42, 0.6);
+  border: 1px solid #b59b65;
   border-radius: 999px;
 }
 
 .gift-picture {
   flex-shrink: 0;
-  background: #f2e6d0;
-  border: 3px solid #1a1412;
+  background: #182238;
+  border: 2px solid #b59b65;
   border-radius: 50%;
 }
 
@@ -369,7 +388,7 @@
   height: 62px;
   padding: 12px;
   fill: none;
-  stroke: #1a1412;
+  stroke: #e9c56b;
   stroke-width: 1.6;
   stroke-linejoin: round;
 }
@@ -382,7 +401,7 @@
 .gift-type {
   margin: 0;
   font-size: 0.9rem;
-  color: #5c4a42;
+  color: #e9d5a5;
 }
 
 /* Mobile Screens */
@@ -396,7 +415,7 @@
   }
 
   .profile-card h1 {
-    font-size: 1.6rem;
+    font-size: 1.8rem;
   }
 }
 
