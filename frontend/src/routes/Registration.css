@@ -15,11 +15,11 @@
   width: 20px;
   height: 20px;
   flex-shrink: 0;
-  accent-color: #d9774a;
+  accent-color: #e5b94c;
 }
 
 .terms input:focus-visible {
-  outline: 3px solid #1a1412;
+  outline: 3px solid #ffda77;
   outline-offset: 3px;
 }
 

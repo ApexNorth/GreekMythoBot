@@ -9,6 +9,56 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 30 November 2026: New look, step 4: the welcome message and a check of every page (George)
+
+**Changed**
+- The "Welcome back!" / "Welcome, <name>!" message that appears when the clouds open after
+  logging in or registering is now a navy card with gold Georgia text. It was the last cream
+  box with a black outline on our pages.
+
+**Checked** (the whole site, after the new look)
+- Every page at 360, 768, 1440 and 1920 px wide: nothing scrolls sideways. The pages checked were
+  Home, Log in, Register, Forgot and Reset password, and (logged in) the Gods page, a chat, a quiz
+  and Profile.
+- Keyboard: the order on Log in is logo, Log in, Register, Email, Password, Forgot your password?,
+  the Log in button, Create an account, and every one shows a gold focus ring.
+- Lighthouse (mobile) on Log in and Register: Accessibility 100, SEO 100, Best Practices 96 (the
+  96 is the test line in `Chat.jsx` that calls `/api/user/addMessage` on every page).
+
+## 30 November 2026: New look, step 3: the Profile page (George)
+
+**Changed**
+- The Profile card is now see-through navy with a thin gold border, Nora's Greek key corners and
+  a gold Georgia "Profile" with her lightning divider underneath, like the other pages.
+- Each god's row and each gift is a dark navy box with a thin gold border. The god names are
+  gold, the favour bars are gold on a dark track (like the chat's favour bar), and happy gods get
+  a gold feather. Angry gods (like Ares) are marked in light coral so they still stand out.
+- The picture picker matches: dark tiles, with the chosen picture in a gold outline and a tick.
+  "Change picture" and "Cancel" are dark pills with a gold border, and "Save" and "Log out" are gold
+  pills. The error and loading messages use the same navy box as the form pages.
+
+## 30 November 2026: New look, step 2: Log in, Register, Forgot and Reset password (George)
+
+**Changed**
+- The card all four form pages share is now see-through navy with a thin gold border, Nora's Greek
+  key corners and a gold Georgia title with her laurel divider underneath. Before, it was cream
+  with a thick black outline.
+- The input boxes are dark navy with a thin gold border (like the chat's message box), with cream
+  labels and text. The buttons are gold pills, and the links are gold.
+- Error messages are light coral instead of dark red, so they're easy to read on the navy. The date of
+  birth picker's calendar icon is light so it shows up too. All text passes the 4.5:1 contrast check.
+- Nora's divider is now a shared `GoldDivider` component, used by the homepage and the form card.
+
+## 30 November 2026: New look, step 1: the navbar (George)
+
+**Changed**
+- The navbar is now dark navy with a gold line underneath, a gold Georgia "The Descent", cream
+  links with a gold underline for the page you're on, a gold ring round your profile picture, and
+  gold pill buttons for Register and Log out. Before, it was the last cream and terracotta strip
+  above Nora's navy and gold pages and the new homepage.
+- It stays the same height (70px), because the chat page works out its own height from it, and
+  everything still fits on one line on a 360px phone.
+
 ## 30 November 2026: Homepage refresh, step 7: Nora's gold decorations (George)
 
 **Added**

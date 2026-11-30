@@ -4,6 +4,8 @@ import {getProfile, saveAvatar} from '../utils/demoServer.js';
 import {avatars, avatarPicture, avatarName, avatarToNumber, avatarFromNumber} from '../data/avatars.js';
 import {describeRelationship} from '../utils/relationship.js';
 import {giftPicture} from '../utils/giftPictures.js';
+import CardCorners from '../components/CardCorners.jsx';
+import GoldDivider from '../components/GoldDivider.jsx';
 import './Profile.css';
 
 // TODO BACKEND: set this to false once GET /api/profile and POST /api/user/changeAvatar work on the server.
@@ -263,7 +265,9 @@ function Profile({onLogout = () => {}, onAvatarChange = doNothing}){
   return (
     <main className="profile-page">
       <section className="profile-card" aria-busy={status === 'loading'}>
+        <CardCorners/>
         <h1>Profile</h1>
+        <GoldDivider kind="titans"/>
 
         {status === 'loading' && <p className="profile-note" role="status">Loading your profile...</p>}
 

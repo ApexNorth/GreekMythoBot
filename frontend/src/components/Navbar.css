@@ -1,4 +1,5 @@
-/* Bar: cream strip with a thick black line and a thin terracotta line underneath */
+/* Bar: dark navy with a gold line underneath (Nora's Gods page colours). Same height as before (70px),
+   because the chat page works out its height from it. */
 .navbar {
   position: relative;
   z-index: 1;
@@ -6,22 +7,23 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 10px 24px 14px;
+  padding: 12px 24px;
   text-align: left;
-  color: #1a1412;
-  color-scheme: light;
-  background: #f2e6d0;
-  border-bottom: 3px solid #1a1412;
-  box-shadow: inset 0 -4px 0 #f2e6d0, inset 0 -6px 0 #d9774a;
+  color: #f8eddb;
+  color-scheme: dark;
+  background: #1c2742;
+  border-bottom: 2px solid #b59b65;
 }
 
 .navbar-logo {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font-size: 1.3rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.4rem;
   font-weight: 700;
-  color: #1a1412;
+  letter-spacing: 0.5px;
+  color: #e9c56b;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -40,33 +42,33 @@
   box-sizing: border-box;
   padding: 0 16px;
   font-weight: 600;
-  color: #1a1412;
+  color: #f8eddb;
   text-decoration: none;
   white-space: nowrap;
-  border: 3px solid transparent;
+  border: 2px solid transparent;
   border-radius: 999px;
   transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
 
 .navbar-link:hover {
-  border-color: #d9774a;
+  border-color: #b59b65;
 }
 
-/* The page you're on gets a terracotta underline */
+/* The page you're on gets a gold underline */
 .navbar-link.active {
   text-decoration: underline;
-  text-decoration-color: #d9774a;
+  text-decoration-color: #e9c56b;
   text-decoration-thickness: 3px;
   text-underline-offset: 6px;
 }
 
-/* Profile link: the player's round profile picture with a black outline */
+/* Profile link: the player's round profile picture with a gold ring */
 .navbar-icon {
   width: 44px;
   justify-content: center;
   padding: 0;
   overflow: hidden;
-  border-color: #1a1412;
+  border-color: #b59b65;
 }
 
 .navbar-icon img {
@@ -77,30 +79,31 @@
 }
 
 .navbar-icon.active {
-  background: #d9774a;
+  border-color: #ffda77;
+  box-shadow: 0 0 0 2px #ffda77;
 }
 
-/* Register / Log out: black pill that turns terracotta on hover (same as the Register button) */
+/* Register / Log out: gold pill that gets lighter on hover (Nora's main button) */
 .navbar-button {
   font: inherit;
   font-weight: 600;
   cursor: pointer;
-  color: #f2e6d0;
-  background: #1a1412;
-  border-color: #1a1412;
+  color: #1c2130;
+  background: #e5b94c;
+  border-color: #d4af37;
 }
 
 .navbar-button:hover,
 .navbar-button.active {
-  color: #1a1412;
-  background: #d9774a;
-  border-color: #1a1412;
+  color: #1c2130;
+  background: #ffda77;
+  border-color: #ffda77;
   text-decoration: none;
 }
 
 .navbar-logo:focus-visible,
 .navbar-link:focus-visible {
-  outline: 3px solid #1a1412;
+  outline: 3px solid #ffda77;
   outline-offset: 3px;
   border-radius: 999px;
 }
@@ -108,7 +111,7 @@
 /* Mobile Screens: smaller gaps so everything fits on one line at 360px */
 @media (max-width: 600px) {
   .navbar {
-    padding: 8px 12px 12px;
+    padding: 10px 12px;
     gap: 8px;
   }
 

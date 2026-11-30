@@ -1,0 +1,21 @@
+/* Two of Nora's gold dividers facing a little star in the middle */
+.gold-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 8px auto 16px;
+  color: #e9c56b;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.gold-divider img {
+  width: clamp(100px, 20vw, 240px);
+  height: auto;
+}
+
+/* The second divider is flipped, so both ornaments point at the star */
+.gold-divider img:last-child {
+  transform: scaleX(-1);
+}
