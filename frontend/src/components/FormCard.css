@@ -1,38 +1,48 @@
-/* Page: the card in the middle, on top of the clouds (CloudGate) */
+/* Page: the card in the middle, on top of the clouds (CloudGate). flex: 1 fills the space under the navbar */
 .form-page {
-  min-height: 100svh;
+  flex: 1;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: 32px 16px;
-  color: #1a1412;
-  color-scheme: light;
+  color: #f8eddb;
+  color-scheme: dark;
 }
 
-.form-page h1 {
-  margin: 0 0 20px;
-  color: #1a1412;
-}
-
-/* Card: cream panel, thick black outline, thin terracotta line inside */
+/* Card: see-through navy with a thin gold border and Greek key corners (Nora's Gods page and chat) */
 .form-card {
+  position: relative;
   width: 100%;
   max-width: 420px;
   box-sizing: border-box;
   padding: 32px;
   text-align: left;
-  background: #f2e6d0;
-  border: 3px solid #1a1412;
-  border-radius: 24px;
-  box-shadow: inset 0 0 0 6px #f2e6d0, inset 0 0 0 8px #d9774a;
+  background: rgba(59, 73, 97, 0.94);
+  border: 2px solid #b59b65;
+  border-radius: 12px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
 }
 
-.form-card h2 {
-  margin: 0 0 20px;
+/* Card title ("Log in", "Register"): gold Georgia, sized like a heading inside the card */
+.form-card h1 {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.5px;
   text-align: center;
-  color: #1a1412;
+  color: #e9c56b;
+}
+
+.form-card .gold-divider {
+  margin: 4px auto 16px;
+}
+
+.form-card .gold-divider img {
+  width: min(140px, 36%);
 }
 
 /* Short explanation under the heading */
@@ -52,23 +62,22 @@
   padding: 4px 0;
 }
 
-/* Submit button: black pill that turns terracotta on hover */
+/* Submit button: gold pill that gets lighter on hover (Nora's main button) */
 .form-card button {
   width: 100%;
   padding: 12px;
   font: inherit;
   font-weight: 700;
-  color: #f2e6d0;
-  background: #1a1412;
-  border: 3px solid #1a1412;
+  color: #1c2130;
+  background: #e5b94c;
+  border: 2px solid #d4af37;
   border-radius: 999px;
   cursor: pointer;
   transition: background 0.2s, color 0.2s;
 }
 
 .form-card button:hover:not(:disabled) {
-  color: #1a1412;
-  background: #d9774a;
+  background: #ffda77;
 }
 
 /* While sending: greyed out so it can't be clicked twice */
@@ -78,7 +87,7 @@
 }
 
 .form-card button:focus-visible {
-  outline: 3px solid #1a1412;
+  outline: 3px solid #ffda77;
   outline-offset: 3px;
 }
 
@@ -90,8 +99,8 @@
 .form-message {
   margin: 16px 0 0;
   padding: 10px 12px;
-  background: #fffaf0;
-  border-left: 4px solid #d9774a;
+  background: rgba(21, 26, 42, 0.6);
+  border-left: 4px solid #e9c56b;
   border-radius: 6px;
 }
 
@@ -101,11 +110,11 @@
   text-align: center;
 }
 
-/* Every link in a card: bold with a terracotta underline */
+/* Every link in a card: bold gold with a gold underline */
 .form-card a {
   font-weight: 700;
-  color: #1a1412;
-  text-decoration-color: #d9774a;
+  color: #e9c56b;
+  text-decoration-color: #e9c56b;
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }
@@ -115,7 +124,7 @@
 }
 
 .form-card a:focus-visible {
-  outline: 3px solid #1a1412;
+  outline: 3px solid #ffda77;
   outline-offset: 3px;
   border-radius: 4px;
 }

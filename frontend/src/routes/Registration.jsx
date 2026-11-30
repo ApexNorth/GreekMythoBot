@@ -1,6 +1,9 @@
 import {useState} from 'react';
+import {Link, useNavigate} from 'react-router-dom';
 import SingleInput from '../components/SingleInput.jsx';
 import CloudGate from '../components/CloudGate.jsx';
+import FormCard from '../components/FormCard.jsx';
+import {checkEmail, checkNewPassword, checkConfirmPassword} from '../utils/checks.js';
 import './Registration.css';
 import {addUser} from '../../../backend/dbquery.js';
 
@@ -31,14 +34,6 @@ const captchaCode = generateCaptcha();
 // TODO BACKEND: set this to false once POST /api/register works on the server.
 const USE_FAKE_SERVER = true;
 
-/** Returns an error message for the email, or '' if it's fine. */
-function checkEmail(value){
-  if (value.trim() === '') {return 'Please enter your email.';}
-  // Must look like name@place.domain with no spaces
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {return "That doesn't look like an email. Try something like name@example.com.";}
-  return '';
-}
-
 /** Returns an error message for the username, or '' if it's fine. */
 function checkUsername(value){
   if (value.trim() === '') {return 'Please choose a username.';}
@@ -67,22 +62,6 @@ function checkDateOfBirth(value){
   return '';
 }
 
-/** Returns an error message for the password, or '' if it's fine. */
-function checkPassword(value){
-  if (value === '') {return 'Please choose a password.';}
-  if (value.length < 8) {return 'Your password needs at least 8 characters.';}
-  if (!/[A-Z]/.test(value)) {return 'Add at least one capital letter (A-Z).';}
-  if (!/[a-z]/.test(value)) {return 'Add at least one small letter (a-z).';}
-  if (!/[^A-Za-z0-9]/.test(value)) {return 'Add at least one symbol, like ! ? . or #.';}
-  return '';
-}
-
-/** Returns an error message if the two passwords are different, or '' if they match. */
-function checkConfirmPassword(password, confirmPassword){
-  if (confirmPassword === '') {return 'Please type your password again.';}
-  if (password !== confirmPassword) {return "The passwords don't match.";}
-  return '';
-}
 
 /** Returns an error message if the captcha is empty, or ''. The server checks if it's right. */
 function checkCaptcha(value){
@@ -99,8 +78,8 @@ async function sendRegistration(details){
 }
 
 
-/** Registration page: the form a new user fills in to create an account. */
-function Registration(){
+/** Registration page: the form a new user fills in to create an account. onLogin runs when it works. */
+function Registration({onLogin = () => {}}){
   const [email, setEmail] = useState('');
   const [username, setUsername] = useState('');
   const [dateOfBirth, setDateOfBirth] = useState('');
@@ -112,6 +91,7 @@ function Registration(){
   const [message, setMessage] = useState('');
   const [isOpen, setIsOpen] = useState(false);
   const [isSending, setIsSending] = useState(false);
+  const navigate = useNavigate();
 
   // Runs when Register is clicked (or Enter is pressed): checks every field and shows any problems.
   const handleSubmit = async (e) => {
@@ -120,7 +100,7 @@ function Registration(){
       email: checkEmail(email),
       username: checkUsername(username),
       'date-of-birth': checkDateOfBirth(dateOfBirth),
-      password: checkPassword(password),
+      password: checkNewPassword(password),
       'confirm-password': checkConfirmPassword(password, confirmPassword),
       captcha: checkCaptcha(captcha),
       terms: agreed ? '' : 'Please tick the box to agree before you register.',
@@ -144,7 +124,10 @@ function Registration(){
       const reply = await sendRegistration({ email, username, dateOfBirth, password, date: todayAsText() });
       if (reply) {
         setIsOpen(true);
-        // TODO: go to the Travel screen after the clouds open (that page isn't built yet).
+        onLogin();
+        // Navigate to god selection after the cloud animation
+        const waitTime = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1000 : 3000;
+        setTimeout(() => navigate('/travel'), waitTime);
       } else if (captcha != captchaCode) {
         setErrors({ captcha: "That code isn't right. Check it and try again." });
         document.getElementById('captcha')?.focus();
@@ -162,34 +145,31 @@ function Registration(){
 
   return (
     <CloudGate isOpen={isOpen} openMessage={`Welcome, ${username}!`}>
-      <main className="registration-page">
-        <h1>The Descent</h1>
+      {/* Registration form: same fields and order as the Figma wireframe */}
+      <FormCard title="Register" onSubmit={handleSubmit}>
+        <SingleInput id="email" label="Email" type="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} error={errors.email}/>
+        <SingleInput id="username" label="Username" placeholder="Pick a name the gods will call you" value={username} onChange={(e) => setUsername(e.target.value)} error={errors.username}/>
+        <SingleInput id="date-of-birth" label="Date of birth" type="date" max={todayAsText()} value={dateOfBirth} onChange={(e) => setDateOfBirth(e.target.value)} error={errors['date-of-birth']}/>
+        <SingleInput id="password" label="Password" type="password" placeholder="8+ characters, A-Z, a-z and a symbol" value={password} onChange={(e) => setPassword(e.target.value)} error={errors.password}/>
+        <SingleInput id="confirm-password" label="Confirm password" type="password" placeholder="Type your password again" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} error={errors['confirm-password']}/>
 
-        {/* Registration form: same fields and order as the Figma wireframe */}
-        <form className="registration-card" onSubmit={handleSubmit} noValidate>
-          <h2>Register</h2>
-          <SingleInput id="email" label="Email" type="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} error={errors.email}/>
-          <SingleInput id="username" label="Username" placeholder="Pick a name the gods will call you" value={username} onChange={(e) => setUsername(e.target.value)} error={errors.username}/>
-          <SingleInput id="date-of-birth" label="Date of birth" type="date" max={todayAsText()} value={dateOfBirth} onChange={(e) => setDateOfBirth(e.target.value)} error={errors['date-of-birth']}/>
-          <SingleInput id="password" label="Password" type="password" placeholder="8+ characters, A-Z, a-z and a symbol" value={password} onChange={(e) => setPassword(e.target.value)} error={errors.password}/>
-          <SingleInput id="confirm-password" label="Confirm password" type="password" placeholder="Type your password again" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} error={errors['confirm-password']}/>
+        {/* Captcha: shows the code to copy. Becomes an image from the backend later. */}
+        <p className="captcha-code">Captcha code: <strong>{captchaCode}</strong></p>
+        <SingleInput id="captcha" label="Enter captcha" placeholder="Type the code above" value={captcha} onChange={(e) => setCaptcha(e.target.value)} error={errors.captcha}/>
 
-          {/* Captcha: shows the code to copy. Becomes an image from the backend later. */}
-          <p className="captcha-code">Captcha code: <strong>{captchaCode}</strong></p>
-          <SingleInput id="captcha" label="Enter captcha" placeholder="Type the code above" value={captcha} onChange={(e) => setCaptcha(e.target.value)} error={errors.captcha}/>
+        <div className="terms">
+          <input id="terms" type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)}
+            aria-invalid={errors.terms ? 'true' : 'false'} aria-describedby={errors.terms ? 'terms-error' : undefined}/>
+          <label htmlFor="terms">I agree to the Terms and Privacy Policy</label>
+        </div>
+        {errors.terms && <p id="terms-error" className="input-error terms-error">{errors.terms}</p>}
 
-          <div className="terms">
-            <input id="terms" type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)}
-              aria-invalid={errors.terms ? 'true' : 'false'} aria-describedby={errors.terms ? 'terms-error' : undefined}/>
-            <label htmlFor="terms">I agree to the Terms and Privacy Policy</label>
-          </div>
-          {errors.terms && <p id="terms-error" className="input-error terms-error">{errors.terms}</p>}
+        <button type="submit" disabled={isSending}>{isSending ? 'Registering...' : 'Register'}</button>
 
-          <button type="submit" disabled={isSending}>{isSending ? 'Registering...' : 'Register'}</button>
+        {message && <p className="form-message" role="alert">{message}</p>}
 
-          {message && <p className="form-message" role="alert">{message}</p>}
-        </form>
-      </main>
+        <p className="form-switch">Already have an account? <Link to="/login">Log in</Link></p>
+      </FormCard>
     </CloudGate>
   );
 }

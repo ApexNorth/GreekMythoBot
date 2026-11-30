@@ -1,0 +1,427 @@
+/* Page: Mount Olympus behind a navy card. flex: 1 fills the space under the navbar */
+.profile-page {
+  flex: 1;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 16px;
+  color: #f8eddb;
+  color-scheme: dark;
+  background: #1c2742 url('../assets/clouds/olympus.webp') center / cover;
+}
+
+/* Card: see-through navy with a thin gold border and Greek key corners (same look as the form cards) */
+.profile-card {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  box-sizing: border-box;
+  padding: 32px;
+  text-align: center;
+  background: rgba(59, 73, 97, 0.94);
+  border: 2px solid #b59b65;
+  border-radius: 12px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+}
+
+/* Gold Georgia headings, like the Gods page and the chat */
+.profile-card h1,
+.profile-card h2,
+.profile-card h3,
+.profile-card h4 {
+  font-family: Georgia, 'Times New Roman', serif;
+  letter-spacing: 0.5px;
+}
+
+.profile-card h1 {
+  margin: 0;
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #e9c56b;
+}
+
+.profile-hello {
+  margin: 0 0 4px;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.profile-note {
+  margin: 0;
+}
+
+/* The player's profile picture (round medallion) */
+.profile-avatar {
+  display: block;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 8px;
+  border: 2px solid #b59b65;
+  border-radius: 50%;
+}
+
+/* Second button (Change picture, Cancel): dark pill with a gold border (Nora's second button) */
+.profile-button.profile-button-light {
+  margin-top: 8px;
+  color: #f8eddb;
+  background: #151a2a;
+}
+
+/* Saved / couldn't save message under the picture (takes no space when empty) */
+.avatar-message {
+  margin: 8px 0 12px;
+  font-weight: 700;
+}
+
+.avatar-message:empty {
+  margin: 0 0 12px;
+}
+
+.avatar-message-error {
+  color: #ffc2b8;
+}
+
+/* Picture picker: the 6 pictures in a grid (3 across on phones, 6 on wide screens) */
+.avatar-picker fieldset {
+  margin: 12px 0 0;
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+
+.avatar-picker legend {
+  margin: 0 auto 10px;
+  font-weight: 700;
+}
+
+.avatar-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+@media (min-width: 720px) {
+  .avatar-options {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.avatar-option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 4px;
+  font-size: 0.95rem;
+  background: rgba(21, 26, 42, 0.6);
+  border: 2px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.avatar-option img {
+  width: 100%;
+  max-width: 88px;
+  height: auto;
+  border-radius: 50%;
+}
+
+/* The radio button is hidden; the whole picture is the button */
+.avatar-option input {
+  position: absolute;
+  opacity: 0;
+}
+
+.avatar-option:hover {
+  border-color: #b59b65;
+}
+
+/* Picked picture: gold outline and a tick, so it's not shown by colour alone */
+.avatar-option:has(input:checked) {
+  color: #e9c56b;
+  font-weight: 700;
+  border-color: #e9c56b;
+  background: #2b3350;
+}
+
+.avatar-option:has(input:checked) span::before {
+  content: '✓ ';
+}
+
+.avatar-option:has(input:focus-visible) {
+  outline: 3px solid #ffda77;
+  outline-offset: 3px;
+}
+
+.avatar-picker fieldset:disabled .avatar-option {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.avatar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.avatar-actions .profile-button.profile-button-light {
+  margin-top: 0;
+}
+
+/* Error box with a Try again button */
+.profile-error p {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  text-align: left;
+  background: rgba(21, 26, 42, 0.6);
+  border-left: 4px solid #e9c56b;
+  border-radius: 6px;
+}
+
+/* Gold pill button that gets lighter on hover (same as the form buttons) */
+.profile-button {
+  min-height: 44px;
+  padding: 10px 28px;
+  font: inherit;
+  font-weight: 700;
+  color: #1c2130;
+  background: #e5b94c;
+  border: 2px solid #d4af37;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.profile-button:hover {
+  background: #ffda77;
+}
+
+.profile-button.profile-button-light:hover {
+  background: #2b3350;
+  border-color: #ffda77;
+}
+
+.profile-button:focus-visible {
+  outline: 3px solid #ffda77;
+  outline-offset: 3px;
+}
+
+/* Links inside the card: bold gold with a gold underline (same as the form cards) */
+.profile-card a {
+  font-weight: 700;
+  color: #e9c56b;
+  text-decoration-color: #e9c56b;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.profile-card a:focus-visible {
+  outline: 3px solid #ffda77;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* "Relationships" heading between two thin gold lines, like the wireframe */
+.profile-section h2 {
+  margin: 24px 0 8px;
+  padding: 8px 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #e9c56b;
+  border-top: 1px solid #b59b65;
+  border-bottom: 1px solid #b59b65;
+}
+
+/* Group headings (Olympians, Titans, Primordials) */
+.god-group-block h3 {
+  margin: 20px 0 12px;
+  font-size: 1.25rem;
+  color: #e6c990;
+}
+
+/* Gods: one column on phones, two side by side when there's room */
+.god-rows {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* One god: picture | name, word and bar */
+.god-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  text-align: left;
+  background: rgba(21, 26, 42, 0.6);
+  border: 1px solid #b59b65;
+  border-radius: 8px;
+}
+
+.god-row-picture {
+  flex-shrink: 0;
+  background: #182238;
+  border: 2px solid #b59b65;
+  border-radius: 50%;
+}
+
+.god-row-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.god-row-info h4 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #e9c56b;
+}
+
+.god-row-word,
+.god-row-level {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 2px 0 0;
+}
+
+.god-row-word svg {
+  flex-shrink: 0;
+  fill: none;
+  stroke: #e9c56b;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Happy gods get a gold feather; angry gods get light coral words (readable on navy) */
+.god-row-like .god-row-word svg {
+  fill: #e9c56b;
+}
+
+.god-row-angry {
+  border-color: #ffc2b8;
+}
+
+.god-row-angry .god-row-word {
+  font-weight: 700;
+  color: #ffc2b8;
+}
+
+/* Bar out of 100: dark track with a gold fill, like the chat's favour bar */
+.god-row-level meter {
+  flex: 1;
+  height: 12px;
+  appearance: none;
+  background: #182238;
+  border: 1px solid #b59b65;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.god-row-level meter::-webkit-meter-bar {
+  background: #182238;
+  border: none;
+}
+
+.god-row-level meter::-webkit-meter-optimum-value {
+  background: #e9c56b;
+}
+
+.god-row-level meter::-moz-meter-bar {
+  background: #e9c56b;
+}
+
+.god-row-level span {
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+/* Log out at the bottom of the card, under a line like the section headings */
+.profile-logout {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #b59b65;
+}
+
+/* Gifts: equal-width cards, one per line on phones, up to four side by side on big screens */
+.gift-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gift-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px 8px 8px;
+  text-align: left;
+  background: rgba(21, 26, 42, 0.6);
+  border: 1px solid #b59b65;
+  border-radius: 999px;
+}
+
+.gift-picture {
+  flex-shrink: 0;
+  background: #182238;
+  border: 2px solid #b59b65;
+  border-radius: 50%;
+}
+
+/* Gift box icon for gifts we have no picture for */
+.gift-box {
+  box-sizing: border-box;
+  width: 62px;
+  height: 62px;
+  padding: 12px;
+  fill: none;
+  stroke: #e9c56b;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.gift-name {
+  margin: 0;
+  font-weight: 700;
+}
+
+.gift-type {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #e9d5a5;
+}
+
+/* Mobile Screens */
+@media (max-width: 600px) {
+  .profile-page {
+    padding: 24px 12px;
+  }
+
+  .profile-card {
+    padding: 24px 20px;
+  }
+
+  .profile-card h1 {
+    font-size: 1.8rem;
+  }
+}
+
+/* No movement for people who turn on "reduce motion" */
+@media (prefers-reduced-motion: reduce) {
+  .profile-button {
+    transition: none;
+  }
+}

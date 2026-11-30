@@ -1,0 +1,38 @@
+/* Gold Greek key in each corner of a card (same picture as the chat panels), turned to fit each corner */
+.card-corner {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+}
+
+.card-corner-top-left {
+  top: 5px;
+  left: 5px;
+}
+
+.card-corner-top-right {
+  top: 5px;
+  right: 5px;
+  transform: rotate(90deg);
+}
+
+.card-corner-bottom-left {
+  bottom: 5px;
+  left: 5px;
+  transform: rotate(-90deg);
+}
+
+.card-corner-bottom-right {
+  bottom: 5px;
+  right: 5px;
+  transform: rotate(180deg);
+}
+
+/* Smaller on phones, where the cards have less padding */
+@media (max-width: 600px) {
+  .card-corner {
+    width: 20px;
+    height: 20px;
+  }
+}

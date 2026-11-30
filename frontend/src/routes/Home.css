@@ -1,0 +1,670 @@
+/* Homepage: full width, in the same navy and gold look as Nora's Gods page (also in dark mode) */
+#root:has(.home-page) {
+  width: 100%;
+  border-inline: none;
+}
+
+:root:has(.home-page) {
+  background: #1c2742;
+}
+
+.home-page {
+  /* Gold Greek key pattern, used for the borders of the coloured bands below */
+  --greek-key: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M0 21H24M18 21V3H4V17H14V9H9V13' fill='none' stroke='%23d4af37' stroke-width='2.5'/%3E%3C/svg%3E");
+  /* Nora's colours: see-through navy cards with a thin gold border, gold headings, cream text */
+  --card: rgba(59, 73, 97, 0.94);
+  --card-border: #b59b65;
+  --gold: #e9c56b;
+  --cream: #f8eddb;
+  --navy: #1c2742;
+  color: var(--cream);
+  background: var(--navy);
+  color-scheme: light;
+}
+
+/* Headings use Georgia, like the Gods page and the chat */
+.home-page h1,
+.home-page h2,
+.home-page h3 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--gold);
+}
+
+/* Welcome section: the Olympus picture fills it, the card sits in the middle */
+.home-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 85svh;
+  padding: 48px 16px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.home-hero-picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Clouds over Olympus that slide apart once when the page opens (the same clouds as Log in and Register).
+   The back clouds move slowly, the front ones faster, and the frame fades out, which gives depth. */
+.home-hero-clouds {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.home-hero-clouds img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation-duration: 1.8s;
+  animation-timing-function: ease-in-out;
+  animation-delay: 0.4s;
+  animation-fill-mode: both;
+}
+
+.hero-cloud-left {
+  animation-name: hero-clouds-left;
+}
+
+.hero-cloud-right {
+  animation-name: hero-clouds-right;
+}
+
+.hero-cloud-front {
+  animation-duration: 1.3s;
+}
+
+.hero-cloud-front.hero-cloud-left {
+  animation-name: hero-clouds-left-front;
+}
+
+.hero-cloud-front.hero-cloud-right {
+  animation-name: hero-clouds-right-front;
+}
+
+.hero-cloud-frame {
+  animation-name: hero-clouds-frame;
+}
+
+@keyframes hero-clouds-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); visibility: hidden; }
+}
+
+@keyframes hero-clouds-right {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); visibility: hidden; }
+}
+
+@keyframes hero-clouds-left-front {
+  from { transform: translateX(-8%); }
+  to { transform: translateX(-110%); visibility: hidden; }
+}
+
+@keyframes hero-clouds-right-front {
+  from { transform: translateX(8%); }
+  to { transform: translateX(110%); visibility: hidden; }
+}
+
+@keyframes hero-clouds-frame {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.3); visibility: hidden; }
+}
+
+/* See-through navy card with a gold border (same as the cards on the Gods page) */
+.home-hero-card {
+  position: relative;
+  max-width: 620px;
+  padding: 32px;
+  box-sizing: border-box;
+  background: var(--card);
+  border: 2px solid var(--card-border);
+  border-radius: 12px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+}
+
+.home-hero-card h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  line-height: 1.1;
+  letter-spacing: 1px;
+}
+
+.home-tagline {
+  margin: 0 0 12px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.3rem;
+  font-style: italic;
+  line-height: 1.3;
+  color: var(--cream);
+}
+
+.home-intro {
+  margin: 0 0 24px;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: var(--cream);
+}
+
+/* Buttons: side by side on bigger screens, stacked on phones */
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* Dark pill with a gold border (Nora's second button) */
+.home-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  box-sizing: border-box;
+  font-weight: 700;
+  color: var(--cream);
+  text-decoration: none;
+  background: #151a2a;
+  border: 2px solid #d4af37;
+  border-radius: 999px;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.home-button:hover {
+  background: #2b3350;
+  border-color: #ffda77;
+}
+
+/* Main button: gold pill that gets lighter on hover (Nora's main button) */
+.home-button-main {
+  color: #1c2130;
+  background: #e5b94c;
+}
+
+.home-button-main:hover {
+  background: #ffda77;
+}
+
+.home-button:focus-visible {
+  outline: 3px solid #ffda77;
+  outline-offset: 3px;
+}
+
+/* Sections below the welcome: centred, with room to breathe */
+.home-section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 64px 16px;
+  box-sizing: border-box;
+}
+
+.home-section h2 {
+  margin: 0;
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  line-height: 1.15;
+}
+
+.home-section-intro {
+  max-width: 600px;
+  margin: 0 auto;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: var(--cream);
+}
+
+/* Meet the gods: one big screen per age, with its own world behind it.
+   Phones: the god above the card. Bigger screens: side by side, swapping sides each time. */
+.god-era {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  min-height: 100svh;
+  padding: 48px 16px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-top: 2px solid var(--card-border);
+}
+
+@media (min-width: 900px) {
+  .god-era {
+    flex-direction: row;
+    gap: 64px;
+    padding: 64px 32px;
+  }
+
+  .god-era-titans {
+    flex-direction: row-reverse;
+  }
+}
+
+/* Background layers fill the whole screen behind the god and the card */
+.god-era-background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The god: big, with a soft shadow so they stand out from the background */
+.god-era-god {
+  position: relative;
+  width: min(70vw, 300px);
+  height: auto;
+  filter: drop-shadow(0 8px 16px rgba(10, 15, 35, 0.4));
+}
+
+@media (min-width: 900px) {
+  .god-era-god {
+    width: min(34vw, 420px);
+  }
+}
+
+/* Story card: see-through navy, with the Titans and Primordials in their own colours (like the Gods page) */
+.god-era-card {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  padding: 36px;
+  box-sizing: border-box;
+  text-align: left;
+  background: var(--card);
+  border: 2px solid var(--card-border);
+  border-radius: 12px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+}
+
+.god-era-titans .god-era-card {
+  background: rgba(68, 54, 56, 0.92);
+}
+
+.god-era-primordials .god-era-card {
+  background: rgba(43, 41, 73, 0.94);
+}
+
+.god-era-card h3 {
+  margin: 0 0 6px;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  line-height: 1.1;
+}
+
+/* Each age's own divider under its title (laurel, lightning, or moon and stars) */
+.god-era-divider {
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 14px;
+}
+
+.god-era-card p {
+  margin: 0;
+  line-height: 1.55;
+  color: var(--cream);
+}
+
+/* Small label above the title */
+.god-era-card .god-era-family {
+  margin-bottom: 4px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e6c990;
+}
+
+/* Every god in this age: portrait, name and what they're the god of (2 columns, 1 on small phones) */
+.god-era-gods {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr));
+  gap: 12px 16px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.god-era-gods li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  line-height: 1.3;
+  color: var(--cream);
+}
+
+.god-era-gods img {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  background: #182238;
+  border: 2px solid var(--card-border);
+  border-radius: 50%;
+}
+
+.god-era-gods strong {
+  display: block;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1rem;
+  color: var(--gold);
+}
+
+.god-era-card .god-era-style {
+  margin-top: 16px;
+  padding-top: 10px;
+  font-size: 0.9rem;
+  color: #e9d5a5;
+  border-top: 1px solid var(--card-border);
+}
+
+/* What you can do: a slightly lighter navy band with a gold Greek key border top and bottom */
+.home-features {
+  background: #24334e;
+  border-block: 2px solid var(--card-border);
+}
+
+.home-features::before,
+.home-features::after {
+  content: '';
+  display: block;
+  height: 24px;
+  background: #151a2a var(--greek-key) repeat-x center;
+}
+
+.feature-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  max-width: 480px;
+  margin: 40px auto 0;
+}
+
+@media (min-width: 900px) {
+  .feature-cards {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: none;
+  }
+}
+
+.feature-card {
+  padding: 24px;
+  text-align: left;
+  background: var(--card);
+  border: 2px solid var(--card-border);
+  border-radius: 12px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+}
+
+.feature-card h3 {
+  margin: 16px 0 6px;
+  font-size: 1.3rem;
+}
+
+.feature-card p {
+  margin: 0;
+  line-height: 1.5;
+  color: var(--cream);
+}
+
+/* The little picture at the top of each card */
+.feature-picture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 160px;
+  padding: 16px;
+  box-sizing: border-box;
+  background: rgba(21, 26, 42, 0.6);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+}
+
+/* Example chat: the same bubbles as the chat page (navy from the god, cream from the player) */
+.feature-chat {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.feature-card .chat-bubble {
+  max-width: 85%;
+  padding: 8px 14px;
+  font-size: 0.95rem;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+}
+
+.chat-bubble-god {
+  align-self: flex-start;
+  background: #303d54;
+  border-bottom-left-radius: 2px;
+}
+
+.feature-card .chat-bubble-player {
+  align-self: flex-end;
+  color: #25201a;
+  background: #e9d5a5;
+  border-bottom-right-radius: 2px;
+}
+
+/* Gifts and the wreath: round plates */
+.feature-gifts img,
+.feature-favour img {
+  width: 84px;
+  height: 84px;
+  border: 2px solid var(--card-border);
+  border-radius: 50%;
+}
+
+/* Favour meter: wreath next to a gold bar about two-thirds full */
+.favour-meter {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 6px;
+  max-width: 260px;
+}
+
+.favour-meter-label {
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.favour-meter-bar {
+  height: 12px;
+  overflow: hidden;
+  background: #182238;
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+}
+
+.favour-meter-fill {
+  display: block;
+  width: 70%;
+  height: 100%;
+  background: var(--gold);
+}
+
+/* Quiz: a question with three answers, the right one ticked in green (like the Quiz page) */
+.feature-quiz {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.feature-card .quiz-example-question {
+  margin-bottom: 2px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.feature-card .quiz-example-choice {
+  padding: 4px 12px;
+  font-size: 0.9rem;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+}
+
+.feature-card .quiz-example-right {
+  color: #9fe0a8;
+  border-color: #9fe0a8;
+  background: rgba(159, 224, 168, 0.12);
+}
+
+/* Companions: the six profile pictures, wrapping onto two rows on phones */
+.feature-companions {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.feature-companions img {
+  width: 60px;
+  height: 60px;
+  border: 2px solid var(--card-border);
+  border-radius: 50%;
+}
+
+/* Travel: a peek at Olympus through a round window */
+.feature-travel img {
+  width: 116px;
+  height: 116px;
+  object-fit: cover;
+  border: 2px solid var(--card-border);
+  border-radius: 50%;
+}
+
+/* For parents: three short points in a navy box, each with a gold tick */
+.parent-points {
+  display: grid;
+  gap: 16px;
+  max-width: 640px;
+  margin: 32px auto 0;
+  padding: 24px;
+  box-sizing: border-box;
+  text-align: left;
+  list-style: none;
+  background: var(--card);
+  border: 2px solid var(--card-border);
+  border-radius: 12px;
+}
+
+.parent-points li {
+  position: relative;
+  padding-left: 40px;
+  line-height: 1.5;
+  color: var(--cream);
+}
+
+.parent-points strong {
+  color: var(--gold);
+}
+
+.parent-points li::before {
+  content: '✓';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 26px;
+  height: 26px;
+  line-height: 26px;
+  text-align: center;
+  font-weight: 700;
+  color: #1c2130;
+  background: var(--gold);
+  border-radius: 50%;
+}
+
+/* Begin your descent: the darkest navy band, with a gold Greek key on top */
+.home-signup {
+  background: #151a2a;
+}
+
+.home-signup::before {
+  content: '';
+  display: block;
+  height: 24px;
+  background: #151a2a var(--greek-key) repeat-x center;
+  border-bottom: 2px solid var(--card-border);
+}
+
+/* Big gold button that gets lighter on hover */
+.home-button-signup {
+  margin-top: 28px;
+  min-height: 56px;
+  padding: 0 32px;
+  font-size: 1.15rem;
+  color: #1c2130;
+  background: #e5b94c;
+}
+
+.home-button-signup:hover {
+  background: #ffda77;
+}
+
+.home-login {
+  margin: 20px 0 0;
+  color: var(--cream);
+}
+
+.home-login a {
+  font-weight: 700;
+  color: var(--gold);
+  text-underline-offset: 4px;
+}
+
+.home-login a:focus-visible {
+  outline: 3px solid #ffda77;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Explore scrolls smoothly, but only for people who haven't turned on "reduce motion" */
+@media (prefers-reduced-motion: no-preference) {
+  :root:has(.home-page) {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Mobile Screens */
+@media (max-width: 600px) {
+  .home-hero-card {
+    padding: 24px 20px;
+  }
+
+  .home-button {
+    width: 100%;
+  }
+
+  /* Smaller plates so the three gifts fit side by side on a phone */
+  .feature-gifts img,
+  .feature-favour img {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+/* No movement for people who turn on "reduce motion" */
+@media (prefers-reduced-motion: reduce) {
+  .home-button {
+    transition: none;
+  }
+
+  /* No clouds at all: Olympus is just there */
+  .home-hero-clouds {
+    display: none;
+  }
+}

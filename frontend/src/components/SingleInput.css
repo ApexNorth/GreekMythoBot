@@ -1,4 +1,4 @@
-/* One labelled input: label above a cream, pill-shaped box (Greek pottery style) */
+/* One labelled input: cream label above a dark navy box with a thin gold border (like the chat's message box) */
 .single-input {
   display: flex;
   flex-direction: column;
@@ -9,26 +9,28 @@
 
 .single-input label {
   font-weight: 600;
-  color: #1a1412;
+  color: #f8eddb;
 }
 
+/* color-scheme: dark makes the date picker's calendar icon light, so it shows on the navy */
 .single-input input {
   min-width: 0;
   padding: 10px 16px;
   font: inherit;
-  color: #1a1412;
-  background: #fffaf0;
-  border: 2px solid #1a1412;
-  border-radius: 999px;
+  color: #f8eddb;
+  color-scheme: dark;
+  background: #303d54;
+  border: 1px solid #b59b65;
+  border-radius: 8px;
 }
 
 .single-input input::placeholder {
-  color: #6b5a4a;
+  color: #d9d3c8;
 }
 
-/* Box with a problem: red border and a red message underneath */
+/* Box with a problem: coral border and a coral message underneath (readable on navy) */
 .single-input input[aria-invalid="true"] {
-  border-color: #a0281e;
+  border: 2px solid #ffc2b8;
 }
 
 .input-error {
@@ -36,12 +38,11 @@
   padding-left: 16px;
   font-size: 0.9em;
   font-weight: 600;
-  color: #a0281e;
+  color: #ffc2b8;
 }
 
 /* Clear ring when the box is reached with the keyboard */
 .single-input input:focus-visible {
-  outline: 3px solid #1a1412;
+  outline: 3px solid #ffda77;
   outline-offset: 2px;
-  border-color: #d9774a;
 }

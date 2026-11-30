@@ -1,0 +1,541 @@
+/* Shared chat page styling */
+
+.god-chat-preview {
+  --panel-background: rgba(59, 73, 97, 0.88);
+  --message-background: #303d54;
+  height: calc(100dvh - 70px);
+  min-height: 0;
+  padding: 30px 4%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  background-color: #f2e6d0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  color: #25201a;
+}
+
+/* Era Colour Schemes */
+
+.god-chat--titans {
+  --panel-background: rgba(68, 54, 56, 0.92);
+  --message-background: #35282b;
+}
+
+.god-chat--primordials {
+  --panel-background: rgba(43, 41, 73, 0.94);
+  --message-background: #211e38;
+}
+
+/* Keep content above parallax images */
+
+.god-chat-back,
+.god-chat-panel {
+  z-index: 1;
+}
+
+/* Shown when the address has a god that doesn't exist */
+
+.god-chat-missing {
+  position: relative;
+  z-index: 1;
+  max-width: 480px;
+  margin: 20px 0 0;
+  padding: 16px 20px;
+
+  background-color: var(--panel-background);
+  border: 2px solid #b59b65;
+  border-radius: 8px;
+  color: #f8eddb;
+}
+
+/* Chat and interaction layout */
+
+.god-chat-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  margin-top: 20px;
+
+  position: relative;
+  z-index: 1;
+}
+
+/* Main conversation panel */
+
+.god-chat-panel {
+  width: 42%;
+  min-width: min(420px, 100%);
+  max-width: 650px;
+  height: 100%;
+  flex-shrink: 0;
+  min-height: 0;
+  max-height: 750px;
+
+  margin-top: 0px;
+  padding: 24px;
+
+  background-color: var(--panel-background);
+  border: 2px solid #b59b65;
+  border-radius: 8px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+
+  color: #f8eddb;
+  text-align: left;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.god-chat-panel h1 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 36px;
+  line-height: 118%;
+  color: #e9c56b;
+  text-align: center;
+  letter-spacing: 1px;
+  margin: 0 0 10px;
+}
+
+.god-chat-panel>p {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 16px;
+  font-style: italic;
+  text-align: center;
+  color: #f8eddb;
+  line-height: 1.5;
+  margin: 0 0 12px;
+}
+
+.god-chat-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: 6px;
+}
+
+.god-chat-divider img {
+  width: 46%;
+  height: 65px;
+  object-fit: cover;
+}
+
+.god-chat-divider img:last-child {
+  transform: scaleX(-1);
+}
+
+.god-chat-divider span {
+  color: #e9c56b;
+  font-size: 20px;
+}
+
+/* Chat messages */
+
+.god-message {
+  min-width: 0;
+  max-width: 80%;
+  padding: 8px 14px;
+  line-height: 1.4;
+  box-sizing: border-box;
+
+  background-color: var(--message-background);
+  border: 1px solid #b59b65;
+  border-radius: 8px 8px 8px 2px;
+
+  color: #f8eddb;
+  overflow-wrap: anywhere;
+}
+
+.user-message {
+  min-width: min(140px, 100%);
+  background-color: #e9d5a5;
+  border-radius: 8px 8px 2px 8px;
+  color: #25201a;
+}
+
+/* Scrollable conversation area */
+
+.god-chat-messages {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+
+  overflow-y: auto;
+  padding-right: 6px;
+
+  scrollbar-width: thin;
+  scrollbar-color: #b59b65 var(--message-background);
+}
+
+/* Message input area */
+
+.god-chat-input {
+  display: flex;
+  gap: 10px;
+
+  margin-top: auto;
+  padding-top: 20px;
+  flex-shrink: 0;
+}
+
+/* Text input */
+
+.god-chat-input input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 16px;
+
+  background-color: var(--message-background);
+  border: 1px solid #b59b65;
+  border-radius: 8px;
+
+  font-size: 14px;
+  color: #f8eddb;
+}
+
+.god-chat-input input::placeholder {
+  color: #d9d3c8;
+}
+
+.god-chat-input input:focus {
+  outline: 2px solid #e5b94c;
+  outline-offset: 2px;
+}
+
+.god-chat-input button {
+  padding: 12px 20px;
+
+  background-color: #e9d5a5;
+  border: 1px solid #b59b65;
+  border-radius: 8px;
+
+  color: #25201a;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.god-chat-input button:hover,
+.god-chat-input button:focus-visible {
+  background-color: #f8eddb;
+}
+
+/* Chat avatars */
+
+.god-message-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.god-message-row .god-message {
+  margin-top: 0px;
+  min-width: 0;
+}
+
+.god-chat-avatar {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+
+  border: 2px solid #b59b65;
+  border-radius: 50%;
+  background-color: var(--message-background);
+
+  overflow: hidden;
+}
+
+.god-chat-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transform: scale(1.8);
+  transform-origin: center 20%;
+}
+
+.god-message-name {
+  display: block;
+  color: #e9c56b;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.user-message-row {
+  justify-content: flex-end;
+}
+
+.user-message-row .user-message {
+  min-width: 100px;
+  padding: 8px 14px;
+  box-sizing: border-box;
+}
+
+/* The player's own picture is a round medallion, so show all of it */
+.user-chat-avatar img {
+  object-position: center;
+  transform: none;
+}
+
+.user-message .god-message-name {
+  color: #80502c;
+}
+
+/* Page Navigation */
+
+.god-chat-back {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+
+  padding: 8px 14px;
+
+  background-color: var(--panel-background);
+  border: 1px solid #b59b65;
+  border-radius: 8px;
+
+  color: #f8eddb;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.god-chat-back:hover,
+.god-chat-back:focus-visible {
+  background-color: var(--message-background);
+  color: #e9c56b;
+}
+
+/* God Interaction Panel */
+
+.god-interaction-panel {
+  width: 240px;
+  padding: 18px;
+  box-sizing: border-box;
+
+  background-color: var(--panel-background);
+  border: 2px solid #b59b65;
+  border-radius: 8px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+
+  color: #f8eddb;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+}
+
+.god-interaction-panel h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 24px;
+  font-weight: bold;
+  line-height: normal;
+  letter-spacing: normal;
+  color: #e9c56b;
+  text-align: center;
+  margin: 0 0 6px;
+}
+
+/* Divine Favour */
+
+.god-favour {
+  background-color: var(--message-background);
+  border: 1px solid #b59b65;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+}
+
+.god-favour-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+
+  color: #e9c56b;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.god-favour-meter {
+  display: block;
+  width: 100%;
+  height: 10px;
+  accent-color: #e9c56b;
+  border: none;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.god-favour-meter::-webkit-progress-bar {
+  background-color: #182238;
+}
+
+.god-favour-meter::-webkit-progress-value {
+  background-color: #e9c56b;
+  border-radius: 6px;
+}
+
+.god-favour-meter::-moz-progress-bar {
+  background-color: #e9c56b;
+  border-radius: 6px;
+}
+
+.god-favour-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.god-relationship {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  color: #e9d5a5;
+}
+
+.god-relationship strong {
+  font-size: 14px;
+  color: #f8eddb;
+}
+
+.god-gifts-given {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 10px 12px;
+  border: 1px solid #b59b65;
+  border-radius: 6px;
+
+  font-size: 14px;
+  color: #f8eddb;
+}
+
+.god-gifts-given strong {
+  color: #e9c56b;
+}
+
+.god-interaction-button {
+  padding: 10px 12px;
+
+  background-color: #e9d5a5;
+  border: 1px solid #b59b65;
+  border-radius: 6px;
+
+  color: #25201a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.god-interaction-button:not(:disabled) {
+  cursor: pointer;
+}
+
+.god-interaction-button:not(:disabled):hover,
+.god-interaction-button:focus-visible {
+  background-color: #f8eddb;
+}
+
+.god-interaction-button:focus-visible {
+  outline: 2px solid #e5b94c;
+  outline-offset: 2px;
+}
+
+.god-interaction-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Decorative Greek key corners */
+:is(.god-chat-panel, .god-interaction-panel)>.panel-corner {
+  position: absolute;
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 5;
+  inset: auto;
+}
+
+:is(.god-chat-panel, .god-interaction-panel)>.panel-corner.top-left {
+  top: 4px;
+  left: 4px;
+}
+
+:is(.god-chat-panel, .god-interaction-panel)>.panel-corner.top-right {
+  top: 4px;
+  right: 4px;
+  transform: rotate(90deg);
+}
+
+:is(.god-chat-panel, .god-interaction-panel)>.panel-corner.bottom-left {
+  bottom: 4px;
+  left: 4px;
+  transform: rotate(-90deg);
+}
+
+:is(.god-chat-panel, .god-interaction-panel)>.panel-corner.bottom-right {
+  bottom: 4px;
+  right: 4px;
+  transform: rotate(180deg);
+}
+
+/* Smaller corners for the interaction panel */
+.god-interaction-panel>.panel-corner {
+  width: 28px;
+  height: 28px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 900px),
+(max-height: 700px) {
+  .god-chat-preview {
+    height: auto;
+    min-height: calc(100dvh - 70px);
+  }
+
+  .god-chat-panel {
+    width: 100%;
+    min-width: 0;
+    max-width: 650px;
+    flex: none;
+    height: 600px;
+    margin: 0;
+  }
+
+  .god-chat-layout {
+    flex-direction: column;
+    align-items: center;
+    flex: none;
+  }
+
+  .god-interaction-panel {
+    width: 100%;
+    max-width: 650px;
+  }
+}
