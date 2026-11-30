@@ -104,7 +104,7 @@ const fallbackResponses = {
     "The abyss has swallowed your words. Speak again, if you dare."
   ],
 
-  ouranus: [
+  ouranos: [
     "Your words have not reached the heavens. Send your message again, mortal.",
     "Even the endless sky has moments of silence. Speak to me once more.",
     "The stars remain quiet for now. Try sending another message."

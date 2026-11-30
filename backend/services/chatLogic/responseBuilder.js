@@ -4,13 +4,13 @@ const { godResponses } = require("./godResponses/godResponses")
 /** Function to categories a favour score */
 
 function getFavourLevel(favourScore) {
-    if (favourScore === 0) {
+    if (favourScore <= 0) {
         return null
     }
-    else if (favourScore <= 35) {
+    else if (favourScore <= 33) {
         return 'low'
     }
-    else if (favourScore <= 70) {
+    else if (favourScore <= 66) {
         return 'medium'
     }
     else {
@@ -34,6 +34,7 @@ function buildResponse(godName, intent, favourLevel) {
     };
     return response;
 };
+
 
 
 /** Function to build a conversation branch response */

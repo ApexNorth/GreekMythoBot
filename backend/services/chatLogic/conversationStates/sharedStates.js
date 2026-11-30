@@ -1,8 +1,8 @@
 
 // default decisions
 const confirmation = {
-    yes: ['yes', 'yeah', 'sure', 'yep', 'please', 'of course', 'go ahead', "dont mind", 'if you want'],
-    no: ['no', 'nope', 'nah', 'not really', 'no thanks']
+    no: ['no', 'nope', 'nah', 'not really', 'no thanks','not sure','not good','dont'],
+    yes: ['yes', 'yeah', 'sure', 'yep', 'go ahead', "dont mind", 'if you want']
 };
 
 
@@ -10,8 +10,8 @@ const confirmation = {
 
 const sharedStates = {
     awaitingUserMood: {
+        negative: ['bad','badly','sad', 'upset','terrible','not ok','not okay','not good','not great','not happy','not great'],
         positive: ['good','great','happy','amazing'],
-        negative: ['bad','badly','sad', 'upset','terrible','not ok','not okay'],
         neutral: ['okay','ok','alright','fine']
     },
     awaitingUserAnimal: {

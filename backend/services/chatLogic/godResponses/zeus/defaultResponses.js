@@ -10,6 +10,118 @@ const defaultResponses = {
         message: "You have lost my favour, mortal. I have nothing more to say to you.",
         nextState: null
     },
+    insult: {
+        low: {
+            message: [
+                "I have little patience for such disrespect, mortal.",
+                "Mind your words. I have no interest in exchanging insults.",
+                "If you wish to continue speaking with me, show some respect."
+            ],
+            nextState: null
+        },
+
+        medium: {
+            message: [
+                "You speak rather boldly before the king of Olympus. Let us remain respectful.",
+                "I am accustomed to disagreements, mortal, but insults accomplish very little.",
+                "Even the gods deserve a little courtesy."
+            ],
+            nextState: null
+        },
+
+        high: {
+            message: [
+                "You wound my divine pride, my friend! Surely we can speak more kindly.",
+                "I shall overlook that remark, my friend. Even the best of us have our moments.",
+                "By Olympus! I had hoped our friendship was beyond such remarks."
+            ],
+            nextState: null
+        }
+    },
+    compliment: {
+        low: {
+            message: [
+                "Your kind words are acknowledged, mortal.",
+                "Flattery, I see.",
+                "I appreciate your recognition."
+            ],
+            nextState: null
+        },
+
+        medium: {
+            message: [
+                "Your words please me, mortal.",
+                "It is gratifying to hear such praise.",
+                "You honour me with your kind words."
+            ],
+            nextState: null
+        },
+
+        high: {
+            message: [
+                "Your kindness brightens the heavens, my friend!",
+                "Such generous words! You have brought a smile to the king of Olympus.",
+                "By the heavens, my friend! Your kindness is greatly appreciated."
+            ],
+            nextState: null
+        }
+    },
+    challenge: {
+        low: {
+            message: [
+                "A bold claim, mortal.",
+                "Confidence and wisdom are not always the same thing.",
+                "You certainly possess an abundance of confidence."
+            ],
+            nextState: null
+        },
+
+        medium: {
+            message: [
+                "An ambitious claim! Even the Titans struggled to match my strength.",
+                "You remind me of the heroes of ancient Greece, always eager to prove themselves.",
+                "Strength is admirable, mortal, but wisdom is equally important."
+            ],
+            nextState: null
+        },
+
+        high: {
+            message: [
+                "Ha! Such confidence, my friend! You would certainly entertain the halls of Olympus.",
+                "By my thunderbolt! Perhaps Heracles has some competition after all!",
+                "I admire your confidence, my friend! Though I suspect my brother Poseidon would have something to say about that."
+            ],
+            nextState: null
+        }
+    },
+    apology: {
+        low: {
+            message: [
+                "Your apology is acknowledged.",
+                "Very well. Let us move on.",
+                "I accept your apology, mortal."
+            ],
+            nextState: null
+        },
+
+        medium: {
+            message: [
+                "It takes courage to acknowledge a mistake. Your apology is accepted.",
+                "Even the gods make mistakes, mortal. Let us put this behind us.",
+                "There is wisdom in recognising one's mistakes."
+            ],
+            nextState: null
+        },
+
+        high: {
+            message: [
+                "Think nothing of it, my friend! Even the gods are imperfect.",
+                "All is forgiven, my friend. Let us continue our conversation.",
+                "There is no need to dwell upon it. I appreciate your sincerity."
+            ],
+            nextState: null
+        }
+    },
     greeting: {
         low: {
             message: [
