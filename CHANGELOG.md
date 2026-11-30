@@ -9,6 +9,89 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 30 November 2026: Homepage refresh, step 7: Nora's gold decorations (George)
+
+**Added**
+- Nora's gold dividers from the Gods page now sit under every big heading on the homepage,
+  mixed down the page: the laurel (Olympians), the lightning bolt (Titans) and the moon and stars
+  (Primordials), two facing a little star. They replace the plain gold lines, so the homepage
+  matches the Gods page and the chat.
+- Each age's card under "Meet the gods" has its own divider under the title.
+- Nora's gold Greek key corners on the welcome card, the three age cards and the quiz question
+  card, like the chat panels. They're a little smaller on phones so they don't touch the text.
+- The dividers are small WebP copies of Nora's pictures, cut down to just the artwork (about
+  8 KB each instead of 180 KB), so the homepage stays quick to load. The corners reuse the chat
+  page's picture (`CardCorners` component, so any card can have them).
+
+## 30 November 2026: Homepage refresh, step 6: the clouds part (George)
+
+**Added**
+- When the homepage opens, a wall of clouds slides apart to reveal Mount Olympus behind the
+  welcome card. It uses the same clouds and movement as the end of Log in and Register, so the
+  game greets you the same way from the very first page (the UX document's "cloud transitions").
+  The front clouds move faster than the back ones, which gives depth.
+- It's done with CSS only and plays once. People who turn on "reduce motion" don't see the
+  clouds at all: Olympus is just there. The welcome card can be read the whole time.
+
+## 30 November 2026: Homepage refresh, step 5: "Can you answer this?" (George)
+
+**Added**
+- A "Can you answer this?" section on the homepage with one real question from the gods'
+  quizzes, picked at random from all 72. Anyone can answer it without an account. It shows which
+  answer was right (in words as well as colour) and the fact behind it, then offers "Try another
+  question" or a link to sign up for that god's full quiz. Before this, the homepage was all
+  reading and nothing to try, so visitors had no taste of the game before signing up. It also
+  shows parents the learning side.
+- It works with just a keyboard, and screen readers read the result out.
+
+## 30 November 2026: Homepage refresh, step 4: what you can do now (George)
+
+**Added**
+- A "Test what you know" card for the quiz, with an example question. The quiz is one of the
+  game's biggest features but the homepage never mentioned it.
+- A "Choose your companion" card showing the six profile pictures, so new players can see they
+  pick a picture instead of uploading a photo.
+
+**Changed**
+- The "Give gifts" and "Win their favour" cards now use pictures of Alex's real gifts (a ruby
+  ring, a scroll, a pearl and a laurel wreath) instead of the early placeholders (apples, honey,
+  pomegranates and an oak wreath), which aren't gifts in the game.
+
+**Removed**
+- The four placeholder gift pictures, since nothing uses them any more.
+
+## 30 November 2026: Homepage refresh, step 3: all 18 gods (George)
+
+**Changed**
+- "Meet the gods" now shows every god, not just Zeus, Kronos and Chaos. Each age's card
+  lists its six gods with a round portrait, their name and one line on what they're the god of
+  (e.g. "Poseidon, God of the sea"). Before, 15 of the 18 were just names, so visitors couldn't
+  see who they'd be talking to. The portraits are the same small pictures the Profile page uses,
+  so nothing new is downloaded.
+
+## 30 November 2026: Homepage refresh, step 2: the same look as the rest of the site (George)
+
+**Changed**
+- The homepage now uses Nora's navy and gold look from the Gods page and the chat, so the whole
+  site feels like one game. Before, it was still in the old cream and terracotta.
+  - The cards are see-through navy with a thin gold border.
+  - The headings are gold Georgia, each with the gold line and star underneath.
+  - The buttons are gold and dark pills, and the bands are navy with the gold Greek key.
+  - The Titans and Primordials cards use their own colours, like on the Gods page.
+- All the text still passes the 4.5:1 contrast check, even where a card sits on the brightest
+  part of a picture.
+
+## 30 November 2026: Homepage refresh, step 1: small fixes (George)
+
+**Fixed**
+- The Primordials list on the homepage said "Uranus". Everywhere else (the database, the Gods
+  page, the chat and the quiz) uses the Greek name "Ouranos", so the homepage does too now.
+- The browser tab said "frontend". It now says "The Descent".
+
+**Added**
+- A short description of the site for search engines, and a `robots.txt` that lets them visit
+  every page. Lighthouse marked both as missing (SEO score 83).
+
 ## 30 November 2026: Chat page redesign (Nora) and follow-up fixes (George)
 
 **Changed**

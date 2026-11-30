@@ -8,11 +8,28 @@ import olympusMountains from '../assets/home/olympus-mountains.webp';
 import olympusCliffs from '../assets/home/olympus-cliffs.webp';
 import titansRuins from '../assets/home/titans-ruins.webp';
 import primordialsNight from '../assets/home/primordials-night.webp';
-import giftApples from '../assets/home/gift-apples.webp';
-import giftHoney from '../assets/home/gift-honey.webp';
-import giftPomegranate from '../assets/home/gift-pomegranate.webp';
-import oakWreath from '../assets/home/oak-wreath.webp';
+import cloudFrame from '../assets/clouds/cloud-frame.webp';
+import cloudLeft from '../assets/clouds/cloud-left.webp';
+import cloudRight from '../assets/clouds/cloud-right.webp';
+import cloudLeftFront from '../assets/clouds/cloud-left-front.webp';
+import cloudRightFront from '../assets/clouds/cloud-right-front.webp';
+import dividerOlympians from '../assets/home/divider-olympians.webp';
+import dividerTitans from '../assets/home/divider-titans.webp';
+import dividerPrimordials from '../assets/home/divider-primordials.webp';
+import CardCorners from '../components/CardCorners.jsx';
+import {giftPicture} from '../utils/giftPictures.js';
+import {avatars, avatarPicture} from '../data/avatars.js';
+import QuizTeaser from '../components/QuizTeaser.jsx';
 import './Home.css';
+
+// Round portraits of all 18 gods (the same ones the Profile page uses)
+const godPictures = import.meta.glob('../assets/profile/*.webp', {eager: true, import: 'default'});
+
+// Nora's gold dividers from the Gods page: a laurel (Olympians), lightning (Titans), moon and stars (Primordials)
+const dividers = {olympians: dividerOlympians, titans: dividerTitans, primordials: dividerPrimordials};
+
+// Three of Alex's 43 gifts, shown on the "Give gifts" card
+const showcaseGifts = ['Cut Ruby Ring', 'Illuminated Philosophy Scroll', 'Rare Black Tahitian Pearl'];
 
 // The three ages of the gods under "Meet the gods", each with its own world behind it
 // (same gods and pictures as the god selection page)
@@ -25,7 +42,14 @@ const godEras = [
     god: zeus,
     godText: 'Zeus holding lightning bolts, with an eagle on his shoulder',
     story: 'High above the clouds, Zeus and the Olympian gods rule the world from their shining palaces on Mount Olympus. Each one looks after something different, from the sea to wisdom to love.',
-    gods: ['Zeus', 'Athena', 'Poseidon', 'Aphrodite', 'Ares', 'Hermes'],
+    gods: [
+      {id: 'zeus', name: 'Zeus', role: 'King of the gods'},
+      {id: 'athena', name: 'Athena', role: 'Goddess of wisdom'},
+      {id: 'poseidon', name: 'Poseidon', role: 'God of the sea'},
+      {id: 'aphrodite', name: 'Aphrodite', role: 'Goddess of love'},
+      {id: 'ares', name: 'Ares', role: 'God of war'},
+      {id: 'hermes', name: 'Hermes', role: 'Messenger of the gods'},
+    ],
     artStyle: 'red-figure pottery',
   },
   {
@@ -36,7 +60,14 @@ const godEras = [
     god: kronos,
     godText: 'Kronos holding a scythe and an hourglass, with broken chains on his wrists',
     story: 'Before the Olympians, the giant Titans ruled the world. Their king, Kronos, ruled over a golden age, until his son Zeus rose up and fought him for the throne.',
-    gods: ['Kronos', 'Rhea', 'Atlas', 'Prometheus', 'Hyperion', 'Themis'],
+    gods: [
+      {id: 'kronos', name: 'Kronos', role: 'King of the Titans'},
+      {id: 'rhea', name: 'Rhea', role: 'Mother of the gods'},
+      {id: 'atlas', name: 'Atlas', role: 'Holds up the sky'},
+      {id: 'prometheus', name: 'Prometheus', role: 'Gave fire to people'},
+      {id: 'hyperion', name: 'Hyperion', role: 'Titan of light'},
+      {id: 'themis', name: 'Themis', role: 'Titan of justice'},
+    ],
     artStyle: 'black-figure pottery',
   },
   {
@@ -47,10 +78,28 @@ const godEras = [
     god: chaos,
     godText: 'Chaos, a swirling figure in purple and gold holding a glowing orb',
     story: 'Before the gods and the Titans, there was only Chaos. Then came the very first gods: Gaia the Earth, Nyx the Night and Tartarus, the deep, dark pit below the world.',
-    gods: ['Chaos', 'Gaia', 'Nyx', 'Uranus', 'Tartarus', 'Chronos'],
+    gods: [
+      {id: 'chaos', name: 'Chaos', role: 'The first of all'},
+      {id: 'gaia', name: 'Gaia', role: 'The Earth'},
+      {id: 'nyx', name: 'Nyx', role: 'The Night'},
+      {id: 'ouranos', name: 'Ouranos', role: 'The sky'},
+      {id: 'tartarus', name: 'Tartarus', role: 'The deep, dark pit'},
+      {id: 'chronos', name: 'Chronos', role: 'Time itself'},
+    ],
     artStyle: 'geometric patterns',
   },
 ];
+
+/** Two of Nora's gold dividers with a star in the middle, under the big headings. kind = which age's divider. */
+function HomeDivider({kind}){
+  return (
+    <div className="home-divider" aria-hidden="true">
+      <img src={dividers[kind]} alt="" width="240" height="28"/>
+      <span>✦</span>
+      <img src={dividers[kind]} alt="" width="240" height="28"/>
+    </div>
+  );
+}
 
 /**
  * Homepage: an advert for The Descent that anyone can explore without an account.
@@ -64,8 +113,19 @@ function Home(){
         {/* alt="" because the picture is only decoration */}
         <img className="home-hero-picture" src={olympusTemples} alt=""/>
 
+        {/* Clouds that slide apart when the page opens, like after logging in (skipped with "reduce motion") */}
+        <div className="home-hero-clouds" aria-hidden="true">
+          <img className="hero-cloud-frame" src={cloudFrame} alt=""/>
+          <img className="hero-cloud-left" src={cloudLeft} alt=""/>
+          <img className="hero-cloud-right" src={cloudRight} alt=""/>
+          <img className="hero-cloud-left hero-cloud-front" src={cloudLeftFront} alt=""/>
+          <img className="hero-cloud-right hero-cloud-front" src={cloudRightFront} alt=""/>
+        </div>
+
         <div className="home-hero-card">
+          <CardCorners/>
           <h1 id="home-title">The Descent</h1>
+          <HomeDivider kind="olympians"/>
           <p className="home-tagline">Chat with the gods of Ancient Greece.</p>
           <p className="home-intro">
             Pick a god, ask them your questions and win their favour with gifts.
@@ -83,6 +143,7 @@ function Home(){
       <section id="meet-the-gods" aria-labelledby="gods-title">
         <div className="home-section">
           <h2 id="gods-title">Meet the gods</h2>
+          <HomeDivider kind="titans"/>
           <p className="home-section-intro">
             Three families of gods, each from a different age of the Greek myths.
             Who will you visit first?
@@ -99,11 +160,22 @@ function Home(){
             <img className="god-era-god" src={era.god} alt={era.godText} width="560" height="840" loading="lazy"/>
 
             <div className="god-era-card">
+              <CardCorners/>
               <p className="god-era-family">{era.family}</p>
               <h3 id={`${era.id}-title`}>{era.title}</h3>
+              <img className="god-era-divider" src={dividers[era.id]} alt="" width="220" height="25" loading="lazy"/>
               <p>{era.story}</p>
-              <ul className="god-era-names" role="list">
-                {era.gods.map((name) => <li key={name}>{name}</li>)}
+              {/* Every god in this age: portrait, name and what they're the god of */}
+              <ul className="god-era-gods" role="list">
+                {era.gods.map((god) => (
+                  <li key={god.id}>
+                    <img src={godPictures[`../assets/profile/${god.id}.webp`]} alt="" width="56" height="56" loading="lazy"/>
+                    <span>
+                      <strong>{god.name}</strong>
+                      {god.role}
+                    </span>
+                  </li>
+                ))}
               </ul>
               <p className="god-era-style">Art style: {era.artStyle}</p>
             </div>
@@ -115,6 +187,7 @@ function Home(){
       <section className="home-features" aria-labelledby="features-title">
         <div className="home-section">
           <h2 id="features-title">What you can do</h2>
+          <HomeDivider kind="primordials"/>
           <p className="home-section-intro">
             Every god has their own personality, their own stories and their own favourite gifts.
           </p>
@@ -132,17 +205,17 @@ function Home(){
 
             <article className="feature-card">
               <div className="feature-picture feature-gifts" aria-hidden="true">
-                <img src={giftApples} alt="" width="80" height="80" loading="lazy"/>
-                <img src={giftHoney} alt="" width="80" height="80" loading="lazy"/>
-                <img src={giftPomegranate} alt="" width="80" height="80" loading="lazy"/>
+                {showcaseGifts.map((name) => (
+                  <img key={name} src={giftPicture(name)} alt="" width="84" height="84" loading="lazy"/>
+                ))}
               </div>
               <h3>Give gifts</h3>
-              <p>Golden apples, honey, pomegranates... Every god loves different things. Choose the wrong gift and they won't be happy!</p>
+              <p>Ruby rings, ancient scrolls, rare pearls... There are 43 gifts, and every god loves different things. Choose the wrong gift and they won't be happy!</p>
             </article>
 
             <article className="feature-card">
               <div className="feature-picture feature-favour" aria-hidden="true">
-                <img src={oakWreath} alt="" width="64" height="64" loading="lazy"/>
+                <img src={giftPicture('Gilded Laurel Wreath')} alt="" width="84" height="84" loading="lazy"/>
                 <div className="favour-meter">
                   <span className="favour-meter-label">Zeus's favour</span>
                   <span className="favour-meter-bar"><span className="favour-meter-fill"></span></span>
@@ -150,6 +223,28 @@ function Home(){
               </div>
               <h3>Win their favour</h3>
               <p>Your friendship with each god grows with what you say and give. Annoy them too much and they'll stop talking to you!</p>
+            </article>
+
+            <article className="feature-card">
+              {/* Example quiz question with the right answer ticked */}
+              <div className="feature-picture feature-quiz" aria-hidden="true">
+                <p className="quiz-example-question">What is Zeus the god of?</p>
+                <p className="quiz-example-choice">The sea</p>
+                <p className="quiz-example-choice quiz-example-right">✓ The sky and thunder</p>
+                <p className="quiz-example-choice">The Underworld</p>
+              </div>
+              <h3>Test what you know</h3>
+              <p>Every god has a short quiz about their myths. Right answers win their favour, and 3 out of 4 earns you a gift.</p>
+            </article>
+
+            <article className="feature-card">
+              <div className="feature-picture feature-companions" aria-hidden="true">
+                {avatars.map((avatar) => (
+                  <img key={avatar.id} src={avatarPicture(avatar.id)} alt="" width="60" height="60" loading="lazy"/>
+                ))}
+              </div>
+              <h3>Choose your companion</h3>
+              <p>Pick your profile picture: an owl, a pegasus, a Cerberus pup, a dolphin, a hero's helmet or a phoenix. No photos needed.</p>
             </article>
 
             <article className="feature-card">
@@ -163,9 +258,20 @@ function Home(){
         </div>
       </section>
 
+      {/* Can you answer this? One real quiz question to try, so visitors can play before signing up */}
+      <section className="home-section home-try" aria-labelledby="try-title">
+        <h2 id="try-title">Can you answer this?</h2>
+        <HomeDivider kind="olympians"/>
+        <p className="home-section-intro">
+          Here's a question from one of the gods' quizzes. Have a go, no account needed.
+        </p>
+        <QuizTeaser/>
+      </section>
+
       {/* For parents: what the game is, who it's for and what we ask for (NFR-13) */}
       <section className="home-section home-parents" aria-labelledby="parents-title">
         <h2 id="parents-title">For parents and carers</h2>
+        <HomeDivider kind="titans"/>
         <p className="home-section-intro">
           The Descent is a learning game about Greek mythology. Players chat with characters
           based on the Greek gods and find out about their stories along the way.
@@ -191,6 +297,7 @@ function Home(){
       <section className="home-signup" aria-labelledby="signup-title">
         <div className="home-section">
           <h2 id="signup-title">Begin your descent</h2>
+          <HomeDivider kind="primordials"/>
           <p className="home-section-intro">
             The gods of Olympus are waiting. Create a free account to start chatting with them.
           </p>
