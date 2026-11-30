@@ -9,6 +9,16 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 30 November 2026: New look, step 1: the navbar (George)
+
+**Changed**
+- The navbar is now dark navy with a gold line underneath, a gold Georgia "The Descent", cream
+  links with a gold underline for the page you're on, a gold ring round your profile picture, and
+  gold pill buttons for Register and Log out. Before, it was the last cream and terracotta strip
+  above Nora's navy and gold pages and the new homepage.
+- It stays the same height (70px), because the chat page works out its own height from it, and
+  everything still fits on one line on a 360px phone.
+
 ## 30 November 2026: Homepage refresh, step 7: Nora's gold decorations (George)
 
 **Added**
