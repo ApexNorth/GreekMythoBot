@@ -32,26 +32,26 @@
   color: var(--gold);
 }
 
-/* Gold line with a little star in the middle (Nora's divider) */
+/* Under the big headings: two of Nora's gold dividers facing a little star in the middle */
 .home-divider {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 10px;
   margin: 8px auto 16px;
   color: var(--gold);
   font-size: 22px;
   line-height: 1;
 }
 
-.home-divider span {
-  width: clamp(60px, 12vw, 150px);
-  height: 2px;
-  background: linear-gradient(to right, transparent, #c9a24f);
+.home-divider img {
+  width: clamp(100px, 20vw, 240px);
+  height: auto;
 }
 
-.home-divider span:last-child {
-  transform: rotate(180deg);
+/* The second divider is flipped, so both ornaments point at the star */
+.home-divider img:last-child {
+  transform: scaleX(-1);
 }
 
 /* Welcome section: the Olympus picture fills it, the card sits in the middle */
@@ -301,7 +301,7 @@
   position: relative;
   width: 100%;
   max-width: 520px;
-  padding: 28px;
+  padding: 36px;
   box-sizing: border-box;
   text-align: left;
   background: var(--card);
@@ -319,9 +319,18 @@
 }
 
 .god-era-card h3 {
-  margin: 0 0 12px;
+  margin: 0 0 6px;
   font-size: clamp(2rem, 5vw, 2.8rem);
   line-height: 1.1;
+}
+
+/* Each age's own divider under its title (laurel, lightning, or moon and stars) */
+.god-era-divider {
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 14px;
 }
 
 .god-era-card p {

@@ -9,6 +9,20 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 30 November 2026: Homepage refresh, step 7: Nora's gold decorations (George)
+
+**Added**
+- Nora's gold dividers from the Gods page now sit under every big heading on the homepage,
+  mixed down the page: the laurel (Olympians), the lightning bolt (Titans) and the moon and stars
+  (Primordials), two facing a little star. They replace the plain gold lines, so the homepage
+  matches the Gods page and the chat.
+- Each age's card under "Meet the gods" has its own divider under the title.
+- Nora's gold Greek key corners on the welcome card, the three age cards and the quiz question
+  card, like the chat panels. They're a little smaller on phones so they don't touch the text.
+- The dividers are small WebP copies of Nora's pictures, cut down to just the artwork (about
+  8 KB each instead of 180 KB), so the homepage stays quick to load. The corners reuse the chat
+  page's picture (`CardCorners` component, so any card can have them).
+
 ## 30 November 2026: Homepage refresh, step 6: the clouds part (George)
 
 **Added**

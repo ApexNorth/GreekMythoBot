@@ -1,6 +1,7 @@
 import {useState} from 'react';
 import {Link} from 'react-router-dom';
 import quizzes from '../data/quizzes.js';
+import CardCorners from './CardCorners.jsx';
 import './QuizTeaser.css';
 
 // Round portraits of the gods (the same ones the Profile page uses)
@@ -43,6 +44,7 @@ function QuizTeaser(){
 
   return (
     <div className="quiz-teaser">
+      <CardCorners/>
       <div className="quiz-teaser-god">
         <img src={godPictures[`../assets/profile/${question.godId}.webp`]} alt="" width="56" height="56"/>
         <p>A question from <strong>{godName}</strong></p>

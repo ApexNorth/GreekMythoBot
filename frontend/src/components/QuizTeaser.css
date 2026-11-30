@@ -1,8 +1,9 @@
 /* One quiz question on the homepage: a navy card like the Quiz page, with the same green and coral marks */
 .quiz-teaser {
+  position: relative;
   max-width: 560px;
   margin: 32px auto 0;
-  padding: 24px;
+  padding: 32px;
   box-sizing: border-box;
   text-align: left;
   color: #f8eddb;
