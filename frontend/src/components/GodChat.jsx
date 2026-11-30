@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useState, useRef, useEffect } from 'react';
 import './GodChat.css';
 import ParallaxScene from './ParallaxScene.jsx';
@@ -6,7 +6,22 @@ import { scenes } from './parallaxScenes.js';
 import olympiansDivider from '../assets/selection/olympians-divider.png';
 import titansDivider from '../assets/selection/titans-divider.png';
 import primordialsDivider from '../assets/selection/primordials-divider.png';
-import panelCorner from '../assets/ui/panel-corner.png';
+import panelCorner from '../assets/ui/panel-corner.webp';
+import { getQuizInfo } from '../utils/demoServer.js';
+import { describeRelationship } from '../utils/relationship.js';
+import { avatarPicture } from '../data/avatars.js';
+
+// TODO BACKEND: set this to false once the server can send a god's favour (same switch as the Quiz page)
+const USE_FAKE_SERVER = true;
+
+/** Asks the server how much this god likes the player: {ok, godName, favor}. Gods the player hasn't met start at 50. */
+async function loadFavour(godName) {
+  if (USE_FAKE_SERVER) return getQuizInfo(godName);
+
+  // TODO BACKEND: GET the god's favour (Alex's fetchRelationship), same reply as the Quiz page uses
+  const response = await fetch(`/api/quiz/info?god=${encodeURIComponent(godName)}`);
+  return response.json();
+}
 
 /* God avatar images */
 
@@ -154,8 +169,10 @@ function PanelCorners() {
   );
 }
 
-function GodChat() {
+/** Chat page for one god: the messages, the god's favour and a link to their quiz. avatar = the player's picture id. */
+function GodChat({ avatar }) {
   const { god } = useParams();
+  const navigate = useNavigate();
   const selectedGod = godDetails[god];
   const godAvatar = godImages[`../assets/gods/${god}.png`];
   const divider = eraDividers[godEras[god]];
@@ -164,8 +181,41 @@ function GodChat() {
   const [messages, setMessages] = useState([]);
   const messagesRef = useRef(null);
 
-  // Temporary favour value until backend integration
-  const favour = 50;
+  // The god's favour from the server, saved with the god it belongs to (favor is null if it couldn't be loaded)
+  const [favourReply, setFavourReply] = useState(null);
+  const isFavourLoaded = favourReply !== null && favourReply.god === god;
+  const favour = isFavourLoaded ? favourReply.favor : null;
+
+  // Load the god's favour when the page opens (the same numbers the Profile and Quiz pages show)
+  useEffect(() => {
+    if (!selectedGod) return;
+    let isCurrent = true;
+
+    loadFavour(selectedGod.name)
+      .then((reply) => {
+        const isOk = reply && reply.ok === true && typeof reply.favor === 'number';
+        const level = isOk ? Math.min(100, Math.max(0, reply.favor)) : null;
+        if (isCurrent) setFavourReply({ god, favor: level });
+      })
+      .catch(() => {
+        if (isCurrent) setFavourReply({ god, favor: null });
+      });
+
+    // Ignore a reply that arrives after the player has moved to another god
+    return () => {
+      isCurrent = false;
+    };
+  }, [god, selectedGod]);
+
+  let favourText = 'Loading...';
+  let favourWord = 'Loading...';
+  if (isFavourLoaded && favour === null) {
+    favourText = '–';
+    favourWord = "Couldn't load it";
+  } else if (isFavourLoaded) {
+    favourText = `${favour}%`;
+    favourWord = describeRelationship(favour).word;
+  }
 
   // Automatic scrolling when new message is added
   useEffect(() => {
@@ -221,8 +271,8 @@ function GodChat() {
 
 
   return (
-    <div
-      className={`god-chat-preview ${god}-chat-preview god-chat--${godEras[god]}`}
+    <main
+      className={`god-chat-preview ${god}-chat-preview god-chat--${godEras[god] ?? 'olympians'}`}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >
@@ -232,6 +282,12 @@ function GodChat() {
         <span aria-hidden="true">←</span> Back to God Selection
       </Link>
 
+      {!selectedGod && (
+        <p className="god-chat-missing" role="status">
+          We couldn't find that god. Go back and choose one from the Gods page.
+        </p>
+      )}
+
       {selectedGod && (
         <div className="god-chat-layout">
 
@@ -239,7 +295,7 @@ function GodChat() {
           <div className="god-chat-panel">
 
             <PanelCorners />
-            <h2>{selectedGod.name}</h2>
+            <h1>{selectedGod.name}</h1>
             <p>{selectedGod.description}</p>
 
             <div className="god-chat-divider" aria-hidden="true">
@@ -269,11 +325,8 @@ function GodChat() {
                     {sentMessage}
                   </div>
 
-                  <div
-                    className="god-chat-avatar user-chat-avatar"
-                    aria-hidden="true"
-                  >
-                    U
+                  <div className="god-chat-avatar user-chat-avatar">
+                    <img src={avatarPicture(avatar)} alt="" />
                   </div>
                 </div>
               ))}
@@ -301,20 +354,18 @@ function GodChat() {
 
           {/* Interaction panel */}
           <aside className="god-interaction-panel">
-
-
             <PanelCorners />
-            <h3>Divine Favour</h3>
+            <h2>Divine Favour</h2>
 
             <div className="god-favour">
               <div className="god-favour-heading">
                 <span>♡ Favour</span>
-                <span>{favour}%</span>
+                <span>{favourText}</span>
               </div>
 
               <progress
                 className="god-favour-meter"
-                value={favour}
+                value={favour ?? 0}
                 max={100}
                 aria-label="Divine favour"
               />
@@ -322,7 +373,7 @@ function GodChat() {
               <div className="god-favour-actions">
                 <div className="god-relationship">
                   <span>Relationship</span>
-                  <strong>Neutral</strong>
+                  <strong>{favourWord}</strong>
                 </div>
               </div>
             </div>
@@ -344,8 +395,7 @@ function GodChat() {
             <button
               type="button"
               className="god-interaction-button"
-              disabled
-              title="Quiz coming soon"
+              onClick={() => navigate(`/quiz/${god}`)}
             >
               <span aria-hidden="true">🎓</span> Take Quiz
             </button>
@@ -353,7 +403,7 @@ function GodChat() {
 
         </div>
       )}
-    </div>
+    </main>
   );
 }
 

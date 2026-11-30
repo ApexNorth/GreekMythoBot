@@ -42,6 +42,21 @@
   z-index: 1;
 }
 
+/* Shown when the address has a god that doesn't exist */
+
+.god-chat-missing {
+  position: relative;
+  z-index: 1;
+  max-width: 480px;
+  margin: 20px 0 0;
+  padding: 16px 20px;
+
+  background-color: var(--panel-background);
+  border: 2px solid #b59b65;
+  border-radius: 8px;
+  color: #f8eddb;
+}
+
 /* Chat and interaction layout */
 
 .god-chat-layout {
@@ -86,9 +101,10 @@
   position: relative;
 }
 
-.god-chat-panel h2 {
+.god-chat-panel h1 {
   font-family: Georgia, 'Times New Roman', serif;
   font-size: 36px;
+  line-height: 118%;
   color: #e9c56b;
   text-align: center;
   letter-spacing: 1px;
@@ -273,14 +289,10 @@
   box-sizing: border-box;
 }
 
-.user-chat-avatar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  color: #e9c56b;
-  font-size: 20px;
-  font-weight: 600;
+/* The player's own picture is a round medallion, so show all of it */
+.user-chat-avatar img {
+  object-position: center;
+  transform: none;
 }
 
 .user-message .god-message-name {
@@ -333,9 +345,12 @@
   position: relative;
 }
 
-.god-interaction-panel h3 {
+.god-interaction-panel h2 {
   font-family: Georgia, 'Times New Roman', serif;
   font-size: 24px;
+  font-weight: bold;
+  line-height: normal;
+  letter-spacing: normal;
   color: #e9c56b;
   text-align: center;
   margin: 0 0 6px;
@@ -434,6 +449,20 @@
   color: #25201a;
   font-size: 13px;
   font-weight: 600;
+}
+
+.god-interaction-button:not(:disabled) {
+  cursor: pointer;
+}
+
+.god-interaction-button:not(:disabled):hover,
+.god-interaction-button:focus-visible {
+  background-color: #f8eddb;
+}
+
+.god-interaction-button:focus-visible {
+  outline: 2px solid #e5b94c;
+  outline-offset: 2px;
 }
 
 .god-interaction-button:disabled {

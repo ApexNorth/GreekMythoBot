@@ -9,6 +9,28 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 30 November 2026: Chat page redesign (Nora) and follow-up fixes (George)
+
+**Changed**
+- Nora redesigned the chat page in the same navy and gold style as the Gods page: a
+  colour scheme for each god group, the god's picture next to their messages, and a
+  "Divine Favour" panel beside the chat (favour bar, relationship, offerings, quiz).
+- The favour panel now shows the god's real favour from the pretend server, the same
+  number and word as the Profile and Quiz pages. A god you haven't met yet starts at
+  50% "Neutral". (TODO BACKEND: the real favour route, same as the Quiz page.)
+- Your own messages show the profile picture you chose (owl, phoenix...) instead of a
+  "U", so the chat matches the navbar.
+- The "Take Quiz" button now opens that god's quiz. It was greyed out as "coming soon",
+  but the quiz already works.
+- The decorative panel corners are now a small WebP picture (2 KB instead of 199 KB), so
+  the page loads faster.
+
+**Fixed**
+- An address with a god that doesn't exist (e.g. `/chat/hades`) showed an empty page. It
+  now says the god couldn't be found and points back to the Gods page.
+- The chat page now has a main area and the god's name as the page heading, so screen
+  readers can find their way around it.
+
 ## 29 November 2026: Testing log, batch 5 Lighthouse, security and the final summary (George)
 
 **Added**
