@@ -32,28 +32,6 @@
   color: var(--gold);
 }
 
-/* Under the big headings: two of Nora's gold dividers facing a little star in the middle */
-.home-divider {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin: 8px auto 16px;
-  color: var(--gold);
-  font-size: 22px;
-  line-height: 1;
-}
-
-.home-divider img {
-  width: clamp(100px, 20vw, 240px);
-  height: auto;
-}
-
-/* The second divider is flipped, so both ornaments point at the star */
-.home-divider img:last-child {
-  transform: scaleX(-1);
-}
-
 /* Welcome section: the Olympus picture fills it, the card sits in the middle */
 .home-hero {
   position: relative;

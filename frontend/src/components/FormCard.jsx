@@ -1,13 +1,17 @@
+import CardCorners from './CardCorners.jsx';
+import GoldDivider from './GoldDivider.jsx';
 import './FormCard.css';
 
-/** Cream card with a heading that holds a form (used by Register and Login). Sits on the cloud wall. */
+/** Navy card with a gold heading that holds a form (Log in, Register, Forgot and Reset password). Sits on the cloud wall. */
 function FormCard({title, onSubmit, children}){
   return (
     <main className="form-page">
       {/* noValidate: we show our own friendly messages instead of the browser's pop-ups */}
       <form className="form-card" onSubmit={onSubmit} noValidate>
         {/* The card's title is the page's main heading (the navbar already shows "The Descent") */}
+        <CardCorners/>
         <h1>{title}</h1>
+        <GoldDivider/>
         {children}
       </form>
     </main>

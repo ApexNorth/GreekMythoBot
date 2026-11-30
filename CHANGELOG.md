@@ -9,6 +9,18 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 30 November 2026: New look, step 2: Log in, Register, Forgot and Reset password (George)
+
+**Changed**
+- The card all four form pages share is now see-through navy with a thin gold border, Nora's Greek
+  key corners and a gold Georgia title with her laurel divider underneath. Before, it was cream
+  with a thick black outline.
+- The input boxes are dark navy with a thin gold border (like the chat's message box), with cream
+  labels and text. The buttons are gold pills, and the links are gold.
+- Error messages are light coral instead of dark red, so they're easy to read on the navy. The date of
+  birth picker's calendar icon is light so it shows up too. All text passes the 4.5:1 contrast check.
+- Nora's divider is now a shared `GoldDivider` component, used by the homepage and the form card.
+
 ## 30 November 2026: New look, step 1: the navbar (George)
 
 **Changed**
