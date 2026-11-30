@@ -79,7 +79,19 @@ WHERE userID = ? AND userPassword = ?
 `),
   changeAvatar: db.prepare(`
 UPDATE user SET avatar = ? WHERE userID = ?
-`)
+`),
+  getUser: db.prepare(`
+SELECT username, dateOfBirth
+FROM user
+WHERE userID = ?;
+`),
+  getConversationHistory: db.prepare(`
+SELECT sender AS role, message AS content
+FROM chatHistory
+WHERE userID = ? AND godID = ?
+ORDER BY timestamp DESC, messageID DESC
+LIMIT 10;
+`),
 };
 
 const god = {
