@@ -3,6 +3,18 @@ import { useState, useRef, useEffect } from 'react';
 import './GodChat.css';
 import ParallaxScene from './ParallaxScene.jsx';
 import { scenes } from './parallaxScenes.js';
+import olympiansDivider from '../assets/selection/olympians-divider.png';
+import titansDivider from '../assets/selection/titans-divider.png';
+import primordialsDivider from '../assets/selection/primordials-divider.png';
+import panelCorner from '../assets/ui/panel-corner.png';
+
+/* God avatar images */
+
+const godImages = import.meta.glob('../assets/gods/*.png', {
+  eager: true,
+  query: '?url',
+  import: 'default'
+});
 
 // Stores the information and opening message for each god
 
@@ -70,7 +82,7 @@ const godDetails = {
   ouranos: {
     name: 'Ouranos',
     description: 'Primordial God of the Sky',
-    openingMessage: 'I am Ouranos, the sky abova all creation. What would you like to discoer about the first gods?',
+    openingMessage: 'I am Ouranos, the sky above all creation. What would you like to discover about the first gods?',
   },
   chronos: {
     name: 'Chronos',
@@ -80,7 +92,7 @@ const godDetails = {
   gaia: {
     name: 'Gaia',
     description: 'Primordial Goddess of the Earth',
-    openingMessage: 'Welcome, young traveller. I am Gaia, the Earth itself. What would you like the discover about our world?',
+    openingMessage: 'Welcome, young traveller. I am Gaia, the Earth itself. What would you like to discover about our world?',
   },
   nyx: {
     name: 'Nyx',
@@ -99,13 +111,61 @@ const godDetails = {
   },
 };
 
+/* Era decorations */
+
+const eraDividers = {
+  olympians: olympiansDivider,
+  titans: titansDivider,
+  primordials: primordialsDivider
+};
+
+const godEras = {
+  zeus: 'olympians',
+  athena: 'olympians',
+  aphrodite: 'olympians',
+  ares: 'olympians',
+  hermes: 'olympians',
+  poseidon: 'olympians',
+
+  atlas: 'titans',
+  hyperion: 'titans',
+  kronos: 'titans',
+  prometheus: 'titans',
+  rhea: 'titans',
+  themis: 'titans',
+
+  chaos: 'primordials',
+  chronos: 'primordials',
+  gaia: 'primordials',
+  nyx: 'primordials',
+  tartarus: 'primordials',
+  ouranos: 'primordials'
+};
+
+// Reusable decorative corners for both panels
+function PanelCorners() {
+  return (
+    <>
+      <img src={panelCorner} className="panel-corner top-left" alt="" />
+      <img src={panelCorner} className="panel-corner top-right" alt="" />
+      <img src={panelCorner} className="panel-corner bottom-left" alt="" />
+      <img src={panelCorner} className="panel-corner bottom-right" alt="" />
+    </>
+  );
+}
+
 function GodChat() {
   const { god } = useParams();
   const selectedGod = godDetails[god];
+  const godAvatar = godImages[`../assets/gods/${god}.png`];
+  const divider = eraDividers[godEras[god]];
 
   const [message, setMessage] = useState('');
   const [messages, setMessages] = useState([]);
   const messagesRef = useRef(null);
+
+  // Temporary favour value until backend integration
+  const favour = 50;
 
   // Automatic scrolling when new message is added
   useEffect(() => {
@@ -115,7 +175,6 @@ function GodChat() {
   }, [messages]);
 
   // Add user message to the chat
-
   function handleSend() {
     if (message.trim() === '') return;
 
@@ -163,53 +222,135 @@ function GodChat() {
 
   return (
     <div
-      className={`god-chat-preview ${god}-chat-preview`}
+      className={`god-chat-preview ${god}-chat-preview god-chat--${godEras[god]}`}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >
       <ParallaxScene god={god} />
 
-      <h2>Chat with {selectedGod ? selectedGod.name : god}</h2>
-      <Link to="/travel">Back to God Selection</Link>
+      <Link to="/travel" className="god-chat-back">
+        <span aria-hidden="true">←</span> Back to God Selection
+      </Link>
 
       {selectedGod && (
-        <div className="god-chat-panel">
+        <div className="god-chat-layout">
 
-          <h3>{selectedGod.name}</h3>
-          <p>{selectedGod.description}</p>
+          {/* Main chat panel */}
+          <div className="god-chat-panel">
 
-          <div className="god-chat-messages" ref={messagesRef}>
+            <PanelCorners />
+            <h2>{selectedGod.name}</h2>
+            <p>{selectedGod.description}</p>
 
-            <div className="god-message">
-              {selectedGod.openingMessage}
+            <div className="god-chat-divider" aria-hidden="true">
+              <img src={divider} alt="" />
+              <span>✦</span>
+              <img src={divider} alt="" />
             </div>
 
-            {messages.map((sentMessage, index) => (
-              <div key={index} className="god-message user-message">
-                {sentMessage}
+            <div className="god-chat-messages" ref={messagesRef}>
+              <div className="god-message-row">
+                <div className="god-chat-avatar">
+                  <img src={godAvatar} alt="" />
+                </div>
+
+                <div className="god-message">
+                  <span className="god-message-name">
+                    {selectedGod.name}
+                  </span>
+                  {selectedGod.openingMessage}
+                </div>
               </div>
-            ))}
 
+              {messages.map((sentMessage, index) => (
+                <div key={index} className="god-message-row user-message-row">
+                  <div className="god-message user-message">
+                    <span className="god-message-name">You</span>
+                    {sentMessage}
+                  </div>
+
+                  <div
+                    className="god-chat-avatar user-chat-avatar"
+                    aria-hidden="true"
+                  >
+                    U
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="god-chat-input">
+              <input
+                type="text"
+                placeholder={`Ask ${selectedGod.name} a question...`}
+                aria-label={`Message to ${selectedGod.name}`}
+                value={message}
+                onChange={(event) => setMessage(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter') {
+                    handleSend();
+                  }
+                }}
+              />
+
+              <button type="button" onClick={handleSend}>
+                Send
+              </button>
+            </div>
           </div>
 
-          <div className="god-chat-input">
-            <input
-              type="text"
-              placeholder={`Ask ${selectedGod.name} a question...`}
-              aria-label={`Message to ${selectedGod.name}`}
-              value={message}
-              onChange={(event) => setMessage(event.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === 'Enter') {
-                  handleSend();
-                }
-              }}
-            />
+          {/* Interaction panel */}
+          <aside className="god-interaction-panel">
 
-            <button type="button" onClick={handleSend}>
-              Send
+
+            <PanelCorners />
+            <h3>Divine Favour</h3>
+
+            <div className="god-favour">
+              <div className="god-favour-heading">
+                <span>♡ Favour</span>
+                <span>{favour}%</span>
+              </div>
+
+              <progress
+                className="god-favour-meter"
+                value={favour}
+                max={100}
+                aria-label="Divine favour"
+              />
+
+              <div className="god-favour-actions">
+                <div className="god-relationship">
+                  <span>Relationship</span>
+                  <strong>Neutral</strong>
+                </div>
+              </div>
+            </div>
+
+            <div className="god-gifts-given">
+              <span>Offerings Made</span>
+              <strong>0</strong>
+            </div>
+
+            <button
+              type="button"
+              className="god-interaction-button"
+              disabled
+              title="Offerings coming soon"
+            >
+              <span aria-hidden="true">🏛️</span> Make an Offering
             </button>
-          </div>
+
+            <button
+              type="button"
+              className="god-interaction-button"
+              disabled
+              title="Quiz coming soon"
+            >
+              <span aria-hidden="true">🎓</span> Take Quiz
+            </button>
+          </aside>
+
         </div>
       )}
     </div>
