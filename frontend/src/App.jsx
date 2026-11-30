@@ -71,7 +71,7 @@ function App() {
 
         <Route
           path="/chat/:god"
-          element={isLoggedIn ? <GodChat /> : <Navigate to="/login" replace />}
+          element={isLoggedIn ? <GodChat avatar={avatar} /> : <Navigate to="/login" replace />}
         />
 
         <Route
