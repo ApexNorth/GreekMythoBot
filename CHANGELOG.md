@@ -9,6 +9,22 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 30 November 2026: New look, step 4: the welcome message and a check of every page (George)
+
+**Changed**
+- The "Welcome back!" / "Welcome, <name>!" message that appears when the clouds open after
+  logging in or registering is now a navy card with gold Georgia text. It was the last cream
+  box with a black outline on our pages.
+
+**Checked** (the whole site, after the new look)
+- Every page at 360, 768, 1440 and 1920 px wide: nothing scrolls sideways. The pages checked were
+  Home, Log in, Register, Forgot and Reset password, and (logged in) the Gods page, a chat, a quiz
+  and Profile.
+- Keyboard: the order on Log in is logo, Log in, Register, Email, Password, Forgot your password?,
+  the Log in button, Create an account, and every one shows a gold focus ring.
+- Lighthouse (mobile) on Log in and Register: Accessibility 100, SEO 100, Best Practices 96 (the
+  96 is the test line in `Chat.jsx` that calls `/api/user/addMessage` on every page).
+
 ## 30 November 2026: New look, step 3: the Profile page (George)
 
 **Changed**
