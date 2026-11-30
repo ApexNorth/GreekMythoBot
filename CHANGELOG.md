@@ -9,6 +9,17 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 30 November 2026: Homepage refresh, step 1: small fixes (George)
+
+**Fixed**
+- The Primordials list on the homepage said "Uranus". Everywhere else (the database, the Gods
+  page, the chat and the quiz) uses the Greek name "Ouranos", so the homepage does too now.
+- The browser tab said "frontend". It now says "The Descent".
+
+**Added**
+- A short description of the site for search engines, and a `robots.txt` that lets them visit
+  every page. Lighthouse marked both as missing (SEO score 83).
+
 ## 30 November 2026: Chat page redesign (Nora) and follow-up fixes (George)
 
 **Changed**

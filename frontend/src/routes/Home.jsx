@@ -47,7 +47,7 @@ const godEras = [
     god: chaos,
     godText: 'Chaos, a swirling figure in purple and gold holding a glowing orb',
     story: 'Before the gods and the Titans, there was only Chaos. Then came the very first gods: Gaia the Earth, Nyx the Night and Tartarus, the deep, dark pit below the world.',
-    gods: ['Chaos', 'Gaia', 'Nyx', 'Uranus', 'Tartarus', 'Chronos'],
+    gods: ['Chaos', 'Gaia', 'Nyx', 'Ouranos', 'Tartarus', 'Chronos'],
     artStyle: 'geometric patterns',
   },
 ];
