@@ -8,6 +8,11 @@ import olympusMountains from '../assets/home/olympus-mountains.webp';
 import olympusCliffs from '../assets/home/olympus-cliffs.webp';
 import titansRuins from '../assets/home/titans-ruins.webp';
 import primordialsNight from '../assets/home/primordials-night.webp';
+import cloudFrame from '../assets/clouds/cloud-frame.webp';
+import cloudLeft from '../assets/clouds/cloud-left.webp';
+import cloudRight from '../assets/clouds/cloud-right.webp';
+import cloudLeftFront from '../assets/clouds/cloud-left-front.webp';
+import cloudRightFront from '../assets/clouds/cloud-right-front.webp';
 import {giftPicture} from '../utils/giftPictures.js';
 import {avatars, avatarPicture} from '../data/avatars.js';
 import QuizTeaser from '../components/QuizTeaser.jsx';
@@ -98,6 +103,15 @@ function Home(){
       <section className="home-hero" aria-labelledby="home-title">
         {/* alt="" because the picture is only decoration */}
         <img className="home-hero-picture" src={olympusTemples} alt=""/>
+
+        {/* Clouds that slide apart when the page opens, like after logging in (skipped with "reduce motion") */}
+        <div className="home-hero-clouds" aria-hidden="true">
+          <img className="hero-cloud-frame" src={cloudFrame} alt=""/>
+          <img className="hero-cloud-left" src={cloudLeft} alt=""/>
+          <img className="hero-cloud-right" src={cloudRight} alt=""/>
+          <img className="hero-cloud-left hero-cloud-front" src={cloudLeftFront} alt=""/>
+          <img className="hero-cloud-right hero-cloud-front" src={cloudRightFront} alt=""/>
+        </div>
 
         <div className="home-hero-card">
           <h1 id="home-title">The Descent</h1>

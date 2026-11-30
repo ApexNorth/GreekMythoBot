@@ -9,6 +9,16 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 30 November 2026: Homepage refresh, step 6: the clouds part (George)
+
+**Added**
+- When the homepage opens, a wall of clouds slides apart to reveal Mount Olympus behind the
+  welcome card. It uses the same clouds and movement as the end of Log in and Register, so the
+  game greets you the same way from the very first page (the UX document's "cloud transitions").
+  The front clouds move faster than the back ones, which gives depth.
+- It's done with CSS only and plays once. People who turn on "reduce motion" don't see the
+  clouds at all: Olympus is just there. The welcome card can be read the whole time.
+
 ## 30 November 2026: Homepage refresh, step 5: "Can you answer this?" (George)
 
 **Added**
