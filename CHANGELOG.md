@@ -9,6 +9,17 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 30 November 2026: Homepage refresh, step 5: "Can you answer this?" (George)
+
+**Added**
+- A "Can you answer this?" section on the homepage with one real question from the gods'
+  quizzes, picked at random from all 72. Anyone can answer it without an account. It shows which
+  answer was right (in words as well as colour) and the fact behind it, then offers "Try another
+  question" or a link to sign up for that god's full quiz. Before this, the homepage was all
+  reading and nothing to try, so visitors had no taste of the game before signing up. It also
+  shows parents the learning side.
+- It works with just a keyboard, and screen readers read the result out.
+
 ## 30 November 2026: Homepage refresh, step 4: what you can do now (George)
 
 **Added**

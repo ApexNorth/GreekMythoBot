@@ -10,6 +10,7 @@ import titansRuins from '../assets/home/titans-ruins.webp';
 import primordialsNight from '../assets/home/primordials-night.webp';
 import {giftPicture} from '../utils/giftPictures.js';
 import {avatars, avatarPicture} from '../data/avatars.js';
+import QuizTeaser from '../components/QuizTeaser.jsx';
 import './Home.css';
 
 // Round portraits of all 18 gods (the same ones the Profile page uses)
@@ -229,6 +230,16 @@ function Home(){
             </article>
           </div>
         </div>
+      </section>
+
+      {/* Can you answer this? One real quiz question to try, so visitors can play before signing up */}
+      <section className="home-section home-try" aria-labelledby="try-title">
+        <h2 id="try-title">Can you answer this?</h2>
+        <HomeDivider/>
+        <p className="home-section-intro">
+          Here's a question from one of the gods' quizzes. Have a go, no account needed.
+        </p>
+        <QuizTeaser/>
       </section>
 
       {/* For parents: what the game is, who it's for and what we ask for (NFR-13) */}

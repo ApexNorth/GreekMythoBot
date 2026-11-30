@@ -1,0 +1,168 @@
+/* One quiz question on the homepage: a navy card like the Quiz page, with the same green and coral marks */
+.quiz-teaser {
+  max-width: 560px;
+  margin: 32px auto 0;
+  padding: 24px;
+  box-sizing: border-box;
+  text-align: left;
+  color: #f8eddb;
+  background: rgba(59, 73, 97, 0.94);
+  border: 2px solid #b59b65;
+  border-radius: 12px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+}
+
+.quiz-teaser-god {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.quiz-teaser-god img {
+  width: 56px;
+  height: 56px;
+  background: #182238;
+  border: 2px solid #b59b65;
+  border-radius: 50%;
+}
+
+.quiz-teaser-god p {
+  margin: 0;
+}
+
+.quiz-teaser-god strong {
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #e9c56b;
+}
+
+.quiz-teaser-question {
+  margin: 16px 0 12px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #e9c56b;
+}
+
+.quiz-teaser-choices {
+  display: grid;
+  gap: 8px;
+}
+
+/* Each answer is a full-width button */
+.quiz-teaser-choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 10px 14px;
+  font: inherit;
+  text-align: left;
+  color: #f8eddb;
+  background: rgba(21, 26, 42, 0.6);
+  border: 1px solid #b59b65;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.quiz-teaser-choice:hover:not([aria-disabled='true']) {
+  background: #2b3350;
+  border-color: #ffda77;
+}
+
+.quiz-teaser-choice[aria-disabled='true'] {
+  cursor: default;
+}
+
+.quiz-teaser-choice:focus-visible,
+.quiz-teaser-next:focus-visible,
+.quiz-teaser-actions a:focus-visible {
+  outline: 3px solid #ffda77;
+  outline-offset: 2px;
+}
+
+/* After answering: the right one in green, a wrong pick in coral, with words (not only colour) */
+.quiz-teaser-right {
+  border-color: #9fe0a8;
+  background: rgba(159, 224, 168, 0.12);
+}
+
+.quiz-teaser-wrong {
+  border-color: #ffb4a8;
+  background: rgba(255, 180, 168, 0.12);
+}
+
+.quiz-teaser-mark {
+  margin-left: auto;
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.quiz-teaser-right .quiz-teaser-mark {
+  color: #9fe0a8;
+}
+
+.quiz-teaser-wrong .quiz-teaser-mark {
+  color: #ffb4a8;
+}
+
+.quiz-teaser-result {
+  margin: 16px 0 0;
+  line-height: 1.5;
+}
+
+.quiz-teaser-result:empty {
+  margin: 0;
+}
+
+.quiz-teaser-result strong {
+  color: #e9c56b;
+}
+
+/* Try another (dark pill) and the sign-up link */
+.quiz-teaser-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 20px;
+}
+
+.quiz-teaser-next {
+  min-height: 44px;
+  padding: 0 20px;
+  font: inherit;
+  font-weight: 700;
+  color: #f8eddb;
+  background: #151a2a;
+  border: 2px solid #d4af37;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.quiz-teaser-next:hover {
+  background: #2b3350;
+  border-color: #ffda77;
+}
+
+.quiz-teaser-actions a {
+  font-weight: 700;
+  color: #e9c56b;
+  text-underline-offset: 4px;
+}
+
+/* Phones: answers can wrap, and the mark goes under the answer */
+@media (max-width: 600px) {
+  .quiz-teaser {
+    padding: 20px 16px;
+  }
+
+  .quiz-teaser-choice {
+    flex-wrap: wrap;
+  }
+
+  .quiz-teaser-mark {
+    margin-left: 0;
+  }
+}
