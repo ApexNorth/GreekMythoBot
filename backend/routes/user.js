@@ -14,7 +14,7 @@ router.get("/userEmail", (req, res) => {
   }
 })
 
-//Checks if the requested username as password match.
+
 router.get("/userInfo", (req, res) => {
   try{
     const {email, password} = req.query;
@@ -28,7 +28,7 @@ router.get("/userInfo", (req, res) => {
   }
 })
 
-//Adds a user to the database.
+
 router.post("/addUser", (req, res) => {
   try {
     const { username, pass, email, dob, date } = req.body;

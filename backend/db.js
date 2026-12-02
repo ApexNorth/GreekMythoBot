@@ -1,3 +1,5 @@
+/** Contains all the SQL queries */
+
 const path = require('path');
 const Database = require('better-sqlite3');
 //const db = new Database('./chatbot.db') //Enter database name.
@@ -9,6 +11,7 @@ const db = new Database(dbPath, { fileMustExist: true });
 //const dbPath = path.join(__dirname, 'chatbot.db');
 console.log(dbPath);
 
+/** Holds all the queries related to the user. */
 const user = {
   userEmail: db.prepare(`
   SELECT EXISTS(
@@ -94,6 +97,7 @@ LIMIT 10;
 `),
 };
 
+/** Holds the queries related to the gods.*/
 const god = {
   godNames: db.prepare(`
 SELECT godName
@@ -114,6 +118,7 @@ WHERE god.godID = ?;
 `)
 }
 
+/** Holds all the queries related to the gifts.*/
 const gift = {
   gifts: db.prepare(`
 SELECT g.giftName, g.giftValue, gg.groupName 
