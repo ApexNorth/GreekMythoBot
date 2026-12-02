@@ -6,7 +6,7 @@ const intents = {
         weight: 4, keywords: ['you are stupid', 'youre stupid','you are an idiot', 'youre an idiot','i hate you', 'you suck','you are useless', 'youre useless','shut up', 'stupid god','you are pathetic', 'youre pathetic']
     },
     compliment: {
-        weight: 3, keywords: ['you are amazing', 'youre amazing','you are awesome', 'youre awesome','i like you', 'you are cool', 'youre cool','favourite god', 'favorite god','you are the best', 'youre the best']
+        weight: 3, keywords: ['you are amazing', 'youre amazing','you are awesome', 'youre awesome','i like you', 'you are cool','your cool','youre cool','favourite god', 'favorite god','you are the best', 'youre the best']
     },
     apology: {
         weight: 2, keywords: ['sorry', 'i apologise', 'i apologize','forgive me', 'my apologies','my fault', 'i didnt mean it']
@@ -17,11 +17,11 @@ const intents = {
     greeting: {
         weight: 1, keywords: ['hello','hi','hey','greetings','whats up','yo','hiya','howdy','good morning','good evening']
     },
-    identity: {
-        weight: 3, keywords: ['what are you','who are you','your name','identity','introduce yourself','tell me about yourself','what is your name','who exactly are you']
-    },
     domain: {
         weight: 3, keywords: ['god of','goddess of','domain','what do you rule','what do you control','what do you govern','what are you the god of','your kingdom','your realm']
+    },
+    identity: {
+        weight: 3, keywords: ['what are you','who are you','your name','identity','introduce yourself','tell me about yourself','what is your name','who exactly are you']
     },
     family: {
         weight: 2, keywords: ['bloodline','relatives','family','family members','family tree','relatives','related to','your parents','ancestry','ancestors','descendants','lineage']
@@ -36,7 +36,7 @@ const intents = {
         weight: 3, keywords: ['brother','brothers','sister','sisters','siblings','sibling']
     },
     children: {
-        weight: 3, keywords: ['children','your kids','your kid','offspring','son','sons','daughter','daughters']
+        weight: 3, keywords: ['children','your kids','your kid','offspring','son','sons','daughter','daughters','any kids']
     },
     powers: {
         weight: 3, keywords: ['magic','your strength','power','powers','ability','abilities','superpowers','how powerful','how strong','what can you do']
@@ -90,7 +90,7 @@ const intents = {
         weight: 3, keywords: ['born','birth','childhood','grew up','raised','when you were young','as a child','birthday']
     },
     symbols: {
-        weight: 3, keywords: ['symbol','symbols','sacred objects','sacred object','represent you','emblem','emblems']
+        weight: 3, keywords: ['symbol','symbols','sacred objects','sacred object','represent you','emblem','emblems','your weapon']
     },
     worship: {
         weight: 3, keywords: ['worship','worshipped','worshiped','temple','temples','followers','prayers','pray','offerings','sanctuary','sanctuaries','religion']
@@ -106,6 +106,12 @@ const intents = {
     },
     duties: {
         weight: 3, keywords: ['what do you do','what do you do all day','what do you do every day','daily routine','daily life','daily activities','duties','responsibilities','your job','your role','how do you spend your time','what keeps you busy','occupation','your purpose','what is your job']
+    },
+    yes: { 
+        weight: 0, keywords: ['yes', 'yeah', 'yep', 'sure', 'of course', 'indeed','dont mind', 'do not mind']
+    },
+    no: {
+        weight: 0, keywords:  ['no', 'nope', 'nah', 'not really']
     }
 };
 

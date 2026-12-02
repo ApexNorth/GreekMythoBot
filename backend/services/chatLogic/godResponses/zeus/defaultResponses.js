@@ -6,6 +6,51 @@ const defaultResponses = {
         message: "It seems the ambrosia has clouded my mind, would you like me to consult a higher power?",
         nextState: 'awaitingLLMConfirm'
     },
+    yes: {
+        low: {
+            message: [
+                "Yes to something, evidently. Speak clearly, mortal.",
+                "Elaborate, mortal."
+            ],
+            nextState: null
+        },
+        medium: {
+            message: [
+                "Very well, mortal. Elaborate on your thoughts.",
+                "Indeed. Speak freely before the king of Olympus.",
+            ],
+            nextState: null
+        },
+        high: {
+            message: [
+                "Indeed, my friend. You have my full attention.",
+                "Speak freely, my friend. I welcome your thoughts."
+            ],
+            nextState: null
+        }
+    },
+    no: {
+        low: {
+            message: [
+                "Your disagreement requires an explanation.",
+                "Speak plainly, human."
+            ],
+            nextState: null
+        },
+        medium: {
+            message: [
+                "Very well, mortal. Explain your thoughts.",
+                "So be it. Speak your mind."
+            ],
+            nextState: null
+        },
+        high: {
+            message: [
+                "I respect your honesty, mortal. Share whatever is on your mind."
+            ],
+            nextState: null
+        }
+    },
     refusal: {
         message: "You have lost my favour, mortal. I have nothing more to say to you.",
         nextState: null

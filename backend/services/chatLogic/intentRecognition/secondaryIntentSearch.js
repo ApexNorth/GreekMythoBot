@@ -1,0 +1,44 @@
+const { sharedStates } = require('../conversationStates/sharedStates');
+const { godResponses } = require('../godResponses/godResponses');
+
+
+
+function checkSecondaryIntent(message, godName) {
+    // Cleaning the message
+    message = message.toLowerCase().replace(/[^\w\s]/g, '').replace(/\s+/g, ' ').trim();
+
+    // Combining all God states into one object
+    const states = {
+        ...sharedStates,
+        ...godResponses[godName].uniqueStates
+    };
+
+    // Iterate through the states
+    for (const [stateName, state] of Object.entries(states)) {
+        // In each state, iterate through the intents
+        for (const [intent, keywords] of Object.entries(state)) {
+                // skip 'yes' and 'no' due to trigger words in specific branches
+                if (intent === 'yes' || intent === 'no') {
+                    continue;
+                };
+            
+            // Iterate through keywords until a match is found
+            for (const keyword of keywords) {   
+
+                const word = new RegExp(`\\b${keyword}\\b`);
+
+                if (word.test(message)) {
+                    return {
+                        state: stateName,
+                        intent: intent
+                    };
+                }
+            }
+        }
+    }
+    return null;
+};
+
+module.exports = {
+    checkSecondaryIntent
+};
