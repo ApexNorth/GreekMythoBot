@@ -1,7 +1,13 @@
-//Helper function to query database
-// When passing data into these functions they MUST be in the correct order with the EXACT same name.
-// So if URLSearchParams state {email, password} this is the order and names you must use.
+/** Helper function to query database When passing data into these functions they MUST be in the correct order with the EXACT same name.
+So if URLSearchParams state {email, password} this is the order and names you must use. */
 
+
+/**
+ * Fetches the users email.
+ * @constructor
+ * @param {string} email - The email to fetch
+ * @return {object} - Returns True/False, if false it includes the error message.1
+ */ 
 export async function fetchEmail(email){
   const params = new URLSearchParams({email});
   const res = await fetch(`/api/user/userEmail/?${params.toString()}`);
@@ -12,11 +18,13 @@ export async function fetchEmail(email){
   return await res.json();
 }
 
-export async function fetchUser(email, password){
+export async function fetchUser(details){
   //Checks if the email and password exists within the database.
   //param email: Email to check.
   //param password: Password to check.
-
+  console.log("fetchUser", details);
+  const email = details.email;
+  const password = details.password;
   const params = new URLSearchParams({email, password});
   console.log("params", params); 
   const res = await fetch(`/api/user/userEmail/?${params.toString()}`);
