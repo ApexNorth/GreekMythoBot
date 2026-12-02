@@ -3,7 +3,7 @@ const app = express();
 const Database = require('better-sqlite3');
 
 
-// If you change this value, you must update the port number within vite.config in the frontend folder. 
+/** If you change this value, you must update the port number within vite.config in the frontend folder. */
 const PORT = process.env.PORT || 5000;
 
 const userRouter = require('./backend/routes/user.js');
@@ -12,7 +12,7 @@ const giftRouter = require('./backend/routes/gift.js')
 const chatRouter = require('./backend/routes/chat.js')
 
 app.use(express.json());
-//app.use("/api/user", userRouter);
+
 
 
 

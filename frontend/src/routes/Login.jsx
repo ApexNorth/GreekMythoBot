@@ -21,7 +21,8 @@ function checkPassword(value){
  * Throws an error if the server can't be reached.
  */
 async function sendLogin(details){
-  let res = await fetchUser(details.email, details.password);
+  console.log("Details", details);
+  let res = await fetchUser(details);
   return res[0].matched;
 }
 
