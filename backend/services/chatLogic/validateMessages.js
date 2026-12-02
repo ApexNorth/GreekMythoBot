@@ -17,9 +17,9 @@ function validateUserMessage(userMessage) {
 /** Function for same checks on LLM response */
 
 function validateLLMResponse (godResponse) {
-    if (typeof godResponse !== 'string' || // response is a string
-        godResponse.trim() === '' || // response is empty
-        godResponse.length > 250) { // response is over 250 chars
+    if (typeof godResponse !== 'string' ||
+        godResponse.trim() === '' ||
+        godResponse.length > 250) {
         return false;
     }
     else {

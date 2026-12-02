@@ -17,7 +17,7 @@ function checkIntent(message) {
 
             if(word.test(message)) {
                 matchedIntents.push(intent);
-                break; // stops adding same intent twice
+                break; /** stops adding same intent twice */
             }
         }
     }
@@ -28,7 +28,7 @@ function checkIntent(message) {
     };
 
     /** Loop to decide highest weight */
-    let highestWeight = 0;
+    let highestWeight = -1;
     let highestIntent = null;
 
     for (const intent of matchedIntents) {

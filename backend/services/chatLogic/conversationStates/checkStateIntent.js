@@ -17,7 +17,7 @@ function checkStateIntent (message, currentState, godName) {
     /** Looping through itent objects, and the words inside each intent */
     for (const [intent, keywords] of Object.entries(state)) {
         for (const keyword of keywords) {
-            // word boundaries ('history' doesn't trigger 'hi')
+            /** word boundaries ('history' doesn't trigger 'hi') */
             const word = new RegExp(`\\b${keyword}\\b`);
 
             if(word.test(message)) {

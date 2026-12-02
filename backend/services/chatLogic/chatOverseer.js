@@ -6,6 +6,7 @@ const { godResponses } = require('./godResponses/godResponses');
 const { validateUserMessage } = require('./validateMessages');
 const { getFallbackResponse } = require('./godResponses/fallbackResponses');
 const { checkStateIntent } = require('./conversationStates/checkStateIntent');
+const { checkSecondaryIntent } = require('./intentRecognition/secondaryIntentSearch');
 
 
 
@@ -34,7 +35,7 @@ async function runChat(userMessage) {
 
     const favourLevel = getFavourLevel(favourScore);
 
-    /** Check user message, length and not empty */
+    /** Check user message: length and not empty */
     if (!validateUserMessage(userMessage.message)) {
         return getFallbackResponse(god.godName)
     }
@@ -42,7 +43,7 @@ async function runChat(userMessage) {
     /** God refuses to respond */
     if (favourLevel === null) {
         const response = godResponses[god.godName].defaultResponses.refusal;
-        // update db
+
         return response
     }   
 
@@ -89,15 +90,29 @@ async function runChat(userMessage) {
     /** Find default intent if no state or state intent found */
     const intent = checkIntent(userMessage.message);
 
-    /** No recognised intent, LLM fallback */
+
+    /** if still no intent found, then check state keywords (FINAL CHECK) */
+    if (intent === null) {
+
+        const secondaryIntent = checkSecondaryIntent(userMessage.message, god.godName);
+
+        if (secondaryIntent !== null) {
+            return buildConversationResponse(
+                god.godName,
+                secondaryIntent.state,
+                secondaryIntent.intent,
+                favourLevel
+            );
+        }
+    }
+
+    /** No recognised intent anywhere, LLM fallback */
     if (intent === null) {
         return godResponses[god.godName].defaultResponses.llmFallback;
     };
 
     /** Build default response */
     const response = buildResponse(god.godName, intent, favourLevel);
-
-    // Update DB
 
     return response;
 };
