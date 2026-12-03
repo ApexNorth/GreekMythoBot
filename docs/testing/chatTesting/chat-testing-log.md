@@ -36,6 +36,7 @@ Once I had implemented the backend route, tests were conducted through the Power
 | LLM Integration | 16 | 13 | 3 |
 | Database Integration | 11 | 10 | 1 |
 | API Endpoint | 12 | 12 | 0 |
+| Secondary Search |  |  |  |
 
 ---
 **Branch:** `feature/llm-integration` (Incorrectly named due to confusion at the start)
@@ -178,7 +179,6 @@ Send a message that doesnt match anything
 
 ## API Endpoint Testing
 
-
 | ID | Requirement | Test | Test Data | Expected Result | Actual Result | Status |
 |---|---|---|---|---|---|---|
 | API-01 | BE-24 | Send a valid message and receive a JSON response | 'Hello' | Greeting Response | Greeting response | ✅ |
@@ -193,6 +193,24 @@ Send a message that doesnt match anything
 | API-10 | BENF-01 | System should respond within 2 seconds to non-LLM requests| Different messages sent 20 times | All under 2 secs | Average response 0.26 secs. Max response was 0.42 seconds | ✅ |
 | API-11 | BENF-03 | Send a GET requestion to the POST endpoint | Invoke-RestMethod - Uri "http://localhost:5000/api/chat/message" -Method GET | Express rejects the request | Request rejected | ✅ |
 | API-12 | BENF-03 | Send another message after previous test to ensure server hasn't crashed | 'Helllo' | Greeting response | Greeting response | ✅ |
+
+---
+
+## Secondary Search Testing
+### A further search function was added so if a message comes through with a _null_ state, it checks the default intents, and if it finds nothing, then circumvents the states and looks for a match in the state intents. This should help to catch more messages from the user!
+
+| ID | Requirement | Test | Test Data | Expected Result | Actual Result | Status |
+|---|---|---|---|---|---|---|
+| SS-01 | BE-21 | Name a legend directly with no active state | 'Prometheus' | Prometheus response, state = _awaitingPrometheusDetail_ | Correct response and state | ✅ |
+| SS-02 | BE-21 | Name a family member with no active state | 'Tell me about Hera' | Hera response, state = _awaitingWifeDetail_ | Correct response and state | ✅ |
+| SS-03 | BE-21 | Name a battle with no active state | 'how did you defeat typhon' | Typhon response, state = _awaitingTyphonDetail_ | Correct response and state | ✅ |
+| SS-04 | BE-21 | Single state keyword with no active state | 'titans' | Titanomachy response, state = _awaitingTitanomachyDetail_ | Correct response and state | ✅ |
+| SS-05 | BE-21 | Name an animal with no active state | 'i love dogs' | Dog response, state = _null_ | Correct response and state | ✅ |
+| SS-06 | BE-21 | Give a mood with no active state | 'all this testing is making me feel terrible' | Negative mood response, state = _null_ | Correct response and state | ✅ |
+| SS-07 | BE-21 | Name a keyword in the middle of another active state | 'tell me about hera' during state = _awaitingUserMood_ | Hera response, state = _awaitingHeraDetail_ | Correct response and state | ✅ |
+| SS-07 | BE-21 | Secondary search at 0 favour | 'tell me about hera' | Refusal | Refusal | ✅ |
+| SS-07 | BE-21 | Message with no match anywhere | 'abcdefgh' | LLM offer | LLM offer | ✅ |
+| SS-07 | BE-21 | Secondary search at 'medium' favour | 'tell me about typhon' | Typhon response, state = _awaitingTyphonDetail_ | Correct response and state | ✅ |
 
 ---
 

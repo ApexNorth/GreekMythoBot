@@ -1,6 +1,11 @@
 
-/** This stores recognisable keywords */
-
+/**
+ * Defines the predefined intents used for keyword based intent recognition.
+ * Each intent contains a collection of keywords and a priority weight.
+ * Higher weights take priority when multiple intents are matched.
+ * 
+ * @type {Object <string,{weight: number, keywords: string[]}>}
+ */
 const intents = {
     insult: {
         weight: 4, keywords: ['you are stupid', 'youre stupid','you are an idiot', 'youre an idiot','i hate you', 'you suck','you are useless', 'youre useless','shut up', 'stupid god','you are pathetic', 'youre pathetic']

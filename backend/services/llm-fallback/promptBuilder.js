@@ -1,6 +1,22 @@
 const { getUserDetails, getConversationHistory } = require('../databaseFunctions/dbRequests');
 
 
+/**
+ * Builds the system prompt used to instruct the LLM.
+ * Defines the Gods identity, personality, relationship with the user, safety
+ * rules and expected response format.
+ * 
+ * @param {Object} god - The selected gods details
+ * @param {string} god.godName - Name of the God
+ * @param {string} god.godDesc - Description of the God
+ * @param {string} god.godDomain - Domain of the God
+ * @param {string} god.godPersonality - Personality traits of the God
+ * @param {Object} userDetails - Details about the currently logged in user
+ * @param {string} userDetails.name - Users name
+ * @param {number} userDetails.age - Users age
+ * @param {number} favourScore - Users favour score with the God (0-100)
+ * @returns {string} - The completed system prompt
+ */
 function buildSystemPrompt(god, userDetails, favourScore) {
     return `
     Context:
@@ -35,24 +51,38 @@ function buildSystemPrompt(god, userDetails, favourScore) {
 };
 
 
+
+/**
+ * Build the full prompt object to be sent to the LLM.
+ * Retrieves the users details and conversation history from the database,
+ * identifies the original unanswered message (.at(-2)) and combines with
+ * the system prompt.
+ * 
+ * @param {Object} god - The selected Gods details
+ * @param {number} god.godID - Selected Gods unique identifier
+ * @param {string} god.godName - Name of the God
+ * @param {string} god.godDesc - Description of the God
+ * @param {string} god.godDomain - Domain of the God
+ * @param {string} god.godPersonality - Personality traits of the God
+ * @param {number} userID - The current users unique identifier
+ * @param {number} favourScore - Users favour score with the God (0-100)
+ * @returns {{instructions: string, input: Array<{role: string, content: string}>} | null}
+ * Returns the completed prompt object, or null if the users details or original message 
+ * cannot be retrieved
+ */
 function buildPrompt (god, userID, favourScore) {
-    /** DB calls */
     const userDetails = getUserDetails(userID);
     const conversationHistory = getConversationHistory(userID, god.godID);
-
-    /** Get original question from history */
     const newMessage = conversationHistory.at(-2);
 
     if (!userDetails || newMessage?.role !== 'user') {
         return null;
     };
 
-    /** System prompt */
     const systemPrompt = buildSystemPrompt(god, userDetails, favourScore);
 
-    /** Returns full object to send, minus LLM request and confirmation */
-   
-    return {
+    //Returns full object to send, minus LLM offer and confirmation
+       return {
         instructions: systemPrompt,
 
         input: [

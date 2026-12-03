@@ -1,6 +1,11 @@
-// This file stores and sends backup responses if any failures or timeouts occur with the LLM
 
-
+/**
+ * Stores predefined fallback messages for each God. Used when
+ * a user message validation fails, LLM prompt construction fails,
+ * or a valid LLM response is not received.
+ * 
+ * @type {Object <string, string[]>}
+ */
 const fallbackResponses = {
   aphrodite: [
     "Oh, darling, it seems something has interrupted us. Send me another message and we shall continue.",
@@ -113,7 +118,15 @@ const fallbackResponses = {
 
 
 
-// Function to choose a random response
+/**
+ * Randomly selects a predefined fallback message for the selected God.
+ * Returns a generic fallback message if no God-specific response can 
+ * be found. Resets the conversation state to null.
+ * 
+ * @param {string} god - Name of the current God 
+ * @returns {{message: string, nextState: string}}
+ * Returns the selected fallback message with a null conversation state.
+ */
 function getFallbackResponse(god) {
     const responses = fallbackResponses[god.toLowerCase()];
 

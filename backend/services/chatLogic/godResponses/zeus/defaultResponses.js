@@ -1,10 +1,25 @@
 
-/** These are default responses */
-
+/**
+ * Stores Zeus specific predefined responses for recognised user message
+ * intents. Responses are categorised by favour level (low, medium, and high),
+ * allowing the God's tone and level of detail to reflect the users
+ * relationship with the God.
+ * 
+ * Each response contains a message or an array of message variations,
+ * and a nextState property which determines whether a conversation branch is 
+ * initiated.
+ * 
+ * Also contains the LLM fallback prompt and refusal response, which do not have
+ * any variation based on favour level.
+ */
 const defaultResponses = {
     llmFallback: {
         message: "It seems the ambrosia has clouded my mind, would you like me to consult a higher power?",
         nextState: 'awaitingLLMConfirm'
+    },
+    refusal: {
+        message: "You have lost my favour, mortal. I have nothing more to say to you.",
+        nextState: null
     },
     yes: {
         low: {
@@ -50,10 +65,6 @@ const defaultResponses = {
             ],
             nextState: null
         }
-    },
-    refusal: {
-        message: "You have lost my favour, mortal. I have nothing more to say to you.",
-        nextState: null
     },
     insult: {
         low: {

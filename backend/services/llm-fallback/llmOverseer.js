@@ -4,32 +4,42 @@ const { getFallbackResponse } = require('../chatLogic/godResponses/fallbackRespo
 const { validateLLMResponse } = require('../chatLogic/validateMessages')
 
 
-/** One function to run LLM */
-
+/**
+ * Handles the LLM prompt generation and response.
+ * Build the prompt, attempts to receive a valid response from
+ * the LLM, and returns a fallback response if both LLM attempts
+ * are unsuccesful or prompt construction fails
+ * 
+ * @param {Object} god - The selected gods details
+ * @param {number} god.godID - The God's unique identifier
+ * @param {string} god.godName - Name of the God
+ * @param {string} god.godDesc - Description of the God
+ * @param {string} god.godDomain - Domain of the God
+ * @param {string} god.godPersonality - Personality traits of the God
+ * @param {number} userID - Current users unique identifier
+ * @param {number} favourScore - Users favour score with the God (0-100)
+ * @returns {Promise<{message: string, nextState: null}>}
+ * Returns the validated LLM response or a predefined fallback response
+ */
 async function runLLM(god, userID, favourScore) {
-
-    /** Build the prompt */ 
     const completedPrompt = buildPrompt(god, userID, favourScore);
 
-    /** If prompt fails to build, fallback */
+    // If prompt fails to build, fallback
     if (completedPrompt === null) {
         return getFallbackResponse(god.godName);
     };
 
-    /** Attempt LLM twice, then fallback */
+    // Attempt LLM twice, then fallback
     const maxAttempts = 2;
 
     for (let attempt = 0; attempt < maxAttempts; attempt++) {
 
-        /** Contact LLM */
         const godResponse = await sendMessage(completedPrompt);
 
-        /** Response is not empty */
         if (godResponse === null) {
             continue;
         };
 
-        /** Validate response */
         if (!validateLLMResponse(godResponse.output_text)) {
             continue;
         };
