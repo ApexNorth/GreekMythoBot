@@ -3,8 +3,12 @@ const { conversationFlows } = require('./conversationFlows');
 const { uniqueStates } = require('./uniqueStates');
 
 
-/** This pulls all of Zeus' files together */
-
+/**
+ * Combines Zeus' default responses, conversation flows and
+ * unique conversation states into a single object. Exported to
+ * the central God response registry (godResponses.js) for use 
+ * by the chat system.
+ */
 const zeus = {
     defaultResponses,
     conversationFlows,

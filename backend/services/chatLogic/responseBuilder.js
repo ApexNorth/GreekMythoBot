@@ -1,8 +1,13 @@
 const { godResponses } = require("./godResponses/godResponses")
 
 
-/** Function to categories a favour score */
-
+/**
+ * Categorises the users favour score into a favour level.
+ * 
+ * @param {number} favourScore - Users favour score with the God
+ * @returns {'low' | 'medium' | 'high' | null}
+ * Returns the corresponding favour level, or null if <= 0
+ */
 function getFavourLevel(favourScore) {
     if (favourScore <= 0) {
         return null
@@ -19,12 +24,21 @@ function getFavourLevel(favourScore) {
 }
 
 
-/**  Function to build a default response */
 
+/**
+ * Retrieves a predefined response based on the selected God, recognised
+ * intent and users favour level. Randomly selects a message if multiple
+ * are available.
+ * 
+ * @param {string} godName - Name of the selected God 
+ * @param {string} intent - The recognised user intent
+ * @param {string} favourLevel - Users favour level (low, medium, or high)
+ * @returns {{message: string, nextState: string | null}}
+ * Returns the selected response and the next conversation state
+ */
 function buildResponse(godName, intent, favourLevel) {
     const response =  godResponses[godName].defaultResponses[intent][favourLevel];
 
-    /** Most responses are arrays. Picks a random entry */
     if (Array.isArray(response.message)) {
         const randomIndex = Math.floor(Math.random() * response.message.length);
         return {
@@ -37,7 +51,19 @@ function buildResponse(godName, intent, favourLevel) {
 
 
 
-/** Function to build a conversation branch response */
+/**
+ * Retrieves a predefined conversation branch response based on the
+ * selected God, current conversation state, recognised intent, and
+ * users favour level. Randomly selects a message if multiple are 
+ * available.
+ * 
+ * @param {string} godName - Name of the selected God
+ * @param {string} conversationState - The current conversation state
+ * @param {string} intent - The recognised conversation intent
+ * @param {string} favourLevel - Users favour level (low, medium, or high)
+ * @returns {{message: string, nextState: string | null}}
+ * Returns the selected response and the next conversation state
+ */
 
 function buildConversationResponse(godName, conversationState, intent, favourLevel) {
     const response = godResponses[godName].conversationFlows[conversationState][intent][favourLevel];

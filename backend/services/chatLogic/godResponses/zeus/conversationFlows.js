@@ -1,6 +1,17 @@
 
-/** These are responses if nextState != null */
-
+/**
+ * Stores Zeus specific predefined respones for conversation branches.
+ * Responses are organised by conversation state, recognised intent,
+ * and the users favour level (low, medium, or high).
+ * 
+ * Each response contains an array of message variations, and a 
+ * nextState property which determines where the conversation can 
+ * continue into another branch, or returns to the default intent
+ * system.
+ * 
+ * used by the conversation response builder to retrieve the
+ * appropriate response
+ */
 const conversationFlows = {
     awaitingUserMood: {
         positive: {

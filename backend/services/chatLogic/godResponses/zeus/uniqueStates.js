@@ -1,7 +1,22 @@
+
+/**
+ * Reusable negative response keywords shared across Zeus'
+ * conversation states.
+ * 
+ * @type {string[]}
+ */
 const no = ['no', 'nope', 'nah', 'not really', 'no thanks'];
 
-/** Keywords Unique to Zeus */
 
+
+/**
+ * Defines Zeus specific conversation states and their intent keywords.
+ * Used by the state intent checker and the secondary intent search to 
+ * identify conversation branch intentions. Each state contains a 
+ * collection of intents and their keywords.
+ * 
+ * @type {Object <string, Object <string, string[]>>}
+ */
 const uniqueStates = {
     awaitingFamilyConfirm: {
         poseidon: ['yes','poseidon','posiedon'],
