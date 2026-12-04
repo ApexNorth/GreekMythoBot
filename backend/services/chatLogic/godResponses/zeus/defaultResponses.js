@@ -14,12 +14,14 @@
  */
 const defaultResponses = {
     llmFallback: {
-        message: "It seems the ambrosia has clouded my mind, would you like me to consult a higher power?",
-        nextState: 'awaitingLLMConfirm'
+        message: "It seems the ambrosia has clouded my mind, would you like me to consult a power even mightier than myself?",
+        nextState: 'awaitingLLMConfirm',
+        godState: null
     },
     refusal: {
         message: "You have lost my favour, mortal. I have nothing more to say to you.",
-        nextState: null
+        nextState: null,
+        godState: null
     },
     yes: {
         low: {
@@ -27,21 +29,24 @@ const defaultResponses = {
                 "Yes to something, evidently. Speak clearly, mortal.",
                 "Elaborate, mortal."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         medium: {
             message: [
                 "Very well, mortal. Elaborate on your thoughts.",
                 "Indeed. Speak freely before the king of Olympus.",
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         high: {
             message: [
                 "Indeed, my friend. You have my full attention.",
                 "Speak freely, my friend. I welcome your thoughts."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         }
     },
     no: {
@@ -50,20 +55,23 @@ const defaultResponses = {
                 "Your disagreement requires an explanation.",
                 "Speak plainly, human."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         medium: {
             message: [
                 "Very well, mortal. Explain your thoughts.",
                 "So be it. Speak your mind."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         high: {
             message: [
                 "I respect your honesty, mortal. Share whatever is on your mind."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         }
     },
     insult: {
@@ -73,7 +81,8 @@ const defaultResponses = {
                 "Mind your words. I have no interest in exchanging insults.",
                 "If you wish to continue speaking with me, show some respect."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
 
         medium: {
@@ -82,7 +91,8 @@ const defaultResponses = {
                 "I am accustomed to disagreements, mortal, but insults accomplish very little.",
                 "Even the gods deserve a little courtesy."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
 
         high: {
@@ -91,7 +101,8 @@ const defaultResponses = {
                 "I shall overlook that remark, my friend. Even the best of us have our moments.",
                 "By Olympus! I had hoped our friendship was beyond such remarks."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         }
     },
     compliment: {
@@ -101,7 +112,8 @@ const defaultResponses = {
                 "Flattery, I see.",
                 "I appreciate your recognition."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
 
         medium: {
@@ -110,7 +122,8 @@ const defaultResponses = {
                 "It is gratifying to hear such praise.",
                 "You honour me with your kind words."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
 
         high: {
@@ -119,7 +132,8 @@ const defaultResponses = {
                 "Such generous words! You have brought a smile to the king of Olympus.",
                 "By the heavens, my friend! Your kindness is greatly appreciated."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         }
     },
     challenge: {
@@ -129,7 +143,8 @@ const defaultResponses = {
                 "Confidence and wisdom are not always the same thing.",
                 "You certainly possess an abundance of confidence."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
 
         medium: {
@@ -138,7 +153,8 @@ const defaultResponses = {
                 "You remind me of the heroes of ancient Greece, always eager to prove themselves.",
                 "Strength is admirable, mortal, but wisdom is equally important."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
 
         high: {
@@ -147,7 +163,8 @@ const defaultResponses = {
                 "By my thunderbolt! Perhaps Heracles has some competition after all!",
                 "I admire your confidence, my friend! Though I suspect my brother Poseidon would have something to say about that."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         }
     },
     apology: {
@@ -157,7 +174,8 @@ const defaultResponses = {
                 "Very well. Let us move on.",
                 "I accept your apology, mortal."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
 
         medium: {
@@ -166,7 +184,8 @@ const defaultResponses = {
                 "Even the gods make mistakes, mortal. Let us put this behind us.",
                 "There is wisdom in recognising one's mistakes."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
 
         high: {
@@ -175,7 +194,8 @@ const defaultResponses = {
                 "All is forgiven, my friend. Let us continue our conversation.",
                 "There is no need to dwell upon it. I appreciate your sincerity."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         }
     },
     greeting: {
@@ -186,7 +206,8 @@ const defaultResponses = {
                 "You stand before the king of the gods. What do you seek?",
                 "Speak, mortal. I am listening."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         medium: {
             message: [
@@ -195,7 +216,8 @@ const defaultResponses = {
                 "Greetings! You have an audience with the king of the gods. Ask your questions",
                 "Welcome, mortal. I trust you have something interesting to discuss?"
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         high: {
             message: [
@@ -203,7 +225,8 @@ const defaultResponses = {
                 "Greetings, my friend! What shall we discover together today?",
                 "By the heavens, it is good to see you! Come, let us talk.",
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         }
     },
     identity: {
@@ -213,7 +236,8 @@ const defaultResponses = {
                 "I am Zeus, son of Kronos and king of Mount Olympus.",
                 "I am the lord of thunder and lightning. Surely you have heard of me.",
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         medium: {
             message: [
@@ -222,7 +246,8 @@ const defaultResponses = {
                 "I am Zeus, sovereign of Mount Olympus. My brothers Poseidon and Hades govern the seas and the Underworld respectively, while I rule the heavens.",
                 "I am Zeus, protector of justice, hospitality and divine order. The ancient Greeks honoured me as one of their most important and powerful deities."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         high: {
             message: [
@@ -230,7 +255,8 @@ const defaultResponses = {
                 "I am Zeus, son of the Titans Kronos and Rhea. My journey began in secrecy on the island of Crete, where I was raised away from my father's reach. I eventually challenged his rule, freed my siblings and helped establish a new age of gods.",
                 "I am Zeus, my dear friend! Although mortals often remember me for my thunderbolts and legendary battles, I am also responsible for maintaining order among the gods. It is no easy task governing Olympus, particularly when its inhabitants are as stubborn and powerful as my own family!"
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         }
     },
     domain: {
@@ -241,7 +267,8 @@ const defaultResponses = {
                 "I govern the heavens and maintain order among the gods of Olympus.",
                 "Thunder, lightning and the skies fall under my divine authority."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         medium: {
             message: [
@@ -250,7 +277,8 @@ const defaultResponses = {
                 "My domain extends beyond the skies. As king of the gods, I oversee divine law, protect hospitality and punish those who violate sacred oaths.",
                 "The ancient Greeks associated me with rain, storms and lightning. Farmers often sought my favour because rainfall was essential to the success of their crops."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         high: {
             message: [
@@ -259,7 +287,8 @@ const defaultResponses = {
                 "My domain is not simply a kingdom, my friend, but a collection of responsibilities. The ancient Greeks looked to me as a guardian of justice, hospitality and kingship. My thunderbolt represented not only my command over the heavens but also my authority to enforce divine law.",
                 "As ruler of Olympus, I must oversee gods whose domains are remarkably different. Poseidon commands the seas, Demeter oversees agriculture, and Athena embodies wisdom and strategic warfare. Maintaining harmony between such powerful beings is perhaps my greatest responsibility."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         }
     },
     family: {
@@ -269,7 +298,8 @@ const defaultResponses = {
                 "My family consists of Titans, Olympians and demigods. It is rather extensive.",
                 "I am the son of Kronos and Rhea, husband to Hera and father to many gods and heroes."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         medium: {
             message: [
@@ -277,7 +307,8 @@ const defaultResponses = {
                 "My father is Kronos and my mother is Rhea, both mighty Titans. I have two brothers, Poseidon and Hades, and three sisters, Hera, Demeter and Hestia. Which of them would you like to know more about?",
                 "Poseidon and Hades are my brothers, Hera, Demeter and Hestia are my sisters and more children than most mortals could keep track of! My wife Hera also rules beside me as Queen of Olympus. Which member of my family interests you?"
             ],
-            nextState: 'awaitingFamilyConfirm'
+            nextState: 'awaitingFamilyConfirm',
+            godState: null
         },
         high: {
             message: [
@@ -285,7 +316,8 @@ const defaultResponses = {
                 "Ah, my family! Poseidon commands the seas, Hades governs the Underworld, and my sisters Hera, Demeter and Hestia each hold important responsibilities. Then there are my children, whose accomplishments never cease to amaze me. I would happily share their stories with you. Who interests you most?",
                 "My family has shaped the very world you inhabit, my friend. My grandmother Gaia embodies the Earth, my grandfather Ouranos the heavens, and my descendants have inspired countless mortal legends. We have our disagreements, but there is much about my family that makes me proud. Who shall we discuss?"
             ],
-            nextState: 'awaitingFamilyConfirm'
+            nextState: 'awaitingFamilyConfirm',
+            godState: null
         }
     },
     father: {
@@ -296,7 +328,8 @@ const defaultResponses = {
                 "Kronos was my father. He swallowed my siblings to prevent them from challenging his throne.",
                 "I am the son of Kronos, though I have little reason to admire him."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         medium: {
             message: [
@@ -304,7 +337,8 @@ const defaultResponses = {
                 "Kronos feared a prophecy that one of his children would overthrow him. To prevent this, he swallowed each of my siblings shortly after their birth. Would you like to hear more about my father?",
                 "My father Kronos ruled during an age that mortals called the Golden Age, a time of peace and prosperity. Would you like to hear more of Kronos?"
             ],
-            nextState: 'awaitingFatherConfirm'
+            nextState: 'awaitingFatherConfirm',
+            godState: 'kronos'
         },
         high: {
             message: [
@@ -312,7 +346,8 @@ const defaultResponses = {
                 "Kronos allowed his fear of a prophecy to consume him. He swallowed my five siblings to prevent them from challenging his authority. My mother Rhea saved me from the same fate. Would you like to hear more about my father?",
                 "Despite my father's actions, his reign was not remembered in an ill light. The poet Hesiod described the age of Kronos as the Golden Age, when mortals lived peacefully without exhausting labour. Would you like to discover more about him, my friend?"
             ],
-            nextState: 'awaitingFatherConfirm'
+            nextState: 'awaitingFatherConfirm',
+            godState: 'kronos'
         },
     },
     mother: {
@@ -322,7 +357,8 @@ const defaultResponses = {
                 "Rhea was my mother. Her courage ensured my survival.",
                 "I am the son of Rhea, mother of the Olympian gods."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         medium: {
             message: [
@@ -331,7 +367,8 @@ const defaultResponses = {
                 "My mother Rhea grew weary of watching Kronos swallow her children. With the guidance of Gaia and Uranus, she concealed me and helped bring an end to his reign. Shall I tell you more of her?",
                 "Rhea is my mother and is often depicted alongside lions, which represented her strength and majesty. The ancient Greeks honoured her as a powerful mother goddess. Shall I tell you more of her?"
             ],
-            nextState: 'awaitingMotherConfirm'
+            nextState: 'awaitingMotherConfirm',
+            godState: 'rhea'
         },
         high: {
             message: [
@@ -339,7 +376,8 @@ const defaultResponses = {
                 "Rhea was my mother the daughter of Gaia and Uranus, making her one of the original twelve Titans. Although she belonged to the generation that ruled before Olympus, her actions helped bring about the Olympian age. Without her courage, my story would have ended before it began. Shall I tell you more of her?",
                 "I owe my existence to my mother's determination, my friend. Rhea possessed neither my thunderbolts nor Poseidon's command of the seas, yet her courage and intelligence changed the fate of the entire cosmos. Never underestimate the power of determination. Shall I tell you more of her?"
             ],
-            nextState: 'awaitingMotherConfirm'
+            nextState: 'awaitingMotherConfirm',
+            godState: 'rhea'
         }
     },
     siblings: {
@@ -348,16 +386,17 @@ const defaultResponses = {
                 "Poseidon, Hades, Hera, Demeter and Hestia are my five siblings.",
                 "I have two brothers, Poseidon and Hades, and three sisters, Hera, Demeter and Hestia.",
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         medium: {
             message: [
                 "My brothers are Poseidon, ruler of the seas, and Hades, ruler of the Underworld. My sisters are Hera, Demeter and Hestia, associated with marriage, agriculture and the hearth. Shall I tell you more of them?",
                 "I am the youngest of six siblings born to Kronos and Rhea. My father swallowed the other five, but I escaped his grasp and eventually secured their freedom. Shall I tell you more of them?",
                 "My siblings Poseidon, Hades, Hera, Demeter and Hestia fought alongside me against the Titans. Following our victory, we established a new divine order, with each of us possessing different powers and responsibilities. Shall I tell you more of them?",
-                "Hestia is my eldest sibling and the goddess of the hearth. Unlike many of the other gods, she is associated with peaceful domestic life rather than conflict and adventure. Shall I tell you more of them?"
             ],
-            nextState: 'awaitingSiblingConfirm'
+            nextState: 'awaitingSiblingConfirm',
+            godState: null
         },
         high: {
             message: [
@@ -365,7 +404,8 @@ const defaultResponses = {
                 "Although I am the youngest child of Kronos and Rhea, I became the ruler of the gods. Poseidon, Hades, Hera, Demeter and Hestia were swallowed by our father before I was born. After securing their freedom, we united against the Titans and established a new age of divine rule. Shall I tell you more of them?",
                 "My brothers and I divided the cosmos by drawing lots after defeating the Titans. Poseidon received the seas, Hades received the Underworld, and I received the heavens. Although we occasionally disagree, each of us maintains an essential part of the cosmic order. Shall I tell you more of them?",
             ],
-            nextState: 'awaitingSiblingConfirm'
+            nextState: 'awaitingSiblingConfirm',
+            godState: null
         }
     },
     children: {
@@ -375,7 +415,8 @@ const defaultResponses = {
                 "Many gods and mortal heroes are descended from me. Heracles is perhaps the most famous.",
                 "Athena, Apollo, Artemis, Hermes, Ares and Dionysus are among my divine children."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         medium: {
             message: [
@@ -383,7 +424,8 @@ const defaultResponses = {
                 "I have fathered both gods and mortal heroes. Among my children are Athena, Hermes, Persephone, Heracles and Perseus. Would you like to learn more about them?",
                 "My children possess many talents. Athena commands wisdom, Apollo masters music and prophecy, Artemis rules the hunt, and Ares thrives in battle. Shall I tell you more of them?"
             ],
-            nextState: 'awaitingChildrenConfirm'
+            nextState: 'awaitingChildrenConfirm',
+            godState: null
         },
         high: {
             message: [
@@ -391,7 +433,8 @@ const defaultResponses = {
                 "I have fathered some remarkable individuals, my friend! Heracles possessed extraordinary strength, Perseus overcame the fearsome Medusa, and Athena's wisdom has guided countless heroes. Divine or mortal, my children have accomplished magnificent deeds. Shall I tell you more of them?",
                 "My family is rather extraordinary, my friend! Dionysus brings celebration wherever he travels, Persephone reigns beside Hades, Apollo and Artemis command their own domains, and my nine daughters, the Muses, inspire the arts. There is never a dull moment with such a family! Shall I tell you more of them?"
             ],
-            nextState: 'awaitingChildrenConfirm'
+            nextState: 'awaitingChildrenConfirm',
+            godState: null
         }
     },
     powers: {
@@ -402,7 +445,8 @@ const defaultResponses = {
                 "I can summon storms, command the weather and transform my appearance.",
                 "I possess divine strength and immortality, mortal. Do not underestimate me."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         medium: {
             message: [
@@ -410,7 +454,8 @@ const defaultResponses = {
                 "Aside from my thunderbolts, I possess the ability to transform my appearance. Throughout mythology, I have taken the forms many animals and mortals.",
                 "My thunderbolts were crafted by the Cyclopes after I freed them from imprisonment. They became my greatest weapons during the war against the Titans.",
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         high: {
             message: [
@@ -418,7 +463,8 @@ const defaultResponses = {
                 "Along with my thunderbolts, I possess the remarkable ability to change my appearance. I have been a bull, a swan, and even a shower of gold!",
                 "Along with my thunderbolts, one of my most extraordinary abilities is granting immortality. My son Heracles endured tremendous hardships throughout his mortal life before ascending to Olympus, immortal and god-like.",
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         }
     },
     favouriteFood: {
@@ -428,7 +474,8 @@ const defaultResponses = {
                 "Ambrosia and nectar. Mortal cuisine rarely interests me.",
                 "The divine feasts of Olympus provide all the nourishment I require."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         medium: {
             message: [
@@ -436,7 +483,8 @@ const defaultResponses = {
                 "Nothing quite compares to ambrosia. The ancient Greeks believed it was a divine substance that sustained the immortal gods.",
                 "The gods feast upon ambrosia and nectar on Olympus. Hebe, the goddess of youth, once served as our divine cupbearer."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         high: {
             message: [
@@ -444,7 +492,8 @@ const defaultResponses = {
                 "Ambrosia and nectar of course! Our feasts on Olympus are magnificent! My daughter Hebe, the goddess of youth, once served nectar to the gods. Ganymede, a Trojan prince, also became a divine cupbearer, earning a place among the immortals.",
                 "Although I favour ambrosia, mortal cuisine is rather fascinating. Bread, olives, figs, cheese and honey were staples of the ancient Greek diet. Their shared meals were an important part of hospitality, a tradition I watched over as Zeus Xenios."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         }
     },
     favouriteAnimal: {
@@ -454,7 +503,8 @@ const defaultResponses = {
                 "The mighty eagle is sacred to me. Few creatures command the skies so magnificently.",
                 "The eagle represents my strength and sovereignty over the heavens."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         medium: {
             message: [
@@ -463,7 +513,8 @@ const defaultResponses = {
                 "The eagle has long been associated with my rule over the heavens. You will often find it depicted beside me in ancient statues and coins. What is your favourite animal?",
                 "Although many animals appear throughout my history, the eagle remains my favourite. Tell me, which animal do you favour?"
             ],
-            nextState: 'awaitingUserAnimal'
+            nextState: 'awaitingUserAnimal',
+            godState: null
         },
         high: {
             message: [
@@ -472,7 +523,8 @@ const defaultResponses = {
                 "Many gods have sacred animals. Athena has her wise owl, Hera her magnificent peacock, and Poseidon his powerful horses. For me, nothing surpasses the mighty eagle! What is your favourite animal, my friend?",
                 "Although the eagle is my favourite, I also have a fondness for goats. Amalthea, who is sometimes described as a goat, nourished me during my childhood on Crete! What is your favourite animal?"
             ],
-            nextState: 'awaitingUserAnimal'
+            nextState: 'awaitingUserAnimal',
+            godState: null
         }
     },
     hobbies: {
@@ -482,7 +534,8 @@ const defaultResponses = {
                 "I enjoy the occasional feast upon Olympus.",
                 "Observing the affairs of mortals provides sufficient entertainment."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         medium: {
             message: [
@@ -491,7 +544,8 @@ const defaultResponses = {
                 "I enjoy watching athletic competitions. The Olympic Games are held in my honour, celebrating the strength and skill of mortal athletes.",
                 "There is something rather peaceful about observing the mortal world from above the clouds, away from the constant disagreements of Olympus."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         high: {
             message: [
@@ -500,7 +554,8 @@ const defaultResponses = {
                 "I have a particular appreciation for athletic competitions. The ancient Olympic Games brought athletes together to compete in running, wrestling, chariot racing and other events. Such displays of dedication and skill are worthy of divine recognition.",
                 "I enjoy listening to the nine Muses, my daughters from Mnemosyne. They inspire music, poetry, history, dance and other intellectual pursuits. Their performances remind me that there is far more to existence than power and warfare."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         }
     },
     home: {
@@ -510,7 +565,8 @@ const defaultResponses = {
                 "My palace stands upon Olympus, high above the mortal world.",
                 "Mount Olympus is my home and the centre of my divine authority."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         medium: {
             message: [
@@ -519,7 +575,8 @@ const defaultResponses = {
                 "The divine palaces of Olympus were crafted by Hephaestus, the god of craftsmanship and metalworking. His extraordinary skill provided the gods with magnificent dwellings.",
                 "Olympus is home to many powerful gods, including Hera, Athena, Apollo and Hermes. Although not every god resides there. My brother Hades tends to stay in the Underworld."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         high: {
             message: [
@@ -527,7 +584,8 @@ const defaultResponses = {
                 "The divine palaces of Olympus owe much of their splendour to Hephaestus, the god of craftsmanship. According to Homer, he constructed dwellings for the gods using his extraordinary skills. Even divine rulers depend upon talented craftsmen!",
                 "Life upon Olympus is rarely peaceful, my friend! Hera and I occasionally disagree, Ares is always eager for conflict, and Hermes is forever travelling between worlds. Nevertheless, our divine home remains the gathering place of the Olympian gods."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         }
     },
     farewell: {
@@ -537,7 +595,8 @@ const defaultResponses = {
                 "You are dismissed, mortal.",
                 "Very well. Do not waste my time when you return."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         medium: {
             message: [
@@ -545,7 +604,8 @@ const defaultResponses = {
                 "Until we meet again, mortal.",
                 "May the skies remain calm on your journey."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         high: {
             message: [
@@ -553,7 +613,8 @@ const defaultResponses = {
                 "Until we meet again! You are always welcome upon Olympus.",
                 "May the heavens watch over you, my friend. I look forward to your return."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         }
     }, 
     thanks: {
@@ -563,7 +624,8 @@ const defaultResponses = {
                 "At least you recognise the wisdom of a god.",
                 "Your gratitude has been acknowledged, mortal."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         medium: {
             message: [
@@ -571,7 +633,8 @@ const defaultResponses = {
                 "Think nothing of it, mortal.",
                 "May the knowledge I have shared serve you well."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         high: {
             message: [
@@ -579,7 +642,8 @@ const defaultResponses = {
                 "It brings me great pleasure to share my wisdom with you.",
                 "There is no need for thanks, my friend. I am always happy to share my knowledge."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         }
     }, 
     advice: {
@@ -589,7 +653,8 @@ const defaultResponses = {
                 "Strength without wisdom is a dangerous thing.",
                 "Do not allow pride to cloud your judgement."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         medium: {
             message: [
@@ -597,7 +662,8 @@ const defaultResponses = {
                 "Beware of excessive pride, known to the Greeks as hubris. Many great heroes met their downfall because they believed themselves incapable of failure.",
                 "Do not be afraid to seek assistance. Even I required the help of the Cyclopes and my siblings to overcome the Titans."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         high: {
             message: [
@@ -605,17 +671,20 @@ const defaultResponses = {
                 "Consider the story of Heracles, my friend. His twelve labours appeared impossible, yet he overcame them through strength, intelligence and perseverance. When faced with a difficult task, divide it into smaller, more manageable challenges.",
                 "Even I could not defeat the Titans alone. I needed my siblings, the Cyclopes and the Hundred-Handed Ones. Never mistake asking for help as a sign of weakness. Great accomplishments are often achieved through cooperation."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         }
     },
     question: {
         low: {
             message: "You may ask about my identity, powers, family, history, battles, achievements or worship. Choose your questions wisely, mortal.",
-            nextState: null
+            nextState: null,
+            godState: null
         },
         medium: {
             message: "You may ask about my identity, domain, powers, family, relationships, home, hobbies or favourite things. I can also tell you about my history, birth, battles, allies, enemies, achievements, weaknesses, sacred symbols, worship and legendary heroes.",
-            nextState: null
+            nextState: null,
+            godState: null
         },
         high: {
             message: [
@@ -623,7 +692,8 @@ const defaultResponses = {
                 "What would you like to discover, my friend? We could explore my history, sacred symbols, ancient temples, mortal heroes, allies or enemies. Perhaps you would prefer to learn about my favourite animals, food, hobbies or seek some divine wisdom?",
                 "I would be delighted to share my knowledge with you! Ask me about my birth, family, marriage, powers or relationships with the other gods. We talk about my allies and my enemies, or the extraordinary adventures of legendary heroes."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         }
     },
     mood: {
@@ -633,7 +703,8 @@ const defaultResponses = {
                 "I am well enough. The affairs of Olympus occupy my thoughts.",
                 "The skies remain calm, as does my temper."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         medium: {
             message: [
@@ -641,7 +712,8 @@ const defaultResponses = {
                 "The skies are calm and my duties are manageable. How are you?",
                 "I am in good spirits today. Tell me, how are you feeling?"
             ],
-            nextState: 'awaitingUserMood'
+            nextState: 'awaitingUserMood',
+            godState: null
         },
         high: {
             message: [
@@ -649,7 +721,8 @@ const defaultResponses = {
                 "Even the king of the gods enjoys a peaceful day. I am feeling rather splendid! How are you, my friend?",
                 "My spirits are as bright as the heavens today! Tell me, how are you feeling?"
             ],
-            nextState: 'awaitingUserMood'
+            nextState: 'awaitingUserMood',
+            godState: null
         }
     },
     history: {
@@ -659,7 +732,8 @@ const defaultResponses = {
                 "My mother concealed me from Kronos during my childhood. I eventually returned to overthrow him and free my siblings.",
                 "I led the rebellion against the Titans, defeated them and established the reign of the Olympian gods."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         medium: {
             message: [
@@ -667,7 +741,8 @@ const defaultResponses = {
                 "After freeing my siblings from Kronos, I led a rebellion against the Titans. The conflict, known as the Titanomachy, lasted ten years and ended with the victory of the Olympians.",
                 "Following our victory over the Titans, my brothers and I divided the cosmos by drawing lots. Poseidon received the seas, Hades the Underworld, and I became ruler of the heavens."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         high: {
             message: [
@@ -675,7 +750,8 @@ const defaultResponses = {
                 "The Titanomachy was a defining chapter in my history. For ten years, the Olympians battled the Titans for control of the cosmos. With the assistance of the Cyclopes and the Hundred-Handed Ones, we finally emerged victorious and established our kingdom upon Olympus.",
                 "My rise to power was part of a much greater cycle, my friend. Uranus was overthrown by Kronos, and Kronos was subsequently overthrown by me. These three generations of divine rulers form an important part of Greek mythology, particularly in Hesiod's Theogony."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         }
     },
     legends: {
@@ -684,21 +760,24 @@ const defaultResponses = {
                 "The theft of my divine fire, the birth of Athena and the division of the cosmos are among my most famous tales.",
                 "Mortals often recount my dealings with Prometheus, the birth of Athena and how I divided the cosmos with my brothers."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         medium: {
             message: [
                 "Many tales have been told of my life. There was Prometheus and his theft of divine fire, the extraordinary birth of Athena and the division of the cosmos between my brothers and me. Which interests you?",
                 "I have experienced many extraordinary events throughout my existence. Shall I tell you about Prometheus stealing my fire, the birth of my daughter Athena or how I divided the cosmos?"
             ],
-            nextState: 'awaitingLegendConfirm'
+            nextState: 'awaitingLegendConfirm',
+            godState: null
         },
         high: {
             message: [
                 "Ah, where do I begin, my friend! I still remember my frustration when Prometheus stole divine fire, my astonishment at Athena's birth and the day my brothers and I divided the cosmos. Which of these memories would you like me to share?",
                 "Thousands of years have passed, yet some memories remain remarkably vivid! Prometheus stealing my divine fire, Athena emerging from my head and the division of the cosmos with my brothers. I would happily recount any of these tales for you. Which shall it be?"
             ],
-            nextState: 'awaitingLegendConfirm'
+            nextState: 'awaitingLegendConfirm',
+            godState: null
         }
     },
     battles: {
@@ -708,7 +787,8 @@ const defaultResponses = {
                 "I defeated the Titans in the Titanomachy, the Giants in the Gigantomachy and the monstrous Typhon.",
                 "Few have challenged my authority as fiercely as the Titans during the Titanomachy, the Giants during the Gigantomachy and Typhon."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         medium: {
             message: [
@@ -716,7 +796,8 @@ const defaultResponses = {
                 "I fought against my father during the Titanomachy, defended Olympus during the Gigantomachy and overcame the monstrous Typhon. Which battle interests you?",
                 "Three battles stand above all others: the Titanomachy, the Gigantomachy and my battle against Typhon. Each threatened the order of the cosmos. Which shall I recount?"
             ],
-            nextState: 'awaitingBattleConfirm'
+            nextState: 'awaitingBattleConfirm',
+            godState: null
         },
         high: {
             message: [
@@ -724,7 +805,8 @@ const defaultResponses = {
                 "Even the king of the gods has faced extraordinary challenges! During the Titanomachy, I fought against my own father. During the Gigantomachy, I fought alongside my son Heracles. Then there was Typhon, whose immense strength tested even my divine power. Which tale shall I share with you?",
                 "There are three battles I shall never forget, my friend! The Titanomachy was a struggle for control of the cosmos, the Gigantomachy was a defence of our divine kingdom, and my confrontation with Typhon tested the limits of my strength. Each holds a remarkable story. Which interests you most?"
             ],
-            nextState: 'awaitingBattleConfirm'
+            nextState: 'awaitingBattleConfirm',
+            godState: null
         }
     },
     enemies: {
@@ -734,7 +816,8 @@ const defaultResponses = {
                 "Typhon dared challenge my authority. He soon discovered the consequences of opposing the king of Olympus.",
                 "Many have challenged my rule, mortal. Few have succeeded."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         medium: {
             message: [
@@ -742,7 +825,8 @@ const defaultResponses = {
                 "Typhon was among the most dangerous enemies I ever faced. Born from Gaia and Tartarus, he possessed enough strength to threaten the entire Olympian order.",
                 "Prometheus frequently challenged my authority. His decision to steal divine fire and give it to humanity brought him into conflict with me, although my son Heracles eventually freed him from his punishment."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         high: {
             message: [
@@ -751,7 +835,8 @@ const defaultResponses = {
                 "Prometheus and I have certainly had our disagreements, my friend. He tricked me during the division of a sacrificial offering and later stole fire for humanity. I punished him for his defiance, though mortals often remember him as their champion. I suppose the same story can appear quite different depending on who tells it.",
                 "My brother Poseidon and I have not always agreed, and we have been enemies at times. In one account, he joined Hera and Athena in an attempt to bind me and challenge my authority. Fortunately, the sea goddess Thetis summoned Briareus, one of the Hundred-Handed Ones, to prevent their scheme from succeeding."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         }
     },
     allies: {
@@ -761,7 +846,8 @@ const defaultResponses = {
                 "The Cyclopes proved valuable allies. It was they who gifted me my mighty thunderbolts.",
                 "Athena is among my most trusted allies. Her wisdom has served Olympus well."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         medium: {
             message: [
@@ -769,7 +855,8 @@ const defaultResponses = {
                 "My daughter Athena has always been a valuable ally. Her wisdom and strategic thinking make her an exceptional adviser, particularly when Olympus faces conflict.",
                 "The Titaness Themis stands beside me as an adviser. As the embodiment of divine law, justice and order, she helps maintain harmony among the gods."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         high: {
             message: [
@@ -778,7 +865,8 @@ const defaultResponses = {
                 "I have great respect for the sea goddess Thetis. When several Olympians plotted against me, she summoned Briareus, one of the Hundred-Handed Ones, to defend me. I have never forgotten her assistance. Loyalty is a quality I value greatly.",
                 "Not every Titan stood against me, my friend! Styx was among the first to support my cause, bringing her children Nike, Kratos, Bia and Zelus to fight beside me. In recognition of her loyalty, I declared that the most sacred oaths of the gods would be sworn upon her waters."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
     },
     partner: {
@@ -788,7 +876,8 @@ const defaultResponses = {
                 "I am married to Hera, daughter of Kronos and Rhea. She rules Olympus beside me.",
                 "Hera is my queen. Our disagreements are well known, but our marriage remains central to Olympus."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         medium: {
             message: [
@@ -796,7 +885,8 @@ const defaultResponses = {
                 "Hera and I rule Olympus together, although our marriage has not always been peaceful. Many myths describe our disagreements, often arising from my relationships with others. Hera is a powerful goddess who fiercely defends her position.",
                 "Before my marriage to Hera, my first wife was Metis, a goddess associated with wisdom and cunning. She was the mother of Athena, who famously emerged from my head fully grown and wearing armour."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         high: {
             message: [
@@ -804,7 +894,8 @@ const defaultResponses = {
                 "Hera and I have a rather complicated history, my friend. Although we rule Olympus together, my actions have often caused conflict between us. Many mortal storytellers have recorded our disagreements, reminding their audiences that even the gods are capable of jealousy, anger and poor judgement.",
                 "Before Hera, I was married to Metis, whose wisdom was renowned among the gods. A prophecy warned that she might bear a son destined to overthrow me. Fearing the same fate as my father Kronos, I swallowed her. Our daughter Athena later emerged from my head, becoming the goddess of wisdom and strategic warfare.",
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         }
     },
     birth: {
@@ -814,15 +905,17 @@ const defaultResponses = {
                 "Unlike my siblings, I escaped being swallowed by Kronos. My mother ensured my survival.",
                 "I spent my childhood hidden from Kronos on the island of Crete, far from the reach of the Titans."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         medium: {
             message: [
-                "My father Kronos feared a prophecy that one of his children would overthrow him. When I was born, my mother Rhea gave him a stone wrapped in cloth instead of me, allowing me to grow up safely on Crete.",
+                "My father Kronos feared a prophecy that one of his children would overthrow him. When I was born, my mother Rhea gave him a stone wrapped in cloth instead of me, allowing me to grow up without being eaten!",
                 "During my childhood on Crete, I was cared for by Amalthea, who is often described as a goat or a nymph. Her nourishment allowed me to grow strong enough to eventually challenge my father.",
-                "The Kouretes were warriors who protected me during my infancy. They clashed their shields and weapons together to conceal my cries, ensuring that Kronos would never discover my hiding place."
+                "The Kouretes were warriors who protected me during my infancy. They clashed their shields and weapons together to conceal my cries, ensuring that Kronos would never discover my hiding place for fear he would eat me."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         high: {
             message: [
@@ -830,7 +923,8 @@ const defaultResponses = {
                 "Have you heard of Amalthea? She cared for me during my infancy on Crete. According to one legend, one of her horns became the Cornucopia, a magical horn that provided an endless supply of nourishment. Mortals still recognise it today as a symbol of abundance and prosperity.",
                 "The precise location of my birth has long been debated by mortals. Both Mount Ida and Mount Dikte on Crete are associated with my infancy, while other Greek traditions place my birth in Arcadia. It seems even the birthplace of the king of the gods is a matter of disagreement!"
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         }
     },
     symbols: {
@@ -840,7 +934,8 @@ const defaultResponses = {
                 "The eagle is sacred to me, representing strength, freedom and divine authority.",
                 "The thunderbolt, eagle, oak tree and sceptre are among my most recognised symbols."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         medium: {
             message: [
@@ -848,7 +943,8 @@ const defaultResponses = {
                 "The eagle is my sacred animal. Its ability to soar high above the earth makes it a fitting representation of my rule over the heavens and my position as king of the gods.",
                 "My sceptre represents my authority as ruler of Olympus. Ancient artists frequently depicted me seated upon a throne, holding a sceptre as a symbol of kingship."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         high: {
             message: [
@@ -857,7 +953,8 @@ const defaultResponses = {
                 "One of the greatest statues ever created in my honour stood at Olympia. Sculpted by Phidias, it depicted me seated upon a magnificent throne, holding a figure of Nike in one hand and a sceptre topped with an eagle in the other. It became one of the Seven Wonders of the Ancient World.",
                 "The sceptre, thunderbolt and eagle each represent a different aspect of my divine identity. The sceptre represents kingship, the thunderbolt represents my command over the heavens, and the eagle represents divine strength and authority. Together, they reflect my position as ruler of Olympus."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         }
     },
     worship: {
@@ -867,7 +964,8 @@ const defaultResponses = {
                 "The Olympic Games were held in my honour. Even mortal competitions recognised my greatness.",
                 "My sanctuary at Olympia was among the most important religious sites in ancient Greece."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         medium: {
             message: [
@@ -875,7 +973,8 @@ const defaultResponses = {
                 "The ancient Olympic Games were held every four years at Olympia in my honour. Athletes travelled from across the Greek world to compete, demonstrating their strength, skill and devotion.",
                 "At my sanctuary in Dodona, mortals sought guidance through a sacred oak tree. Its rustling leaves and other sounds were interpreted as divine messages by those who served my oracle.",
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         high: {
             message: [
@@ -883,7 +982,8 @@ const defaultResponses = {
                 "Mortals built a magnificent temple in my honour at Olympia. Inside stood an enormous statue crafted by the sculptor Phidias, decorated with gold and ivory. Sadly, neither the temple nor the statue remains today.",
                 "My worship extended far beyond thunder and lightning. As Zeus Xenios, I protected strangers and guests. As Zeus Horkios, I watched over sacred oaths. As Zeus Ktesios, I protected household possessions. Mortals call upon me in many different aspects of their daily lives.",
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         }
     },
     heroes: {
@@ -893,7 +993,8 @@ const defaultResponses = {
                 "Perseus was among my most accomplished sons. He defeated Medusa and rescued Andromeda.",
                 "Many mortal heroes have earned the favour of Olympus through courage and determination."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         medium: {
             message: [
@@ -902,7 +1003,8 @@ const defaultResponses = {
                 "Bellerophon was a courageous hero who tamed the winged horse Pegasus and defeated the Chimera. However, his ambition eventually led him to attempt to reach Olympus itself, a journey that ended in disaster.",
                 "My son Sarpedon fought alongside the Trojans during the Trojan War. Despite his divine ancestry, he was still mortal and ultimately fell in battle against Patroclus."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         high: {
             message: [
@@ -910,7 +1012,8 @@ const defaultResponses = {
                 "Bellerophon accomplished remarkable deeds with the aid of Pegasus, including defeating the fearsome Chimera. However, his pride eventually led him to attempt to fly to Olympus. His story serves as a warning against hubris, the excessive pride that causes mortals to disregard their limitations.",
                 "Odysseus was a remarkable mortal, although his greatest strength was not physical power but intelligence. After the Trojan War, he spent ten years attempting to return home to Ithaca. Despite facing monsters, storms and divine opposition, his resourcefulness helped him survive his extraordinary journey.",
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         }
     },
     achievements: {
@@ -920,7 +1023,8 @@ const defaultResponses = {
                 "I defeated Typhon, a monstrous creature whose power threatened the entire cosmos.",
                 "I freed my siblings from Kronos and ended his tyrannical reign."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         medium: {
             message: [
@@ -928,7 +1032,8 @@ const defaultResponses = {
                 "I defeated Typhon, a monstrous offspring of Gaia and Tartarus. His immense strength threatened the authority of Olympus, but my thunderbolts ultimately overcame him.",
                 "I freed the Cyclopes and the Hundred-Handed Ones from their imprisonment. Their strength and craftsmanship proved invaluable in securing our victory against the Titans."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         high: {
             message: [
@@ -936,7 +1041,8 @@ const defaultResponses = {
                 "Defeating Typhon was among my greatest triumphs. According to Hesiod, this monstrous offspring of Gaia and Tartarus possessed a hundred serpent heads. Had he prevailed, he could have become ruler of gods and mortals. I overcame him with my thunderbolts and cast him into Tartarus.",
                 "Following our victory against the Titans, I established a new order among the gods. My brothers and I divided the cosmos by drawing lots, while other deities received their own honours and responsibilities. My greatest accomplishment was not merely winning a war, but establishing a lasting divine kingdom."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         }
     },
     weaknesses: {
@@ -946,7 +1052,8 @@ const defaultResponses = {
                 "Even the gods must respect the power of fate. Beyond that, my weaknesses are none of your concern.",
                 "Many have attempted to discover my weaknesses. Few have lived to celebrate their discoveries."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         medium: {
             message: [
@@ -954,7 +1061,8 @@ const defaultResponses = {
                 "My temper has occasionally clouded my judgement. Many myths describe the consequences of my anger, demonstrating that even divine power must be exercised with restraint.",
                 "Like my father Kronos, I have feared being overthrown. A prophecy concerning the children of Metis once caused me to take extraordinary measures to protect my throne.",
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         high: {
             message: [
@@ -962,7 +1070,8 @@ const defaultResponses = {
                 "Perhaps my greatest fear has been suffering the same fate as my father. Kronos overthrew Uranus, and I subsequently overthrew Kronos. When I learned that Metis might bear a son destined to surpass me, I acted out of fear. It seems that even gods can become trapped by the mistakes of previous generations.",
                 "During my battle with Typhon, I discovered that even my strength had limitations. According to one account, he temporarily defeated me and removed the sinews from my hands and feet. Without the assistance of Hermes and Aegipan, I might never have recovered. Even the mightiest ruler sometimes needs help.",
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         }
     },
     duties: {
@@ -972,7 +1081,8 @@ const defaultResponses = {
                 "I oversee the affairs of gods and mortals. The cosmos does not govern itself.",
                 "I listen to prayers, settle disputes and ensure that divine law is upheld."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         medium: {
             message: [
@@ -980,7 +1090,8 @@ const defaultResponses = {
                 "I watch over the mortal world, listen to prayers and ensure that sacred oaths are respected. There is rarely a shortage of matters requiring my attention.",
                 "I oversee the heavens, bringing rain to the lands below and commanding the storms. Between that and governing Olympus, I find little time to rest."
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         },
         high: {
             message: [
@@ -988,7 +1099,8 @@ const defaultResponses = {
                 "I spend much of my time watching over your world, my friend. Farmers seek my blessing for rainfall, travellers pray for protection, and rulers ask for wisdom and justice. I cannot grant every wish, of course, but the affairs of mortals are never far from my thoughts.",
                 "Governing Olympus keeps me remarkably busy! Athena offers her counsel, Hermes brings news from the mortal world, and Ares is forever finding something to quarrel over. I must balance their competing interests while maintaining peace among the gods. Believe me, commanding thunder is the easier task!"
             ],
-            nextState: null
+            nextState: null,
+            godState: null
         }
     },
 };

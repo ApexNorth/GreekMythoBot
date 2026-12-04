@@ -18,7 +18,7 @@ const { validateLLMResponse } = require('../chatLogic/validateMessages')
  * @param {string} god.godPersonality - Personality traits of the God
  * @param {number} userID - Current users unique identifier
  * @param {number} favourScore - Users favour score with the God (0-100)
- * @returns {Promise<{message: string, nextState: null}>}
+ * @returns {Promise<{message: string, nextState: null, godState: null}>}
  * Returns the validated LLM response or a predefined fallback response
  */
 async function runLLM(god, userID, favourScore) {
@@ -46,7 +46,8 @@ async function runLLM(god, userID, favourScore) {
 
         return {
             message: godResponse.output_text,
-            nextState: null
+            nextState: null,
+            godState: null
         };
     };
 

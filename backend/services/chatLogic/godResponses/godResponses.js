@@ -1,4 +1,4 @@
-const { zeus } = require('./zeus')
+const { zeus } = require('./zeus');
 
 
 /**

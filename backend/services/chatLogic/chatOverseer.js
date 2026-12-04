@@ -27,7 +27,7 @@ const { checkSecondaryIntent } = require('./intentRecognition/secondaryIntentSea
  * @param {number} userMessage.godID - The Gods unique identifier
  * @param {string} userMessage.message - The users incoming message
  * @param {string | null} userMessage.nextState - Current conversation state
- * @returns {Promise <{message: string, nextState: string | null}>}
+* @returns {Promise<{message: string, nextState: string | null, godState: string | null}>}
  * Returns the selected responses and the next conversation state
  * @throws {Error} If the Gods details or users favour score cannot be retrieved
  */
@@ -47,7 +47,8 @@ async function runChat(userMessage) {
     if (!godResponses[god.godName]) {
         return {
             message: "This god is not available for conversation yet.",
-            nextState: null
+            nextState: null,
+            godState: null
         };
     }
 
@@ -87,7 +88,8 @@ async function runChat(userMessage) {
             if (stateIntent === 'no') {
                 return {
                     message: 'So be it, mortal.',
-                    nextState: null
+                    nextState: null,
+                    godState: null
                 };
             }
         } 

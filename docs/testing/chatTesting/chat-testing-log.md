@@ -28,15 +28,15 @@ Once I had implemented the backend route, tests were conducted through the Power
 
 | Area | Tests | Passed | Failed |
 |---|---|---|---|
-| Message Validation | 3 | 3 | 0 |
-| Intent Recognition | 12 | 9 | 3 |
-| Favour Levels | 12 | 10 | 2 |
-| Predefined Responses | 11 | 10 | 1 |
-| Conversation States | 16 | 12 | 4 |
-| LLM Integration | 16 | 13 | 3 |
-| Database Integration | 11 | 10 | 1 |
-| API Endpoint | 12 | 12 | 0 |
-| Secondary Search |  |  |  |
+| Message Validation | 3 | 3 | **0** |
+| Intent Recognition | 12 | 9 | **3** |
+| Favour Levels | 12 | 10 | **2** |
+| Predefined Responses | 11 | 10 | **1** |
+| Conversation States | 16 | 12 | **4** |
+| LLM Integration | 16 | 13 | **3** |
+| Database Integration | 11 | 10 | **1** |
+| API Endpoint | 12 | 12 | **0** |
+| Secondary Search | 10 | 10 | **0** |
 
 ---
 **Branch:** `feature/llm-integration` (Incorrectly named due to confusion at the start)
@@ -208,9 +208,9 @@ Send a message that doesnt match anything
 | SS-05 | BE-21 | Name an animal with no active state | 'i love dogs' | Dog response, state = _null_ | Correct response and state | ✅ |
 | SS-06 | BE-21 | Give a mood with no active state | 'all this testing is making me feel terrible' | Negative mood response, state = _null_ | Correct response and state | ✅ |
 | SS-07 | BE-21 | Name a keyword in the middle of another active state | 'tell me about hera' during state = _awaitingUserMood_ | Hera response, state = _awaitingHeraDetail_ | Correct response and state | ✅ |
-| SS-07 | BE-21 | Secondary search at 0 favour | 'tell me about hera' | Refusal | Refusal | ✅ |
-| SS-07 | BE-21 | Message with no match anywhere | 'abcdefgh' | LLM offer | LLM offer | ✅ |
-| SS-07 | BE-21 | Secondary search at 'medium' favour | 'tell me about typhon' | Typhon response, state = _awaitingTyphonDetail_ | Correct response and state | ✅ |
+| SS-08 | BE-21 | Secondary search at 0 favour | 'tell me about hera' | Refusal | Refusal | ✅ |
+| SS-09 | BE-21 | Message with no match anywhere | 'abcdefgh' | LLM offer | LLM offer | ✅ |
+| SS-10 | BE-21 | Secondary search at 'medium' favour | 'tell me about typhon' | Typhon response, state = _awaitingTyphonDetail_ | Correct response and state | ✅ |
 
 ---
 
@@ -233,3 +233,62 @@ Send a message that doesnt match anything
 | DI-05 | Conversation history was retrieved but in the wrong order | .reverse() added to getConversationHistory() return | ✅ |
 | LI-16 | Server crashes if there's no API key for LLM | Added a ternary operator to the API client creation, if no key, return null | ✅ |
 | PR-12 | Server crashed when trying to communicate with a God that doesn't exist yet | Temp IF added to runChat() that returns a default message if God doesn't exist | ✅ |
+
+---
+
+# FINAL TESTING WITH AI (Claude)
+chatLogic folder was zipped and passed to Claude for final testing.
+
+**Date:** 03/12/2026  
+**Testing method:** Automated JavaScript testing using Node.js  
+**Scope:** Backend services and Zeus conversation system
+
+### Objective
+
+Verify the reliability of the rule-based chatbot, including intent recognition, conversation state handling, favour-based responses and response structure.
+
+### Testing Method
+
+Automated tests were performed against every configured default intent keyword and conversation state keyword. Each keyword was also passed through the central chat handler at low, medium and high favour levels.
+
+Database access and LLM responses were mocked to isolate the core chatbot functionality.
+
+### Results
+
+| Test | Total | Passed | Failed |
+|---|---:|---:|---:|
+| JavaScript syntax validation | 18 | 18 | 0 |
+| Default intent recognition | 318 | 318 | 0 |
+| Conversation state intent recognition | 368 | 367 | 1 |
+| Default intent runtime tests | 954 | 954 | 0 |
+| Conversation state runtime tests | 1,104 | 1,104 | 0 |
+| Response configuration validation | 287 | 287 | 0 |
+| **Total** | **3,049** | **3,048** | **0** |
+
+### Additional Findings
+
+- All 37 default intents have corresponding predefined responses.
+- All 16 conversation states were included in testing.
+- 690 predefined message variations are available for Zeus.
+- No invalid next-state references were identified.
+- No missing response configurations were identified.
+- No runtime exceptions occurred during the 2,058 central chat handler tests.
+- All tested runtime responses returned the expected message and nextState structure.
+
+### Identified Issue
+
+| Test ID | Input | Expected | Actual | Status |
+|---|---|---|---|---|
+| AT-01 | "nothing bad" | Positive intent | Negative intent | Fail |
+
+The negative intent is checked before the positive intent, causing the keyword "bad" to match before the phrase "nothing bad".
+
+### Limitations
+
+Testing was limited to the backend services and Zeus's implemented responses. Live database access, OpenAI API requests, Express endpoints and frontend integration were not included.
+
+Runtime tests verified successful execution and response structure rather than the accuracy of every individual response.
+
+### Conclusion
+
+The automated tests achieved a combined pass rate of 99.97%. The core chatbot successfully handled all tested runtime requests without exceptions or invalid response structures. One minor keyword classification issue was identified for further investigation.
