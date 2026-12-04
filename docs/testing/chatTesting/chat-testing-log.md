@@ -259,7 +259,7 @@ Database access and LLM responses were mocked to isolate the core chatbot functi
 |---|---:|---:|---:|
 | JavaScript syntax validation | 18 | 18 | 0 |
 | Default intent recognition | 318 | 318 | 0 |
-| Conversation state intent recognition | 368 | 367 | 0 |
+| Conversation state intent recognition | 368 | 367 | 1 |
 | Default intent runtime tests | 954 | 954 | 0 |
 | Conversation state runtime tests | 1,104 | 1,104 | 0 |
 | Response configuration validation | 287 | 287 | 0 |

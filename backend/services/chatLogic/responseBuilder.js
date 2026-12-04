@@ -33,8 +33,9 @@ function getFavourLevel(favourScore) {
  * @param {string} godName - Name of the selected God 
  * @param {string} intent - The recognised user intent
  * @param {string} favourLevel - Users favour level (low, medium, or high)
- * @returns {{message: string, nextState: string | null}}
- * Returns the selected response and the next conversation state
+ * @returns {{message: string, nextState: string | null, godState: string | null}}
+ * Returns the selected response, the next conversation state, and a God state
+ * for extra images
  */
 function buildResponse(godName, intent, favourLevel) {
     const response =  godResponses[godName].defaultResponses[intent][favourLevel];
@@ -43,7 +44,8 @@ function buildResponse(godName, intent, favourLevel) {
         const randomIndex = Math.floor(Math.random() * response.message.length);
         return {
             message: response.message[randomIndex],
-            nextState: response.nextState
+            nextState: response.nextState,
+            godState: response.godState ?? null
         };
     };
     return response;
@@ -61,8 +63,9 @@ function buildResponse(godName, intent, favourLevel) {
  * @param {string} conversationState - The current conversation state
  * @param {string} intent - The recognised conversation intent
  * @param {string} favourLevel - Users favour level (low, medium, or high)
- * @returns {{message: string, nextState: string | null}}
- * Returns the selected response and the next conversation state
+ * @returns {{message: string, nextState: string | null, godState: string | null}}
+ * Returns the selected response, the next conversation state, and a God state
+ * for extra images
  */
 
 function buildConversationResponse(godName, conversationState, intent, favourLevel) {
@@ -72,7 +75,8 @@ function buildConversationResponse(godName, conversationState, intent, favourLev
         const randomIndex = Math.floor(Math.random() * response.message.length);
         return {
             message: response.message[randomIndex],
-            nextState: response.nextState
+            nextState: response.nextState,
+            godState: response.godState ?? null
         };
     };
     return response;

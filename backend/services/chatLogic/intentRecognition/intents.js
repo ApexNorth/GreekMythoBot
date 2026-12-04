@@ -56,7 +56,7 @@ const intents = {
         weight: 3, keywords: ['hobby','hobbies','for fun','free time','relax','chill','pastime','pastimes']
     },
     home: {
-        weight: 3, keywords: ['you live','your home','your house','where do you reside','where do you stay','your palace','residence']
+        weight: 3, keywords: ['you live','your home','your house','where do you reside','where do you stay','your palace','residence','home']
     },
     farewell: {
         weight: 1, keywords: ['goodbye','cya','bye','see you','see ya','farewell','goodnight','good night','got to go']
@@ -68,7 +68,7 @@ const intents = {
         weight: 2, keywords: ['advice','words of wisdom','give me a tip','wise words','guidance']
     },
     question: {
-        weight: 2, keywords: ['ask you','question','questions','what can i ask','what can we talk about','what can you tell me','what can we discuss','conversation topics','answers','what do you know','learn','help','info','information','can you do','can we do']
+        weight: 2, keywords: ['ask you','question','questions','what can i ask','what can we talk about','what can you tell me','what can we discuss','conversation topics','answers','what do you know','learn','help','info','information','can you do','can we do','what can you','tell me']
     },
     mood: {
         weight: 2, keywords: ['how are you','how are things','how are you doing','how do you feel','how is your day']

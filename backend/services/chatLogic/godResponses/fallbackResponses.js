@@ -124,7 +124,7 @@ const fallbackResponses = {
  * be found. Resets the conversation state to null.
  * 
  * @param {string} god - Name of the current God 
- * @returns {{message: string, nextState: string}}
+ * @returns {{message: string, nextState: null, godState: null}}
  * Returns the selected fallback message with a null conversation state.
  */
 function getFallbackResponse(god) {
@@ -133,14 +133,16 @@ function getFallbackResponse(god) {
     if (!responses || responses.length === 0) {
         return {
           message: 'The Gods are unable to respond. Please try again.',
-          nextState: null
+          nextState: null,
+          godState: null
         };
       };
 
     const randomIndex = Math.floor(Math.random() * responses.length)
     return {
       message: responses[randomIndex],
-      nextState: null
+      nextState: null,
+      godState: null
     };
 };
 
