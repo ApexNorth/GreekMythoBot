@@ -16,14 +16,18 @@ function checkPassword(value){
 }
 
 /**
- * Sends the email and password to the server. The server replies with
- * {ok: true, username: 'Hermes'} or {ok: false, error: 'invalid'}.
+ * Sends the email and password to the server. Returns the player {userID, username, avatar}
+ * if they're right ({} if the server didn't say who it is), or null if they aren't.
  * Throws an error if the server can't be reached.
  */
 async function sendLogin(details){
   console.log("Details", details);
-  let res = await fetchUser(details);
-  return res[0].matched;
+  const rows = await fetchUser(details);
+  const player = Array.isArray(rows) ? rows[0] : null;
+  if (!player) return null;
+  if (typeof player.userID === 'number') return player;
+  // TODO BACKEND: the login reply should send {userID, username, avatar}; until then it only says {matched: 1}
+  return player.matched == 1 ? {} : null;
 }
 
 /**
@@ -65,12 +69,12 @@ function Login({onLogin = () => {}}){
     setMessage('');
     setIsSending(true);
     try {
-      const reply = await sendLogin({email, password});
-      if (reply == 1){
+      const player = await sendLogin({email, password});
+      if (player){
         // Only use the name if the server sent a real piece of text (NFR-12)
-        setUsername(typeof reply.username === 'string' ? reply.username : '');
+        setUsername(typeof player.username === 'string' ? player.username : '');
         setIsOpen(true);
-        onLogin();
+        onLogin(player);
         // Navigate to god selection after the cloud animation
         const waitTime = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1000 : 3000;
         setTimeout(() => navigate('/travel'), waitTime);

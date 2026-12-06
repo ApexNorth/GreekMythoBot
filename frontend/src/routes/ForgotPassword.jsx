@@ -10,12 +10,14 @@ import {fetchEmail} from '../../../backend/dbquery.js';
 const USE_FAKE_SERVER = true;
 
 /**
- * Asks the server to email a "choose a new password" link. The server replies {ok: true}
- * whether or not the email has an account. Throws an error if the server can't be reached.
+ * Asks the server about the email. Returns true if the server answered (whether or not the email
+ * has an account), false if the reply made no sense. Throws an error if the server can't be reached.
  */
 async function sendResetRequest(email){
-  let res = await fetchEmail(email);
-  return res[0].matched;
+  // TODO BACKEND: POST /api/forgot-password { email } should email the reset link; for now it only checks the email
+  const rows = await fetchEmail(email);
+  const matched = Array.isArray(rows) && rows[0] ? rows[0].matched : null;
+  return matched == 0 || matched == 1;
 }
 
 
@@ -41,8 +43,9 @@ function ForgotPassword(){
     setMessage('');
     setIsSending(true);
     try {
-      const reply = await sendResetRequest(email);
-      if (reply == 1) {setIsSent(true);}
+      // Same answer for emails with and without an account, so nobody can use it to find out which emails are signed up
+      const isAnswered = await sendResetRequest(email);
+      if (isAnswered) {setIsSent(true);}
       else {setMessage('Something went wrong. Please try again.');}
     } catch {
       setMessage("We can't reach the server right now. Please try again in a moment.");

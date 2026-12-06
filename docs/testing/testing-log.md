@@ -30,7 +30,7 @@ Each test says which requirement it checks (the FE / NFR numbers from
 |---|---|---|---|---|---|
 | Registration | 22 November 2026 | `feature/profile`, commit `9d9b81d` | 19 | 19 | None |
 | Log in | 27 November 2026 | `main`, commit `3259205` | 12 | 12 | None |
-| Forgot password | 27 November 2026 | `main`, commit `3259205` | 5 | 4 | 1 (see F3) |
+| Forgot password | 27 November 2026 (F3 again on 6 December) | `main`, commit `3259205` (F3: the fix on `deb3835`) | 5 | 5 | None (F3 fixed) |
 | Reset password | 27 November 2026 | `main`, commit `3259205` | 5 | 5 | None |
 | Navbar | 27 November 2026 | `feature/profile-pictures`, commit `f7fdb03` | 6 | 6 | None |
 | Homepage | 27 November 2026 | `feature/profile-pictures`, commit `f7fdb03` | 7 | 7 | None |
@@ -38,7 +38,8 @@ Each test says which requirement it checks (the FE / NFR numbers from
 | Profile pictures | 27 November 2026 | `feature/profile-pictures`, commit `f7fdb03` | 8 | 8 | None |
 | Quiz | 27 November 2026 | `feature/profile-pictures`, commit `f7fdb03` | 22 | 22 | None |
 | Re-check on `main` after merging | 29 November 2026 | `main`, commit `57d1fab` | 8 | 8 | None |
-| **Total** | | | **105** | **104** | **1 (F3)** |
+| Whole journey with the real server | 6 December 2026 | `main`, commit `deb3835`, plus the chat connection | 15 | 14 | 1 (J3, in the server code) |
+| **Total** | | | **120** | **119** | **1 (J3)** |
 
 Registration was tested on the branch where all of George's pages are joined together
 with Nora's god selection and chat, so everything was tested working together. From
@@ -48,7 +49,8 @@ November) re-checks the merged pages on `main` itself. Before that, the navbar, 
 homepage, the Profile page and the quiz weren't in `main` yet (it still has the old
 row of links and an empty Home page), so on 27 November they were tested on
 `feature/profile-pictures`, the branch where they sit together with Nora's gods page, the
-quiz and profile pictures.
+quiz and profile pictures. On 6 December the whole journey (register, log in, chat with
+Zeus, log out) was tested with the real server for the first time.
 
 ---
 
@@ -154,14 +156,17 @@ We fixed the tests, ran everything again and all 19 passed.
 |---|---|---|---|---|---|---|
 | F1 | Empty email | Clicked "Send reset link" with nothing typed | "Please enter your email.", cursor on Email | Exactly that | ✅ | ✅ 27 Nov |
 | F2 | Email check | Typed `nope` | "That doesn't look like an email..." | Exactly that | ✅ | |
-| F3 | Privacy: it can't be used to find out who has an account | Asked for a link for an email that has an account and for `unknown@example.com` | The same reply both times | Different replies: "If ... has an account, we've sent it a link..." for the first, "Something went wrong. Please try again." for the second | ❌ | |
+| F3 | Privacy: it can't be used to find out who has an account | Asked for a link for an email that has an account and for one that doesn't, with the real server (6 December) | The same reply both times | "If ... has an account, we've sent it a link to choose a new password..." both times | ✅ | |
 | F4 | NFR-06: server down | Used `offline@example.com` | Friendly message | "We can't reach the server right now..." | ✅ | |
 | F5 | Getting around | Clicked "Back to log in" | Goes to Log in | It did | ✅ | |
 
 **About F3:** this passed before the page was connected to the server code on
-23 November. The page now shows a different message when the email has no account.
-The fix is for the page to show the "If ... has an account" message whatever the reply.
-To be fixed and tested again.
+23 November, then failed on 27 November: the page showed "Something went wrong" when the
+email had no account, so it could be used to find out who has one. Fixed on 6 December:
+the page now shows the "If ... has an account" message whenever the server answers, and
+"Something went wrong" only when the reply makes no sense. Tested again on 6 December with
+the real server (both emails got the same message), with the server stopped ("We can't
+reach the server right now...") and with a nonsense reply ("Something went wrong").
 
 ---
 
@@ -327,6 +332,48 @@ Register the test script answers with the same replies Alex's routes send.
 
 ---
 
+## Whole journey with the real server (6 December)
+
+**Tested:** 6 December 2026, on `main`, commit `deb3835`, plus the chat connection
+(`feature/chat-connection-v2`)
+
+![Chatting with Zeus through the real server on a 360-pixel phone](screenshots/chat-real-server.jpg)
+
+For the first time, these tests use the real Express server and database instead of
+pretend replies. To get around the AirPlay problem, the server ran on port 5001 on our test
+Mac. One test player was made through the Register page. The tests ran in two rounds:
+
+- **Round 1 (J1-J4):** the server code exactly as it is on `main`.
+- **Round 2 (J5-J15):** with the two small login changes we asked Alex for, tried on our
+  test Mac only (log in sends back the player's userID, username and picture). For J6-J15 the
+  test player was also given the starting favour of 50 with every god (BE-07), which new
+  players don't get yet. Both changes were undone after testing.
+
+| ID | What we checked | What we did | What should happen | What happened | Result | By hand |
+|---|---|---|---|---|---|---|
+| J1 | FE-01: register with the real server | Filled in the form and typed the captcha shown | The account is saved, "Welcome, JourneyTest!", then the gods page | Exactly that; the player is in the database | ✅ | |
+| J2 | FE-03: unknown email | Logged in with an email that has no account | "That email or password isn't right." | Exactly that | ✅ | |
+| J3 | FE-03: wrong password | Logged in with the test player's email and a wrong password | Refused | **Logged in** ("Welcome back!"), because the server code on `main` only checks the email | ❌ | |
+| J4 | The chat without a player ID | Opened Zeus's chat after logging in (round 1: `main` doesn't send the userID yet) | A clear message, no failed messages | "We couldn't find your account details, so Zeus can't reply yet...", Send turned off | ✅ | |
+| J5 | A brand-new player | Chatted as the new test player before they had any favour | The page copes with the server's error | The server answered with an error (no favour for this player), the page said "Zeus couldn't hear you just now..." and the favour panel "Couldn't load it" | ⚠️ | |
+| J6 | FE-14, FE-17: chat with Zeus | Sent "Hello Zeus" and "What are your powers?" | Zeus's replies appear under each message | Both replies appeared, in order | ✅ | |
+| J7 | FE-20: waiting for a reply | Watched the page straight after Send | "Sending..." on the button and "…" from Zeus | Both showed until the reply came | ✅ | |
+| J8 | Conversations carry on | Asked "Who is your father?", then answered "yes" | Zeus carries on about Kronos | He told the story of the Kronia festival; the page had sent back Nick's `awaitingFatherConfirm` state | ✅ | |
+| J9 | FE-28: favour from the database | Looked at the Divine Favour panel | The test player's favour with Zeus (50) | "50%", "Neutral" | ✅ | |
+| J10 | Coming back to a god | Left Zeus's chat and opened it again | The earlier messages are still there | "Your last messages with Zeus" and the earlier messages | ✅ | |
+| J11 | FE-21: empty and long messages | Typed only spaces; checked the box's limit | Nothing sent; no more than 200 characters | Nothing sent; the box stops at 200 | ✅ | |
+| J12 | Gods without conversations yet | Sent "Hello Athena" on Athena's chat | A clear reply | "This god is not available for conversation yet." | ✅ | |
+| J13 | An address with no god | Opened `/chat/hades` | A clear message | "We couldn't find that god. Go back and choose one from the Gods page." | ✅ | |
+| J14 | NFR-06: server stopped | Stopped the server, then sent a message | A friendly message, no blank screen | "Zeus couldn't hear you just now. Please try again in a moment." | ✅ | |
+| J15 | NFR-01, FE-04: phone size and log out | Chat at 360 pixels wide; then Log out and opened the chat address again | No sideways scrolling; logged out, sent to Log in | Page exactly 360 wide; Log out went to the homepage, the chat address went to Log in | ✅ | |
+
+**About J3 and J5:** both are in the server code, not the pages, and were passed to Alex
+(log in needs to check the password and send back the player; new players need a favour
+with every god). With Alex's login change tried in round 2, the wrong password was refused.
+With both changes, the chat works from start to finish (J6-J15).
+
+---
+
 ## Lighthouse scores
 
 **Tested:** 29 November 2026, on `main`, commit `57d1fab`, phone mode
@@ -382,7 +429,9 @@ mode after logging in, because reloading the page logs you out.
 
 | ID | Where | Problem | What happens next |
 |---|---|---|---|
-| F3 | Forgot password | It shows "Something went wrong" when an email has no account, but the real message for accounts that exist. So it could be used to find out who has an account | Ours to fix: always show "If ... has an account, we've sent it a link". Then test F3 again |
+| J3 | Log in (server code) | A wrong password still logs you in, because the server only checks the email | Passed to Alex |
+| J5 | Chat (server code) | Log in doesn't send back who the player is, and new players have no favour with the gods, so they can't chat yet | Passed to Alex |
+| J9 | Quiz, Profile | They still use the pretend server, so their favour (Zeus 64) doesn't match the chat's (50 from the database) | Needs the quiz and profile routes on the server |
 | Lighthouse | Every page | A test line in `Chat.jsx` tries to save a chat message on every page load and causes a browser error | Passed to Alex |
 | Lighthouse | Gods page | No "main" landmark | Passed to Nora |
 
@@ -390,6 +439,9 @@ mode after logging in, because reloading the page logs you out.
 
 - **The gods page scrolled sideways on small phones** (found on 22 November): fixed in
   Nora's new gods page. Tests N4 and Q20 found no sideways scrolling.
+- **F3: Forgot password could show who has an account** (found on 27 November): fixed on
+  6 December. The page now gives the same reply for every email; tested again with the
+  real server.
 
 ### Bugs we found and fixed while building
 
@@ -415,10 +467,10 @@ the problems that turned up and got fixed along the way:
 
 ## What we haven't tested yet
 
-- **The real server.** Log in and Register were tested with the same replies Alex's routes
-  send, because the server can't run on our test Mac (AirPlay uses port 5000). The quiz,
-  Profile and profile pictures still use the pretend server until the backend routes and a
-  login session exist. All of these need testing again with real accounts.
+- **The rest of the real server.** Register, Log in, Forgot password and the chat were
+  tested with the real server on 6 December (tests J1-J15 and F3). The quiz, Profile and
+  profile pictures still use the pretend server until the backend routes exist, so they need
+  testing again with real accounts.
 - **Staying logged in after a refresh.** Refreshing the page logs you out at the moment.
   Keeping you logged in needs a login session on the server.
 - **Other browsers.** We only used Chrome. Safari (iPhone) and Firefox should get a quick
@@ -432,12 +484,16 @@ the problems that turned up and got fixed along the way:
 
 ## Final summary
 
-- **105 tests** across 9 pages and the merged `main`, **104 passed**. Every page was also
-  checked by hand on its key tests (the "By hand" column).
+- **120 tests** across 9 pages, the merged `main` and the whole journey with the real
+  server, **119 passed**. Every page was also checked by hand on its key tests (the "By
+  hand" column).
+- **The real server:** registering, logging in, Forgot password and chatting with Zeus all
+  work with the real server and database (tests J1-J15), once the two login changes passed to
+  Alex are in.
 - **Accessibility:** 100 in Lighthouse on all our pages, keyboard-only use works
   everywhere, contrast is above 4.5 to 1, and "reduce motion" is respected.
 - **Phones to big screens:** no sideways scrolling from 360 to 1920 pixels on any page.
 - **Security:** nothing typed by players is turned into page code, no passwords are saved
   in the browser, and there are no secrets in the code.
-- **One problem in our pages:** F3 on Forgot password, which is ours to fix next. The other
-  problems found are in other parts of the project and have been passed on.
+- **No problems left in our pages:** F3 on Forgot password was fixed and passed again on
+  6 December. The problems still open (J3, J5) are in the server code and have been passed on.
