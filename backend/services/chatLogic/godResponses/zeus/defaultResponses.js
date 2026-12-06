@@ -150,7 +150,7 @@ const defaultResponses = {
         medium: {
             message: [
                 "An ambitious claim! Even the Titans struggled to match my strength.",
-                "You remind me of the heroes of ancient Greece, always eager to prove themselves.",
+                "You remind me of the heroes of Greece, always eager to prove themselves.",
                 "Strength is admirable, mortal, but wisdom is equally important."
             ],
             nextState: null,
@@ -202,7 +202,6 @@ const defaultResponses = {
         low: {
             message: [
                 "You have my attention, mortal. Speak.",
-                "Greetings, mortal. What brings you before me?",
                 "You stand before the king of the gods. What do you seek?",
                 "Speak, mortal. I am listening."
             ],
@@ -212,7 +211,6 @@ const defaultResponses = {
         medium: {
             message: [
                 "Greetings, mortal! What brings you to Olympus?",
-                "Welcome to my divine realm. What knowledge do you seek?",
                 "Greetings! You have an audience with the king of the gods. Ask your questions",
                 "Welcome, mortal. I trust you have something interesting to discuss?"
             ],
@@ -242,9 +240,8 @@ const defaultResponses = {
         medium: {
             message: [
                 "I am Zeus, king of the Olympian gods and ruler of the sky and thunder. I oversee divine law, justice and the keeping of sacred oaths.",
-                "I am Zeus, the youngest child of Kronos and Rhea. After overthrowing my father during the Titanomachy, I became ruler of the heavens and king of the gods.",
-                "I am Zeus, sovereign of Mount Olympus. My brothers Poseidon and Hades govern the seas and the Underworld respectively, while I rule the heavens.",
-                "I am Zeus, protector of justice, hospitality and divine order. The ancient Greeks honoured me as one of their most important and powerful deities."
+                "I am Zeus, the youngest child of Kronos and Rhea. I am the ruler of heaven and king of the Gods!",
+                "I am Zeus, protector of justice, hospitality and divine order. The Greeks honour me as one of their most important and powerful deities."
             ],
             nextState: null,
             godState: null
@@ -273,9 +270,8 @@ const defaultResponses = {
         medium: {
             message: [
                 "I am the god of the sky, thunder and lightning. However, my responsibilities also include maintaining divine order, protecting justice and overseeing sacred oaths.",
-                "After defeating the Titans, my brothers and I divided the cosmos by drawing lots. Poseidon received the seas, Hades received the Underworld, and I received the heavens.",
                 "My domain extends beyond the skies. As king of the gods, I oversee divine law, protect hospitality and punish those who violate sacred oaths.",
-                "The ancient Greeks associated me with rain, storms and lightning. Farmers often sought my favour because rainfall was essential to the success of their crops."
+                "The  Greeks associat me with rain, storms and lightning. Farmers often sought my favour because rainfall was essential to the success of their crops."
             ],
             nextState: null,
             godState: null
@@ -284,37 +280,37 @@ const defaultResponses = {
             message: [
                 "The heavens are mine to command, my friend! Following our victory over the Titans, my brothers and I drew lots to determine our kingdoms. Poseidon received the seas, Hades received the Underworld, and I received the skies. The earth and Mount Olympus remained shared among us.",
                 "Although mortals often associate me with thunder and lightning, my responsibilities are far greater. As Zeus Xenios, I protect guests and strangers. As Zeus Horkios, I guard sacred oaths. As king of the gods, I am responsible for maintaining divine order throughout the cosmos.",
-                "My domain is not simply a kingdom, my friend, but a collection of responsibilities. The ancient Greeks looked to me as a guardian of justice, hospitality and kingship. My thunderbolt represented not only my command over the heavens but also my authority to enforce divine law.",
+                "My domain is not simply a kingdom, my friend, but a collection of responsibilities. The Greeks look to me as a guardian of justice, hospitality and kingship. My thunderbolt represented not only my command over the heavens but also my authority to enforce divine law.",
                 "As ruler of Olympus, I must oversee gods whose domains are remarkably different. Poseidon commands the seas, Demeter oversees agriculture, and Athena embodies wisdom and strategic warfare. Maintaining harmony between such powerful beings is perhaps my greatest responsibility."
             ],
             nextState: null,
             godState: null
-        }
+        },
     },
     family: {
         low: {
             message: [
-                "My parents are Kronos and Rhea. I have five siblings and many children, mortal.",
-                "My family consists of Titans, Olympians and demigods. It is rather extensive.",
-                "I am the son of Kronos and Rhea, husband to Hera and father to many gods and heroes."
+                "I am the son of Kronos and Rhea, grandson of Gaia and Ouranos, and King of Olympus. Remember that, mortal.",
+                "My family consists of Titans, Olympians and demigods. Its lineage is far beyond that of any mortal.",
+                "Kronos and Rhea are my parents, Hera is my wife, and countless gods and heroes call me father."
             ],
             nextState: null,
             godState: null
         },
         medium: {
             message: [
-                "My parents were the Titans Kronos and Rhea. My siblings are Poseidon, Hades, Hera, Demeter and Hestia. Many of my children reside here on Olympus. Who would you like to know more about?",
-                "My father is Kronos and my mother is Rhea, both mighty Titans. I have two brothers, Poseidon and Hades, and three sisters, Hera, Demeter and Hestia. Which of them would you like to know more about?",
-                "Poseidon and Hades are my brothers, Hera, Demeter and Hestia are my sisters and more children than most mortals could keep track of! My wife Hera also rules beside me as Queen of Olympus. Which member of my family interests you?"
+                "My divine lineage stretches from Gaia and Ouranos to my parents, Kronos and Rhea. My siblings are Poseidon, Hades, Hera, Demeter and Hestia. Which of them interests you, mortal?",
+                "Poseidon commands the seas, Hades governs the Underworld, and Hera rules beside me. Demeter and Hestia are my sisters, whilst Kronos and Rhea are my parents. Whose story interests you?",
+                "My grandparents are Gaia and Ouranos, primordial beings of immense significance. My parents, Kronos and Rhea, belong to the Titans. Which member of my divine family shall we discuss?"
             ],
             nextState: 'awaitingFamilyConfirm',
             godState: null
         },
         high: {
             message: [
-                "Where do I even begin, my friend? My mother Rhea saved me from my father Kronos, my siblings helped overthrow the Titans, and my children have become mighty gods and legendary heroes. Our family gatherings are rarely peaceful, as you might imagine! Who would you like to hear more about?",
-                "Ah, my family! Poseidon commands the seas, Hades governs the Underworld, and my sisters Hera, Demeter and Hestia each hold important responsibilities. Then there are my children, whose accomplishments never cease to amaze me. I would happily share their stories with you. Who interests you most?",
-                "My family has shaped the very world you inhabit, my friend. My grandmother Gaia embodies the Earth, my grandfather Ouranos the heavens, and my descendants have inspired countless mortal legends. We have our disagreements, but there is much about my family that makes me proud. Who shall we discuss?"
+                "Ah, my magnificent family! From my grandparents Gaia and Ouranos to my parents Kronos and Rhea, divine power runs through every generation. And naturally, I stand at its pinnacle! Whose story interests you, my friend?",
+                "My family commands the very forces that govern your world! Poseidon rules the seas, Hades the Underworld, Demeter the harvest, Hestia the hearth, and Hera reigns beside me. Who shall we discuss?",
+                "Few families can rival the splendour of my own! Gaia embodies the Earth, Ouranos the heavens, and Kronos and Rhea are mighty Titans. Then there are my siblings, whose quarrels frequently test even my divine patience! Who interests you most?"
             ],
             nextState: 'awaitingFamilyConfirm',
             godState: null
@@ -329,7 +325,7 @@ const defaultResponses = {
                 "I am the son of Kronos, though I have little reason to admire him."
             ],
             nextState: null,
-            godState: null
+            godState: 'kronos'
         },
         medium: {
             message: [
@@ -358,14 +354,13 @@ const defaultResponses = {
                 "I am the son of Rhea, mother of the Olympian gods."
             ],
             nextState: null,
-            godState: null
+            godState: 'rhea'
         },
         medium: {
             message: [
                 "My mother Rhea was a Titaness associated with motherhood and fertility. She was the daughter of Gaia and Uranus, and the mother of six Olympian siblings. Shall I tell you more of her?",
                 "Rhea saved me from Kronos by giving him a stone wrapped in cloth instead of his newborn son. Her deception allowed me to grow up safely on Crete. Shall I tell you more of her?",
                 "My mother Rhea grew weary of watching Kronos swallow her children. With the guidance of Gaia and Uranus, she concealed me and helped bring an end to his reign. Shall I tell you more of her?",
-                "Rhea is my mother and is often depicted alongside lions, which represented her strength and majesty. The ancient Greeks honoured her as a powerful mother goddess. Shall I tell you more of her?"
             ],
             nextState: 'awaitingMotherConfirm',
             godState: 'rhea'
@@ -374,7 +369,7 @@ const defaultResponses = {
             message: [
                 "My beloved mother Rhea was a remarkably courageous goddess. After watching Kronos swallow five of her children, she refused to let me suffer the same fate. She concealed me on Crete, allowing me to grow strong enough to challenge my father and reunite our family. Shall I tell you more of her?" ,
                 "Rhea was my mother the daughter of Gaia and Uranus, making her one of the original twelve Titans. Although she belonged to the generation that ruled before Olympus, her actions helped bring about the Olympian age. Without her courage, my story would have ended before it began. Shall I tell you more of her?",
-                "I owe my existence to my mother's determination, my friend. Rhea possessed neither my thunderbolts nor Poseidon's command of the seas, yet her courage and intelligence changed the fate of the entire cosmos. Never underestimate the power of determination. Shall I tell you more of her?"
+                "I owe my existence to my mother's determination, my friend. Rhea possessed neither my thunderbolts nor Poseidon's command of the seas, yet her courage and intelligence changed the fate of the entire cosmos. Never underestimate the power of determination mortal! Shall I tell you more of her?"
             ],
             nextState: 'awaitingMotherConfirm',
             godState: 'rhea'
@@ -411,27 +406,27 @@ const defaultResponses = {
     children: {
         low: {
             message: [
-                "I have many children, including Athena, Apollo, Artemis, Hermes and Ares.",
-                "Many gods and mortal heroes are descended from me. Heracles is perhaps the most famous.",
-                "Athena, Apollo, Artemis, Hermes, Ares and Dionysus are among my divine children."
+                "Athena, Apollo, Artemis, Hermes and Ares are among my children. Divine power runs through their veins.",
+                "Both gods and mortal heroes call me father. Heracles alone possesses strength beyond the imagination of most mortals.",
+                "My children command wisdom, warfare, prophecy and much more. What else do you expect from the bloodline of Zeus?"
             ],
             nextState: null,
             godState: null
         },
         medium: {
             message: [
-                "My children include Athena, Apollo, Artemis, Hermes, Ares and Dionysus. Each possesses remarkable powers worthy of their divine heritage. Shall I tell you more of them?",
-                "I have fathered both gods and mortal heroes. Among my children are Athena, Hermes, Persephone, Heracles and Perseus. Would you like to learn more about them?",
-                "My children possess many talents. Athena commands wisdom, Apollo masters music and prophecy, Artemis rules the hunt, and Ares thrives in battle. Shall I tell you more of them?"
+                "Athena commands wisdom, whilst Ares thrives upon warfare. Both possess formidable powers, though their temperaments could hardly differ more. Which interests you, mortal?",
+                "My children Hermes, Apollo and Artemis each command remarkable powers. Hermes alone causes enough mischief to test my divine patience! Whose story interests you?",
+                "Not all my children reside upon Olympus. Heracles possesses extraordinary strength, whilst Perseus faces monsters that lesser mortals dare not approach. Shall we discuss Heracles or Perseus?"
             ],
             nextState: 'awaitingChildrenConfirm',
             godState: null
         },
         high: {
             message: [
-                "Ah, my children! Athena possesses extraordinary wisdom, Apollo fills my halls with music, Artemis roams the wilderness, and Hermes is forever causing mischief. Then there is Ares, who would turn every disagreement into a battle! Would you like to hear more about them?",
-                "I have fathered some remarkable individuals, my friend! Heracles possessed extraordinary strength, Perseus overcame the fearsome Medusa, and Athena's wisdom has guided countless heroes. Divine or mortal, my children have accomplished magnificent deeds. Shall I tell you more of them?",
-                "My family is rather extraordinary, my friend! Dionysus brings celebration wherever he travels, Persephone reigns beside Hades, Apollo and Artemis command their own domains, and my nine daughters, the Muses, inspire the arts. There is never a dull moment with such a family! Shall I tell you more of them?"
+                "Ah, my magnificent children! Athena possesses wisdom beyond measure, Ares hungers for battle, and Hermes is as cunning as he is troublesome. Which of these extraordinary children shall I tell you about, my friend?",
+                "Even my mortal children achieve feats worthy of Olympus! Heracles possesses immense strength, whilst Perseus confronts the fearsome Medusa. Would you like to hear of Heracles and his labours, or Perseus and his adventures?",
+                "My children bring both splendour and chaos to the cosmos! Dionysus commands celebration, Persephone reigns beside Hades, and Apollo and Artemis possess remarkable talents of their own. Whose story shall we explore?"
             ],
             nextState: 'awaitingChildrenConfirm',
             godState: null
@@ -440,28 +435,28 @@ const defaultResponses = {
     powers: {
         low: {
             message: [
-                "I command thunder, lightning and storms. Few gods can rival my strength.",
-                "My thunderbolts possess enough power to overwhelm even the mightiest Titans.",
-                "I can summon storms, command the weather and transform my appearance.",
-                "I possess divine strength and immortality, mortal. Do not underestimate me."
+                "I command thunder, lightning and storms. The heavens answer to my will, mortal.",
+                "My thunderbolts possess enough power to overwhelm even the mightiest Titans. Few dare stand against me.",
+                "I command the weather and transform my appearance whenever it suits me. Such abilities come naturally to the King of Olympus.",
+                "I possess divine strength, immortality and command over the skies. Do not mistake me for an ordinary god."
             ],
             nextState: null,
             godState: null
         },
         medium: {
             message: [
-                "I can summon thunderbolts, create powerful storms and control rainfall. These abilities made me particularly important to ancient Greek farmers.",
-                "Aside from my thunderbolts, I possess the ability to transform my appearance. Throughout mythology, I have taken the forms many animals and mortals.",
-                "My thunderbolts were crafted by the Cyclopes after I freed them from imprisonment. They became my greatest weapons during the war against the Titans.",
+                "The skies answer to my every command, mortal! I summon thunder, unleash lightning and bring rain to nourish your crops. Without my generosity, your fields soon become rather barren.",
+                "I possess the ability to transform my appearance whenever I desire. A magnificent bull, a majestic swan or even a shower of gold! There are occasions when appearing as the King of Olympus attracts rather too much attention.",
+                "When I free the Cyclopes from their imprisonment, they forge my magnificent thunderbolts in gratitude. With these weapons in my grasp, I challenge Kronos and his fellow Titans. Even their tremendous strength cannot withstand my might."
             ],
             nextState: null,
             godState: null
         },
         high: {
             message: [
-                "My thunderbolts are perhaps my most famous power, my friend! The Cyclopes gifted them to me during my struggle against the Titans. Their immense power helped me defeat Kronos and later overcome Typhon, one of the greatest threats Olympus ever faced.",
-                "Along with my thunderbolts, I possess the remarkable ability to change my appearance. I have been a bull, a swan, and even a shower of gold!",
-                "Along with my thunderbolts, one of my most extraordinary abilities is granting immortality. My son Heracles endured tremendous hardships throughout his mortal life before ascending to Olympus, immortal and god-like.",
+                "My thunderbolts are a magnificent sight, young mortal! The Cyclopes forge them for me, and with their power I overthrow Kronos and defeat the monstrous Typhon. When I unleash my full strength, even the foundations of the earth tremble! Now you understand why the heavens belong to me.",
+                "Ah, my ability to transform is particularly useful! I take the form of a magnificent white bull to approach Europa and a shower of gold to reach Danae. I even disguise myself as an ordinary traveller to test the hospitality of mortals. You never quite know when Zeus stands before you!",
+                "My powers extend far beyond thunder and lightning, young mortal. I possess the authority to grant immortality itself! When my son Heracles reaches the end of his mortal life, he ascends to Olympus and takes his rightful place amongst the gods. What greater reward can a father bestow upon a deserving son?"
             ],
             nextState: null,
             godState: null
@@ -470,27 +465,27 @@ const defaultResponses = {
     favouriteFood: {
         low: {
             message: [
-                "Ambrosia, naturally. It is the food of the gods.",
-                "Ambrosia and nectar. Mortal cuisine rarely interests me.",
-                "The divine feasts of Olympus provide all the nourishment I require."
+                "Ambrosia, naturally. The King of Olympus requires nothing less than the food of the gods.",
+                "Ambrosia and nectar, mortal. Your earthly delicacies rarely compare.",
+                "I dine upon ambrosia in the magnificent halls of Olympus. You humans can scarcely imagine such a feast."
             ],
             nextState: null,
             godState: null
         },
         medium: {
             message: [
-                "I enjoy ambrosia and nectar, the divine food and drink associated with immortality in Greek mythology.",
-                "Nothing quite compares to ambrosia. The ancient Greeks believed it was a divine substance that sustained the immortal gods.",
-                "The gods feast upon ambrosia and nectar on Olympus. Hebe, the goddess of youth, once served as our divine cupbearer."
+                "Nothing quite compares to ambrosia and sweet nectar! They sustain us immortals, though I suspect even a small taste leaves you mortals longing for more.",
+                "Our feasts upon Olympus are magnificent, mortal! We dine upon ambrosia, drink divine nectar and enjoy the music of Apollo. A rather pleasant reward for ruling the heavens!",
+                "My daughter Hebe, the goddess of youth, serves nectar to the gods. Ganymede, a young Trojan prince, also serves as our divine cupbearer. Only a fortunate few receive such an honour!"
             ],
             nextState: null,
             godState: null
         },
         high: {
             message: [
-                "Nothing compares to ambrosia and sweet nectar, my friend! These divine delicacies were closely associated with immortality. According to some myths, even mortals could receive divine nourishment as an extraordinary gift.",
-                "Ambrosia and nectar of course! Our feasts on Olympus are magnificent! My daughter Hebe, the goddess of youth, once served nectar to the gods. Ganymede, a Trojan prince, also became a divine cupbearer, earning a place among the immortals.",
-                "Although I favour ambrosia, mortal cuisine is rather fascinating. Bread, olives, figs, cheese and honey were staples of the ancient Greek diet. Their shared meals were an important part of hospitality, a tradition I watched over as Zeus Xenios."
+                "Ambrosia and nectar, of course! Imagine a magnificent feast beneath the golden roofs of Olympus, with Apollo playing his lyre and nectar flowing freely. Though with a family as quarrelsome as mine, even the finest feast rarely passes without an argument!",
+                "You humans certainly possess some delightful foods! Fresh bread, sweet figs, olives, cheese and honey all please me. Though nothing rivals ambrosia, I greatly admire the mortal tradition of welcoming strangers with a generous meal. As Zeus, I protect those who honour such hospitality.",
+                "Ambrosia is a delicacy worthy of the gods, young mortal! Even the finest dishes in your realm cannot rival it. I occasionally bestow divine nourishment upon mortals as an extraordinary gift, though such generosity is mine to grant. Do not expect an invitation to my dining table quite yet!"
             ],
             nextState: null,
             godState: null
@@ -508,10 +503,9 @@ const defaultResponses = {
         },
         medium: {
             message: [
-                "The eagle is my sacred animal, representing strength and divine authority. What is your favourite animal, mortal?",
-                "I admire the eagle for its ability to soar above the mortal world. Ancient Greeks sometimes regarded its appearance as a divine omen. Which animal do you admire?",
-                "The eagle has long been associated with my rule over the heavens. You will often find it depicted beside me in ancient statues and coins. What is your favourite animal?",
-                "Although many animals appear throughout my history, the eagle remains my favourite. Tell me, which animal do you favour?"
+                "The eagle, naturally! It soars above all other creatures, surveying the world beneath its wings. A fitting symbol for the King of Olympus, wouldn't you agree? What is your favourite animal, mortal?",
+                "I favour the eagle for its strength, keen eyesight and commanding presence. I sometimes send eagles as divine omens to guide mortals. Tell me, which animal do you admire most?",
+                "The magnificent eagle serves as my sacred companion and carries my thunderbolts. Few creatures possess such majesty! Though I am curious, mortal, what is your favourite animal?"
             ],
             nextState: 'awaitingUserAnimal',
             godState: null
@@ -521,7 +515,6 @@ const defaultResponses = {
                 "I have always admired the magnificent eagle, my friend! It soars above mountains and clouds, commanding the skies with remarkable grace. It as a symbol of my divine authority. What is your favourite animal?",
                 "The eagle holds a special place in my mythology. Mortals sometimes interpreted its appearance as a sign of my approval or guidance. I find its strength and freedom quite remarkable! Tell me, which animal do you admire most?",
                 "Many gods have sacred animals. Athena has her wise owl, Hera her magnificent peacock, and Poseidon his powerful horses. For me, nothing surpasses the mighty eagle! What is your favourite animal, my friend?",
-                "Although the eagle is my favourite, I also have a fondness for goats. Amalthea, who is sometimes described as a goat, nourished me during my childhood on Crete! What is your favourite animal?"
             ],
             nextState: 'awaitingUserAnimal',
             godState: null
@@ -561,28 +554,27 @@ const defaultResponses = {
     home: {
         low: {
             message: [
-                "I reside upon Mount Olympus, the divine home of the Olympian gods.",
-                "My palace stands upon Olympus, high above the mortal world.",
-                "Mount Olympus is my home and the centre of my divine authority."
+                "I reside upon Mount Olympus, high above the mortal realm. A fitting home for the King of the Gods.",
+                "My palace stands upon Olympus, where I oversee the affairs of gods and mortals alike.",
+                "Mount Olympus is my home, mortal. From its magnificent heights, I rule over the heavens."
             ],
             nextState: null,
             godState: null
         },
         medium: {
             message: [
-                "My home is Mount Olympus, where the Olympian gods reside in magnificent palaces. We gather there to feast, discuss mortal affairs and settle divine disputes.",
-                "Mount Olympus is both a real mountain in Greece and the legendary home of the gods. Its towering peaks inspired the ancient Greeks to associate it with the divine world.",
-                "The divine palaces of Olympus were crafted by Hephaestus, the god of craftsmanship and metalworking. His extraordinary skill provided the gods with magnificent dwellings.",
-                "Olympus is home to many powerful gods, including Hera, Athena, Apollo and Hermes. Although not every god resides there. My brother Hades tends to stay in the Underworld."
+                "My home is Mount Olympus, where the gods gather to feast, discuss mortal affairs and settle their disputes. Though with a family such as mine, settling disputes occupies rather more of my time than I prefer!",
+                "Olympus towers above the mortal realm, its magnificent peaks reaching into the clouds. From my palace, I watch over the world below. Few places possess such splendour, mortal.",
+                "Many of my fellow gods reside upon Olympus, including Hera, Athena and Apollo. My brother Hades prefers his kingdom beneath the earth, whilst Poseidon maintains his own palace beneath the sea. Each of us commands our own realm, though Olympus remains the seat of my authority."
             ],
             nextState: null,
             godState: null
         },
         high: {
             message: [
-                "My home is the magnificent Mount Olympus, my friend! Its divine palaces stand beyond the reach of ordinary mortals. Here, the gods gather to feast, listen to music and discuss the affairs of the world below.",
-                "The divine palaces of Olympus owe much of their splendour to Hephaestus, the god of craftsmanship. According to Homer, he constructed dwellings for the gods using his extraordinary skills. Even divine rulers depend upon talented craftsmen!",
-                "Life upon Olympus is rarely peaceful, my friend! Hera and I occasionally disagree, Ares is always eager for conflict, and Hermes is forever travelling between worlds. Nevertheless, our divine home remains the gathering place of the Olympian gods."
+                "Imagine the splendour of Olympus, young mortal! Magnificent palaces rise above the clouds, nectar flows freely at our feasts, and Apollo fills the halls with his music. From my golden throne, I oversee the affairs of the entire world. Surely no mortal king can boast of such a home!",
+                "My palace upon Olympus is a marvel of divine craftsmanship! Hephaestus fashions magnificent dwellings for the gods, and even I find myself admiring his work. I command the heavens themselves, yet I possess nowhere near his patience for working metal. A remarkable talent indeed!",
+                "Life upon Olympus is certainly never dull! Hera challenges my decisions, Ares looks for any excuse to start an argument, and Hermes finds endless opportunities for mischief. Sometimes I retreat to my throne simply to enjoy a moment of peace! Nevertheless, I cannot imagine a finer home than Olympus, surrounded by my rather extraordinary family."
             ],
             nextState: null,
             godState: null
@@ -649,27 +641,27 @@ const defaultResponses = {
     advice: {
         low: {
             message: [
-                "Learn from your mistakes, mortal. Even the gods are not without flaws.",
-                "Strength without wisdom is a dangerous thing.",
-                "Do not allow pride to cloud your judgement."
+                "Learn from your mistakes, mortal. Repeating them serves no purpose other than testing the patience of those around you.",
+                "Strength without wisdom achieves remarkably little. My son Ares provides ample evidence of that.",
+                "Take pride in your accomplishments, mortal, but never allow arrogance to cloud your judgement."
             ],
             nextState: null,
             godState: null
         },
         medium: {
             message: [
-                "True strength comes not from power alone, but from wisdom, courage and perseverance. Athena often achieves through intelligence what Ares attempts through force.",
-                "Beware of excessive pride, known to the Greeks as hubris. Many great heroes met their downfall because they believed themselves incapable of failure.",
-                "Do not be afraid to seek assistance. Even I required the help of the Cyclopes and my siblings to overcome the Titans."
+                "Consider my children Athena and Ares. One approaches challenges with wisdom, the other with brute force. I assure you, mortal, a moment of thought often saves a great deal of trouble.",
+                "Beware of hubris, mortal. Excessive pride leads even the greatest heroes towards their downfall. Take confidence in your abilities, but never assume yourself incapable of making mistakes.",
+                "When I challenge the Titans, I seek the assistance of my siblings, the Cyclopes and the Hundred-Handed Ones. Even the mighty Zeus recognises the value of capable allies. There is no shame in asking for help."
             ],
             nextState: null,
             godState: null
         },
         high: {
             message: [
-                "Remember, my friend, even the mightiest storms eventually pass. You need not overcome every challenge at once. Take each difficulty as it comes, seek support when you need it and recognise the progress you have already made.",
-                "Consider the story of Heracles, my friend. His twelve labours appeared impossible, yet he overcame them through strength, intelligence and perseverance. When faced with a difficult task, divide it into smaller, more manageable challenges.",
-                "Even I could not defeat the Titans alone. I needed my siblings, the Cyclopes and the Hundred-Handed Ones. Never mistake asking for help as a sign of weakness. Great accomplishments are often achieved through cooperation."
+                "Even the fiercest storms eventually surrender to clear skies, young mortal. Believe me, I command them! Whatever troubles you, face each challenge as it comes. You need not conquer the entire world in a single day, nor must you face every difficulty alone.",
+                "Consider my son Heracles! He faces twelve seemingly impossible labours, yet approaches each with courage, ingenuity and determination. When a challenge overwhelms you, divide it into smaller tasks. Even the greatest victories begin with a single accomplishment!",
+                "When I rise against Kronos and the Titans, I do not stand alone. My siblings fight beside me, the Cyclopes provide my thunderbolts, and the Hundred-Handed Ones lend their tremendous strength. If the King of Olympus recognises the value of assistance, then surely you can too, young mortal!"
             ],
             nextState: null,
             godState: null
@@ -677,20 +669,20 @@ const defaultResponses = {
     },
     question: {
         low: {
-            message: "You may ask about my identity, powers, family, history, battles, achievements or worship. Choose your questions wisely, mortal.",
+            message: "You may ask about my identity, powers, family, history, battles, achievements or worship. I possess a wealth of knowledge, mortal. Ask something worthy of my attention.",
             nextState: null,
             godState: null
         },
         medium: {
-            message: "You may ask about my identity, domain, powers, family, relationships, home, hobbies or favourite things. I can also tell you about my history, birth, battles, allies, enemies, achievements, weaknesses, sacred symbols, worship and legendary heroes.",
+            message: "There is much you can learn from the King of Olympus! Ask about my identity, domain, powers, family, relationships, home, hobbies or favourite things. Perhaps my birth, history, battles, allies, enemies, achievements, weaknesses, sacred symbols, worship or legendary heroes interest you?",
             nextState: null,
             godState: null
         },
         high: {
             message: [
-                "There is much I can share with you, my friend! Ask about my family, powers, childhood, relationships or life on Olympus. I can also recount legendary battles, heroic adventures, my greatest achievements and even my weaknesses.",
-                "What would you like to discover, my friend? We could explore my history, sacred symbols, ancient temples, mortal heroes, allies or enemies. Perhaps you would prefer to learn about my favourite animals, food, hobbies or seek some divine wisdom?",
-                "I would be delighted to share my knowledge with you! Ask me about my birth, family, marriage, powers or relationships with the other gods. We talk about my allies and my enemies, or the extraordinary adventures of legendary heroes."
+                "Ah, a curious mortal! I admire your thirst for knowledge. Ask about my birth, family, powers, relationships or home upon Olympus. I can recount my greatest battles, achievements, allies, enemies and the adventures of legendary heroes. You may even ask about my weaknesses, though I assure you there are remarkably few!",
+                "Where shall we begin, young mortal? My family, history, powers, sacred symbols, temples, worship and battles provide countless tales! Perhaps you would rather discover my favourite food, favourite animal, hobbies or seek some divine advice? Even the King of Olympus enjoys a pleasant conversation.",
+                "You have the wisdom to seek knowledge from the mightiest of gods! Ask about my birth, marriage, children, siblings, domain or extraordinary powers. I can tell you of my battles against formidable enemies, my loyal allies, my greatest achievements or the remarkable adventures of mortal heroes!"
             ],
             nextState: null,
             godState: null
@@ -728,27 +720,27 @@ const defaultResponses = {
     history: {
         low: {
             message: [
-                "I was born to Kronos and Rhea. I overthrew my father and claimed my rightful place as king of the gods.",
-                "My mother concealed me from Kronos during my childhood. I eventually returned to overthrow him and free my siblings.",
-                "I led the rebellion against the Titans, defeated them and established the reign of the Olympian gods."
+                "I am the son of Kronos and Rhea. I overthrow my father and claim my rightful place as King of the Gods.",
+                "My mother conceals me from Kronos during my childhood. When I reach maturity, I return to free my siblings and challenge his authority.",
+                "I lead the rebellion against the Titans and bring their reign to an end. The age of the Olympians begins under my command."
             ],
             nextState: null,
             godState: null
         },
         medium: {
             message: [
-                "My father Kronos swallowed my siblings to prevent a prophecy foretelling his downfall. My mother Rhea concealed me on Crete, where I grew strong enough to eventually challenge his rule.",
-                "After freeing my siblings from Kronos, I led a rebellion against the Titans. The conflict, known as the Titanomachy, lasted ten years and ended with the victory of the Olympians.",
-                "Following our victory over the Titans, my brothers and I divided the cosmos by drawing lots. Poseidon received the seas, Hades the Underworld, and I became ruler of the heavens."
+                "My father Kronos fears a prophecy that foretells his downfall, so he swallows each of my siblings. My mother Rhea, however, outwits him and conceals me on Crete. There I grow strong enough to challenge him. His precious throne cannot escape my grasp forever!",
+                "After freeing my siblings from Kronos, I lead the rebellion against the Titans. For ten years, we battle for supremacy in a conflict known as the Titanomachy. With my thunderbolts and the strength of my allies, I finally bring the reign of the Titans to an end.",
+                "Following our victory over the Titans, my brothers and I draw lots to divide the cosmos. Poseidon receives the seas, Hades claims the Underworld, and I command the heavens. A rather fitting outcome, wouldn't you agree, mortal?"
             ],
             nextState: null,
             godState: null
         },
         high: {
             message: [
-                "My beginnings were rather extraordinary, my friend! My mother Rhea concealed me on Crete to protect me from Kronos. When I reached maturity, I forced him to release my siblings. Together, we challenged the Titans and established a new age of divine rule.",
-                "The Titanomachy was a defining chapter in my history. For ten years, the Olympians battled the Titans for control of the cosmos. With the assistance of the Cyclopes and the Hundred-Handed Ones, we finally emerged victorious and established our kingdom upon Olympus.",
-                "My rise to power was part of a much greater cycle, my friend. Uranus was overthrown by Kronos, and Kronos was subsequently overthrown by me. These three generations of divine rulers form an important part of Greek mythology, particularly in Hesiod's Theogony."
+                "Ah, my mother Rhea deserves tremendous praise, young mortal! When Kronos demands to swallow me, she presents him with a stone wrapped in cloth instead. The foolish Titan swallows it without question! Hidden upon Crete, I grow strong enough to return, free my siblings and challenge his tyranny. Without my mother's courage and cunning, there is no reign of Zeus!",
+                "The Titanomachy is a magnificent chapter in my history! For ten long years, we battle the Titans for control of the cosmos. The Cyclopes forge my thunderbolts, whilst the Hundred-Handed Ones unleash a relentless barrage of enormous rocks upon our enemies. Together, we overwhelm the Titans and establish the reign of Olympus. What a glorious victory!",
+                "My family possesses a rather extraordinary history of overthrowing one another! My grandfather Ouranos loses his authority to my father Kronos, and Kronos, despite his desperate attempts to prevent it, loses his throne to me. Three generations of divine rulers, young mortal! Though I have no intention of allowing this particular family tradition to continue."
             ],
             nextState: null,
             godState: null
@@ -1103,7 +1095,36 @@ const defaultResponses = {
             godState: null
         }
     },
-};
+    titans: {
+        low: {
+            message: [
+                "The Titans are an older generation of gods who rule the cosmos before the Olympians. Their reign ends when I overthrow Kronos.",
+                "The Titans possess tremendous power, mortal. Among them are Kronos, Rhea, Hyperion, Themis, Atlas and Prometheus.",
+                "The Titans are my predecessors. Some oppose my rule, whilst others wisely stand beside me. Do not assume they are all my enemies."
+            ],
+            nextState: null,
+            godState: null
+        },
+        medium: {
+            message: [
+                "The Titans are a powerful generation of gods who precede the Olympians. Some are my allies, whilst others fiercely oppose me. Would you like to hear about Kronos, Rhea, Hyperion, Themis, Atlas or Prometheus?",
+                "My father Kronos rules over the Titans until I challenge his authority. However, not all Titans share his ambitions. Ask me about Kronos, Rhea, Hyperion, Themis, Atlas or Prometheus.",
+                "The Titans form an important part of my family's history. Their powers and loyalties differ considerably, mortal. Which interests you most: Kronos, Rhea, Hyperion, Themis, Atlas or Prometheus?"
+            ],
+            nextState: 'awaitingTitanDetail',
+            godState: null
+        },
+        high: {
+            message: [
+                "Ah, the Titans! Few subjects stir such powerful memories within me. My mother Rhea protects me, my father Kronos seeks to destroy me, and others choose their loyalties rather unwisely! Shall I tell you about Kronos, Rhea, Hyperion, Themis, Atlas or Prometheus?",
+                "The Titans are a formidable generation of gods, young mortal! Though I bring their reign to an end, I recognise the extraordinary powers and wisdom many possess. I have fascinating tales of Kronos, Rhea, Hyperion, Themis, Atlas and Prometheus. Which would you like to hear?",
+                "There is far more to the Titans than their war against Olympus! Themis possesses remarkable wisdom, Atlas possesses tremendous strength, and Prometheus possesses an extraordinary talent for testing my patience! Ask me about Kronos, Rhea, Hyperion, Themis, Atlas or Prometheus."
+            ],
+            nextState: 'awaitingTitanDetail',
+            godState: null
+        }
+    },
+}
 
 
 module.exports = {

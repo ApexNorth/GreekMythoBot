@@ -32,7 +32,7 @@ router.get("/userInfo", (req, res) => {
 router.post("/addUser", (req, res) => {
   try {
     const { username, pass, email, dob, date } = req.body;
-    const result = user.addUser.run(username, pass, email, dob, date);
+    const result = user.createUser(username, pass, email, dob, date);
 
     return res.status(201).json({
       inserted: result.changes > 0,
