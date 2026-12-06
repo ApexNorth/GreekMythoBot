@@ -25,6 +25,19 @@ Headings to use under each date: **Added** (new things), **Changed**
   arrives (NFR-05).
 - `ParallaxScene` can show other pictures in place of a god's figure (used for Zeus's poses).
 
+## 6 December 2026: Delete account button on the Profile page (George)
+
+**Added**
+- A red "Delete account" button next to Log out at the bottom of the Profile page, so players can
+  ask for their account and data to be removed (BE-05, user story US-03 "As a registered user, I
+  want to be able to delete my account").
+- Clicking it opens a pop-up: "Are you sure?" with "Yes, delete it" and "No, keep it". "No" has
+  the focus, so pressing Enter by accident keeps the account. Escape also closes it.
+- "Yes" sends the request and then says "Your request has been submitted. You'll receive an email
+  once your account has been deleted." If the request fails, it says so and offers Try again.
+- For now it uses the pretend server (`requestAccountDeletion` in `demoServer.js`), marked
+  `TODO BACKEND: POST /api/user/deleteAccount`. Nothing is really deleted yet.
+
 ## 6 December 2026: Smaller god and background pictures (George)
 
 **Changed**

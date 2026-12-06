@@ -1,0 +1,68 @@
+/* Red button for deleting the account (white on red = 6.5 to 1) */
+.delete-account-button {
+  min-height: 44px;
+  padding: 10px 28px;
+  font: inherit;
+  font-weight: 700;
+  color: #ffffff;
+  background: #b3261e;
+  border: 2px solid #e57368;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.delete-account-button:hover {
+  background: #8c1d18;
+}
+
+.delete-account-button:focus-visible {
+  outline: 3px solid #ffda77;
+  outline-offset: 3px;
+}
+
+.delete-account-button:disabled {
+  cursor: wait;
+  opacity: 0.8;
+}
+
+/* The pop-up: a navy card in the same style as the Profile card, in the middle of the screen */
+.delete-dialog {
+  box-sizing: border-box;
+  width: min(420px, calc(100vw - 32px));
+  padding: 24px;
+  color: #f8eddb;
+  text-align: center;
+  background: #2b3350;
+  border: 2px solid #b59b65;
+  border-radius: 12px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+}
+
+.delete-dialog::backdrop {
+  background: rgba(10, 14, 24, 0.7);
+}
+
+.delete-dialog h2 {
+  margin: 0 0 12px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.5rem;
+  color: #e9c56b;
+}
+
+.delete-dialog p {
+  margin: 0 0 20px;
+  line-height: 1.5;
+}
+
+.delete-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* Same margin for every button in the pop-up (the light button has its own top margin on Profile) */
+.delete-dialog-actions button.profile-button-light {
+  margin-top: 0;
+}
