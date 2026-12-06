@@ -148,3 +148,11 @@ export function saveAvatar(avatar){
     return {updated: true, avatar};
   }, 600);
 }
+
+/**
+ * Pretend request to delete the player's account (BE-05). The real server would queue the deletion
+ * and email the player when it's done. Replies {requested: true}.
+ */
+export function requestAccountDeletion(){
+  return reply(() => ({requested: true}), 800);
+}
