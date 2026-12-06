@@ -89,7 +89,7 @@ function App() {
 
         <Route
           path="/profile"
-          element={isLoggedIn ? <Profile onLogout={handleLogout} onAvatarChange={setAvatar} /> : <Navigate to="/login" replace />}
+          element={isLoggedIn ? <Profile userID={userID} onLogout={handleLogout} onAvatarChange={setAvatar} /> : <Navigate to="/login" replace />}
         />
       </Routes>
     </BrowserRouter>

@@ -41,14 +41,13 @@ async function loadProfile(){
  * Saves the player's new profile picture. avatar is the picture's number (0-5), as the database stores it.
  * Alex's route replies {updated: true, userID, avatar} or {updated: false, error}.
  */
-async function savePicture(avatar){
+async function savePicture(avatar, userID){
   if (USE_FAKE_SERVER) {return saveAvatar(avatar);}
 
-  // TODO BACKEND: Alex's route also needs the player's userID, which the login doesn't give us yet (login session)
   const response = await fetch('/api/user/changeAvatar', {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({avatar}),
+    body: JSON.stringify({avatar, userID}),
   });
   return response.json();
 }
@@ -190,7 +189,7 @@ const doNothing = () => {};
  * and their gifts (FE-31, FE-32). onLogout runs when Log out is clicked (FE-04).
  * onAvatarChange tells the navbar which profile picture to show.
  */
-function Profile({onLogout = () => {}, onAvatarChange = doNothing}){
+function Profile({userID = null, onLogout = () => {}, onAvatarChange = doNothing}){
   const [profile, setProfile] = useState(null);
   const [status, setStatus] = useState('loading');
   const [attempt, setAttempt] = useState(0);
@@ -242,7 +241,7 @@ function Profile({onLogout = () => {}, onAvatarChange = doNothing}){
     setPictureMessage({text: '', isError: false});
     setIsSaving(true);
     try {
-      const reply = await savePicture(avatarToNumber(avatar));
+      const reply = await savePicture(avatarToNumber(avatar), userID);
       if (reply && reply.updated === true && avatarFromNumber(reply.avatar) === avatar){
         setProfile({...profile, avatar});
         onAvatarChange(avatar);
