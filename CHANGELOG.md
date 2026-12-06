@@ -9,6 +9,16 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 6 December 2026: Forgot password gives the same reply for every email (George)
+
+**Fixed**
+- Forgot password showed "Something went wrong" when the email had no account, but the "we've
+  sent you a link" message when it had one. Anyone could use that to find out which emails are
+  signed up (test F3). Now every email gets "If <email> has an account, we've sent it a link...",
+  and "Something went wrong" only shows when the server's reply makes no sense.
+
+---
+
 ## 30 November 2026: New look, step 4: the welcome message and a check of every page (George)
 
 **Changed**
