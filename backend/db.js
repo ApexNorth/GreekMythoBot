@@ -19,7 +19,7 @@ const user = {
 ) AS matched;
 `),
   userInfo: db.prepare(`
-SELECT userID, userPassword
+SELECT userID, username, avatar, userPassword
 FROM user
 WHERE userEmail = ?;
 `),

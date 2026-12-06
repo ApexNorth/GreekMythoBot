@@ -66,9 +66,16 @@ router.post("/userInfo", async (req, res) => {
             account.userPassword
         );
 
-        return res.json([
-            { matched: passwordMatch ? 1 : 0 }
-        ]);
+        if (!passwordMatch) {
+            return res.json([{ matched: 0 }]);
+        }
+
+        return res.json([{
+            matched: 1,
+            userID: account.userID,
+            username: account.username,
+            avatar: account.avatar
+        }]);
 
     } catch (error) {
         console.error("Login failed:", error);
