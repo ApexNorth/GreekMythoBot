@@ -10,6 +10,17 @@ import panelCorner from '../assets/ui/panel-corner.webp';
 import { describeRelationship } from '../utils/relationship.js';
 import { avatarPicture } from '../data/avatars.js';
 import godIds from '../data/godIds.js';
+import { zeusPoses, poseForFavour } from '../data/zeusPoses.js';
+
+// How long the god "thinks" before the reply appears, counted from when the message was sent.
+// Under a second, so a reply is never held back more than a second after it arrives (NFR-05).
+const THINKING_TIME = 900;
+
+/** Waits until THINKING_TIME has passed since startedAt, so the reply doesn't pop up instantly. */
+function waitForThinking(startedAt) {
+  const timeLeft = THINKING_TIME - (Date.now() - startedAt);
+  return new Promise((resolve) => setTimeout(resolve, Math.max(0, timeLeft)));
+}
 
 /** Asks the server how much this god likes the player: the same favour (0-100) Nick's chat uses. Returns a number or null. */
 async function loadFavour(userID, godID) {
@@ -268,6 +279,21 @@ function GodChat({ avatar, userID = null }) {
     };
   }, [god, godID, userID]);
 
+  // Zeus's pose: thinking while he answers, otherwise how he feels about the player (placeholder pictures for now)
+  const pose = isWaiting ? 'thinking' : poseForFavour(favour);
+  const [shownPose, setShownPose] = useState(pose);
+  const [leavingPose, setLeavingPose] = useState(null);
+  if (pose !== shownPose) {
+    setLeavingPose(shownPose);
+    setShownPose(pose);
+  }
+
+  // The old pose fades out, then the new one fades in (only Zeus has poses)
+  const zeusPictures = god !== 'zeus' ? null : [
+    leavingPose && { key: `leaving-${leavingPose}`, src: zeusPoses[leavingPose].picture, className: 'zeus-pose-leaving' },
+    { key: shownPose, src: zeusPoses[shownPose].picture, className: 'zeus-pose-entering' },
+  ].filter(Boolean);
+
   let favourText = 'Loading...';
   let favourWord = 'Loading...';
   if (isFavourLoaded && favour === null) {
@@ -299,13 +325,15 @@ function GodChat({ avatar, userID = null }) {
     if (text === '' || !canChat) return;
 
     const sentFor = god;
+    const startedAt = Date.now();
     addToChat(sentFor, [{ sender: 'user', text }], { isWaiting: true });
     setMessage('');
 
     sendChatMessage(userID, godID, text, chat.nextState)
-      .then((reply) => {
+      .then(async (reply) => {
         if (!reply || typeof reply.message !== 'string') throw new Error('Unexpected reply');
         const nextState = typeof reply.nextState === 'string' ? reply.nextState : null;
+        await waitForThinking(startedAt);
         addToChat(sentFor, [{ sender: 'god', text: reply.message }], { nextState, isWaiting: false });
       })
       .catch(() => {
@@ -357,7 +385,7 @@ function GodChat({ avatar, userID = null }) {
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >
-      <ParallaxScene god={god} />
+      <ParallaxScene god={god} characterPictures={zeusPictures} />
 
       <Link to="/travel" className="god-chat-back">
         <span aria-hidden="true">←</span> Back to God Selection
