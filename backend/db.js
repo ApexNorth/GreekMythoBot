@@ -51,11 +51,12 @@ ON g.godID = ur.godID
 WHERE ur.userID = ?;
 `),
   userProfile: db.prepare(`
-SELECT g.giftName 
+SELECT g.giftName, COUNT(*) AS giftCount
 FROM profile AS p
-JOIN gifts AS g
-ON g.giftID = p.giftID
-WHERE p.userID = ?;
+JOIN gifts AS g ON g.giftID = p.giftID
+WHERE p.userID = ?
+GROUP BY g.giftID, g.giftName
+ORDER BY g.giftName;
 `),
   userFullProfile: db.prepare(`
 SELECT g.giftName, god.godName, ur.favor
