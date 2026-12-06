@@ -2,28 +2,26 @@ import {useState, useRef} from 'react';
 import {requestAccountDeletion} from '../utils/demoServer.js';
 import './DeleteAccount.css';
 
-// TODO BACKEND: set this to false once the server can delete accounts.
-const USE_FAKE_SERVER = true;
+const USE_FAKE_SERVER = false;
 
-/** Asks the server to delete the player's account. Returns true if the request was accepted. */
-async function sendDeleteRequest(){
+/** Asks the server to delete the player's account. Returns true if the account was deleted. */
+async function sendDeleteRequest(userID){
   if (USE_FAKE_SERVER) {
     const reply = await requestAccountDeletion();
     return Boolean(reply && reply.requested === true);
   }
 
-  // TODO BACKEND: POST /api/user/deleteAccount { userID } -> {requested: true}; also deletes chats, favour and gifts (BE-05)
   const response = await fetch('/api/user/deleteAccount', {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({}),
+    body: JSON.stringify({userID}),
   });
   const reply = await response.json();
-  return Boolean(reply && reply.requested === true);
+  return Boolean(reply && reply.deleted === true);
 }
 
 /** Red "Delete account" button: asks "Are you sure?" in a pop-up, sends the request, then says what happens next. */
-function DeleteAccount(){
+function DeleteAccount({userID = null, onDeleted = () => {}}){
   // What the pop-up shows: closed, confirm, sending, done or failed
   const [stage, setStage] = useState('closed');
   const dialogRef = useRef(null);
@@ -41,7 +39,7 @@ function DeleteAccount(){
   const handleYes = async () => {
     setStage('sending');
     try {
-      setStage(await sendDeleteRequest() ? 'done' : 'failed');
+      setStage(await sendDeleteRequest(userID) ? 'done' : 'failed');
     } catch {
       setStage('failed');
     }
@@ -76,10 +74,10 @@ function DeleteAccount(){
         {/* Step 2: the request went through */}
         {stage === 'done' && (
           <>
-            <h2 id="delete-dialog-title">Request sent</h2>
-            <p role="status">Your request has been submitted. You'll receive an email once your account has been deleted.</p>
+            <h2 id="delete-dialog-title">Account deleted</h2>
+            <p role="status">Your account and everything in it has been deleted.</p>
             <div className="delete-dialog-actions">
-              <button type="button" className="profile-button" onClick={closeDialog} autoFocus>OK</button>
+              <button type="button" className="profile-button" onClick={onDeleted} autoFocus>OK</button>
             </div>
           </>
         )}

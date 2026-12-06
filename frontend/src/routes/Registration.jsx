@@ -31,9 +31,6 @@ function generateCaptcha(){
 
 const captchaCode = generateCaptcha();
 
-// TODO BACKEND: set this to false once POST /api/register works on the server.
-const USE_FAKE_SERVER = true;
-
 /** Returns an error message for the username, or '' if it's fine. */
 function checkUsername(value){
   if (value.trim() === '') {return 'Please choose a username.';}
@@ -73,7 +70,6 @@ function checkCaptcha(value){
  * Sends the new account to the server. The server replies with
  */
 async function sendRegistration(details){
-  console.log("time test", details);
   return await addUser(details)
 }
 
@@ -119,12 +115,10 @@ function Registration({onLogin = () => {}}){
     setMessage('');
     setIsSending(true);
     try {
-      // TODO BACKEND: POST /api/register also sends dateOfBirth as 'YYYY-MM-DD' (needs a date_of_birth column in USER)
-
       const reply = await sendRegistration({ email, username, dateOfBirth, password, date: todayAsText() });
       if (reply) {
         setIsOpen(true);
-        onLogin();
+        onLogin(reply);
         // Navigate to god selection after the cloud animation
         const waitTime = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1000 : 3000;
         setTimeout(() => navigate('/travel'), waitTime);

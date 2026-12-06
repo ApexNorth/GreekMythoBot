@@ -51,11 +51,12 @@ ON g.godID = ur.godID
 WHERE ur.userID = ?;
 `),
   userProfile: db.prepare(`
-SELECT g.giftName, COUNT(*) AS giftCount
+SELECT g.giftName, gg.groupName, COUNT(*) AS giftCount
 FROM profile AS p
 JOIN gifts AS g ON g.giftID = p.giftID
+JOIN giftGroup AS gg ON gg.groupID = g.giftGroupID
 WHERE p.userID = ?
-GROUP BY g.giftID, g.giftName
+GROUP BY g.giftID, g.giftName, gg.groupName
 ORDER BY g.giftName;
 `),
   userFullProfile: db.prepare(`
@@ -94,7 +95,7 @@ WHERE userID = ? AND userPassword = ?;
 UPDATE user SET avatar = ? WHERE userID = ?
 `),
   getUser: db.prepare(`
-SELECT username, dateOfBirth
+SELECT username, dateOfBirth, avatar
 FROM user
 WHERE userID = ?;
 `),
@@ -102,15 +103,42 @@ WHERE userID = ?;
 SELECT sender AS role, message AS content
 FROM chatHistory
 WHERE userID = ? AND godID = ?
-ORDER BY timestamp DESC, messageID DESC
+ORDER BY messageID DESC
 LIMIT 10;
+`),
+  deleteChats: db.prepare(`
+DELETE FROM chatHistory WHERE userID = ?;
+`),
+  deleteRelationships: db.prepare(`
+    DELETE FROM userRelationship WHERE userID = ?;
+`),
+  deleteGifts: db.prepare(`
+DELETE FROM profile WHERE userID = ?;
+`),
+  deleteUserRow: db.prepare(`
+    DELETE FROM user WHERE userID = ?;
 `),
 };
 
+/**
+ * Wrapper function, creates a new user and adds 
+ * relationship levels with all gods
+ */
 user.createUser = db.transaction((username, pass, email, dob, date) => {
   const result = user.addUser.run(username, pass, email, dob, date);
   user.addRelationships.run(result.lastInsertRowid);
   return result;
+});
+
+/**
+ * Wrapper function, deletes user and all details
+ * from database
+ */
+user.deleteUser = db.transaction((userID) => {
+  user.deleteChats.run(userID);
+  user.deleteRelationships.run(userID);
+  user.deleteGifts.run(userID);
+  return user.deleteUserRow.run(userID);
 });
 
 /** Holds the queries related to the gods.*/

@@ -43,7 +43,7 @@ export async function fetchUser(details) {
 /**
  * Adds a user to the database.
  * @param {object} details - Contains: username, password, email, dob and date of creation.
- * @return {object} - Returns true/false with any errors.
+ * @return {object} - Returns the user, or null with any errors.
  * */
 export async function addUser(details) {
   try {
@@ -62,10 +62,13 @@ export async function addUser(details) {
     const data = await res.json().catch(() => ({}));
     console.log('addUser response:', res.status, data);
 
-    return Boolean(data.inserted);
+    if (!data.inserted) return null;
+    
+    return { userID: data.userID, username: data.username, avatar: data.avatar };
+
   } catch (error) {
     console.error('Error adding user', error);
-    return false;
+    return null;
   }
 }
 
