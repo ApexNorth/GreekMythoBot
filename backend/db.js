@@ -19,9 +19,14 @@ const user = {
 ) AS matched;
 `),
   userInfo: db.prepare(`
-  SELECT EXISTS(
-	  SELECT 1 FROM user WHERE userEmail = ? AND userPassword = ?
-) AS matched;
+SELECT userID, username, avatar, userPassword
+FROM user
+WHERE userEmail = ?;
+`),
+  getUserPassword: db.prepare(`
+SELECT userPassword
+FROM user
+WHERE userID = ?;
 `),
   addUser: db.prepare(`
 INSERT INTO user (username, userPassword, userEmail, dateOfBirth, created) VALUES
@@ -46,11 +51,12 @@ ON g.godID = ur.godID
 WHERE ur.userID = ?;
 `),
   userProfile: db.prepare(`
-SELECT g.giftName 
+SELECT g.giftName, COUNT(*) AS giftCount
 FROM profile AS p
-JOIN gifts AS g
-ON g.giftID = p.giftID
-WHERE p.userID = ?;
+JOIN gifts AS g ON g.giftID = p.giftID
+WHERE p.userID = ?
+GROUP BY g.giftID, g.giftName
+ORDER BY g.giftName;
 `),
   userFullProfile: db.prepare(`
 SELECT g.giftName, god.godName, ur.favor
@@ -74,15 +80,15 @@ VALUES (? , ? , ? , ? , ?);
 `),
   changeUsername: db.prepare(`
 UPDATE user SET username = ?
-WHERE userID = ? AND userPassword = ?
+WHERE userID = ? AND userPassword = ?;
 `),
   changeEmail: db.prepare(`
 UPDATE user SET userEmail = ?
-WHERE userID = ? AND userPassword = ?
+WHERE userID = ? AND userPassword = ?;
 `),
   changePassword: db.prepare(`
 UPDATE user SET userPassword = ?
-WHERE userID = ? AND userPassword = ?
+WHERE userID = ? AND userPassword = ?;
 `),
   changeAvatar: db.prepare(`
 UPDATE user SET avatar = ? WHERE userID = ?
@@ -159,7 +165,7 @@ INSERT INTO profile VALUES
   removeGift: db.prepare(`
 DELETE FROM profile
 WHERE rowid = (
-	SELECT rowid FROM gifts
+	SELECT rowid FROM profile
 	WHERE userID = ? AND giftID = ?
 	LIMIT 1
 );

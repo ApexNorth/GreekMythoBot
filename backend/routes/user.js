@@ -1,6 +1,35 @@
 const express = require("express");
 const router = express.Router();
 const {user} = require('../db.js');
+const bcrypt = require('bcrypt');
+
+
+/**
+ * Verifies a user's password against their stored hash.
+ * @param {number} userID - The user's ID.
+ * @param {string} password - The supplied password.
+ * @returns {Promise<string|null>} The verified hash or null.
+ */
+async function verifyUserPassword(userID, password) {
+    if (typeof password !== 'string' ||
+        !password ||
+        Buffer.byteLength(password, 'utf8') > 72) {
+        return null;
+    }
+
+    const account = user.getUserPassword.get(userID);
+
+    if (!account) {
+        return null;
+    }
+
+    const passwordMatch = await bcrypt.compare(
+        password,
+        account.userPassword
+    );
+
+    return passwordMatch ? account.userPassword : null;
+}
 
 /** Routes for all user queries*/
 
@@ -15,24 +44,65 @@ router.get("/userEmail", (req, res) => {
 })
 
 
-router.get("/userInfo", (req, res) => {
-  try{
-    const {email, password} = req.query;
-    console.log("Query params received:", { email, password });
-    const rows = user.userInfo.all(email, password);
-    console.log("Rows returned:", rows);
-    res.json(rows);
+router.post("/userInfo", async (req, res) => {
+    try {
+        const { email, password } = req.body;
 
-  } catch (error) {
-    res.status(500).json(`test ${error.message}`);
-  }
-})
+        if (typeof email !== 'string' ||
+            typeof password !== 'string' ||
+            !password ||
+            Buffer.byteLength(password, 'utf8') > 72) {
+            return res.status(400).json([{ matched: 0 }]);
+        }
+
+        const account = user.userInfo.get(email);
+
+        if (!account) {
+            return res.json([{ matched: 0 }]);
+        }
+
+        const passwordMatch = await bcrypt.compare(
+            password,
+            account.userPassword
+        );
+
+        if (!passwordMatch) {
+            return res.json([{ matched: 0 }]);
+        }
+
+        return res.json([{
+            matched: 1,
+            userID: account.userID,
+            username: account.username,
+            avatar: account.avatar
+        }]);
+
+    } catch (error) {
+        console.error("Login failed:", error);
+        return res.status(500).json({
+            error: "Login failed"
+        });
+    }
+});
 
 
-router.post("/addUser", (req, res) => {
+router.post("/addUser", async (req, res) => {
   try {
     const { username, pass, email, dob, date } = req.body;
-    const result = user.createUser(username, pass, email, dob, date);
+
+    if (typeof pass !== 'string' || !pass ||
+        Buffer.byteLength(pass, 'utf8') > 72) {
+        return res.status(400).json({
+            inserted: false,
+            error: "Invalid credentials"
+        });
+    }
+
+    const hashedPassword = await bcrypt.hash(pass, 12);
+
+    const result = user.createUser(
+        username, hashedPassword, email, dob, date
+    );
 
     return res.status(201).json({
       inserted: result.changes > 0,
@@ -42,6 +112,7 @@ router.post("/addUser", (req, res) => {
       dob,
       date
     });
+
   } catch (error) {
     if (error.code === "SQLITE_CONSTRAINT_UNIQUE") {
       return res.status(409).json({
@@ -134,7 +205,7 @@ router.post("/addMessage", (req, res) => {
   }
 });
 
-router.post("/changeUsername", (req, res) => {
+router.post("/changeUsername", async (req, res) => {
   try {
     const { newUsername, userID, password } = req.body;
 
@@ -145,7 +216,19 @@ router.post("/changeUsername", (req, res) => {
       });
     }
 
-    const result = user.changeUsername.run(newUsername, userID, password);
+    const verifiedHash = await verifyUserPassword(userID, password);
+
+    if (!verifiedHash) {
+        return res.status(401).json({
+            updated: false,
+            error: "Invalid credentials"
+        });
+    }
+
+    const result = user.changeUsername.run(
+        newUsername, userID, verifiedHash
+    );
+
     const updated = result.changes > 0;
 
     if (!updated) {
@@ -176,7 +259,7 @@ router.post("/changeUsername", (req, res) => {
   }
 });
 
-router.post("/changeEmail", (req, res) => {
+router.post("/changeEmail", async (req, res) => {
   try {
     const { newEmail, userID, password } = req.body;
 
@@ -187,7 +270,19 @@ router.post("/changeEmail", (req, res) => {
       });
     }
 
-    const result = user.changeEmail.run(newEmail, userID, password);
+    const verifiedHash = await verifyUserPassword(userID, password);
+
+    if (!verifiedHash) {
+        return res.status(401).json({
+            updated: false,
+            error: "Invalid credentials"
+        });
+    }
+
+    const result = user.changeEmail.run(
+        newEmail, userID, verifiedHash
+    );
+
     const updated = result.changes > 0;
 
     if (!updated) {
@@ -218,7 +313,7 @@ router.post("/changeEmail", (req, res) => {
   }
 });
 
-router.post("/changePassword", (req, res) => {
+router.post("/changePassword", async (req, res) => {
   try {
     const { newPassword, userID, password } = req.body;
 
@@ -229,7 +324,30 @@ router.post("/changePassword", (req, res) => {
       });
     }
 
-    const result = user.changePassword.run(newPassword, userID, password);
+    const verifiedHash = await verifyUserPassword(userID, password);
+
+    if (!verifiedHash) {
+        return res.status(401).json({
+            updated: false,
+            error: "Invalid credentials"
+        });
+    }
+
+    if (typeof newPassword !== 'string' ||
+        !newPassword ||
+        Buffer.byteLength(newPassword, 'utf8') > 72) {
+        return res.status(400).json({
+            updated: false,
+            error: "Invalid new password"
+        });
+    }
+
+    const hashedPassword = await bcrypt.hash(newPassword, 12);
+
+    const result = user.changePassword.run(
+        hashedPassword, userID, verifiedHash
+    );
+    
     const updated = result.changes > 0;
 
     if (!updated) {
