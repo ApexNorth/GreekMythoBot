@@ -8,6 +8,14 @@
 const no = ['no', 'nope', 'nah', 'not really', 'no thanks'];
 
 
+/**
+ * Reusable positive response keywords shared across Zeus'
+ * conversation states.
+ * 
+ * @type {string[]}
+ */
+const yes = ['yes', 'yeah', 'sure', 'of course', 'tell me more'];
+
 
 /**
  * Defines Zeus specific conversation states and their intent keywords.
@@ -26,6 +34,21 @@ const uniqueStates = {
         hestia: ['hestia'],
         rhea: ['rhea','mother','mum','mom'],
         kronos: ['kronos','cronos','kronus','father','dad'],
+        gaia: ['gaia', 'gaea', 'gaiya', 'grandmother', 'grandma'],
+        ouranos: ['ouranos', 'uranus', 'ouranus', 'grandfather', 'grandad'],
+        no: no
+    },
+    awaitingChildrenConfirm: {
+        athena: ['athena', 'wisdom', 'strategy'],
+        ares: ['ares', 'warfare'],
+        hermes: ['hermes', 'messenger', 'mischief'],
+        apollo: ['apollo', 'music', 'prophecy'],
+        artemis: ['artemis', 'hunt', 'hunting', 'wilderness'],
+        heracles: ['heracles', 'herakles', 'hercules', 'labours', 'strength'],
+        perseus: ['perseus', 'medusa', 'andromeda'],
+        dionysus: ['dionysus', 'wine', 'celebration', 'theatre'],
+        persephone: ['persephone', 'seasons'],
+        yes: ['yes', 'yeah', 'sure', 'of course', 'tell me more'],
         no: no
     },
     awaitingBattleConfirm: {
@@ -75,6 +98,37 @@ const uniqueStates = {
         kingdoms: ['kingdoms', 'kingdom', 'realms', 'realm', 'poseidon', 'hades', 'sea', 'underworld', 'sky'],
         sharedLands: ['yes','shared lands', 'shared', 'earth', 'land', 'olympus'],
         no: no
+    },
+    awaitingAthenaDetail: {
+        birth: ['birth', 'born', 'head', 'metis'],
+        athens: ['athens', 'poseidon', 'olive', 'city'],
+        medusa: ['medusa', 'perseus', 'shield', 'gorgon'],
+        odysseus: ['odysseus', 'odyssey', 'journey', 'ithaca'],
+        arachne: ['arachne', 'weaving', 'spider', 'weaver'],
+        yes: yes,
+        no: no
+    },
+    awaitingAresDetail: {
+        trojanWar: ['trojan', 'troy', 'war', 'diomedes', 'defeat', 'wounded'],
+        imprisonment: ['imprisonment', 'imprisoned', 'bronze', 'jar', 'giants', 'trapped', 'otus', 'ephialtes'],
+        yes: yes,
+        no: no
+    },
+    awaitingHermesDetail: {
+        cattle: ['apollo', 'cattle', 'cows', 'theft', 'steal', 'steals', 'stolen', 'lyre'],
+        argus: ['argus', 'io', 'giant', 'hundred', 'eyes', 'rescue', 'panoptes'],
+        yes: yes,
+        no: no
+    },
+    awaitingTitanDetail: {
+        kronos: ["kronos", "cronus", "cronos", "father"],
+        rhea: ["rhea", "mother"],
+        hyperion: ["hyperion", "light"],
+        themis: ["themis", "justice", "law"],
+        atlas: ["atlas"],
+        prometheus: ["prometheus", "fire"],
+        yes: ["yes", "yeah", "sure", "okay", "please", "of course", "tell me", "go ahead"],
+        no: ["no", "nope", "nah", "no thanks", "not interested", "maybe later"]
     },
 }
 

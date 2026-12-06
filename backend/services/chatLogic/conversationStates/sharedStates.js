@@ -46,8 +46,7 @@ const sharedStates = {
     awaitingFatherConfirm: confirmation,
     awaitingMotherConfirm: confirmation,
     awaitingSiblingConfirm: confirmation,
-    awaitingChildrenConfirm: confirmation,
-    awaitingLLMConfirm: confirmation,
+    awaitingLLMConfirm: confirmation
 };
 
 
