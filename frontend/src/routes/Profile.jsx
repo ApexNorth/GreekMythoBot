@@ -10,7 +10,7 @@ import DeleteAccount from '../components/DeleteAccount.jsx';
 import './Profile.css';
 
 // TODO BACKEND: set this to false once GET /api/profile and POST /api/user/changeAvatar work on the server.
-const USE_FAKE_SERVER = true;
+const USE_FAKE_SERVER = false;
 
 // Small round pictures of each god (assets/profile/zeus.webp ...), found by god id
 const godPictures = import.meta.glob('../assets/profile/*.webp', {eager: true, import: 'default'});
@@ -27,13 +27,13 @@ const godGroups = [
  * {ok: true, username, avatar (a number, 0 = owl), relationships: [{godName, favor}], gifts: [{giftName, groupName}]}.
  * Throws an error if the server can't be reached.
  */
-async function loadProfile(){
+async function loadProfile(userID){
   // Pretend server (utils/demoServer.js), shared with the Quiz page
   if (USE_FAKE_SERVER) {return getProfile();}
 
   // TODO BACKEND: GET /api/profile for the logged-in player (uses the login session cookie),
   // built from Alex's userRelationships + userProfile queries
-  const response = await fetch('/api/profile');
+  const response = await fetch(`/api/user/profile?userID=${userID}`);
   return response.json();
 }
 
@@ -203,7 +203,7 @@ function Profile({userID = null, onLogout = () => {}, onAvatarChange = doNothing
   // Load the profile when the page opens, and again when "Try again" is clicked
   useEffect(() => {
     let isCurrent = true;
-    loadProfile()
+    loadProfile(userID)
       .then((reply) => {
         if (!isCurrent) {return;}
         const newProfile = readProfile(reply);
@@ -216,7 +216,7 @@ function Profile({userID = null, onLogout = () => {}, onAvatarChange = doNothing
       });
     // Ignore a reply that arrives after the player has left the page
     return () => {isCurrent = false;};
-  }, [attempt, onAvatarChange]);
+  }, [attempt, onAvatarChange, userID]);
 
   // When the picture picker closes, put the keyboard focus back on "Change picture"
   useEffect(() => {

@@ -51,11 +51,12 @@ ON g.godID = ur.godID
 WHERE ur.userID = ?;
 `),
   userProfile: db.prepare(`
-SELECT g.giftName, COUNT(*) AS giftCount
+SELECT g.giftName, gg.groupName, COUNT(*) AS giftCount
 FROM profile AS p
 JOIN gifts AS g ON g.giftID = p.giftID
+JOIN giftGroup AS gg ON gg.groupID = g.giftGroupID
 WHERE p.userID = ?
-GROUP BY g.giftID, g.giftName
+GROUP BY g.giftID, g.giftName, gg.groupName
 ORDER BY g.giftName;
 `),
   userFullProfile: db.prepare(`
@@ -94,7 +95,7 @@ WHERE userID = ? AND userPassword = ?;
 UPDATE user SET avatar = ? WHERE userID = ?
 `),
   getUser: db.prepare(`
-SELECT username, dateOfBirth
+SELECT username, dateOfBirth, avatar
 FROM user
 WHERE userID = ?;
 `),
@@ -102,7 +103,7 @@ WHERE userID = ?;
 SELECT sender AS role, message AS content
 FROM chatHistory
 WHERE userID = ? AND godID = ?
-ORDER BY timestamp DESC, messageID DESC
+ORDER BY messageID DESC
 LIMIT 10;
 `),
 };

@@ -402,4 +402,26 @@ router.post("/changeAvatar", (req, res) => {
   }
 });
 
+router.get("/profile", (req, res) => {
+  try {
+    const userID = Number(req.query.userID);
+    const player = user.getUser.get(userID);
+
+    if (!player) {
+      return res.status(404).json({ ok: false, error: "No user matched that userID" });
+    }
+
+    return res.json({
+      ok: true,
+      username: player.username,
+      avatar: player.avatar,
+      relationships: user.userRelationships.all(userID),
+      gifts: user.userProfile.all(userID)
+    });
+  } catch (error) {
+    console.error("Profile failed:", error);
+    return res.status(500).json({ ok: false, error: "Profile failed" });
+  }
+});
+
 module.exports = router;
