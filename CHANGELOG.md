@@ -9,6 +9,29 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 6 December 2026: Testing log: the whole journey with the real server, and F3 tested again (George)
+
+**Added**
+- A new part of the testing log, "Whole journey with the real server" (tests J1-J15): register,
+  log in, chat with Zeus, favour, coming back to a chat, server stopped, phone size and log out,
+  all with the real Express server and database for the first time. 14 of 15 passed. J3 failed
+  (a wrong password still logs you in) and J5 found that new players can't chat yet: both are in
+  the server code and were passed to Alex.
+- A screenshot of the chat working on a 360-pixel phone (`chat-real-server.jpg`).
+
+**Changed**
+- F3 (Forgot password) now passes, and the summary is 120 tests, 119 passed.
+- "What we haven't tested yet" now only lists the quiz, Profile and profile pictures for the real
+  server, because the rest has been tested with it.
+
+## 6 December 2026: Forgot password gives the same reply for every email (George)
+
+**Fixed**
+- Forgot password showed "Something went wrong" when the email had no account, but the "we've
+  sent you a link" message when it had one. Anyone could use that to find out which emails are
+  signed up (test F3). Now every email gets "If <email> has an account, we've sent it a link...",
+  and "Something went wrong" only shows when the server's reply makes no sense.
+
 ## 6 December 2026: The god chat now talks to Nick's chat server (George)
 
 **Changed**
