@@ -1,5 +1,5 @@
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import './GodChat.css';
 import ParallaxScene from './ParallaxScene.jsx';
 import { scenes } from './parallaxScenes.js';
@@ -10,11 +10,23 @@ import panelCorner from '../assets/ui/panel-corner.webp';
 import { describeRelationship } from '../utils/relationship.js';
 import { avatarPicture } from '../data/avatars.js';
 import godIds from '../data/godIds.js';
-import { zeusPoses, poseForFavour } from '../data/zeusPoses.js';
+import { zeusPoses, poseForFavour, TALKING_FRAMES } from '../data/zeusPoses.js';
 
 // How long the god "thinks" before the reply appears, counted from when the message was sent.
 // Under a second, so a reply is never held back more than a second after it arrives (NFR-05).
 const THINKING_TIME = 900;
+
+// How fast the god's words appear: one step every 30 ms, and never more than 100 steps (about 3 seconds)
+const TYPING_STEP_TIME = 30;
+const TYPING_MAX_STEPS = 100;
+
+// How long each of Zeus's frames shows while he talks
+const FRAME_TIME = 200;
+
+/** True if the player has asked their device for less motion (NFR-04). */
+function prefersLessMotion() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
 
 /** Waits until THINKING_TIME has passed since startedAt, so the reply doesn't pop up instantly. */
 function waitForThinking(startedAt) {
@@ -201,8 +213,50 @@ function PanelCorners() {
   );
 }
 
-/** One message from the god, with their picture. isThinking shows the "…" while the reply is on its way. */
-function GodMessage({ name, picture, text, isThinking = false }) {
+/**
+ * Writes the text out letter by letter, like an old video game, then calls onDone. The rest of the text is
+ * already there but invisible, so the bubble doesn't grow or jump. Screen readers get the whole text at once.
+ */
+function TypedText({ text, onDone }) {
+  const letters = Array.from(text);
+  const [shownCount, setShownCount] = useState(() => (prefersLessMotion() ? letters.length : 0));
+  const isDone = shownCount >= letters.length;
+
+  // Show a few more letters every step until the whole text is there
+  useEffect(() => {
+    if (isDone) {
+      onDone();
+      return;
+    }
+
+    const lettersPerStep = Math.ceil(letters.length / TYPING_MAX_STEPS);
+    const timer = setTimeout(() => setShownCount((count) => count + lettersPerStep), TYPING_STEP_TIME);
+    return () => clearTimeout(timer);
+  }, [shownCount, isDone, letters.length, onDone]);
+
+  return (
+    <>
+      <span className="god-chat-visually-hidden">{text}</span>
+      <span aria-hidden="true">
+        {letters.slice(0, shownCount).join('')}
+        <span className="typed-text-rest">{letters.slice(shownCount).join('')}</span>
+      </span>
+    </>
+  );
+}
+
+/**
+ * One message from the god, with their picture. isThinking shows the "…" while the reply is on its way.
+ * onTypingDone (only for new messages): the text types itself out, then this is called.
+ */
+function GodMessage({ name, picture, text, isThinking = false, onTypingDone = null }) {
+  let content = text;
+  if (isThinking) {
+    content = <span aria-label={`${name} is thinking`}>{text}</span>;
+  } else if (onTypingDone) {
+    content = <TypedText key={text} text={text} onDone={onTypingDone} />;
+  }
+
   return (
     <div className="god-message-row">
       <div className="god-chat-avatar">
@@ -211,7 +265,7 @@ function GodMessage({ name, picture, text, isThinking = false }) {
 
       <div className="god-message">
         <span className="god-message-name">{name}</span>
-        {isThinking ? <span aria-label={`${name} is thinking`}>{text}</span> : text}
+        {content}
       </div>
     </div>
   );
@@ -230,13 +284,16 @@ function GodChat({ avatar, userID = null }) {
   const [message, setMessage] = useState('');
   const messagesRef = useRef(null);
 
-  // The conversation, saved with the god it belongs to: {god, messages, historyCount, nextState, isWaiting}
+  // The conversation, saved with the god it belongs to: {god, messages, historyCount, nextState, isWaiting, isTalking}
+  // isTalking = the god's newest message is still typing out
   const [chat, setChat] = useState(null);
   const isChatLoaded = chat !== null && chat.god === god;
   const messages = isChatLoaded ? chat.messages : [];
   const isWaiting = isChatLoaded && chat.isWaiting;
-  // Nick's server needs to know who is talking; without a userID the god can't reply
-  const canChat = isChatLoaded && !isWaiting && userID !== null;
+  const isTalking = isChatLoaded && chat.isTalking;
+  // Nick's server needs to know who is talking; without a userID the god can't reply.
+  // Send waits until the god has finished "speaking", like in old games.
+  const canChat = isChatLoaded && !isWaiting && !isTalking && userID !== null;
 
   // Load the last messages with this god when the page opens (a new conversation if there are none or it fails)
   useEffect(() => {
@@ -245,7 +302,9 @@ function GodChat({ avatar, userID = null }) {
 
     const startChat = (history) => {
       if (!isCurrent) return;
-      setChat({ god, messages: history, historyCount: history.length, nextState: null, isWaiting: false });
+      // With no earlier messages, the god's greeting types itself out
+      const isGreeting = history.length === 0;
+      setChat({ god, messages: history, historyCount: history.length, nextState: null, isWaiting: false, isTalking: isGreeting });
     };
 
     loadChatHistory(userID, godID).then(startChat).catch(() => startChat([]));
@@ -279,6 +338,11 @@ function GodChat({ avatar, userID = null }) {
     };
   }, [god, godID, userID]);
 
+  // Called when the god's newest message has finished typing out
+  const stopTalking = useCallback(() => {
+    setChat((current) => (current === null ? current : { ...current, isTalking: false }));
+  }, []);
+
   // Zeus's pose: thinking while he answers, otherwise how he feels about the player (placeholder pictures for now)
   const pose = isWaiting ? 'thinking' : poseForFavour(favour);
   const [shownPose, setShownPose] = useState(pose);
@@ -288,10 +352,25 @@ function GodChat({ avatar, userID = null }) {
     setShownPose(pose);
   }
 
-  // The old pose fades out, then the new one fades in (only Zeus has poses)
+  // While Zeus thinks or talks, the frames of his pose play in turn so he moves his arm (not with reduce motion)
+  const isMoving = god === 'zeus' && (isWaiting || isTalking);
+  const [frameStep, setFrameStep] = useState(0);
+  useEffect(() => {
+    if (!isMoving || prefersLessMotion()) return;
+    const timer = setInterval(() => setFrameStep((step) => step + 1), FRAME_TIME);
+    return () => clearInterval(timer);
+  }, [isMoving]);
+  const shownFrame = isMoving && !prefersLessMotion() ? TALKING_FRAMES[frameStep % TALKING_FRAMES.length] : 0;
+
+  // The old pose fades out, then the new one fades in (only Zeus has poses).
+  // All 3 frames of the pose are on the page so they're loaded; only the current one is visible.
   const zeusPictures = god !== 'zeus' ? null : [
-    leavingPose && { key: `leaving-${leavingPose}`, src: zeusPoses[leavingPose].picture, className: 'zeus-pose-leaving' },
-    { key: shownPose, src: zeusPoses[shownPose].picture, className: 'zeus-pose-entering' },
+    leavingPose && { key: `leaving-${leavingPose}`, src: zeusPoses[leavingPose].frames[0], className: 'zeus-pose-leaving' },
+    ...zeusPoses[shownPose].frames.map((frame, index) => ({
+      key: `${shownPose}-${index}`,
+      src: frame,
+      className: index === shownFrame ? 'zeus-pose-entering' : 'zeus-pose-entering zeus-frame-hidden',
+    })),
   ].filter(Boolean);
 
   let favourText = 'Loading...';
@@ -334,7 +413,7 @@ function GodChat({ avatar, userID = null }) {
         if (!reply || typeof reply.message !== 'string') throw new Error('Unexpected reply');
         const nextState = typeof reply.nextState === 'string' ? reply.nextState : null;
         await waitForThinking(startedAt);
-        addToChat(sentFor, [{ sender: 'god', text: reply.message }], { nextState, isWaiting: false });
+        addToChat(sentFor, [{ sender: 'god', text: reply.message, isNew: true }], { nextState, isWaiting: false, isTalking: true });
       })
       .catch(() => {
         const problem = `${selectedGod.name} couldn't hear you just now. Please try again in a moment.`;
@@ -420,12 +499,20 @@ function GodChat({ avatar, userID = null }) {
               )}
 
               {isChatLoaded && chat.historyCount === 0 && (
-                <GodMessage name={selectedGod.name} picture={godAvatar} text={selectedGod.openingMessage} />
+                <GodMessage name={selectedGod.name} picture={godAvatar} text={selectedGod.openingMessage} onTypingDone={stopTalking} />
               )}
 
               {messages.map((entry, index) => {
                 if (entry.sender === 'god') {
-                  return <GodMessage key={index} name={selectedGod.name} picture={godAvatar} text={entry.text} />;
+                  return (
+                    <GodMessage
+                      key={index}
+                      name={selectedGod.name}
+                      picture={godAvatar}
+                      text={entry.text}
+                      onTypingDone={entry.isNew ? stopTalking : null}
+                    />
+                  );
                 }
 
                 if (entry.sender === 'error') {
