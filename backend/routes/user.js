@@ -107,7 +107,9 @@ router.post("/addUser", async (req, res) => {
     return res.status(201).json({
       inserted: result.changes > 0,
       id: result.lastInsertRowid,
+      userID: result.lastInsertRowid,
       username,
+      avatar: 0,
       email,
       dob,
       date

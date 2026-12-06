@@ -73,7 +73,6 @@ function checkCaptcha(value){
  * Sends the new account to the server. The server replies with
  */
 async function sendRegistration(details){
-  console.log("time test", details);
   return await addUser(details)
 }
 
@@ -124,7 +123,7 @@ function Registration({onLogin = () => {}}){
       const reply = await sendRegistration({ email, username, dateOfBirth, password, date: todayAsText() });
       if (reply) {
         setIsOpen(true);
-        onLogin();
+        onLogin(reply);
         // Navigate to god selection after the cloud animation
         const waitTime = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1000 : 3000;
         setTimeout(() => navigate('/travel'), waitTime);
