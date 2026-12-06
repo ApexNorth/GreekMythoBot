@@ -3,9 +3,9 @@ import { useState, useRef, useEffect } from 'react';
 import './GodChat.css';
 import ParallaxScene from './ParallaxScene.jsx';
 import { scenes } from './parallaxScenes.js';
-import olympiansDivider from '../assets/selection/olympians-divider.png';
-import titansDivider from '../assets/selection/titans-divider.png';
-import primordialsDivider from '../assets/selection/primordials-divider.png';
+import olympiansDivider from '../assets/selection/olympians-divider.webp';
+import titansDivider from '../assets/selection/titans-divider.webp';
+import primordialsDivider from '../assets/selection/primordials-divider.webp';
 import panelCorner from '../assets/ui/panel-corner.webp';
 import { describeRelationship } from '../utils/relationship.js';
 import { avatarPicture } from '../data/avatars.js';
@@ -46,7 +46,7 @@ async function loadChatHistory(userID, godID) {
 
 /* God avatar images */
 
-const godImages = import.meta.glob('../assets/gods/*.png', {
+const godImages = import.meta.glob('../assets/gods/*.webp', {
   eager: true,
   query: '?url',
   import: 'default'
@@ -211,7 +211,7 @@ function GodChat({ avatar, userID = null }) {
   const { god } = useParams();
   const navigate = useNavigate();
   const selectedGod = godDetails[god];
-  const godAvatar = godImages[`../assets/gods/${god}.png`];
+  const godAvatar = godImages[`../assets/gods/${god}.webp`];
   const divider = eraDividers[godEras[god]];
 
   const godID = godIds[god];

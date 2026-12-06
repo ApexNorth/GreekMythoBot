@@ -2,14 +2,14 @@ import './GodSelection.css';
 import { useNavigate } from 'react-router-dom';
 import SelectionParallax from './SelectionParallax.jsx';
 
-import olympiansDivider from '../assets/selection/olympians-divider.png';
-import titansDivider from '../assets/selection/titans-divider.png';
-import primordialsDivider from '../assets/selection/primordials-divider.png';
-import headerClouds from '../assets/selection/header-clouds.png';
+import olympiansDivider from '../assets/selection/olympians-divider.webp';
+import titansDivider from '../assets/selection/titans-divider.webp';
+import primordialsDivider from '../assets/selection/primordials-divider.webp';
+import headerClouds from '../assets/selection/header-clouds.webp';
 
 /* God Images and Era Groups */
 
-const imageFiles = import.meta.glob('../assets/gods/*.png', {
+const imageFiles = import.meta.glob('../assets/gods/*.webp', {
   eager: true,
   query: '?url',
   import: 'default'
@@ -103,7 +103,7 @@ function GodSelection() {
 
           <ul className="god-list">
             {group.gods.map((god) => {
-              const godImage = imageFiles[`../assets/gods/${god.toLowerCase()}.png`];
+              const godImage = imageFiles[`../assets/gods/${god.toLowerCase()}.webp`];
 
               return (
                 <li key={god}>
