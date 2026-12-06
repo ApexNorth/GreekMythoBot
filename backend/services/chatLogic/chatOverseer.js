@@ -5,8 +5,8 @@ const { getFavourLevel, buildResponse,buildConversationResponse  } = require('./
 const { godResponses } = require('./godResponses/godResponses');
 const { validateUserMessage } = require('./validateMessages');
 const { getFallbackResponse } = require('./godResponses/fallbackResponses');
-const { checkStateIntent } = require('./conversationStates/checkStateIntent');
-const { checkSecondaryIntent } = require('./intentRecognition/secondaryIntentSearch');
+const { checkStateIntent } = require('./intentRecognition/checkStateIntent');
+const { checkSecondaryIntent } = require('./intentRecognition/secondaryIntentChecker');
 
 
 /**
