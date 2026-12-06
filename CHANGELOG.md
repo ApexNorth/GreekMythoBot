@@ -9,6 +9,24 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 6 December 2026: The gods' words type out letter by letter, and Zeus moves while he talks (George)
+
+**Added**
+- A god's new messages (their greeting and every reply) now appear letter by letter, like the text
+  boxes in old video games. Long replies speed up so it never takes more than about 3 seconds. The
+  bubble is full size from the start, so the text doesn't jump around as it types. Earlier messages
+  you come back to show straight away.
+- Screen readers get the whole message at once instead of letter by letter.
+- Each of Zeus's poses now has 3 frames (still, arm halfway, arm up). While he thinks or talks they
+  play in turn, so he gestures as the words appear, then he goes back to standing still. For now all
+  the frames are placeholders using today's Zeus picture; the new art only needs importing in
+  `data/zeusPoses.js`.
+
+**Changed**
+- Send waits until the god has finished "speaking" before you can send the next message, so two
+  replies never type over each other.
+- With "reduce motion" switched on, the text appears all at once and Zeus stays still (NFR-04).
+
 ## 6 December 2026: Zeus changes pose, and thinks before he answers (George)
 
 **Added**

@@ -584,6 +584,26 @@
   100% { opacity: 1; }
 }
 
+/* Zeus's other frames are loaded but hidden until it's their turn, so the swap is instant */
+.parallax-layer.zeus-frame-hidden {
+  visibility: hidden;
+}
+
+/* The god's words typing out: the letters still to come take up their space but can't be seen */
+.typed-text-rest {
+  visibility: hidden;
+}
+
+/* Text only screen readers read (the whole message, while the letters type out on screen) */
+.god-chat-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* Reduce motion: the new pose just appears (NFR-04) */
 @media (prefers-reduced-motion: reduce) {
   .parallax-layer.zeus-pose-entering {
