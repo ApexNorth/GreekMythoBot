@@ -424,4 +424,25 @@ router.get("/profile", (req, res) => {
   }
 });
 
+router.post("/deleteAccount", (req, res) => {
+  try {
+    const userID = Number(req.body.userID);
+
+    if (!Number.isInteger(userID)) {
+      return res.status(400).json({ deleted: false, error: "userID is required" });
+    }
+
+    const result = user.deleteUser(userID);
+
+    if (result.changes === 0) {
+      return res.status(404).json({ deleted: false, error: "No user matched that userID" });
+    }
+
+    return res.json({ deleted: true });
+  } catch (error) {
+    console.error("Delete failed:", error);
+    return res.status(500).json({ deleted: false, error: "Delete failed" });
+  }
+});
+
 module.exports = router;

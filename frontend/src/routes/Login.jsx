@@ -6,8 +6,6 @@ import FormCard from '../components/FormCard.jsx';
 import {checkEmail} from '../utils/checks.js';
 import {fetchUser} from '../../../backend/dbquery.js';
 
-// TODO BACKEND: set this to false once POST /api/login works on the server.
-const USE_FAKE_SERVER = true;
 
 /** Returns an error message if the password is empty, or ''. The server checks if it's right. */
 function checkPassword(value){
@@ -21,7 +19,6 @@ function checkPassword(value){
  * Throws an error if the server can't be reached.
  */
 async function sendLogin(details){
-  console.log("Details", details);
   const rows = await fetchUser(details);
   const player = Array.isArray(rows) ? rows[0] : null;
   if (!player) return null;

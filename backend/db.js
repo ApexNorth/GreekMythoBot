@@ -106,12 +106,39 @@ WHERE userID = ? AND godID = ?
 ORDER BY messageID DESC
 LIMIT 10;
 `),
+  deleteChats: db.prepare(`
+DELETE FROM chatHistory WHERE userID = ?;
+`),
+  deleteRelationships: db.prepare(`
+    DELETE FROM userRelationship WHERE userID = ?;
+`),
+  deleteGifts: db.prepare(`
+DELETE FROM profile WHERE userID = ?;
+`),
+  deleteUserRow: db.prepare(`
+    DELETE FROM user WHERE userID = ?;
+`),
 };
 
+/**
+ * Wrapper function, creates a new user and adds 
+ * relationship levels with all gods
+ */
 user.createUser = db.transaction((username, pass, email, dob, date) => {
   const result = user.addUser.run(username, pass, email, dob, date);
   user.addRelationships.run(result.lastInsertRowid);
   return result;
+});
+
+/**
+ * Wrapper function, deletes user and all details
+ * from database
+ */
+user.deleteUser = db.transaction((userID) => {
+  user.deleteChats.run(userID);
+  user.deleteRelationships.run(userID);
+  user.deleteGifts.run(userID);
+  return user.deleteUserRow.run(userID);
 });
 
 /** Holds the queries related to the gods.*/

@@ -9,7 +9,6 @@ import GoldDivider from '../components/GoldDivider.jsx';
 import DeleteAccount from '../components/DeleteAccount.jsx';
 import './Profile.css';
 
-// TODO BACKEND: set this to false once GET /api/profile and POST /api/user/changeAvatar work on the server.
 const USE_FAKE_SERVER = false;
 
 // Small round pictures of each god (assets/profile/zeus.webp ...), found by god id
@@ -31,7 +30,6 @@ async function loadProfile(userID){
   // Pretend server (utils/demoServer.js), shared with the Quiz page
   if (USE_FAKE_SERVER) {return getProfile();}
 
-  // TODO BACKEND: GET /api/profile for the logged-in player (uses the login session cookie),
   // built from Alex's userRelationships + userProfile queries
   const response = await fetch(`/api/user/profile?userID=${userID}`);
   return response.json();
@@ -343,7 +341,7 @@ function Profile({userID = null, onLogout = () => {}, onAvatarChange = doNothing
         {status !== 'loading' && (
           <div className="profile-logout">
             <button type="button" className="profile-button" onClick={handleLogout}>Log out</button>
-            <DeleteAccount/>
+            <DeleteAccount userID={userID} onDeleted={handleLogout}/>
           </div>
         )}
       </section>
