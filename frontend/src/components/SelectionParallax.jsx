@@ -1,14 +1,14 @@
 
 import './SelectionParallax.css';
-import olympusSky from '../assets/selection/olympus-sky.png';
-import olympusMountains from '../assets/selection/olympus-mountains.png';
-import olympusFrame from '../assets/selection/olympus-frame.png';
-import titansSky from '../assets/selection/titans-sky.png';
-import titansRuins from '../assets/selection/titans-ruins.png';
-import titansForeground from '../assets/selection/titans-foreground.png';
-import primordialsSky from '../assets/selection/primordials-sky.png';
-import primordialsHills from '../assets/selection/primordials-hills.png';
-import primordialsForeground from '../assets/selection/primordials-foreground.png';
+import olympusSky from '../assets/selection/olympus-sky.webp';
+import olympusMountains from '../assets/selection/olympus-mountains.webp';
+import olympusFrame from '../assets/selection/olympus-frame.webp';
+import titansSky from '../assets/selection/titans-sky.webp';
+import titansRuins from '../assets/selection/titans-ruins.webp';
+import titansForeground from '../assets/selection/titans-foreground.webp';
+import primordialsSky from '../assets/selection/primordials-sky.webp';
+import primordialsHills from '../assets/selection/primordials-hills.webp';
+import primordialsForeground from '../assets/selection/primordials-foreground.webp';
 
 /** Displays the background layers for each god selection area. */
 function SelectionParallax({ era }) {

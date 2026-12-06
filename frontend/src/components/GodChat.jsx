@@ -3,29 +3,61 @@ import { useState, useRef, useEffect } from 'react';
 import './GodChat.css';
 import ParallaxScene from './ParallaxScene.jsx';
 import { scenes } from './parallaxScenes.js';
-import olympiansDivider from '../assets/selection/olympians-divider.png';
-import titansDivider from '../assets/selection/titans-divider.png';
-import primordialsDivider from '../assets/selection/primordials-divider.png';
+import olympiansDivider from '../assets/selection/olympians-divider.webp';
+import titansDivider from '../assets/selection/titans-divider.webp';
+import primordialsDivider from '../assets/selection/primordials-divider.webp';
 import panelCorner from '../assets/ui/panel-corner.webp';
-import { getQuizInfo } from '../utils/demoServer.js';
 import { describeRelationship } from '../utils/relationship.js';
 import { avatarPicture } from '../data/avatars.js';
+import godIds from '../data/godIds.js';
+import { zeusPoses, poseForFavour } from '../data/zeusPoses.js';
 
-// TODO BACKEND: set this to false once the server can send a god's favour (same switch as the Quiz page)
-const USE_FAKE_SERVER = true;
+// How long the god "thinks" before the reply appears, counted from when the message was sent.
+// Under a second, so a reply is never held back more than a second after it arrives (NFR-05).
+const THINKING_TIME = 900;
 
-/** Asks the server how much this god likes the player: {ok, godName, favor}. Gods the player hasn't met start at 50. */
-async function loadFavour(godName) {
-  if (USE_FAKE_SERVER) return getQuizInfo(godName);
+/** Waits until THINKING_TIME has passed since startedAt, so the reply doesn't pop up instantly. */
+function waitForThinking(startedAt) {
+  const timeLeft = THINKING_TIME - (Date.now() - startedAt);
+  return new Promise((resolve) => setTimeout(resolve, Math.max(0, timeLeft)));
+}
 
-  // TODO BACKEND: GET the god's favour (Alex's fetchRelationship), same reply as the Quiz page uses
-  const response = await fetch(`/api/quiz/info?god=${encodeURIComponent(godName)}`);
+/** Asks the server how much this god likes the player: the same favour (0-100) Nick's chat uses. Returns a number or null. */
+async function loadFavour(userID, godID) {
+  if (userID === null) return null;
+  const response = await fetch(`/api/user/userRelationship?userID=${userID}&godID=${godID}`);
+  const rows = await response.json();
+  const favor = Array.isArray(rows) && rows[0] ? rows[0].favor : null;
+  return typeof favor === 'number' ? Math.min(100, Math.max(0, favor)) : null;
+}
+
+/** Sends one message to Nick's chat server. Replies {message, nextState}; nextState goes back with the next message. */
+async function sendChatMessage(userID, godID, message, nextState) {
+  if (userID === null) throw new Error('Nobody is logged in');
+  const response = await fetch('/api/chat/message', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ userID, godID, message, nextState })
+  });
   return response.json();
+}
+
+/** Loads the last 10 messages with this god, so a returning player sees where they left off. Returns [{sender, text}]. */
+async function loadChatHistory(userID, godID) {
+  if (userID === null) return [];
+  const response = await fetch(`/api/user/userHistory?userID=${userID}&godID=${godID}`);
+  const rows = await response.json();
+  if (!Array.isArray(rows)) return [];
+
+  return rows
+    .filter((row) => row && typeof row.message === 'string')
+    .slice(-10)
+    .map((row) => ({ sender: row.sender === 'user' ? 'user' : 'god', text: row.message }));
 }
 
 /* God avatar images */
 
-const godImages = import.meta.glob('../assets/gods/*.png', {
+const godImages = import.meta.glob('../assets/gods/*.webp', {
   eager: true,
   query: '?url',
   import: 'default'
@@ -169,32 +201,72 @@ function PanelCorners() {
   );
 }
 
-/** Chat page for one god: the messages, the god's favour and a link to their quiz. avatar = the player's picture id. */
-function GodChat({ avatar }) {
+/** One message from the god, with their picture. isThinking shows the "…" while the reply is on its way. */
+function GodMessage({ name, picture, text, isThinking = false }) {
+  return (
+    <div className="god-message-row">
+      <div className="god-chat-avatar">
+        <img src={picture} alt="" />
+      </div>
+
+      <div className="god-message">
+        <span className="god-message-name">{name}</span>
+        {isThinking ? <span aria-label={`${name} is thinking`}>{text}</span> : text}
+      </div>
+    </div>
+  );
+}
+
+/** Chat page for one god: the messages, the god's favour and a link to their quiz. avatar = the player's picture id, userID = who is logged in. */
+function GodChat({ avatar, userID = null }) {
   const { god } = useParams();
   const navigate = useNavigate();
   const selectedGod = godDetails[god];
-  const godAvatar = godImages[`../assets/gods/${god}.png`];
+  const godAvatar = godImages[`../assets/gods/${god}.webp`];
   const divider = eraDividers[godEras[god]];
 
+  const godID = godIds[god];
+
   const [message, setMessage] = useState('');
-  const [messages, setMessages] = useState([]);
   const messagesRef = useRef(null);
+
+  // The conversation, saved with the god it belongs to: {god, messages, historyCount, nextState, isWaiting}
+  const [chat, setChat] = useState(null);
+  const isChatLoaded = chat !== null && chat.god === god;
+  const messages = isChatLoaded ? chat.messages : [];
+  const isWaiting = isChatLoaded && chat.isWaiting;
+  // Nick's server needs to know who is talking; without a userID the god can't reply
+  const canChat = isChatLoaded && !isWaiting && userID !== null;
+
+  // Load the last messages with this god when the page opens (a new conversation if there are none or it fails)
+  useEffect(() => {
+    if (!godID) return;
+    let isCurrent = true;
+
+    const startChat = (history) => {
+      if (!isCurrent) return;
+      setChat({ god, messages: history, historyCount: history.length, nextState: null, isWaiting: false });
+    };
+
+    loadChatHistory(userID, godID).then(startChat).catch(() => startChat([]));
+
+    return () => {
+      isCurrent = false;
+    };
+  }, [god, godID, userID]);
 
   // The god's favour from the server, saved with the god it belongs to (favor is null if it couldn't be loaded)
   const [favourReply, setFavourReply] = useState(null);
   const isFavourLoaded = favourReply !== null && favourReply.god === god;
   const favour = isFavourLoaded ? favourReply.favor : null;
 
-  // Load the god's favour when the page opens (the same numbers the Profile and Quiz pages show)
+  // Load the god's favour from the database when the page opens (the number Nick's chat server uses)
   useEffect(() => {
-    if (!selectedGod) return;
+    if (!godID) return;
     let isCurrent = true;
 
-    loadFavour(selectedGod.name)
-      .then((reply) => {
-        const isOk = reply && reply.ok === true && typeof reply.favor === 'number';
-        const level = isOk ? Math.min(100, Math.max(0, reply.favor)) : null;
+    loadFavour(userID, godID)
+      .then((level) => {
         if (isCurrent) setFavourReply({ god, favor: level });
       })
       .catch(() => {
@@ -205,7 +277,22 @@ function GodChat({ avatar }) {
     return () => {
       isCurrent = false;
     };
-  }, [god, selectedGod]);
+  }, [god, godID, userID]);
+
+  // Zeus's pose: thinking while he answers, otherwise how he feels about the player (placeholder pictures for now)
+  const pose = isWaiting ? 'thinking' : poseForFavour(favour);
+  const [shownPose, setShownPose] = useState(pose);
+  const [leavingPose, setLeavingPose] = useState(null);
+  if (pose !== shownPose) {
+    setLeavingPose(shownPose);
+    setShownPose(pose);
+  }
+
+  // The old pose fades out, then the new one fades in (only Zeus has poses)
+  const zeusPictures = god !== 'zeus' ? null : [
+    leavingPose && { key: `leaving-${leavingPose}`, src: zeusPoses[leavingPose].picture, className: 'zeus-pose-leaving' },
+    { key: shownPose, src: zeusPoses[shownPose].picture, className: 'zeus-pose-entering' },
+  ].filter(Boolean);
 
   let favourText = 'Loading...';
   let favourWord = 'Loading...';
@@ -222,15 +309,37 @@ function GodChat({ avatar }) {
     if (messagesRef.current) {
       messagesRef.current.scrollTop = messagesRef.current.scrollHeight;
     }
-  }, [messages]);
+  }, [chat]);
 
-  // Add user message to the chat
+  /** Adds entries to the conversation, but only if it still belongs to the god they were for. */
+  function addToChat(forGod, entries, changes = {}) {
+    setChat((current) => {
+      if (current === null || current.god !== forGod) return current;
+      return { ...current, ...changes, messages: [...current.messages, ...entries] };
+    });
+  }
+
+  // Show the player's message, send it to the server, then show the god's reply (or a message if it failed)
   function handleSend() {
-    if (message.trim() === '') return;
+    const text = message.trim();
+    if (text === '' || !canChat) return;
 
-    setMessages((previousMessages) => [...previousMessages, message]);
-
+    const sentFor = god;
+    const startedAt = Date.now();
+    addToChat(sentFor, [{ sender: 'user', text }], { isWaiting: true });
     setMessage('');
+
+    sendChatMessage(userID, godID, text, chat.nextState)
+      .then(async (reply) => {
+        if (!reply || typeof reply.message !== 'string') throw new Error('Unexpected reply');
+        const nextState = typeof reply.nextState === 'string' ? reply.nextState : null;
+        await waitForThinking(startedAt);
+        addToChat(sentFor, [{ sender: 'god', text: reply.message }], { nextState, isWaiting: false });
+      })
+      .catch(() => {
+        const problem = `${selectedGod.name} couldn't hear you just now. Please try again in a moment.`;
+        addToChat(sentFor, [{ sender: 'error', text: problem }], { isWaiting: false });
+      });
   }
 
   // Move background layers when the mouse moves
@@ -276,7 +385,7 @@ function GodChat({ avatar }) {
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >
-      <ParallaxScene god={god} />
+      <ParallaxScene god={god} characterPictures={zeusPictures} />
 
       <Link to="/travel" className="god-chat-back">
         <span aria-hidden="true">←</span> Back to God Selection
@@ -304,37 +413,54 @@ function GodChat({ avatar }) {
               <img src={divider} alt="" />
             </div>
 
-            <div className="god-chat-messages" ref={messagesRef}>
-              <div className="god-message-row">
-                <div className="god-chat-avatar">
-                  <img src={godAvatar} alt="" />
-                </div>
+            {/* The conversation: earlier messages (if any), or the god's greeting, then this visit's messages */}
+            <div className="god-chat-messages" ref={messagesRef} role="log" aria-label={`Chat with ${selectedGod.name}`}>
+              {isChatLoaded && chat.historyCount > 0 && (
+                <p className="god-chat-note">Your last messages with {selectedGod.name}</p>
+              )}
 
-                <div className="god-message">
-                  <span className="god-message-name">
-                    {selectedGod.name}
-                  </span>
-                  {selectedGod.openingMessage}
-                </div>
-              </div>
+              {isChatLoaded && chat.historyCount === 0 && (
+                <GodMessage name={selectedGod.name} picture={godAvatar} text={selectedGod.openingMessage} />
+              )}
 
-              {messages.map((sentMessage, index) => (
-                <div key={index} className="god-message-row user-message-row">
-                  <div className="god-message user-message">
-                    <span className="god-message-name">You</span>
-                    {sentMessage}
+              {messages.map((entry, index) => {
+                if (entry.sender === 'god') {
+                  return <GodMessage key={index} name={selectedGod.name} picture={godAvatar} text={entry.text} />;
+                }
+
+                if (entry.sender === 'error') {
+                  return <p key={index} className="god-chat-note god-chat-error">{entry.text}</p>;
+                }
+
+                return (
+                  <div key={index} className="god-message-row user-message-row">
+                    <div className="god-message user-message">
+                      <span className="god-message-name">You</span>
+                      {entry.text}
+                    </div>
+
+                    <div className="god-chat-avatar user-chat-avatar">
+                      <img src={avatarPicture(avatar)} alt="" />
+                    </div>
                   </div>
+                );
+              })}
 
-                  <div className="god-chat-avatar user-chat-avatar">
-                    <img src={avatarPicture(avatar)} alt="" />
-                  </div>
-                </div>
-              ))}
+              {isWaiting && (
+                <GodMessage name={selectedGod.name} picture={godAvatar} text="…" isThinking />
+              )}
+
+              {userID === null && (
+                <p className="god-chat-note god-chat-error">
+                  We couldn't find your account details, so {selectedGod.name} can't reply yet. Please log out and log in again.
+                </p>
+              )}
             </div>
 
             <div className="god-chat-input">
               <input
                 type="text"
+                maxLength={200}
                 placeholder={`Ask ${selectedGod.name} a question...`}
                 aria-label={`Message to ${selectedGod.name}`}
                 value={message}
@@ -346,8 +472,8 @@ function GodChat({ avatar }) {
                 }}
               />
 
-              <button type="button" onClick={handleSend}>
-                Send
+              <button type="button" onClick={handleSend} disabled={!canChat}>
+                {isWaiting ? 'Sending...' : 'Send'}
               </button>
             </div>
           </div>

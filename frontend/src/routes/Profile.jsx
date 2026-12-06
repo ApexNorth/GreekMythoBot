@@ -6,6 +6,7 @@ import {describeRelationship} from '../utils/relationship.js';
 import {giftPicture} from '../utils/giftPictures.js';
 import CardCorners from '../components/CardCorners.jsx';
 import GoldDivider from '../components/GoldDivider.jsx';
+import DeleteAccount from '../components/DeleteAccount.jsx';
 import './Profile.css';
 
 // TODO BACKEND: set this to false once GET /api/profile and POST /api/user/changeAvatar work on the server.
@@ -339,10 +340,11 @@ function Profile({onLogout = () => {}, onAvatarChange = doNothing}){
           </>
         )}
 
-        {/* Log out is always here, even if the profile didn't load */}
+        {/* Log out and Delete account are always here, even if the profile didn't load */}
         {status !== 'loading' && (
           <div className="profile-logout">
             <button type="button" className="profile-button" onClick={handleLogout}>Log out</button>
+            <DeleteAccount/>
           </div>
         )}
       </section>
