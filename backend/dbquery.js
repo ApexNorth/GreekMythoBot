@@ -18,22 +18,26 @@ export async function fetchEmail(email){
 }
 
 /**
- * Checks if the email and password exists within the database.
- * @param {object} details - Contains, the users email and password.
- * @return {object} - Returns true/false with any errors.
- * */
-export async function fetchUser(details){
-  console.log("fetchUser", details);
-  const email = details.email;
-  const password = details.password;
-  const params = new URLSearchParams({email, password});
-  console.log("params", params); 
-  const res = await fetch(`/api/user/userEmail/?${params.toString()}`);
-  if (!res.ok) {
-    throw new Error(`ERROR ${res.status}`);
-  }
+ * Checks whether the supplied login credentials are valid.
+ * @param {object} details - The user's email and password.
+ * @returns {Promise<object>} The authentication result.
+ */
+export async function fetchUser(details) {
+    const { email, password } = details;
 
-  return await res.json();
+    const res = await fetch('/api/user/userInfo', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ email, password })
+    });
+
+    if (!res.ok) {
+        throw new Error(`ERROR ${res.status}`);
+    }
+
+    return await res.json();
 }
 
 /**

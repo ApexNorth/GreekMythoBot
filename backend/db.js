@@ -19,9 +19,14 @@ const user = {
 ) AS matched;
 `),
   userInfo: db.prepare(`
-  SELECT EXISTS(
-	  SELECT 1 FROM user WHERE userEmail = ? AND userPassword = ?
-) AS matched;
+SELECT userID, userPassword
+FROM user
+WHERE userEmail = ?;
+`),
+  getUserPassword: db.prepare(`
+SELECT userPassword
+FROM user
+WHERE userID = ?;
 `),
   addUser: db.prepare(`
 INSERT INTO user (username, userPassword, userEmail, dateOfBirth, created) VALUES
@@ -74,15 +79,15 @@ VALUES (? , ? , ? , ? , ?);
 `),
   changeUsername: db.prepare(`
 UPDATE user SET username = ?
-WHERE userID = ? AND userPassword = ?
+WHERE userID = ? AND userPassword = ?;
 `),
   changeEmail: db.prepare(`
 UPDATE user SET userEmail = ?
-WHERE userID = ? AND userPassword = ?
+WHERE userID = ? AND userPassword = ?;
 `),
   changePassword: db.prepare(`
 UPDATE user SET userPassword = ?
-WHERE userID = ? AND userPassword = ?
+WHERE userID = ? AND userPassword = ?;
 `),
   changeAvatar: db.prepare(`
 UPDATE user SET avatar = ? WHERE userID = ?
@@ -159,7 +164,7 @@ INSERT INTO profile VALUES
   removeGift: db.prepare(`
 DELETE FROM profile
 WHERE rowid = (
-	SELECT rowid FROM gifts
+	SELECT rowid FROM profile
 	WHERE userID = ? AND giftID = ?
 	LIMIT 1
 );
