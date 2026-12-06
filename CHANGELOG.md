@@ -9,6 +9,22 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 6 December 2026: Smaller god and background pictures (George)
+
+**Changed**
+- The 119 god pictures, Gods page backgrounds and chat backgrounds are now WebP instead of PNG,
+  at the same size in pixels. Together they went from 156 MB to 18 MB, and the built website
+  from about 120 MB to 17 MB, so pages load much faster on phones and the project zip is
+  smaller. The pictures look the same.
+- The Gods page, chat page, parallax scenes and quiz now load the `.webp` files (only the file
+  endings changed in the code).
+
+**Not changed**
+- Eight pictures that no page uses yet were left as they are (for example `zeus-triumphant.png`
+  and `owl-leaves.png`), so Nora can decide whether to keep them.
+
+---
+
 ## 30 November 2026: New look, step 4: the welcome message and a check of every page (George)
 
 **Changed**

@@ -15,8 +15,8 @@ const TRIES_PER_DAY = 2;
 const GIFT_SCORE = 3;
 const CANT_REACH = "We can't reach the server right now. Please try again in a moment.";
 
-// Nora's god pictures (assets/gods/zeus.png ...), the same ones the Gods page shows
-const godPictures = import.meta.glob('../assets/gods/*.png', {eager: true, query: '?url', import: 'default'});
+// Nora's god pictures (assets/gods/zeus.webp ...), the same ones the Gods page shows
+const godPictures = import.meta.glob('../assets/gods/*.webp', {eager: true, query: '?url', import: 'default'});
 
 /** Turns the god's id from the web address into their name, e.g. "zeus" -> "Zeus". */
 function toGodName(id){
@@ -156,7 +156,7 @@ function QuizGift({name, score, reward}){
 function GodQuiz({id}){
   const name = toGodName(id);
   const quiz = quizzes[id];
-  const picture = godPictures[`../assets/gods/${id}.png`];
+  const picture = godPictures[`../assets/gods/${id}.webp`];
 
   const [stage, setStage] = useState('intro');
   const [number, setNumber] = useState(0);
