@@ -539,3 +539,28 @@
     max-width: 650px;
   }
 }
+
+/* Small centred notes in the conversation: "Your last messages with..." and "couldn't hear you" */
+.god-chat-note {
+  margin: 12px auto 0;
+  padding: 4px 12px;
+  max-width: 90%;
+
+  color: #f8eddb;
+  font-size: 13px;
+  font-style: italic;
+  text-align: center;
+}
+
+.god-chat-error {
+  background-color: var(--message-background);
+  border-radius: 8px;
+  color: #ffc2b8;
+  font-style: normal;
+}
+
+/* Send is greyed out while the god is replying */
+.god-chat-input button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}

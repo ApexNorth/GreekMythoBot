@@ -32,6 +32,33 @@ Headings to use under each date: **Added** (new things), **Changed**
   signed up (test F3). Now every email gets "If <email> has an account, we've sent it a link...",
   and "Something went wrong" only shows when the server's reply makes no sense.
 
+## 6 December 2026: The god chat now talks to Nick's chat server (George)
+
+**Changed**
+- Messages on a god's chat page now go to Nick's chat server (`POST /api/chat/message`) and the
+  god's reply appears underneath, so the chat finally answers. Before, your message just sat there.
+- The page keeps the `nextState` from each reply and sends it back with the next message, as Nick
+  asked, so conversations (and the "consult a higher power?" yes/no) carry on properly.
+- When you come back to a god you've talked to before, your last 10 messages with them are shown
+  under "Your last messages with <god>", so it feels like they remember you. Gods you haven't
+  talked to yet still start with their greeting.
+- The Send button shows "Sending..." and the god shows "…" while the reply is on its way, and
+  messages are limited to 200 characters (the most Nick's server accepts).
+- If the server can't be reached, a short note says the god couldn't hear you, instead of nothing.
+- The page never saves messages itself: Nick's server does that, in the order it needs.
+- The Divine Favour panel on the chat page now reads the god's favour from the database
+  (`GET /api/user/userRelationship`), the same number Nick's chat server uses to pick the god's mood.
+  Before, it came from the pretend server, so it could say 64% while the god was acting on 50%.
+- Log in now keeps the player's userID, username and profile picture when the server sends them,
+  so the chat can tell Nick's server who is talking.
+- If the chat doesn't know who you are, it says so and the Send button stays off, instead of every
+  message failing.
+
+**Still to do** (marked `TODO BACKEND` in the code)
+- Log in only replies `{matched: 1}` at the moment, without the userID, so the chat can't reply
+  until the server sends `{userID, username, avatar}`. New players also need a favour row for each
+  god, which the chat server needs.
+
 ---
 
 ## 30 November 2026: New look, step 4: the welcome message and a check of every page (George)
