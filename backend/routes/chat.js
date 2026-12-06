@@ -17,7 +17,6 @@ router.post('/message', async (req, res) => {
         /** Saves God response to db */
         saveMessage(userMessage.userID, userMessage.godID,'assistant', response.message);
         
-        console.log("Response returned: ", response);
         res.json(response);
     }
     catch (error) {

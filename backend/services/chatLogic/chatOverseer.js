@@ -138,17 +138,6 @@ async function runChat(userMessage) {
     return response;
 };
 
-
-const userMessage = {
-    userID:11,
-    godID:6,
-    message:'what do you do',
-    nextState: null
-}
-
-console.log(runChat(userMessage))
-
-
 module.exports = {
     runChat
 };

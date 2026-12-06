@@ -68,7 +68,7 @@ const intents = {
         weight: 2, keywords: ['advice','words of wisdom','give me a tip','wise words','guidance']
     },
     question: {
-        weight: 2, keywords: ['ask you','question','questions','what can i ask','what can we talk about','what can you tell me','what can we discuss','conversation topics','answers','what do you know','learn','help','info','information','can you do','can we do','what can you']
+        weight: 2, keywords: ['wondering about','ask you','question','questions','what can i ask','what can we talk about','what can you tell me','what can we discuss','conversation topics','answers','what do you know','learn','help','info','information','can you do','can we do','what can you']
     },
     mood: {
         weight: 2, keywords: ['how are you','how are things','how are you doing','how do you feel','how is your day']
