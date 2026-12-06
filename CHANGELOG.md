@@ -9,6 +9,22 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 6 December 2026: Zeus changes pose, and thinks before he answers (George)
+
+**Added**
+- Zeus's big figure on the chat page now changes pose: a "thinking" pose while he works out his
+  answer, then a pose that matches how he feels about the player (happy 67-100, neutral 34-66,
+  annoyed 1-33, angry 0, the same groups as the favour panel). The old pose fades out and the new
+  one fades in; with "reduce motion" switched on it just swaps (NFR-04).
+- The poses live in `data/zeusPoses.js`. For now they're placeholders that all use today's Zeus
+  picture; the new art only needs to be imported there.
+
+**Changed**
+- Replies now appear about 0.9 seconds after you send a message instead of straight away, so it
+  feels like Zeus is thinking ("…" shows meanwhile). It's always under a second after the reply
+  arrives (NFR-05).
+- `ParallaxScene` can show other pictures in place of a god's figure (used for Zeus's poses).
+
 ## 6 December 2026: Delete account button on the Profile page (George)
 
 **Added**

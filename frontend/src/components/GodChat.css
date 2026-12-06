@@ -564,3 +564,33 @@
   cursor: not-allowed;
   opacity: 0.6;
 }
+
+/* Zeus changing pose: the old picture fades out, then the new one fades in */
+.zeus-pose-leaving {
+  animation: zeus-pose-out 0.25s ease forwards;
+}
+
+.zeus-pose-entering {
+  animation: zeus-pose-in 0.6s ease both;
+}
+
+@keyframes zeus-pose-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes zeus-pose-in {
+  0%, 40% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+/* Reduce motion: the new pose just appears (NFR-04) */
+@media (prefers-reduced-motion: reduce) {
+  .parallax-layer.zeus-pose-entering {
+    animation: none;
+  }
+
+  .parallax-layer.zeus-pose-leaving {
+    display: none;
+  }
+}
