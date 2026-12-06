@@ -27,6 +27,10 @@ const user = {
 INSERT INTO user (username, userPassword, userEmail, dateOfBirth, created) VALUES
 (?, ?, ?, ?, ?);
 `),
+  addRelationships: db.prepare(`
+INSERT INTO userRelationship (userID, godID, favor)
+SELECT ?, godID, 50 FROM god;
+`),
   userRelationship: db.prepare(`
 SELECT godName, favor
 FROM userRelationship AS ur
@@ -96,6 +100,12 @@ ORDER BY timestamp DESC, messageID DESC
 LIMIT 10;
 `),
 };
+
+user.createUser = db.transaction((username, pass, email, dob, date) => {
+  const result = user.addUser.run(username, pass, email, dob, date);
+  user.addRelationships.run(result.lastInsertRowid);
+  return result;
+});
 
 /** Holds the queries related to the gods.*/
 const god = {
