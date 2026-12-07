@@ -269,8 +269,11 @@
 }
 
 @media (min-width: 900px) {
+  /* Stand the god at the bottom of the screen, on the ground in the picture, instead of floating in the middle */
   .god-era-god {
+    align-self: flex-end;
     width: min(34vw, 420px);
+    margin-bottom: -40px;
   }
 }
 

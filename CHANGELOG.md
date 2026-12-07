@@ -9,6 +9,13 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 7 December 2026: The gods stand on the ground in the three ages (George)
+
+**Fixed**
+- On big screens, Zeus, Kronos and Chaos in "The world of the myths" now stand at the bottom of
+  their section, on the ground in the picture. Before, they were centred top to bottom, so Kronos
+  looked like he was floating in the air.
+
 ## 7 December 2026: A more powerful Meet Zeus (George)
 
 **Changed**
