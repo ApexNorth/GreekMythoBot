@@ -24,6 +24,7 @@ import CardCorners from '../components/CardCorners.jsx';
 import {giftPicture} from '../utils/giftPictures.js';
 import {avatars, avatarPicture} from '../data/avatars.js';
 import QuizTeaser from '../components/QuizTeaser.jsx';
+import ComingSoon from '../components/ComingSoon.jsx';
 import './Home.css';
 
 // Round portraits of all 18 gods (the same ones the Profile page uses)
@@ -304,7 +305,13 @@ function Home(){
               <p>When Zeus tells you about another god, they appear beside him. Your Profile keeps track of every god you&apos;ve met.</p>
             </article>
           </div>
-        </div>
+
+          {/* What we plan next, so visitors know the other gods are on the way */}
+          <ComingSoon
+            title="More gods to talk to"
+            gods={['athena', 'poseidon', 'aphrodite', 'hermes', 'kronos', 'gaia']}
+            now="Zeus is the only god you can chat with. Some of the other gods appear beside him when he talks about them, and all 18 gods have a quiz."
+          />        </div>
       </section>
 
       {/* Can you answer this? One real quiz question to try, so visitors can play before signing up */}

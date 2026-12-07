@@ -9,6 +9,16 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 7 December 2026: "Coming soon" boxes for the other gods (George)
+
+**Added**
+- A "Coming soon" box (`components/ComingSoon.jsx`) on the homepage ("More gods to talk to") and
+  on the Profile ("Get to know the other gods"). It has a gold ribbon, the plans (chatting with the
+  other gods, giving them gifts, winning their favour) and a "For now" line saying what you can
+  already do. So visitors know the other gods are on the way, and nobody thinks the site is broken
+  because only Zeus talks back. On the homepage, six gods are shown greyed out to show they're not
+  ready yet.
+
 ## 7 December 2026: The navbar logo always goes to the homepage (George)
 
 **Changed**

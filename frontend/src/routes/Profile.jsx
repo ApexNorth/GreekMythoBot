@@ -9,6 +9,7 @@ import {giftPicture} from '../utils/giftPictures.js';
 import CardCorners from '../components/CardCorners.jsx';
 import GoldDivider from '../components/GoldDivider.jsx';
 import DeleteAccount from '../components/DeleteAccount.jsx';
+import ComingSoon from '../components/ComingSoon.jsx';
 import './Profile.css';
 
 const USE_FAKE_SERVER = false;
@@ -355,6 +356,10 @@ function Profile({userID = null, onLogout = () => {}, onAvatarChange = doNothing
               <p className="profile-note">
                 You meet them when Zeus tells you about them. <Link to="/travel">Take their quizzes</Link> to earn gifts for Zeus.
               </p>
+              <ComingSoon
+                title="Get to know the other gods"
+                now="Their quizzes earn gifts you can offer to Zeus."
+              />
 
               {godGroups.map((group) => (
                 <div key={group.name} className="god-group-block">
