@@ -111,10 +111,10 @@ function Home(){
           <CardCorners/>
           <h1 id="home-title">The Descent</h1>
           <GoldDivider kind="olympians"/>
-          <p className="home-tagline">Chat with the gods of Ancient Greece.</p>
+          <p className="home-tagline">Chat with Zeus, king of the gods.</p>
           <p className="home-intro">
-            Pick a god, ask them your questions and win their favour with gifts.
-            A fun new way to learn the Greek myths, made for ages 13 and up.
+            Ask Zeus about his life and the famous myths, win his favour, and test what you know
+            about all 18 Greek gods in their quizzes. A fun new way to learn the Greek myths, made for ages 13 and up.
           </p>
           <div className="home-actions">
             {/* Main button scrolls down to explore; signing up is the second choice */}
@@ -131,7 +131,7 @@ function Home(){
           <GoldDivider kind="titans"/>
           <p className="home-section-intro">
             Three families of gods, each from a different age of the Greek myths.
-            Who will you visit first?
+            Learn their stories and take their quizzes.
           </p>
         </div>
 
@@ -174,7 +174,7 @@ function Home(){
           <h2 id="features-title">What you can do</h2>
           <GoldDivider kind="primordials"/>
           <p className="home-section-intro">
-            Every god has their own personality, their own stories and their own favourite gifts.
+            Chat with Zeus, learn about every god, and collect gifts for the king of Olympus.
           </p>
 
           <div className="feature-cards">
@@ -184,8 +184,8 @@ function Home(){
                 <p className="chat-bubble chat-bubble-god">Who dares to climb Mount Olympus?</p>
                 <p className="chat-bubble chat-bubble-player">It's me! Why do you throw lightning?</p>
               </div>
-              <h3>Talk to a god</h3>
-              <p>Ask them about their lives, their powers and their famous myths. Each god answers in their own way.</p>
+              <h3>Talk to Zeus</h3>
+              <p>Ask him about his life, his powers and his famous myths. He answers in his own way, and his mood shows how much he likes you.</p>
             </article>
 
             <article className="feature-card">
@@ -194,8 +194,8 @@ function Home(){
                   <img key={name} src={giftPicture(name)} alt="" width="84" height="84" loading="lazy"/>
                 ))}
               </div>
-              <h3>Give gifts</h3>
-              <p>Ruby rings, ancient scrolls, rare pearls... There are 43 gifts, and every god loves different things. Choose the wrong gift and they won't be happy!</p>
+              <h3>Earn gifts</h3>
+              <p>Ruby rings, ancient scrolls, rare pearls... Score 3 out of 4 in any god&apos;s quiz to earn one of 43 gifts. Collect them on your Profile and offer them to Zeus.</p>
             </article>
 
             <article className="feature-card">
@@ -206,8 +206,8 @@ function Home(){
                   <span className="favour-meter-bar"><span className="favour-meter-fill"></span></span>
                 </div>
               </div>
-              <h3>Win their favour</h3>
-              <p>Your friendship with each god grows with what you say and give. Annoy them too much and they'll stop talking to you!</p>
+              <h3>Win Zeus&apos;s favour</h3>
+              <p>Your friendship with Zeus grows with what you say, the quizzes you ace and the gifts you give. Annoy him too much and he&apos;ll stop talking to you!</p>
             </article>
 
             <article className="feature-card">
@@ -219,7 +219,7 @@ function Home(){
                 <p className="quiz-example-choice">The Underworld</p>
               </div>
               <h3>Test what you know</h3>
-              <p>Every god has a short quiz about their myths. Right answers win their favour, and 3 out of 4 earns you a gift.</p>
+              <p>All 18 gods have a short quiz about their myths. Zeus&apos;s quiz wins his favour, and 3 out of 4 in any quiz earns you a gift.</p>
             </article>
 
             <article className="feature-card">
@@ -258,8 +258,8 @@ function Home(){
         <h2 id="parents-title">For parents and carers</h2>
         <GoldDivider kind="titans"/>
         <p className="home-section-intro">
-          The Descent is a learning game about Greek mythology. Players chat with characters
-          based on the Greek gods and find out about their stories along the way.
+          The Descent is a learning game about Greek mythology. Players chat with Zeus, king of
+          the Greek gods, and learn about the other gods through his stories and short quizzes.
         </p>
         {/* role="list" keeps it a list for screen readers in Safari (the bullets are hidden) */}
         <ul className="parent-points" role="list">
@@ -284,7 +284,7 @@ function Home(){
           <h2 id="signup-title">Begin your descent</h2>
           <GoldDivider kind="primordials"/>
           <p className="home-section-intro">
-            The gods of Olympus are waiting. Create a free account to start chatting with them.
+            Zeus is waiting. Create a free account to start chatting with him.
           </p>
           <Link to="/registration" className="home-button home-button-signup">Create your free account</Link>
           <p className="home-login">

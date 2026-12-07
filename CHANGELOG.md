@@ -9,6 +9,16 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 7 December 2026: The homepage says you chat with Zeus (George)
+
+**Changed**
+- The homepage no longer suggests you can chat with every god: "Chat with Zeus, king of the gods",
+  the parents section and the sign-up section ("Zeus is waiting") now match how the game works.
+- The feature cards say "Talk to Zeus" and "Win Zeus's favour", and "Give gifts" is now "Earn gifts":
+  score 3 out of 4 in any god's quiz, collect the gift on your Profile and offer it to Zeus. The
+  old card promised that every god loves different gifts, which isn't how it works.
+- The page description search engines show (in `index.html`) says the same.
+
 ## 7 December 2026: The other gods show "met" and their best quiz score on the Profile (George)
 
 **Changed**
