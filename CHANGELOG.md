@@ -9,6 +9,12 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 7 December 2026: The navbar logo always goes to the homepage (George)
+
+**Changed**
+- Clicking "The Descent" in the navbar now goes to the homepage even when you're logged in. Before,
+  it went to the Gods page once you'd logged in, so there was no way back to the homepage.
+
 ## 7 December 2026: Testing log: "Zeus only" with the real server (George)
 
 **Added**
