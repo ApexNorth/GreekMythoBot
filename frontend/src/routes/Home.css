@@ -362,6 +362,12 @@
   color: var(--gold);
 }
 
+.god-era-card .god-era-quizzes {
+  margin-top: 16px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
 .god-era-card .god-era-style {
   margin-top: 16px;
   padding-top: 10px;
@@ -539,10 +545,8 @@
 }
 
 /* Travel: a peek at Olympus through a round window */
-.feature-travel img {
-  width: 116px;
-  height: 116px;
-  object-fit: cover;
+/* Round portraits of the gods who can appear beside Zeus */
+.feature-guests img {
   border: 2px solid var(--card-border);
   border-radius: 50%;
 }

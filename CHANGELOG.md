@@ -9,6 +9,20 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 7 December 2026: "The world of the myths" and new feature cards on the homepage (George)
+
+**Changed**
+- "Meet the gods" is now "The world of the myths": the three ages are there to learn about (Zeus can
+  tell you about them all), each one says "6 gods, 6 quizzes to take", and "Meet the Titans" is now
+  "The age of the Titans". The old wording made it sound like you could visit and chat with each god.
+- The "Explore" button now takes you to "Meet Zeus", the first section under the welcome.
+- "Test what you know" is now "Take 18 quizzes".
+
+**Removed**
+- The "Travel between worlds" card. Players don't travel to each god's world any more; it's replaced
+  by a "Meet the other gods" card (they appear beside Zeus when he talks about them, and the Profile
+  keeps track of who you've met and your quiz scores).
+
 ## 7 December 2026: "Meet Zeus" on the homepage (George)
 
 **Added**

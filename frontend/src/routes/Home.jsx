@@ -37,10 +37,13 @@ const zeusMoods = [
   {picture: zeusAngry, word: 'Angry'},
 ];
 
+// Three of the gods who can appear beside Zeus, shown on the "Meet the other gods" card
+const guestGods = ['athena', 'poseidon', 'kronos'];
+
 // Three of Alex's 43 gifts, shown on the "Earn gifts" card
 const showcaseGifts = ['Cut Ruby Ring', 'Illuminated Philosophy Scroll', 'Rare Black Tahitian Pearl'];
 
-// The three ages of the gods under "Meet the gods", each with its own world behind it
+// The three ages of the gods under "The world of the myths", each with its own world behind it
 // (same gods and pictures as the god selection page)
 const godEras = [
   {
@@ -64,7 +67,7 @@ const godEras = [
   {
     id: 'titans',
     family: 'The Titans',
-    title: 'Meet the Titans',
+    title: 'The age of the Titans',
     backgrounds: [titansRuins],
     god: kronos,
     godText: 'Kronos holding a scythe and an hourglass, with broken chains on his wrists',
@@ -131,14 +134,14 @@ function Home(){
           </p>
           <div className="home-actions">
             {/* Main button scrolls down to explore; signing up is the second choice */}
-            <a href="#meet-the-gods" className="home-button home-button-main">Explore ↓</a>
+            <a href="#meet-zeus" className="home-button home-button-main">Explore ↓</a>
             <Link to="/registration" className="home-button">Sign up free</Link>
           </div>
         </div>
       </section>
 
       {/* Meet Zeus: the god you chat with, an example conversation, his moods, and other gods appearing as he talks */}
-      <section className="home-section home-zeus" aria-labelledby="zeus-title">
+      <section id="meet-zeus" className="home-section home-zeus" aria-labelledby="zeus-title">
         <h2 id="zeus-title">Meet Zeus</h2>
         <GoldDivider kind="olympians"/>
         <p className="home-section-intro">
@@ -182,14 +185,14 @@ function Home(){
         </div>
       </section>
 
-      {/* Meet the gods: a short intro, then one big screen per age (just to look at, you need an account to chat) */}
-      <section id="meet-the-gods" aria-labelledby="gods-title">
+      {/* The world of the myths: a short intro, then one big screen per age (to learn about, and each god has a quiz) */}
+      <section id="world-of-the-myths" aria-labelledby="gods-title">
         <div className="home-section">
-          <h2 id="gods-title">Meet the gods</h2>
+          <h2 id="gods-title">The world of the myths</h2>
           <GoldDivider kind="titans"/>
           <p className="home-section-intro">
-            Three families of gods, each from a different age of the Greek myths.
-            Learn their stories and take their quizzes.
+            Three ages of the Greek myths, with six gods in each. Zeus can tell you about all of them,
+            and every god has a quiz to take.
           </p>
         </div>
 
@@ -220,6 +223,7 @@ function Home(){
                   </li>
                 ))}
               </ul>
+              <p className="god-era-quizzes">{era.gods.length} gods, {era.gods.length} quizzes to take</p>
               <p className="god-era-style">Art style: {era.artStyle}</p>
             </div>
           </article>
@@ -276,7 +280,7 @@ function Home(){
                 <p className="quiz-example-choice quiz-example-right">✓ The sky and thunder</p>
                 <p className="quiz-example-choice">The Underworld</p>
               </div>
-              <h3>Test what you know</h3>
+              <h3>Take 18 quizzes</h3>
               <p>All 18 gods have a short quiz about their myths. Zeus&apos;s quiz wins his favour, and 3 out of 4 in any quiz earns you a gift.</p>
             </article>
 
@@ -291,11 +295,13 @@ function Home(){
             </article>
 
             <article className="feature-card">
-              <div className="feature-picture feature-travel" aria-hidden="true">
-                <img src={olympusTemples} alt="" loading="lazy"/>
+              <div className="feature-picture feature-guests" aria-hidden="true">
+                {guestGods.map((id) => (
+                  <img key={id} src={godPictures[`../assets/profile/${id}.webp`]} alt="" width="72" height="72" loading="lazy"/>
+                ))}
               </div>
-              <h3>Travel between worlds</h3>
-              <p>The clouds part to carry you to each god's world, from sunny Mount Olympus to the oldest, darkest corners of the myths.</p>
+              <h3>Meet the other gods</h3>
+              <p>When Zeus tells you about another god, they appear beside him. Your Profile keeps track of every god you&apos;ve met and your best score in their quiz.</p>
             </article>
           </div>
         </div>
