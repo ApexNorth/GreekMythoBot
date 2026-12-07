@@ -9,6 +9,16 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 7 December 2026: The other gods show "met" and their best quiz score on the Profile (George)
+
+**Changed**
+- The Relationships list is now "The other gods". Their favour bars are gone, because only Zeus has
+  favour. Each god shows "Met in Zeus's chat" (their picture appeared while Zeus talked about them)
+  or "Not met yet" (picture greyed out), and the player's best quiz score ("Best quiz score: 3 of 4"
+  or "Quiz not taken yet").
+- "Met" comes from the server's profile reply as `metGods` (names or godIDs). Nick agreed to add it;
+  until then every god shows "Not met yet". Quiz scores come from the pretend server, like the quiz.
+
 ## 7 December 2026: Zeus gets his own card on the Profile page (George)
 
 **Added**
