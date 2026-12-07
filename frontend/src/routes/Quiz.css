@@ -284,25 +284,6 @@
   background: #e5b94c;
 }
 
-/* Intro: an angry god's warning, and today's tries */
-.quiz-angry {
-  padding: 10px 14px;
-  border: 1px solid #ffb4a8;
-  border-radius: 12px;
-  color: #ffb4a8;
-  font-weight: 600;
-}
-
-.quiz-tries {
-  font-weight: 700;
-  color: #e9c56b;
-}
-
-/* A hint under the Start button needs a gap above it */
-.quiz-hint-below:not(:empty) {
-  margin-top: 16px;
-}
-
 /* The gift the god gave, with its picture */
 .quiz-gift {
   margin: 0 auto 18px;
@@ -326,34 +307,6 @@
 
 .quiz-gift strong {
   color: #e9c56b;
-}
-
-/* "Reset for demo": a small underlined text button under Back to the gods */
-.quiz-card .quiz-demo {
-  margin: 16px 0 0;
-}
-
-.quiz-link-button {
-  min-height: 44px;
-  padding: 8px 12px;
-  border: none;
-  background: none;
-  color: #f8eddb;
-  font: inherit;
-  font-size: 0.95rem;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  cursor: pointer;
-}
-
-.quiz-link-button:hover {
-  color: #ffda77;
-}
-
-.quiz-link-button:focus-visible {
-  outline: 3px solid #ffda77;
-  outline-offset: 2px;
-  border-radius: 6px;
 }
 
 /* Phones: a little less padding so the answers have room */
