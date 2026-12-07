@@ -1,18 +1,23 @@
 import { describeRelationship } from '../utils/relationship.js';
-import zeusFigure from '../assets/backgrounds/zeus/zeus-character.webp';
+// Zeus's pictures: assets/backgrounds/zeus/zeus-<pose>-<frame>.webp, e.g. zeus-happy-1.webp
+const framePictures = import.meta.glob('../assets/backgrounds/zeus/zeus-*-[123].webp', { eager: true, import: 'default' });
+
+/** The 3 frames of one pose, in order: 1 = standing still, 2 and 3 = the gesture. */
+function framesFor(pose) {
+  return [1, 2, 3].map((frame) => framePictures[`../assets/backgrounds/zeus/zeus-${pose}-${frame}.webp`]);
+}
 
 /**
- * Zeus's poses on the chat page. Each pose has 3 frames: frame 1 is him standing still, frames 2 and 3
- * move his arm, and they play in turn while he talks (or thinks). PLACEHOLDERS: every frame uses today's
- * Zeus picture until the new art is ready. To add the real art, import the 3 frames of a pose
- * (e.g. zeus-happy-1.webp, -2, -3) and put them in its `frames` list, in that order.
+ * Zeus's poses on the chat page, each with its own gesture: thinking strokes his beard, happy opens his
+ * arms, neutral explains with an open palm, annoyed wags a finger, angry raises a thunderbolt.
+ * The 3 frames play in turn while he talks (or thinks).
  */
 export const zeusPoses = {
-  thinking: { frames: [zeusFigure, zeusFigure, zeusFigure] },
-  happy: { frames: [zeusFigure, zeusFigure, zeusFigure] },
-  neutral: { frames: [zeusFigure, zeusFigure, zeusFigure] },
-  annoyed: { frames: [zeusFigure, zeusFigure, zeusFigure] },
-  angry: { frames: [zeusFigure, zeusFigure, zeusFigure] },
+  thinking: { frames: framesFor('thinking') },
+  happy: { frames: framesFor('happy') },
+  neutral: { frames: framesFor('neutral') },
+  annoyed: { frames: framesFor('annoyed') },
+  angry: { frames: framesFor('angry') },
 };
 
 // The order the frames play in while Zeus talks: still, arm halfway, arm up, arm halfway, and round again

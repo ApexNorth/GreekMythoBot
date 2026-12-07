@@ -9,6 +9,21 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 7 December 2026: Zeus's real pose pictures (George)
+
+**Added**
+- The 15 real pictures of Zeus (5 moods x 3 frames) replace the placeholders, so he now really moves
+  while he thinks or talks, and each mood has its own gesture: thinking strokes his beard, happy
+  opens his arms wide, neutral explains with an open palm, annoyed wags a finger with a hand on his
+  hip, and angry raises a crackling thunderbolt.
+- The pictures were cut from 5 sprite sheets and lined up by the cloud he stands on, so he doesn't
+  jump when the frames or moods swap. They're WebP, about 100 KB each, and the page only loads the
+  moods it shows.
+
+**Changed**
+- `data/zeusPoses.js` finds the pictures by name (`zeus-<mood>-<frame>.webp`) instead of using the
+  placeholder.
+
 ## 6 December 2026: The gods' words type out letter by letter, and Zeus moves while he talks (George)
 
 **Added**
