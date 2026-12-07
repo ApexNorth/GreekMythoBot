@@ -173,11 +173,18 @@ function GodQuiz({id, userID}){
     if (correct) {setScore(score + 1);}
   };
 
+  // Show the results (clearing the last answer, so the focus moves to the score heading)
+  const showResults = (newReward) => {
+    setReward(newReward);
+    setPicked(null);
+    setResult(null);
+    setStage('results');
+  };
+
   // After the last answer: for 3 or more right, save a gift the player doesn't have yet, then show the results
   const handleFinish = async () => {
     if (score < GIFT_SCORE){
-      setReward(null);
-      setStage('results');
+      showResults(null);
       return;
     }
     setHint('');
@@ -188,13 +195,11 @@ function GodQuiz({id, userID}){
       if (owned === null){
         setHint('Something went wrong saving your gift. Please try again.');
       } else if (gift === null){
-        setReward({gift: null, hasAllGifts: true});
-        setStage('results');
+        showResults({gift: null, hasAllGifts: true});
       } else {
         const reply = await saveGift(userID, giftIds[gift.name]);
         if (reply && reply.inserted === true){
-          setReward({gift, hasAllGifts: false});
-          setStage('results');
+          showResults({gift, hasAllGifts: false});
         } else {
           setHint('Something went wrong saving your gift. Please try again.');
         }

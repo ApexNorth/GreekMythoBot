@@ -9,6 +9,13 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 7 December 2026: Keyboard focus lands on the quiz score again (George)
+
+**Fixed**
+- After the last question, keyboard and screen reader users lost their place: the focus went back
+  to the top of the page instead of the "You got 3 out of 4!" heading. Found while testing the
+  real-server quiz; the last answer is now cleared before the results show, like before.
+
 ## 7 December 2026: The Profile only shows what the server knows (George)
 
 **Changed**
