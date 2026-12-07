@@ -2,7 +2,8 @@ import {useState, useEffect, useRef, startTransition} from 'react';
 import {Link, useNavigate} from 'react-router-dom';
 import {getProfile, saveAvatar} from '../utils/demoServer.js';
 import {avatars, avatarPicture, avatarName, avatarToNumber, avatarFromNumber} from '../data/avatars.js';
-import {describeRelationship} from '../utils/relationship.js';
+import {describeRelationship, FAVOUR_GOD} from '../utils/relationship.js';
+import {zeusPoses, poseForFavour} from '../data/zeusPoses.js';
 import {giftPicture} from '../utils/giftPictures.js';
 import CardCorners from '../components/CardCorners.jsx';
 import GoldDivider from '../components/GoldDivider.jsx';
@@ -149,6 +150,40 @@ function AvatarPicker({current, isSaving, onSave, onCancel}){
   );
 }
 
+/** The feather icon from the wireframe, shown next to how a god feels about you. */
+function FeatherIcon(){
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <path d="M20 4c-7 0-12 5-12 12v4h4c7 0 12-5 8-16zM4 20l9-9"/>
+    </svg>
+  );
+}
+
+/** Zeus's card: the pose that matches how he feels about the player, the mood in words and his favour out of 100. */
+function ZeusCard({level}){
+  const {word, mood} = describeRelationship(level);
+  const picture = zeusPoses[poseForFavour(level)].frames[0];
+
+  return (
+    <section className={`zeus-card god-row-${mood}`} aria-labelledby="zeus-heading">
+      {/* Decorative: his name and mood are written right next to it */}
+      <img className="zeus-card-picture" src={picture} alt="" width="160" height="240"/>
+      <div className="zeus-card-info">
+        <h2 id="zeus-heading">{FAVOUR_GOD}</h2>
+        <p className="zeus-card-role">King of the gods</p>
+        <p className="god-row-word"><FeatherIcon/>{word}</p>
+        {level !== undefined && (
+          <p className="god-row-level">
+            <meter min="0" max="100" value={level} aria-label={`${FAVOUR_GOD}'s favour`}></meter>
+            <span>{level} / 100</span>
+          </p>
+        )}
+        <p className="zeus-card-tip">Chat with him and take his quiz to win his favour. Gifts you earn in any quiz can be offered to him.</p>
+      </div>
+    </section>
+  );
+}
+
 /** One god's row: picture, name, how they feel about you and a bar out of 100. */
 function GodRelationship({name, level}){
   const id = name.toLowerCase();
@@ -162,10 +197,7 @@ function GodRelationship({name, level}){
       <div className="god-row-info">
         <h4>{name}</h4>
         <p className="god-row-word">
-          {/* Feather icon from the wireframe */}
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-            <path d="M20 4c-7 0-12 5-12 12v4h4c7 0 12-5 8-16zM4 20l9-9"/>
-          </svg>
+          <FeatherIcon/>
           {word}
         </p>
         {level !== undefined && (
@@ -297,7 +329,10 @@ function Profile({userID = null, onLogout = () => {}, onAvatarChange = doNothing
               <button type="button" ref={changeRef} className="profile-button profile-button-light" onClick={handleChangePicture}>Change picture</button>
             )}
             <p className={`avatar-message${pictureMessage.isError ? ' avatar-message-error' : ''}`} role="status">{pictureMessage.text}</p>
-            <p className="profile-note">See how you're getting on with the gods of Olympus.</p>
+            <p className="profile-note">See how you&apos;re getting on with Zeus, and what you&apos;ve learned about the other gods.</p>
+
+            {/* Zeus is the only god with favour (team decision, 7 Dec) */}
+            <ZeusCard level={profile.levels[FAVOUR_GOD.toLowerCase()]}/>
 
             {/* Relationships with every god, in the same groups as God Selection (FE-32) */}
             <section className="profile-section" aria-labelledby="relationships-heading">
@@ -313,7 +348,7 @@ function Profile({userID = null, onLogout = () => {}, onAvatarChange = doNothing
                 <div key={group.name} className="god-group-block">
                   <h3>{group.name}</h3>
                   <ul className="god-rows">
-                    {group.gods.map((name) => (
+                    {group.gods.filter((name) => name !== FAVOUR_GOD).map((name) => (
                       <GodRelationship key={name} name={name} level={profile.levels[name.toLowerCase()]}/>
                     ))}
                   </ul>

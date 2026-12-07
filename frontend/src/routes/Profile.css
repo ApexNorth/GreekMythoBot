@@ -228,6 +228,61 @@
   border-radius: 4px;
 }
 
+/* Zeus's card: his pose on the left, his name, mood and favour bar on the right (stacked on phones) */
+.zeus-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 24px 0 8px;
+  padding: 16px 20px;
+  text-align: left;
+  background: rgba(21, 26, 42, 0.6);
+  border: 2px solid #b59b65;
+  border-radius: 12px;
+}
+
+/* The picture has empty space either side of him: cover trims it so he can be bigger */
+.zeus-card-picture {
+  flex-shrink: 0;
+  width: 150px;
+  height: 260px;
+  object-fit: cover;
+}
+
+.zeus-card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Gold like the other headings (index.css would make it near-white in dark mode) */
+.zeus-card h2 {
+  margin: 0;
+  font-size: 1.8rem;
+  color: #e9c56b;
+}
+
+.zeus-card-role {
+  margin: 0 0 8px;
+  font-style: italic;
+  color: #e6c990;
+}
+
+.zeus-card-tip {
+  margin: 12px 0 0;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 600px) {
+  .zeus-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .zeus-card .god-row-word {
+    justify-content: center;
+  }
+}
+
 /* "Relationships" heading between two thin gold lines, like the wireframe */
 .profile-section h2 {
   margin: 24px 0 8px;

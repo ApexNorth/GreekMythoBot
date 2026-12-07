@@ -9,6 +9,16 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 7 December 2026: Zeus gets his own card on the Profile page (George)
+
+**Added**
+- A Zeus card at the top of the Profile page: his pose picture that matches how he feels about you
+  (happy, neutral, annoyed or angry), the mood in words, his favour bar out of 100 and a short tip on
+  how to win his favour. Zeus is the only god with favour now, so he gets the spotlight.
+
+**Changed**
+- Zeus no longer appears in the list of gods below the card (the rest of that list changes next).
+
 ## 7 December 2026: Only Zeus's quiz changes favour (George)
 
 **Changed**
