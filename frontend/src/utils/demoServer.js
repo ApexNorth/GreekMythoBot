@@ -7,8 +7,9 @@
 import {godGiftGroups, giftGroups} from '../data/gifts.js';
 import quizzes from '../data/quizzes.js';
 import {avatars} from '../data/avatars.js';
+import {FAVOUR_GOD} from './relationship.js';
 
-// Quiz favour rules (George, 26 Nov): right answer +5, wrong answer -3, always 0-100
+// Quiz favour rules (George, 26 Nov): right answer +5, wrong answer -3, always 0-100. Only Zeus has favour (7 Dec)
 const RIGHT_ANSWER_FAVOUR = 5;
 const WRONG_ANSWER_FAVOUR = -3;
 // A god the player hasn't met yet starts in the middle (TODO BACKEND: decide with Alex)
@@ -17,12 +18,12 @@ const NEW_GOD_FAVOUR = 50;
 const TRIES_PER_DAY = 2;
 const GIFT_SCORE = 3;
 
-// Demo starting point: gods in every mood (Zeus is close to "Likes you", Ares is angry),
-// and Hermes has already used both of today's quiz tries (to show "Come back tomorrow")
+// Demo starting point: Zeus is close to "Likes you", and Hermes has already used both of today's
+// quiz tries (to show "Come back tomorrow")
 const demo = {
   username: 'Demo Player',
   avatar: 0, // like user.avatar in the database: a number, 0 = owl
-  favour: {Zeus: 64, Athena: 50, Hermes: 45, Ares: 0, Kronos: 20, Gaia: 90},
+  favour: {Zeus: 64},
   gifts: [
     {giftName: 'Worn Copper Coin', groupName: 'Coins'},
     {giftName: 'Faded Papyrus Note', groupName: 'Scrolls'},
@@ -30,6 +31,8 @@ const demo = {
     {giftName: 'Frankincense Resin Bundle', groupName: 'Incense'},
   ],
   triesUsed: {Hermes: 2},
+  // Each god's best quiz score so far, e.g. {Athena: 3}
+  bestScores: {},
   // The quiz each god is giving right now: which questions are answered, and if they were right
   quizInProgress: {},
 };
@@ -54,14 +57,19 @@ function triesLeft(godName){
   return Math.max(0, TRIES_PER_DAY - (demo.triesUsed[godName] ?? 0));
 }
 
-/** Pretend GET /api/quiz/info?god=: the god's favour and today's tries left, {ok, godName, favor, triesLeft}. */
+/** Zeus's favour (0-100), or null for any other god: only Zeus has favour. */
+function favourOf(godName){
+  return godName === FAVOUR_GOD ? demo.favour[godName] ?? NEW_GOD_FAVOUR : null;
+}
+
+/** Pretend GET /api/quiz/info?god=: Zeus's favour (null for other gods) and today's tries left, {ok, godName, favor, triesLeft}. */
 export function getQuizInfo(godName){
-  return reply(() => ({ok: true, godName, favor: demo.favour[godName] ?? NEW_GOD_FAVOUR, triesLeft: triesLeft(godName)}));
+  return reply(() => ({ok: true, godName, favor: favourOf(godName), triesLeft: triesLeft(godName)}));
 }
 
 /**
- * Pretend POST /api/quiz/answer: marks one answer and saves the god's new favour, so
- * Profile shows it too. Replies {ok, correct, answer (the right choice), favor}.
+ * Pretend POST /api/quiz/answer: marks one answer. In Zeus's quiz it also saves his new favour.
+ * Replies {ok, correct, answer (the right choice), favor (null for other gods)}.
  * Each question counts once, and only after the quiz has been started.
  */
 export function sendAnswer(godName, questionNumber, choice){
@@ -71,11 +79,12 @@ export function sendAnswer(godName, questionNumber, choice){
     if (!question || !quiz || questionNumber in quiz.answers) {return {ok: false};}
 
     const correct = choice === question.answer;
-    const before = demo.favour[godName] ?? NEW_GOD_FAVOUR;
-    const change = correct ? RIGHT_ANSWER_FAVOUR : WRONG_ANSWER_FAVOUR;
-    demo.favour[godName] = Math.min(100, Math.max(0, before + change));
+    if (godName === FAVOUR_GOD) {
+      const change = correct ? RIGHT_ANSWER_FAVOUR : WRONG_ANSWER_FAVOUR;
+      demo.favour[godName] = Math.min(100, Math.max(0, favourOf(godName) + change));
+    }
     quiz.answers[questionNumber] = correct;
-    return {ok: true, correct, answer: question.answer, favor: demo.favour[godName]};
+    return {ok: true, correct, answer: question.answer, favor: favourOf(godName)};
   }, 400);
 }
 
@@ -91,8 +100,9 @@ export function startQuiz(godName){
 }
 
 /**
- * Pretend POST /api/quiz/finish: adds up the right answers. For 3 or more, the god gives a random
- * gift from their gift group that the player doesn't have yet (it goes on Profile).
+ * Pretend POST /api/quiz/finish: adds up the right answers and keeps the best score. For 3 or more,
+ * the player earns a random gift from that god's gift group that they don't have yet (it goes on
+ * Profile, ready to offer to Zeus).
  * Replies {ok, score, gift: {giftName, groupName} or null, hasAllGifts}.
  */
 export function finishQuiz(godName){
@@ -103,6 +113,7 @@ export function finishQuiz(godName){
     delete demo.quizInProgress[godName];
 
     const score = Object.values(quiz.answers).filter(Boolean).length;
+    demo.bestScores[godName] = Math.max(score, demo.bestScores[godName] ?? 0);
     if (score < GIFT_SCORE) {return {ok: true, score, gift: null, hasAllGifts: false};}
 
     const groupName = godGiftGroups[godName];
@@ -122,6 +133,16 @@ export function resetQuizTries(godName){
     demo.triesUsed[godName] = 0;
     return {ok: true, triesLeft: triesLeft(godName)};
   }, 400);
+}
+
+/** Pretend request for the player's best quiz scores: {ok, scores: [{godName, best, total}]}. */
+export function getQuizScores(){
+  return reply(() => ({
+    ok: true,
+    scores: Object.entries(demo.bestScores).map(([godName, best]) => ({
+      godName, best, total: quizzes[godName.toLowerCase()]?.questions.length ?? 4,
+    })),
+  }), 400);
 }
 
 /** Pretend GET /api/profile. Add ?test=new for a player who hasn't met any gods yet. */

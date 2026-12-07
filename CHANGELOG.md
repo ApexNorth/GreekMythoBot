@@ -9,6 +9,16 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 7 December 2026: Only Zeus's quiz changes favour (George)
+
+**Changed**
+- The team agreed that Zeus is our one main god: only Zeus has favour, and only Zeus can receive
+  gifts. The other 17 gods keep their quizzes, but now they give a score only: no favour bar and no
+  +5 / -3. Getting 3 or more right still earns a gift, now described as "a gift to offer Zeus".
+- Zeus's own quiz works as before: every answer changes his favour, and a good score earns a gift.
+- The pretend server only keeps Zeus's favour, and it now remembers each god's best quiz score, so
+  the Profile can show it (next step).
+
 ## 7 December 2026: Zeus's real pose pictures (George)
 
 **Added**
