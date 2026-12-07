@@ -9,6 +9,41 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 7 December 2026: The gods stand on the ground in the three ages (George)
+
+**Fixed**
+- On big screens, Zeus, Kronos and Chaos in "The world of the myths" now stand at the bottom of
+  their section, on the ground in the picture. Before, they were centred top to bottom, so Kronos
+  looked like he was floating in the air.
+
+## 7 December 2026: A more powerful Meet Zeus (George)
+
+**Changed**
+- Meet Zeus now fills the width of the screen with a stormy night sky, faint gold lightning bolts
+  that flash now and then, and a golden glow behind Zeus. He's bigger, raises his thunderbolt and
+  floats gently. The heading is bigger, with "King of the gods" above it and three badges for his
+  powers. Zeus is the main character of the site, so his section should stand out. With "reduce
+  motion" turned on, nothing moves.
+
+## 7 December 2026: A bigger "His mood follows your favour" section (George)
+
+**Changed**
+- Zeus's moods now have their own section on the homepage, straight after Meet Zeus, instead of a
+  small row of pictures. Four cards go from Angry to Likes you, each with a bigger picture on a
+  glow in the mood's colour, the favour it needs (0, 1 to 33, 34 to 66, 67 to 100) and what Zeus
+  does. A favour scale from 0 to 100 sits underneath. This shows clearly how the chat works.
+- The four mood pictures are bigger (440 pixels tall) so they stay sharp on the larger cards.
+
+## 7 December 2026: "Coming soon" boxes for the other gods (George)
+
+**Added**
+- A "Coming soon" box (`components/ComingSoon.jsx`) on the homepage ("More gods to talk to") and
+  on the Profile ("Get to know the other gods"). It has a gold ribbon, the plans (chatting with the
+  other gods, giving them gifts, winning their favour) and a "For now" line saying what you can
+  already do. So visitors know the other gods are on the way, and nobody thinks the site is broken
+  because only Zeus talks back. On the homepage, six gods are shown greyed out to show they're not
+  ready yet.
+
 ## 7 December 2026: The navbar logo always goes to the homepage (George)
 
 **Changed**

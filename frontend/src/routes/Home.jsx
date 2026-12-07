@@ -8,7 +8,7 @@ import olympusMountains from '../assets/home/olympus-mountains.webp';
 import olympusCliffs from '../assets/home/olympus-cliffs.webp';
 import titansRuins from '../assets/home/titans-ruins.webp';
 import primordialsNight from '../assets/home/primordials-night.webp';
-import zeusSpeaking from '../assets/backgrounds/zeus/zeus-neutral-3.webp';
+import zeusThunder from '../assets/backgrounds/zeus/zeus-angry-3.webp';
 import zeusHappy from '../assets/home/zeus-mood-happy.webp';
 import zeusNeutral from '../assets/home/zeus-mood-neutral.webp';
 import zeusAnnoyed from '../assets/home/zeus-mood-annoyed.webp';
@@ -24,17 +24,25 @@ import CardCorners from '../components/CardCorners.jsx';
 import {giftPicture} from '../utils/giftPictures.js';
 import {avatars, avatarPicture} from '../data/avatars.js';
 import QuizTeaser from '../components/QuizTeaser.jsx';
+import ComingSoon from '../components/ComingSoon.jsx';
 import './Home.css';
 
 // Round portraits of all 18 gods (the same ones the Profile page uses)
 const godPictures = import.meta.glob('../assets/profile/*.webp', {eager: true, import: 'default'});
 
-// Zeus's four moods, from how much he likes the player (the same groups as the Profile and the chat)
+// Zeus's four moods, from angry to happy, with the favour each one needs (the same groups as the Profile and the chat)
 const zeusMoods = [
-  {picture: zeusHappy, word: 'Likes you'},
-  {picture: zeusNeutral, word: 'Neutral'},
-  {picture: zeusAnnoyed, word: 'Dislikes you'},
-  {picture: zeusAngry, word: 'Angry'},
+  {id: 'angry', picture: zeusAngry, word: 'Angry', range: 'Favour 0', text: 'He raises his thunderbolt and won’t talk to you at all.'},
+  {id: 'dislike', picture: zeusAnnoyed, word: 'Dislikes you', range: 'Favour 1 to 33', text: 'Hand on hip, he wags his finger at you.'},
+  {id: 'neutral', picture: zeusNeutral, word: 'Neutral', range: 'Favour 34 to 66', text: 'He explains things calmly, with an open palm.'},
+  {id: 'like', picture: zeusHappy, word: 'Likes you', range: 'Favour 67 to 100', text: 'He opens his arms wide to welcome you.'},
+];
+
+// Zeus's powers, shown as gold badges in Meet Zeus (each with a small outline icon)
+const zeusPowers = [
+  {text: 'King of Mount Olympus', icon: 'M3 18h18M4 18l-1-10 5 4 4-7 4 7 5-4-1 10'},
+  {text: 'Ruler of the sky', icon: 'M7 18a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.5A4 4 0 1 1 17 18z'},
+  {text: 'Master of the thunderbolt', icon: 'M13 2 4 14h7l-1 8 9-12h-7z'},
 ];
 
 // Three of the gods who can appear beside Zeus, shown on the "Meet the other gods" card
@@ -141,24 +149,42 @@ function Home(){
       </section>
 
       {/* Meet Zeus: the god you chat with, an example conversation, his moods, and other gods appearing as he talks */}
-      <section id="meet-zeus" className="home-section home-zeus" aria-labelledby="zeus-title">
-        <h2 id="zeus-title">Meet Zeus</h2>
-        <GoldDivider kind="olympians"/>
-        <p className="home-section-intro">
-          King of the gods, ruler of the sky and thunder, and your guide to the Greek myths.
-        </p>
+      <section id="meet-zeus" className="home-zeus" aria-labelledby="zeus-title">
+        {/* Decoration: faint lightning bolts flashing in the stormy sky behind him */}
+        <div className="zeus-storm" aria-hidden="true">
+          {['one', 'two', 'three'].map((bolt) => (
+            <svg key={bolt} className={`zeus-bolt zeus-bolt-${bolt}`} viewBox="0 0 40 100"><path d="M24 0 6 56h14L12 100 36 38H22z"/></svg>
+          ))}
+        </div>
 
-        <div className="zeus-intro">
-          <img
-            className="zeus-intro-picture"
-            src={zeusSpeaking}
-            alt="Zeus standing on a cloud, holding out an open hand as he explains something"
-            width="683"
-            height="1024"
-            loading="lazy"
-          />
+        <div className="home-section zeus-layout">
+          {/* Zeus, big, with a golden glow behind him */}
+          <div className="zeus-figure">
+            <img
+              className="zeus-intro-picture"
+              src={zeusThunder}
+              alt="Zeus standing on a cloud, raising a crackling thunderbolt above his head"
+              width="683"
+              height="1024"
+              loading="lazy"
+            />
+          </div>
 
           <div className="zeus-intro-details">
+            <p className="zeus-eyebrow">King of the gods</p>
+            <h2 id="zeus-title">Meet Zeus</h2>
+            <GoldDivider kind="olympians"/>
+            <p className="zeus-lead">Ruler of the sky and thunder, and your guide to the Greek myths.</p>
+
+            <ul className="zeus-powers" role="list">
+              {zeusPowers.map((power) => (
+                <li key={power.text}>
+                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d={power.icon}/></svg>
+                  {power.text}
+                </li>
+              ))}
+            </ul>
+
             {/* An example conversation with the same bubbles as the chat page */}
             <div className="zeus-example-chat">
               <p className="chat-bubble chat-bubble-god"><span className="chat-speaker">Zeus</span>Who dares climb Olympus uninvited?</p>
@@ -170,17 +196,37 @@ function Home(){
                 When Zeus talks about another god, their picture appears beside him.
               </p>
             </div>
+          </div>
+        </div>
+      </section>
 
-            <h3>His mood follows your favour</h3>
-            <ul className="zeus-moods" role="list">
-              {zeusMoods.map((mood) => (
-                <li key={mood.word}>
-                  {/* Decorative: the mood is written underneath */}
-                  <img src={mood.picture} alt="" width="74" height="140" loading="lazy"/>
-                  <span>{mood.word}</span>
-                </li>
-              ))}
-            </ul>
+      {/* His mood follows your favour: Zeus's four moods side by side, from angry to happy, with a favour scale underneath */}
+      <section className="home-moods" aria-labelledby="moods-title">
+        <div className="home-section">
+          <h2 id="moods-title">His mood follows your favour</h2>
+          <GoldDivider kind="olympians"/>
+          <p className="home-section-intro">
+            Zeus’s mood depends on how much he likes you, and you can see it in the way he stands while you chat.
+          </p>
+
+          <ul className="mood-cards" role="list">
+            {zeusMoods.map((mood) => (
+              <li key={mood.id} className={`mood-card mood-card-${mood.id}`}>
+                {/* Decorative: the mood is written underneath */}
+                <div className="mood-picture">
+                  <img src={mood.picture} alt="" width="122" height="220" loading="lazy"/>
+                </div>
+                <h3>{mood.word}</h3>
+                <p className="mood-range">{mood.range}</p>
+                <p>{mood.text}</p>
+              </li>
+            ))}
+          </ul>
+
+          {/* Favour scale from 0 to 100 under the cards (decoration: the ranges are written on each card) */}
+          <div className="mood-scale" aria-hidden="true">
+            <span className="mood-scale-bar"></span>
+            <span className="mood-scale-labels"><span>0</span><span>More favour →</span><span>100</span></span>
           </div>
         </div>
       </section>
@@ -304,6 +350,13 @@ function Home(){
               <p>When Zeus tells you about another god, they appear beside him. Your Profile keeps track of every god you&apos;ve met.</p>
             </article>
           </div>
+
+          {/* What we plan next, so visitors know the other gods are on the way */}
+          <ComingSoon
+            title="More gods to talk to"
+            gods={['athena', 'poseidon', 'aphrodite', 'hermes', 'kronos', 'gaia']}
+            now="Zeus is the only god you can chat with. Some of the other gods appear beside him when he talks about them, and all 18 gods have a quiz."
+          />
         </div>
       </section>
 

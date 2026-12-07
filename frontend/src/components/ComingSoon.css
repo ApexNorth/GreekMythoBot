@@ -1,0 +1,117 @@
+/* "Coming soon" box: dashed gold border and a gold ribbon on top, so it's clearly not a feature you can use yet */
+.coming-soon {
+  position: relative;
+  max-width: 720px;
+  margin: 48px auto 0;
+  padding: 32px 24px 24px;
+  box-sizing: border-box;
+  text-align: center;
+  background: rgba(21, 26, 42, 0.75);
+  border: 3px dashed #e9c56b;
+  border-radius: 16px;
+}
+
+/* The ribbon sits on the top border */
+.coming-soon .coming-soon-label {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  padding: 6px 20px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #1c2130;
+  background: #e9c56b;
+  border: 2px solid #d4af37;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.coming-soon .coming-soon-title {
+  margin: 0 0 16px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.5rem;
+  color: #e9c56b;
+}
+
+/* The gods who are coming, greyed out like they're still waiting */
+.coming-soon-gods {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.coming-soon-gods img {
+  border: 2px solid #b59b65;
+  border-radius: 50%;
+  filter: grayscale(1);
+  opacity: 0.7;
+}
+
+/* What's planned: one line each, with a gold outline icon */
+.coming-soon-plans {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.coming-soon-plans li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1.4;
+  color: #f8eddb;
+}
+
+.coming-soon-plans svg {
+  flex-shrink: 0;
+  fill: none;
+  stroke: #e9c56b;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+/* What you can already do, under a thin line */
+.coming-soon .coming-soon-now {
+  margin: 18px 0 0;
+  padding-top: 14px;
+  line-height: 1.5;
+  color: #f8eddb;
+  border-top: 1px solid #b59b65;
+}
+
+.coming-soon-now strong {
+  color: #e9c56b;
+}
+
+@media (max-width: 600px) {
+  .coming-soon {
+    padding: 30px 16px 20px;
+  }
+
+  .coming-soon .coming-soon-title {
+    font-size: 1.3rem;
+  }
+
+  /* Smaller pictures so all six fit on one line */
+  .coming-soon-gods {
+    gap: 6px;
+  }
+
+  .coming-soon-gods img {
+    box-sizing: border-box;
+    width: 40px;
+    height: 40px;
+  }
+}
