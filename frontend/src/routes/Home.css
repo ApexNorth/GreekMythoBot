@@ -724,47 +724,118 @@
   border-radius: 50%;
 }
 
-.zeus-intro-details h3 {
-  margin: 28px 0 12px;
-  font-size: 1.3rem;
-  text-align: center;
+/* His mood follows your favour: a navy band with a gold Greek key border, like "What you can do" */
+.home-moods {
+  background: #24334e;
+  border-block: 2px solid var(--card-border);
 }
 
-/* Zeus's four moods in a row (two by two on small phones) */
-.zeus-moods {
+.home-moods::before,
+.home-moods::after {
+  content: '';
+  display: block;
+  height: 24px;
+  background: #151a2a var(--greek-key) repeat-x center;
+}
+
+/* Four mood cards: two by two on phones, all four in a row on big screens */
+.mood-cards {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin: 0;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin: 40px 0 0;
   padding: 0;
   list-style: none;
 }
 
-.zeus-moods li {
+@media (min-width: 900px) {
+  .mood-cards {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+}
+
+.mood-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 10px 4px;
-  background: rgba(21, 26, 42, 0.6);
-  border: 1px solid var(--card-border);
+  padding: 16px 14px 20px;
+  text-align: center;
+  background: var(--card);
+  border: 2px solid var(--card-border);
+  border-radius: 12px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+}
+
+/* Zeus on a soft glow in each mood's colour */
+.mood-picture {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 240px;
   border-radius: 8px;
+  background: radial-gradient(circle at 50% 60%, var(--mood-glow) 0%, rgba(21, 26, 42, 0.6) 70%);
 }
 
-.zeus-moods img {
+.mood-picture img {
   width: auto;
-  height: 120px;
+  height: 220px;
 }
 
-.zeus-moods span {
+.mood-card-angry { --mood-glow: rgba(214, 69, 50, 0.55); }
+.mood-card-dislike { --mood-glow: rgba(224, 140, 60, 0.5); }
+.mood-card-neutral { --mood-glow: rgba(110, 150, 210, 0.5); }
+.mood-card-like { --mood-glow: rgba(233, 197, 107, 0.6); }
+
+.mood-card h3 {
+  margin: 14px 0 2px;
+  font-size: 1.35rem;
+}
+
+.mood-card p {
+  margin: 0;
+  line-height: 1.45;
+  color: var(--cream);
+}
+
+.mood-card .mood-range {
+  margin-bottom: 8px;
   font-size: 0.9rem;
   font-weight: 700;
-  text-align: center;
+  color: #e9d5a5;
 }
 
+/* The favour scale: red for angry, through orange and blue, to gold for happy */
+.mood-scale {
+  margin-top: 24px;
+}
+
+.mood-scale-bar {
+  display: block;
+  height: 14px;
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  background: linear-gradient(90deg, #d64532 0%, #e08c3c 30%, #6e96d2 60%, #e9c56b 100%);
+}
+
+.mood-scale-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #e9d5a5;
+}
+
+/* Smaller pictures on small phones so two cards still fit side by side */
 @media (max-width: 420px) {
-  .zeus-moods {
-    grid-template-columns: repeat(2, 1fr);
+  .mood-picture {
+    height: 180px;
+  }
+
+  .mood-picture img {
+    height: 165px;
   }
 }
 

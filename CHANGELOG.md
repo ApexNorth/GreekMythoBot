@@ -9,6 +9,15 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 7 December 2026: A bigger "His mood follows your favour" section (George)
+
+**Changed**
+- Zeus's moods now have their own section on the homepage, straight after Meet Zeus, instead of a
+  small row of pictures. Four cards go from Angry to Likes you, each with a bigger picture on a
+  glow in the mood's colour, the favour it needs (0, 1 to 33, 34 to 66, 67 to 100) and what Zeus
+  does. A favour scale from 0 to 100 sits underneath. This shows clearly how the chat works.
+- The four mood pictures are bigger (440 pixels tall) so they stay sharp on the larger cards.
+
 ## 7 December 2026: "Coming soon" boxes for the other gods (George)
 
 **Added**
