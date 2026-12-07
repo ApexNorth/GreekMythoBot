@@ -8,6 +8,11 @@ import olympusMountains from '../assets/home/olympus-mountains.webp';
 import olympusCliffs from '../assets/home/olympus-cliffs.webp';
 import titansRuins from '../assets/home/titans-ruins.webp';
 import primordialsNight from '../assets/home/primordials-night.webp';
+import zeusSpeaking from '../assets/backgrounds/zeus/zeus-neutral-3.webp';
+import zeusHappy from '../assets/home/zeus-mood-happy.webp';
+import zeusNeutral from '../assets/home/zeus-mood-neutral.webp';
+import zeusAnnoyed from '../assets/home/zeus-mood-annoyed.webp';
+import zeusAngry from '../assets/home/zeus-mood-angry.webp';
 import cloudFrame from '../assets/clouds/cloud-frame.webp';
 import cloudLeft from '../assets/clouds/cloud-left.webp';
 import cloudRight from '../assets/clouds/cloud-right.webp';
@@ -24,7 +29,15 @@ import './Home.css';
 // Round portraits of all 18 gods (the same ones the Profile page uses)
 const godPictures = import.meta.glob('../assets/profile/*.webp', {eager: true, import: 'default'});
 
-// Three of Alex's 43 gifts, shown on the "Give gifts" card
+// Zeus's four moods, from how much he likes the player (the same groups as the Profile and the chat)
+const zeusMoods = [
+  {picture: zeusHappy, word: 'Likes you'},
+  {picture: zeusNeutral, word: 'Neutral'},
+  {picture: zeusAnnoyed, word: 'Dislikes you'},
+  {picture: zeusAngry, word: 'Angry'},
+];
+
+// Three of Alex's 43 gifts, shown on the "Earn gifts" card
 const showcaseGifts = ['Cut Ruby Ring', 'Illuminated Philosophy Scroll', 'Rare Black Tahitian Pearl'];
 
 // The three ages of the gods under "Meet the gods", each with its own world behind it
@@ -120,6 +133,51 @@ function Home(){
             {/* Main button scrolls down to explore; signing up is the second choice */}
             <a href="#meet-the-gods" className="home-button home-button-main">Explore ↓</a>
             <Link to="/registration" className="home-button">Sign up free</Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Meet Zeus: the god you chat with, an example conversation, his moods, and other gods appearing as he talks */}
+      <section className="home-section home-zeus" aria-labelledby="zeus-title">
+        <h2 id="zeus-title">Meet Zeus</h2>
+        <GoldDivider kind="olympians"/>
+        <p className="home-section-intro">
+          King of the gods, ruler of the sky and thunder, and your guide to the Greek myths.
+        </p>
+
+        <div className="zeus-intro">
+          <img
+            className="zeus-intro-picture"
+            src={zeusSpeaking}
+            alt="Zeus standing on a cloud, holding out an open hand as he explains something"
+            width="683"
+            height="1024"
+            loading="lazy"
+          />
+
+          <div className="zeus-intro-details">
+            {/* An example conversation with the same bubbles as the chat page */}
+            <div className="zeus-example-chat">
+              <p className="chat-bubble chat-bubble-god"><span className="chat-speaker">Zeus</span>Who dares climb Olympus uninvited?</p>
+              <p className="chat-bubble chat-bubble-player"><span className="chat-speaker">You</span>Tell me about Athena!</p>
+              <p className="chat-bubble chat-bubble-god"><span className="chat-speaker">Zeus</span>My daughter Athena was born from my own head, fully grown and wearing armour!</p>
+              <p className="zeus-guest">
+                {/* Decorative: the sentence says what happens */}
+                <img src={godPictures['../assets/profile/athena.webp']} alt="" width="56" height="56" loading="lazy"/>
+                When Zeus talks about another god, their picture appears beside him.
+              </p>
+            </div>
+
+            <h3>His mood follows your favour</h3>
+            <ul className="zeus-moods" role="list">
+              {zeusMoods.map((mood) => (
+                <li key={mood.word}>
+                  {/* Decorative: the mood is written underneath */}
+                  <img src={mood.picture} alt="" width="74" height="140" loading="lazy"/>
+                  <span>{mood.word}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>

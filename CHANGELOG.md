@@ -9,6 +9,16 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 7 December 2026: "Meet Zeus" on the homepage (George)
+
+**Added**
+- A "Meet Zeus" section right under the welcome: a big picture of Zeus, a short example chat with him
+  (in the same bubbles as the chat page), a line saying that when Zeus talks about another god their
+  picture appears beside him, and his four moods (Likes you, Neutral, Dislikes you, Angry) with the
+  matching pictures. Visitors can see straight away who they'll be talking to.
+- Four small mood pictures for it (`assets/home/zeus-mood-*.webp`, about 20 KB each), so the homepage
+  doesn't load the big chat pictures.
+
 ## 7 December 2026: The homepage says you chat with Zeus (George)
 
 **Changed**

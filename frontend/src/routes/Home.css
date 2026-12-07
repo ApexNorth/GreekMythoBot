@@ -632,6 +632,138 @@
   border-radius: 4px;
 }
 
+/* Meet Zeus: his picture, then the example chat and his moods (side by side on big screens) */
+.zeus-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.zeus-intro-picture {
+  width: min(280px, 70%);
+  height: auto;
+}
+
+.zeus-intro-details {
+  width: 100%;
+  max-width: 560px;
+  text-align: left;
+}
+
+@media (min-width: 900px) {
+  .zeus-intro {
+    flex-direction: row;
+    justify-content: center;
+    gap: 48px;
+  }
+
+  .zeus-intro-picture {
+    width: 340px;
+  }
+}
+
+.zeus-example-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  background: var(--card);
+  border: 2px solid var(--card-border);
+  border-radius: 12px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+}
+
+.zeus-example-chat .chat-bubble {
+  max-width: 85%;
+  margin: 0;
+  padding: 8px 14px;
+  line-height: 1.4;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+}
+
+.zeus-example-chat .chat-bubble-player {
+  align-self: flex-end;
+  color: #25201a;
+  background: #e9d5a5;
+  border-bottom-right-radius: 2px;
+}
+
+/* Who is speaking, small and bold above each message */
+.chat-speaker {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.chat-bubble-player .chat-speaker {
+  color: #5a3f12;
+}
+
+/* Another god joining the page while Zeus talks about them */
+.zeus-guest {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 6px 0 0;
+  padding-top: 12px;
+  font-style: italic;
+  border-top: 1px solid var(--card-border);
+}
+
+.zeus-guest img {
+  flex-shrink: 0;
+  border: 2px solid var(--card-border);
+  border-radius: 50%;
+}
+
+.zeus-intro-details h3 {
+  margin: 28px 0 12px;
+  font-size: 1.3rem;
+  text-align: center;
+}
+
+/* Zeus's four moods in a row (two by two on small phones) */
+.zeus-moods {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zeus-moods li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 4px;
+  background: rgba(21, 26, 42, 0.6);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+}
+
+.zeus-moods img {
+  width: auto;
+  height: 120px;
+}
+
+.zeus-moods span {
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+@media (max-width: 420px) {
+  .zeus-moods {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 /* Explore scrolls smoothly, but only for people who haven't turned on "reduce motion" */
 @media (prefers-reduced-motion: no-preference) {
   :root:has(.home-page) {
