@@ -386,7 +386,7 @@ const conversationFlows = {
             medium: {
                 message: [
                     "My mother concealed me on the island of Crete. According to some traditions, warriors known as the Kouretes clashed their shields to prevent Kronos from hearing my cries.",
-                    "Rhea was often depicted alongside lions, which reflected her association with the natural world. Ancient Greeks also closely associated her with the mother goddess Cybele.",
+                    "Rhea was often depicted alongside lions, which reflected her association with the natural world. The Greeks also closely associate her with the mother goddess Cybele.",
                     "My mother belonged to the first generation of Titans. Despite being the wife of Kronos, she ultimately defied him to protect her youngest child and preserve the future of the Olympians."
                 ],
                 nextState: null,
@@ -394,9 +394,9 @@ const conversationFlows = {
             },
             high: {
                 message: [
-                    "My mother showed remarkable courage, my friend. With guidance from Gaia and Ouranos, she travelled to Crete to give birth to me in secret. She then presented Kronos with a stone wrapped in swaddling clothes. His desperation to preserve his throne prevented him from recognising her deception.",
-                    "According to ancient traditions, my mother entrusted my protection to the Kouretes, armed guardians who danced and clashed their shields to conceal my cries. These stories became closely connected with religious traditions on Crete, where caves and mountains were regarded as sacred places.",
-                    "Rhea was more than simply the mother of the Olympians. Ancient Greeks honoured her as a mother goddess associated with fertility and the nurturing of life. She was frequently depicted with lions and became closely associated with mountain worship, music and ritual dancing."
+                    "My mother showed remarkable courage, my friend. With guidance from Gaia and Ouranos, she travelled to Crete to give birth to me in secret. She then presented Kronos with a stone wrapped in swaddling clothes for him to eat instead of me! His desperation to preserve his throne prevented him from recognising her deception.",
+                    "According to tradition, my mother entrusted my protection to the Kouretes, armed guardians who danced and clashed their shields to conceal my cries lest Kronos find and swallow me!",
+                    "Rhea was more than simply the mother of the Olympians. The Greeks honour her as a mother goddess associated with fertility and the nurturing of life. She was frequently depicted with lions and became closely associated with mountain worship, music and ritual dancing."
                 ],
                 nextState: null,
                 godState: 'rhea'
@@ -424,27 +424,27 @@ const conversationFlows = {
         yes: {
             low: {
                 message: [
-                    "Poseidon commands more than the seas. He is also associated with earthquakes and horses.",
-                    "Hades governs the dead, but he is not the god of death itself. That responsibility belongs to Thanatos.",
-                    "Hestia rejected marriage and devoted herself to protecting the sacred hearth."
+                    "My brother Poseidon commands the seas, shakes the earth and holds dominion over horses. A formidable god, though hardly my equal.",
+                    "Hades rules the dead, mortal. Thanatos governs death itself. Do not confuse the two.",
+                    "Hestia tends the sacred hearth and desires neither marriage nor a throne. At least one of my siblings possesses some sense."
                 ],
                 nextState: null,
                 godState: null
             },
             medium: {
                 message: [
-                    "My brother Poseidon once competed with Athena to become the patron deity of Athens. He offered a saltwater spring, but the Athenians ultimately favoured Athena's gift of an olive tree.",
-                    "My brother Hades possesses a helmet that grants invisibility. The Cyclopes provided him with this remarkable object, just as they provided Poseidon with his trident and me with my thunderbolt.",
-                    "Hera was particularly revered in Argos and on the island of Samos. Magnificent temples were constructed in her honour, reflecting her importance within ancient Greek religion."
+                    "Poseidon and Athena both lay claim to Athens. My brother offers a spring of saltwater, whilst Athena offers an olive tree. The mortals favour her gift, much to his displeasure!",
+                    "My brother Hades possesses a helm that renders him invisible. The Cyclopes are responsible for its creation, along with Poseidon's trident and my magnificent thunderbolt!",
+                    "My wife Hera commands marriage and family. Magnificent temples stand in her honour throughout Argos and Samos. She demands respect, and I strongly advise you to grant it."
                 ],
                 nextState: null,
                 godState: null
             },
             high: {
                 message: [
-                    "My sister Demeter's grief over the disappearance of Persephone nearly brought humanity to ruin. When her daughter was permitted to return for part of each year, the earth became fertile once more. Their story was central to the Eleusinian Mysteries, among the most significant religious traditions of ancient Greece.",
-                    "Unlike many of my relatives, Hestia sought neither power nor glory. When Poseidon and Apollo wished to marry her, she instead vowed to remain unmarried. Her sacred flame represented the stability of homes and communities. Though her mythology contains fewer adventures, her importance to everyday Greek life was immense.",
-                    "Many mortals misunderstand my brother Hades, my friend. Although he rules the Underworld, he is not inherently evil. His kingdom maintains the natural order by providing a destination for departed souls. He was also associated with the wealth beneath the earth, including precious metals and fertile soil."
+                    "My sister Demeter commands the fertility of the earth. When Persephone resides in the Underworld, Demeter grieves and the land grows barren. Upon her daughter's return, life flourishes once more. Such is the extraordinary strength of a mother's love!",
+                    "Ah, Hestia! Whilst Poseidon and Apollo compete for her hand in marriage, she desires neither of them. She swears an oath to remain unmarried, and I grant her a place of honour at every sacred hearth. Her wisdom is something many Olympians could learn from!",
+                    "Mortals often fear my brother Hades, but they misunderstand him. He rules the departed with great authority and commands the riches beneath the earth. His kingdom is essential to the order of the cosmos, even if his company is rather gloomy!"
                 ],
                 nextState: null,
                 godState: null
@@ -472,32 +472,263 @@ const conversationFlows = {
         yes: {
             low: {
                 message: [
-                    "Athena emerged from my head fully grown and armed. A rather extraordinary entrance, even for a goddess.",
-                    "Hermes stole Apollo's cattle on the very day of his birth. That boy has always been troublesome.",
-                    "My son Heracles completed twelve seemingly impossible labours. Strength worthy of my bloodline."
+                    "Then name one, mortal. Athena, Ares, Hermes or another of my children.",
+                    "Which child interests you? I cannot read your thoughts."
+                ],
+                nextState: 'awaitingChildrenConfirm',
+                godState: null
+            },
+            medium: {
+                message: [
+                    "Very well! Does Athena's wisdom, Hermes' cunning or Ares' strength interest you?",
+                    "Perhaps you wish to hear of Heracles, Perseus, Apollo or Artemis? Choose one, mortal."
+                ],
+                nextState: 'awaitingChildrenConfirm',
+                godState: null
+            },
+            high: {
+                message: [
+                    "With pleasure, my friend! Shall we explore Athena's wisdom, Hermes' mischief or the fiery temperament of Ares?",
+                    "There are magnificent stories to share! Heracles and his labours, Perseus and his adventures, or perhaps Dionysus and Persephone? The choice is yours!"
+                ],
+                nextState: 'awaitingChildrenConfirm',
+                godState: null
+            }
+        },
+        athena: {
+            low: {
+                message: [
+                    "Athena commands wisdom and strategic warfare. Unlike her brother Ares, she understands the value of thought before action.",
+                    "My daughter Athena possesses a formidable intellect. Her wisdom is worthy of her divine heritage."
+                ],
+                nextState: null,
+                godState: 'athena'
+            },
+            medium: {
+                message: [
+                    "Athena is among my wisest children. Her rivalry with Poseidon over Athens and her contest with Arachne demonstrate her remarkable talents. Which story interests you?",
+                    "My daughter Athena commands wisdom, craftsmanship and strategic warfare. She guides heroes such as Perseus and Odysseus, though her own birth is equally remarkable. Which tale shall I recount?"
+                ],
+                nextState: 'awaitingAthenaDetail',
+                godState: 'athena'
+            },
+            high: {
+                message: [
+                    "Athena fills me with tremendous pride! She outwits Poseidon to claim Athens, guides Perseus against Medusa and protects Odysseus on his journey home. Which of her accomplishments interests you most?",
+                    "Few of my children possess Athena's extraordinary intellect. From her remarkable birth to her rivalry with Poseidon and her contest with Arachne, she never ceases to impress me. Which tale shall I recount?"
+                ],
+                nextState: 'awaitingAthenaDetail',
+                godState: 'athena'
+            }
+        },
+        ares: {
+            low: {
+                message: [
+                    "Ares commands the brutal fury of warfare. His strength is considerable, though his judgement leaves much to be desired.",
+                    "My son Ares thrives upon conflict. He possesses the courage of a hundred mortal warriors, yet precious little of Athena's wisdom."
+                ],
+                nextState: null,
+                godState: 'ares'
+            },
+            medium: {
+                message: [
+                    "Ares delights in the chaos of battle, though his recklessness frequently causes him trouble. His encounter with Diomedes during the Trojan War and his imprisonment inside a bronze jar are particularly good examples. Which tale interests you, mortal?",
+                    "My son Ares possesses tremendous strength, but patience and intelligence are hardly his greatest qualities. Shall I tell you of his defeat during the Trojan War or his rather unfortunate imprisonment by two giants?"
+                ],
+                nextState: 'awaitingAresDetail',
+                godState: 'ares'
+            },
+            high: {
+                message: [
+                    "Ares! That troublesome son of mine possesses enough courage to challenge an entire army, yet rarely possesses the sense to consider the consequences! His encounter with Diomedes during the Trojan War and his imprisonment inside a bronze jar make for rather entertaining tales. Which shall I share with you, young mortal?",
+                    "I admire my son's strength and courage, but by Olympus, does he test my patience! Imagine the mighty god of war wounded by a mortal during the Trojan War, or trapped inside a bronze jar by two giants! Even I struggle to contain my laughter. Which story captures your curiosity?"
+                ],
+                nextState: 'awaitingAresDetail',
+                godState: 'ares'
+            }
+        },
+        hermes: {
+            low: {
+                message: [
+                    "Hermes serves as my divine messenger. His cunning proves invaluable, though his endless mischief frequently tests my patience.",
+                    "My son Hermes protects travellers, merchants and even thieves. He also guides departed souls to the Underworld. A rather unusual collection of responsibilities."
+                ],
+                nextState: null,
+                godState: 'hermes'
+            },
+            medium: {
+                message: [
+                    "Hermes carries my commands across the heavens and the mortal realm. His cunning is remarkable, though it frequently lands him in trouble. Shall I tell you how he steals Apollo's cattle or how he overcomes the hundred-eyed giant Argus?",
+                    "My son Hermes possesses a silver tongue and a wonderfully cunning mind. He puts both to good use, whether stealing Apollo's cattle or rescuing Io from Argus at my command. Which tale interests you, mortal?"
+                ],
+                nextState: 'awaitingHermesDetail',
+                godState: 'hermes'
+            },
+            high: {
+                message: [
+                    "Hermes! That boy causes trouble before he even spends a full day in this world! He steals Apollo's cattle and somehow charms his way out of punishment. Yet his cunning also serves me well when I command him to overcome the hundred-eyed Argus. Which of these tales shall I share with you, young mortal?",
+                    "Few gods possess the resourcefulness of my son Hermes. He can deceive even his fellow Olympians, though I assure you he cannot fool me so easily! Shall I recount his theft of Apollo's cattle or the ingenious manner in which he rescues Io from Argus? Both are excellent examples of his extraordinary cunning!"
+                ],
+                nextState: 'awaitingHermesDetail',
+                godState: 'hermes'
+            }
+        },
+        apollo: {
+            low: {
+                message: [
+                    "Apollo commands music, prophecy, healing and archery. My son possesses considerable talent, though he is certainly not short of pride.",
+                    "Apollo speaks through his oracle at Delphi. Kings and ordinary mortals alike seek his guidance, though interpreting his prophecies is another matter entirely."
                 ],
                 nextState: null,
                 godState: null
             },
             medium: {
                 message: [
-                    "My son Dionysus certainly had an unusual beginning. After his mother Semele perished, I carried him within my own thigh until he was ready to be born. Even among gods, that is quite remarkable.",
-                    "I am particularly proud of Perseus. With assistance from Athena and Hermes, he defeated Medusa without looking directly into her eyes. He later rescued Andromeda from a fearsome sea monster.",
-                    "My daughter Artemis treasures her independence. She prefers the company of wild creatures to the grandeur of Olympus. I granted her wish to remain unmarried, and she continues to guard the wilderness."
+                    "My son Apollo confronts the great serpent Python at Delphi and slays it with his bow. He establishes his oracle there, where mortals seek his divine wisdom. His skill with a bow certainly makes me proud!",
+                    "Apollo possesses remarkable musical talent. When the satyr Marsyas challenges him to a musical contest, my son emerges victorious. Though I admire his abilities, his treatment of those who challenge him can be rather severe."
                 ],
                 nextState: null,
                 godState: null
             },
             high: {
                 message: [
-                    "Hermes! That mischievous boy never ceases to amuse me. On the very day of his birth, he stole Apollo's cattle and invented the lyre from a tortoise shell. He eventually offered the instrument to Apollo to settle their quarrel. With such cunning and charm, who better to serve as my divine messenger?",
-                    "My daughter Athena is a source of tremendous pride, my friend. I remember the dreadful pain in my head before she emerged, fully grown and dressed for battle! She possesses a wisdom that even I admire. While her brother Ares rushes into conflict, Athena understands that a clever mind can overcome the mightiest opponent.",
-                    "Few of my children have endured as much as Heracles. The Nemean Lion, the many-headed Hydra and even Cerberus stood between him and the completion of his twelve labours. Yet he persevered through every challenge. He now resides among us on Olympus, having earned his immortality through remarkable courage and determination."
+                    "Apollo brings magnificent music to the halls of Olympus, young mortal! Rather amusingly, his beloved lyre comes from Hermes, who offers it to him after stealing his cattle. One son causes me trouble, the other demands justice, and somehow I end up with music! Such is life as the father of gods.",
+                    "My son Apollo commands both healing and disease, a formidable combination! During the Trojan War, the Greek king Agamemnon dishonours one of his priests, so Apollo unleashes a plague upon the Greek army with his arrows. My son certainly inherits my temper! Mortals would do well to treat his priests with greater respect."
                 ],
                 nextState: null,
                 godState: null
             }
-        }
+        },
+        artemis: {
+            low: {
+                message: [
+                    "Artemis commands the hunt and protects the wilderness. My daughter values her independence and has little patience for mortals who disrespect her domain.",
+                    "Artemis is the twin sister of Apollo. Whilst he delights in music and prophecy, she prefers the forests and mountains. Both possess remarkable skill with the bow."
+                ],
+                nextState: null,
+                godState: null
+            },
+            medium: {
+                message: [
+                    "Even as a young goddess, Artemis knows precisely what she desires. She sits upon my knee and requests eternal maidenhood, a bow and the freedom to roam the mountains. Naturally, I grant her wishes. I admire a daughter who knows her own mind!",
+                    "A mortal hunter named Actaeon stumbles upon Artemis whilst she bathes. My daughter transforms him into a stag, and his own hunting dogs turn against him. Her privacy is sacred, mortal, and her temper is every bit as formidable as mine."
+                ],
+                nextState: null,
+                godState: null
+            },
+            high: {
+                message: [
+                    "Artemis fills me with pride, young mortal! Whilst other gods delight in magnificent temples and lavish celebrations, my daughter asks me for a bow, loyal companions and the freedom of the mountains. I gladly grant her wishes. Not even the splendour of Olympus compares to the wilderness in her eyes!",
+                    "A mortal queen named Niobe boasts that she is superior to Leto, the mother of Artemis and Apollo, simply because she has more children. The arrogance! My twins defend their mother's honour, striking down Niobe's children with their arrows. Their devotion to Leto is unquestionable, though even I recognise the severity of their vengeance."
+                ],
+                nextState: null,
+                godState: null
+            }
+        },
+        heracles: {
+            low: {
+                message: [
+                    "Heracles possesses strength beyond that of ordinary mortals. Such is the power of my bloodline.",
+                    "My son Heracles faces twelve formidable labours. Few mortals possess the courage to endure even one."
+                ],
+                nextState: null,
+                godState: null
+            },
+            medium: {
+                message: [
+                    "Heracles faces creatures that strike terror into the hearts of mortals. Among his twelve labours are the Nemean Lion, the many-headed Hydra and Cerberus himself.",
+                    "My son Heracles possesses extraordinary strength, yet his greatest challenges demand more than muscle. Courage, endurance and ingenuity are equally important to his success."
+                ],
+                nextState: null,
+                godState: null
+            },
+            high: {
+                message: [
+                    "Ah, Heracles! What a magnificent son! The Nemean Lion possesses a hide that no ordinary weapon can pierce, yet Heracles overcomes the beast with his bare hands. Such strength is truly worthy of Zeus!",
+                    "My son Heracles endures twelve seemingly impossible labours, facing monsters and even descending into the Underworld. Through his courage and perseverance, he earns immortality and a rightful place among us on Olympus. Few heroes inspire such pride in me!"
+                ],
+                nextState: null,
+                godState: null
+            }
+        },
+        perseus: {
+            low: {
+                message: [
+                    "Perseus confronts Medusa, whose gaze turns mortals to stone. He possesses courage worthy of my bloodline.",
+                    "My son Perseus is a formidable hero. He relies upon cunning as well as strength."
+                ],
+                nextState: null,
+                godState: null
+            },
+            medium: {
+                message: [
+                    "Perseus confronts the fearsome Medusa without meeting her deadly gaze. Using a polished shield as a mirror, he overcomes a creature that few mortals dare approach.",
+                    "My son Perseus receives divine assistance from Athena and Hermes. Their gifts and guidance allow him to confront dangers that ordinary mortals cannot hope to survive."
+                ],
+                nextState: null,
+                godState: null
+            },
+            high: {
+                message: [
+                    "Perseus demonstrates that courage and intelligence are a magnificent combination! Medusa turns those who meet her gaze to stone, yet my son uses the reflection of his shield to overcome her. A clever victory indeed!",
+                    "My son Perseus confronts Medusa and rescues Andromeda from a fearsome sea monster. With divine assistance and remarkable courage, he proves himself worthy of his heritage. Naturally, I expect nothing less from a son of Zeus!"
+                ],
+                nextState: null,
+                godState: null
+            }
+        },
+        dionysus: {
+            low: {
+                message: [
+                    "Dionysus commands wine, celebration and theatre. His festivities are rarely peaceful affairs.",
+                    "My son Dionysus embodies both joy and madness. Mortals underestimate his power at their peril."
+                ],
+                nextState: null,
+                godState: null
+            },
+            medium: {
+                message: [
+                    "Dionysus brings celebration and theatrical performances to mortals. Yet beneath his joyful nature lies a formidable and unpredictable divine power.",
+                    "My son Dionysus possesses an unusual claim to fame. He is twice-born, first from his mother Semele and then from my own thigh. Few gods possess such an extraordinary origin!"
+                ],
+                nextState: null,
+                godState: null
+            },
+            high: {
+                message: [
+                    "Ah, Dionysus! Wherever my son travels, music, dancing and celebration follow. His followers find freedom from their everyday troubles, though his power also brings madness to those who disrespect him.",
+                    "Dionysus is no ordinary god of celebration, my friend! He inspires theatre, transforms mortal gatherings and challenges the boundaries of order itself. Even Olympus becomes considerably more lively in his presence!"
+                ],
+                nextState: null,
+                godState: null
+            }
+        },
+        persephone: {
+            low: {
+                message: [
+                    "Persephone is my daughter and Queen of the Underworld. She divides her time between two realms.",
+                    "My daughter Persephone shares dominion over the Underworld with Hades. Her absence brings great sorrow to Demeter."
+                ],
+                nextState: null,
+                godState: null
+            },
+            medium: {
+                message: [
+                    "Persephone reigns beside Hades in the Underworld. When she returns to her mother Demeter, the earth flourishes. When she departs, the land grows barren.",
+                    "My daughter Persephone connects the realms of the living and the dead. Her return brings joy to Demeter and renewed fertility to the mortal world."
+                ],
+                nextState: null,
+                godState: null
+            },
+            high: {
+                message: [
+                    "Persephone holds a remarkable position within my divine family. She is both the beloved daughter of Demeter and the formidable Queen of the Underworld. Her journey between these realms shapes the very seasons of your world!",
+                    "When Persephone resides beneath the earth, Demeter's sorrow leaves the land barren. Upon her daughter's return, flowers bloom and crops flourish once more. Such is the extraordinary influence my family holds over the mortal realm!"
+                ],
+                nextState: null,
+                godState: null
+            }
+        },
     },
     awaitingFamilyConfirm: {
         no: {
@@ -698,7 +929,59 @@ const conversationFlows = {
                 nextState: null,
                 godState: 'kronos'
             }
-        }
+        },
+        gaia: {
+            low: {
+                message: [
+                    "Gaia is my grandmother and the primordial embodiment of the Earth. Even the Titans owe their existence to her.",
+                    "Gaia is the mother of the Titans and the very Earth beneath your feet, mortal."
+                ],
+                nextState: null,
+                godState: 'gaia'
+            },
+            medium: {
+                message: [
+                    "My grandmother Gaia embodies the Earth itself. She is the mother of the Titans, the Cyclopes and the Hundred-Handed Ones. Her power reaches far beyond the mountains and valleys you see before you.",
+                    "Gaia is among the primordial deities, mortal. From her comes Ouranos, the heavens themselves. Together, they are the parents of the mighty Titans, including my own mother and father."
+                ],
+                nextState: null,
+                godState: 'gaia'
+            },
+            high: {
+                message: [
+                    "Ah, Gaia! My grandmother is the very foundation upon which your world rests. From her springs an extraordinary lineage of divine beings, from the mighty Titans to the monstrous Giants. Even I recognise the immense significance of her existence!",
+                    "My grandmother Gaia possesses a power unlike that of the Olympians, my friend. She embodies the Earth itself and commands the respect of gods and mortals alike. Though our interests do not always align, I recognise her rightful place among the primordial deities."
+                ],
+                nextState: null,
+                godState: 'gaia'
+            }
+        },
+        ouranos: {
+            low: {
+                message: [
+                    "Ouranos is my grandfather and the primordial embodiment of the heavens. Do not confuse his power with my own.",
+                    "Ouranos embodies the sky and is the father of the Titans. The throne of the cosmos belongs to me."
+                ],
+                nextState: null,
+                godState: 'ouranos'
+            },
+            medium: {
+                message: [
+                    "My grandfather Ouranos embodies the heavens that stretch above the Earth. Together with Gaia, he is the father of the twelve original Titans, including Kronos and Rhea.",
+                    "Ouranos is the primordial sky itself, whilst Gaia embodies the Earth. Their children form the mighty generation of Titans. I, however, command the heavens as King of Olympus!"
+                ],
+                nextState: null,
+                godState: 'ouranos'
+            },
+            high: {
+                message: [
+                    "Ah, Ouranos! My grandfather embodies the vast heavens that arch above Gaia. His divine lineage stretches through the Titans and into the halls of Olympus itself. Yet it is I who commands the thunder and rules over the cosmos!",
+                    "Ouranos holds a remarkable place within my family's lineage, my friend. He embodies the sky, just as Gaia embodies the Earth. From their union springs a generation of immensely powerful beings. Such is the magnificent lineage from which your king descends!"
+                ],
+                nextState: null,
+                godState: 'ouranos'
+            }
+},
     },
     awaitingBattleConfirm: {
         no: {
@@ -1475,6 +1758,430 @@ const conversationFlows = {
             }
         }
     },
+    awaitingAthenaDetail: {
+        birth: {
+            low: {
+                message: [
+                    "An unusual birth indeed, mortal! Athena emerges from my very head, fully grown and dressed for battle. My children rarely do anything ordinary.",
+                    "A prophecy warns me that Metis may bear a son capable of overthrowing me. Naturally, I cannot allow such a thing! I swallow Metis, and Athena emerges from my head."
+                ],
+                nextState: null,
+                godState: 'athena'
+            },
+            medium: {
+                message: [
+                    "Imagine the greatest headache a human can endure, then multiply it a thousandfold! I command Hephaestus to split my head open with his axe, and out springs Athena, fully grown and clad in magnificent armour.",
+                    "Metis carries my child when a prophecy threatens my reign. A son more powerful than Zeus? Surely you understand my concern, mortal! I swallow Metis, and from my head emerges Athena, blessed with her mother's remarkable wisdom."
+                ],
+                nextState: null,
+                godState: 'athena'
+            },
+            high: {
+                message: [
+                    "Now there is a story I enjoy telling! My head pounds so fiercely that I summon Hephaestus and demand he strike it with his axe. Out leaps Athena, magnificent in her armour! Tell me, young mortal, can you imagine a more spectacular entrance into the world?",
+                    "A prophecy declares that Metis may bear a son greater than myself. Greater than Zeus? Ha! I swallow Metis to protect my throne, yet our daughter Athena emerges from my very head. She possesses her mother's wisdom and her father's courage. I cannot help but beam with pride whenever I look upon her!"
+                ],
+                nextState: null,
+                godState: 'athena'
+            }
+        },
+        athens: {
+            low: {
+                message: [
+                    "Athena and Poseidon compete for the patronage of Athens. My brother offers a spring of salt water, whilst my daughter offers an olive tree. The humans choose Athena's gift, and wisely so.",
+                    "My daughter claims Athens through wisdom rather than strength. She offers its people an olive tree, providing them with food, oil and wood. Poseidon is rather displeased, as you might imagine."
+                ],
+                nextState: null,
+                godState: 'athena'
+            },
+            medium: {
+                message: [
+                    "Poseidon strikes the ground with his mighty trident, bringing forth a spring of salt water. Athena simply plants an olive tree, offering the humans a far more useful gift. Ha! My brother commands the oceans, yet my daughter defeats him with a tree!",
+                    "Both Athena and Poseidon desire the patronage of Athens. My brother relies upon a grand display of power, whilst Athena considers what the mortals truly need. Her olive tree provides food, oil and timber. Such wisdom fills me with pride!"
+                ],
+                nextState: null,
+                godState: 'athena'
+            },
+            high: {
+                message: [
+                    "Oh, how I enjoy this tale! Poseidon thrusts his trident into the earth, proudly presenting the mortals with a spring of salt water. Athena offers them an olive tree, and the city chooses her as its protector. Imagine my brother's face, mortal! For all his mighty oceans, he cannot defeat a single tree!",
+                    "My daughter understands something that many gods overlook, young mortal. Power alone does not earn devotion. When Poseidon and Athena compete for Athens, she offers its people an olive tree, providing nourishment, oil and timber for generations. The city takes her name, and rightly so! Though I suggest you avoid mentioning the contest to my brother. His temper rivals even my own!"
+                ],
+                nextState: null,
+                godState: 'athena'
+            }
+        },
+        medusa: {
+            low: {
+                message: [
+                    "Medusa's gaze turns mortals to stone. Athena provides Perseus with a polished shield, allowing him to defeat her without looking directly at her. A simple enough solution for a goddess of her intellect.",
+                    "My son Perseus possesses courage, but even he requires divine assistance. Athena guides his hand and teaches him to use his shield's reflection against Medusa. Mortals rarely triumph over such creatures without our aid."
+                ],
+                nextState: null,
+                godState: 'athena'
+            },
+            medium: {
+                message: [
+                    "When Perseus undertakes the task of slaying Medusa, Athena comes to his aid. She provides him with a polished shield, allowing him to see Medusa's reflection without turning to stone. My son's courage and my daughter's wisdom make quite the formidable combination!",
+                    "Medusa turns anyone who meets her gaze to stone. A rather inconvenient ability for a mortal hero to contend with! Athena guides Perseus, showing him how to use his shield as a mirror. He defeats Medusa without looking directly at her. You see, mortal, a sharp mind can be just as valuable as a sharp sword."
+                ],
+                nextState: null,
+                godState: 'athena'
+            },
+            high: {
+                message: [
+                    "Now there is a tale that fills me with pride! My son Perseus ventures forth to confront Medusa, whose gaze turns even the bravest warriors to stone. Athena provides him with a polished shield and guides his hand, allowing him to strike without meeting Medusa's eyes. Two of my children working together in perfect harmony! If only the rest of my family could manage such a thing!",
+                    "Imagine facing a creature whose very gaze turns you to stone, young mortal! Perseus accepts this challenge, and Athena devises a rather brilliant solution. Using the reflection in his shield, he defeats Medusa and later presents her head to Athena. She places it upon her aegis, a formidable emblem of protection. My daughter certainly knows how to make good use of a victory!"
+                ],
+                nextState: null,
+                godState: 'athena'
+            }
+        },
+        odysseus: {
+            low: {
+                message: [
+                    "Athena favours Odysseus for his cunning and resourcefulness. She guides him on his journey home to Ithaca, despite my brother Poseidon's efforts to prevent his return.",
+                    "Odysseus blinds Polyphemus, a Cyclops and son of Poseidon. Naturally, my brother demands vengeance. Athena protects Odysseus throughout his troubles. Few mortals receive such divine attention."
+                ],
+                nextState: null,
+                godState: 'athena'
+            },
+            medium: {
+                message: [
+                    "Athena takes quite a liking to Odysseus. His cunning reminds her of her own remarkable intellect. When Poseidon torments him for blinding his son Polyphemus, Athena appeals to me for assistance. With my approval, his journey home continues. Even the cleverest mortal requires a little help from Zeus!",
+                    "My daughter guides Odysseus throughout his journey home to Ithaca. She disguises herself, offers him advice and helps him reclaim his kingdom from the suitors who occupy his palace. Athena admires intelligence in mortals, a quality I find disappointingly rare!"
+                ],
+                nextState: null,
+                godState: 'athena'
+            },
+            high: {
+                message: [
+                    "Odysseus certainly earns Athena's admiration! The man possesses a cunning mind, though his pride occasionally lands him in tremendous trouble. He blinds Poseidon's son Polyphemus and earns my brother's wrath. Athena appeals to me to help him return home, and I grant her request. Ten years he spends trying to reach Ithaca! You humans certainly have a talent for complicating things.",
+                    "My daughter Athena rarely finds a mortal whose intellect truly impresses her, but Odysseus is quite exceptional! When he finally reaches Ithaca, she disguises him as a beggar so he can enter his own palace unnoticed. Together, they devise a plan to overcome the suitors seeking his wife's hand and reclaim his kingdom. Magnificent! Why charge into battle when a little cunning achieves so much more? Someone ought to explain that to Ares!"
+                ],
+                nextState: null,
+                godState: 'athena'
+            }
+        },
+        arachne: {
+            low: {
+                message: [
+                    "Arachne is a mortal weaver who boasts that her talents surpass Athena's. My daughter challenges her to a weaving contest, which ends with Arachne taking the form of a spider. Mortals would do well to remember their place.",
+                    "Arachne possesses remarkable skill in weaving, yet her arrogance leads her to challenge Athena herself. She ultimately becomes a spider, destined to weave for the rest of her existence."
+                ],
+                nextState: null,
+                godState: 'athena'
+            },
+            medium: {
+                message: [
+                    "Arachne is an exceptionally talented weaver, but her pride gets the better of her. She claims superiority over my daughter Athena and challenges her to a contest. Her tapestry mocks the gods themselves! Athena takes great offence and ultimately transforms her into a spider. Such talent, wasted on such arrogance.",
+                    "My daughter Athena disguises herself as an elderly woman and advises Arachne against challenging the gods. Does the mortal listen? Of course not! She insists upon a weaving contest and produces a magnificent tapestry depicting the wrongdoings of the gods. Athena's patience quickly disappears, and Arachne finds herself transformed into a spider."
+                ],
+                nextState: null,
+                godState: 'athena'
+            },
+            high: {
+                message: [
+                    "You humans never cease to amaze me! Arachne possesses a truly remarkable talent for weaving, yet she insists that her skills surpass those of Athena. My daughter gives her an opportunity to withdraw her boast, but the stubborn woman refuses! Her tapestry depicts the gods in a rather unflattering manner, including myself! Athena transforms her into a spider, and now she weaves for eternity.",
+                    "Even I cannot deny Arachne's extraordinary craftsmanship, young mortal. Her weaving is so magnificent that Athena herself finds no fault in its workmanship. However, Arachne chooses to depict the misdeeds of the gods, and my daughter's temper erupts! She tears apart the tapestry and ultimately transforms Arachne into a spider. Athena certainly inherits my temper, though I suspect you already realise that!"
+                ],
+                nextState: null,
+                godState: 'athena'
+            }
+        },
+        yes: {
+            low: {
+                message: [
+                    "You must be more specific, mortal. Her birth, Athens, Medusa, Odysseus or Arachne?",
+                    "Athena has many tales to her name. Choose between her birth, her contest for Athens, Medusa, Odysseus or Arachne."
+                ],
+                nextState: 'awaitingAthenaDetail',
+                godState: 'athena'
+            },
+            medium: {
+                message: [
+                    "Very well! Shall I recount her extraordinary birth, her rivalry with Poseidon over Athens, her aid against Medusa, her fondness for Odysseus or her contest with Arachne?",
+                    "My daughter certainly provides me with plenty of stories to share. Her birth, Athens, Medusa, Odysseus and Arachne are all fascinating tales. Which captures your curiosity, mortal?"
+                ],
+                nextState: 'awaitingAthenaDetail',
+                godState: 'athena'
+            },
+            high: {
+                message: [
+                    "Excellent! I never tire of speaking about Athena. Her extraordinary birth, her triumph over Poseidon at Athens, her assistance against Medusa, her adventures with Odysseus or her contest with Arachne. Take your pick, young mortal!",
+                    "Ha! Your curiosity pleases me. Shall I tell you how Athena emerges from my head, outwits Poseidon at Athens, helps Perseus defeat Medusa, guides Odysseus or teaches Arachne a lesson in humility? Each is a magnificent tale!"
+                ],
+                nextState: 'awaitingAthenaDetail',
+                godState: 'athena'
+            }
+        },
+        no: {
+            low: {
+                message: [
+                    "Very well, mortal. We shall speak of something else.",
+                    "As you wish. I have little reason to insist."
+                ],
+                nextState: null,
+                godState: null
+            },
+            medium: {
+                message: [
+                    "Very well. Olympus certainly offers no shortage of other tales.",
+                    "As you wish, mortal. There are plenty of other matters worthy of our discussion."
+                ],
+                nextState: null,
+                godState: null
+            },
+            high: {
+                message: [
+                    "Of course! Though I could speak of my daughter's accomplishments all day, I suspect something else captures your curiosity.",
+                    "Very well, young mortal! The King of Olympus possesses countless other stories, and I rather enjoy sharing them with you."
+                ],
+                nextState: null,
+                godState: null
+            }
+        },
+    },
+    awaitingAresDetail: {
+        trojanWar: {
+            low: {
+                message: [
+                    "Ares fights alongside the Trojans, but Athena guides the spear of Diomedes, a mortal warrior, into my son. He retreats to Olympus to complain to me. I have little sympathy for those who seek conflict and then complain of its consequences.",
+                    "My son Ares suffers a humiliating defeat at Troy. With Athena's assistance, Diomedes wounds him and forces him from the battlefield. Perhaps a little strategy would serve him better than his endless thirst for battle."
+                ],
+                nextState: null,
+                godState: 'ares'
+            },
+            medium: {
+                message: [
+                    "Ares charges into battle alongside the Trojans, convinced of his superiority. Athena guides the spear of Diomedes, striking my son and sending him fleeing to Olympus. He comes to me demanding sympathy! Honestly, mortal, what does he expect when he spends every waking moment seeking conflict?",
+                    "During the Trojan War, my daughter Athena assists the Greek warrior Diomedes against Ares. His spear wounds my son, whose cries thunder across the battlefield. Ares returns to Olympus, where I reprimand him for his endless love of warfare. Nevertheless, he is my son, and I order Paeon, the physician of the gods, to heal him."
+                ],
+                nextState: null,
+                godState: 'ares'
+            },
+            high: {
+                message: [
+                    "Oh, what a commotion Ares makes at Troy! Athena guides the spear of Diomedes into my son, and he roars with the force of ten thousand warriors! He rushes back to Olympus and complains to me about Athena's interference. The mighty god of war, complaining about a wound! I tell him precisely what I think of his reckless behaviour, though naturally, I ensure he receives treatment.",
+                    "You see, young mortal, Ares possesses tremendous strength, but Athena understands how to use hers. During the Trojan War, she guides Diomedes against her brother, forcing Ares to abandon the battlefield. He returns to me expecting sympathy, but my patience wears thin! I remind him that his love of conflict brings these troubles upon himself. Still, beneath my frustration, he remains my son, and no father wishes to see his child suffer."
+                ],
+                nextState: null,
+                godState: 'ares'
+            }
+        },
+        imprisonment: {
+            low: {
+                message: [
+                    "The giants Otus and Ephialtes overpower Ares and imprison him inside a bronze jar for thirteen months. Hermes eventually rescues him. Strength alone does not guarantee victory, mortal.",
+                    "My son Ares falls captive to two giants known as the Aloadae. They imprison him inside a bronze jar, where he remains until Hermes comes to his rescue. A rather humiliating ordeal for the god of war."
+                ],
+                nextState: null,
+                godState: 'ares'
+            },
+            medium: {
+                message: [
+                    "The giants Otus and Ephialtes possess enormous strength, enough to overpower even Ares! They imprison him inside a bronze jar for thirteen months. Fortunately, Hermes discovers his whereabouts and rescues him. I suspect my son finds the experience rather damaging to his pride.",
+                    "Imagine the mighty god of war trapped inside a bronze jar, mortal! The giants Otus and Ephialtes imprison Ares, leaving him helpless for thirteen months. His brother Hermes eventually frees him. For once, Ares finds himself in a situation that swinging a sword cannot resolve!"
+                ],
+                nextState: null,
+                godState: 'ares'
+            },
+            high: {
+                message: [
+                    "Ha! Now there is a tale Ares prefers I keep to myself! Two giants, Otus and Ephialtes, overpower my son and imprison him inside a bronze jar. Thirteen months he spends in there! Fortunately, the giants' stepmother, Eriboea, informs Hermes, who rescues him. The mighty god of war owes his freedom to the god of cunning. I never tire of reminding him of that!",
+                    "My son Ares considers himself nearly invincible, young mortal, but the giants Otus and Ephialtes certainly challenge that belief! They imprison him inside a bronze jar, where he suffers for thirteen months. Thankfully, Hermes discovers his predicament and frees him before he perishes. I am grateful for Hermes' resourcefulness, though I cannot resist teasing Ares about his rather undignified captivity!"
+                ],
+                nextState: null,
+                godState: 'ares'
+            }
+        },
+    },
+    awaitingHermesDetail: {
+        cattle: {
+            low: {
+                message: [
+                    "On the very day of his birth, Hermes steals fifty of Apollo's cattle and conceals their tracks. He eventually offers Apollo a lyre to settle their dispute. A troublesome child from the very beginning.",
+                    "Hermes steals Apollo's cattle and attempts to deny all knowledge of the theft. Naturally, I see through his deception and order him to return them. Even a god must answer to Zeus."
+                ],
+                nextState: null,
+                godState: 'hermes'
+            },
+            medium: {
+                message: [
+                    "My son Hermes scarcely enters the world before he begins causing trouble! He steals fifty of Apollo's cattle and cleverly disguises their tracks. When Apollo brings him before me, Hermes insists he is far too young to commit such a crime. The audacity of that boy!",
+                    "Hermes fashions a lyre from a tortoise shell before setting off to steal Apollo's cattle. When Apollo discovers the culprit, Hermes offers him the instrument to settle their dispute. Somehow, that mischievous son of mine turns a theft into a rather successful exchange!"
+                ],
+                nextState: null,
+                godState: 'hermes'
+            },
+            high: {
+                message: [
+                    "Oh, how this tale amuses me! Hermes steals fifty of Apollo's cattle on the very day of his birth, cleverly concealing their tracks. Apollo brings him before my throne, furious, whilst Hermes insists that he is merely a helpless infant! Ha! Does he truly expect to deceive the King of Olympus? I cannot help but laugh at his extraordinary audacity, though I command him to return the cattle.",
+                    "Imagine my delight, young mortal, when Apollo storms before my throne accusing his newborn brother of theft! Hermes denies everything, of course, but nothing escapes my judgement. I order him to return the cattle, and the cunning little rascal offers Apollo a lyre of his own invention. Apollo becomes so enchanted by its music that the two settle their quarrel. Only Hermes manages to make a friend out of someone he steals from!"
+                ],
+                nextState: null,
+                godState: 'hermes'
+            }
+        },
+        argus: {
+            low: {
+                message: [
+                    "Hera appoints Argus, a hundred-eyed giant, to guard Io. I command Hermes to free her, and he lulls the giant to sleep before slaying him. My son proves particularly useful in such matters.",
+                    "Argus possesses a hundred eyes, making him an exceptionally vigilant guardian. Nevertheless, Hermes overcomes him through cunning rather than strength. There is a reason I entrust my son with such tasks, mortal."
+                ],
+                nextState: null,
+                godState: 'hermes'
+            },
+            medium: {
+                message: [
+                    "Hera places Io, who takes the form of a cow, under the watch of Argus. The giant possesses a hundred eyes, some of which remain open even whilst he sleeps! I send Hermes to rescue her, and he uses music and storytelling to lull every one of those eyes to sleep. A rather ingenious solution, wouldn't you agree?",
+                    "When Hera appoints Argus to guard Io, I entrust Hermes with her rescue. My son disguises himself as a shepherd and entertains the giant until all his eyes close. He then slays Argus and frees Io. You see, mortal, there are occasions when Hermes' talent for deception proves remarkably convenient!"
+                ],
+                nextState: null,
+                godState: 'hermes'
+            },
+            high: {
+                message: [
+                    "Now this is where my son's cunning truly shines! Hera entrusts Io to Argus, a giant with a hundred eyes. She considers him the perfect guardian, but she underestimates Hermes! At my command, he approaches disguised as a shepherd, charming Argus with music and stories until every last eye closes. He slays the giant and frees Io. Magnificent! Not even a hundred eyes are enough to outwit my son!",
+                    "Hera and I occasionally disagree, young mortal, and Io is a particularly troublesome example! Hera places her under the watch of the hundred-eyed Argus, so I summon Hermes to resolve the matter. He lulls the giant to sleep and slays him, earning the title Argus-slayer. Hera honours her fallen guardian by placing his eyes upon the tail of her sacred peacock. A beautiful tribute, I admit, though I doubt she shares my admiration for Hermes' ingenuity!"
+                ],
+                nextState: null,
+                godState: 'hermes'
+            }
+        },
+        yes: {
+            low: {
+                message: [
+                    "Which tale, mortal? The theft of Apollo's cattle or the defeat of Argus?",
+                    "Be more specific. Shall I speak of Apollo's cattle or the hundred-eyed giant Argus?"
+                ],
+                nextState: 'awaitingHermesDetail',
+                godState: 'hermes'
+            },
+            medium: {
+                message: [
+                    "Very well! Shall I recount how Hermes steals Apollo's cattle or how he rescues Io from the hundred-eyed Argus?",
+                    "My son certainly provides me with some entertaining tales. Which interests you, mortal? His mischief with Apollo's cattle or his cunning defeat of Argus?"
+                ],
+                nextState: 'awaitingHermesDetail',
+                godState: 'hermes'
+            },
+            high: {
+                message: [
+                    "Excellent! Shall I entertain you with the tale of Hermes stealing Apollo's cattle, or demonstrate why I place such trust in him through his encounter with Argus?",
+                    "Ha! I rather enjoy speaking of that mischievous son of mine. His theft of Apollo's cattle never fails to amuse me, whilst his defeat of Argus fills me with pride. Which tale shall I share, young mortal?"
+                ],
+                nextState: 'awaitingHermesDetail',
+                godState: 'hermes'
+            }
+        },
+        no: {
+            low: {
+                message: [
+                    "Very well, mortal. Choose another subject.",
+                    "As you wish. I have other matters to discuss."
+                ],
+                nextState: null,
+                godState: null
+            },
+            medium: {
+                message: [
+                    "Very well! Hermes causes enough mischief without us dwelling upon it.",
+                    "As you wish, mortal. There are plenty of other tales within my realm."
+                ],
+                nextState: null,
+                godState: null
+            },
+            high: {
+                message: [
+                    "Of course! Though I suspect Hermes appreciates us keeping his mischief to ourselves. What else captures your curiosity, young mortal?",
+                    "Very well! With a family as troublesome as mine, the King of Olympus never runs short of entertaining stories. What else interests you?"
+                ],
+                nextState: null,
+                godState: null
+            }
+        },
+    },
+    awaitingTitanDetail: {
+        kronos: {
+            low: {
+                message: [
+                    "Kronos? A mighty Titan, certainly, but a foolish ruler. He overthrows Ouranos with a sickle and claims the cosmos for himself. Naturally, his reign is no match for mine.",
+                    "Kronos ruled during the Golden Age, when mortals know neither hardship nor toil. Yet for all his power, he cannot escape his own cowardice."
+                ],
+                nextState: null,
+                godState: 'kronos'
+            },
+            medium: {
+                message: [
+                    "Ah, Kronos! When Gaia calls upon her children to overthrow Ouranos, he alone among his brothers accepts the challenge. Armed with a mighty sickle, he claims dominion over the cosmos. I respect his courage, mortal, though I find his abilities as a ruler considerably less impressive.",
+                    "Kronos rules during what mortals call the Golden Age. The earth provides food in abundance, and humanity lives without hardship or toil. Yet the foolish Titan spends his reign fearing a prophecy! What good is supreme power if one lives in constant fear of losing it?"
+                ],
+                nextState: null,
+                godState: 'kronos'
+            },
+            high: {
+                message: [
+                    "Ah, my father! A formidable Titan with an ambition almost as great as my own! When Gaia presents him with a mighty sickle, he overthrows Ouranos and claims the cosmos for himself. I must admire his audacity! Though it amuses me greatly that the very Titan who overthrows his own father believes his children incapable of doing the same. How terribly mistaken he is!",
+                    "Kronos rules over a remarkable era known as the Golden Age, young mortal. Your kind enjoys abundant food, peaceful lives and freedom from toil. A magnificent achievement, I grant him that! Yet the mighty ruler of the cosmos fears his own children so greatly that he swallows them. Ha! Imagine possessing such tremendous power and trembling at the thought of an infant. Such cowardice is unworthy of a king!"
+                ],
+                nextState: null,
+                godState: 'kronos'
+            }
+        },
+        rhea: {
+            low: {
+                message: [
+                    "Rhea is the Titaness of motherhood and the mother of six Olympian gods. She possesses considerably more wisdom than her husband Kronos.",
+                    "Rhea protects her children against the tyranny of Kronos. Even I owe a great deal to her courage, mortal."
+                ],
+                nextState: null,
+                godState: 'rhea'
+            },
+            medium: {
+                message: [
+                    "Ah, my mother Rhea! She is the Titaness of motherhood and fertility, and mother to Hestia, Demeter, Hera, Hades, Poseidon and myself. Raising such a formidable family is no small accomplishment, I assure you!",
+                    "My mother is remarkably cunning, mortal. When Kronos demands to swallow me, she wraps a stone in cloth and presents it to him instead. Ha! The mighty ruler of the cosmos cannot distinguish a stone from his own son! Never underestimate the wisdom of Rhea."
+                ],
+                nextState: null,
+                godState: 'rhea'
+            },
+            high: {
+                message: [
+                    "Ah, my beloved mother! Rhea possesses a courage that I greatly admire. When Kronos threatens her children, she seeks the assistance of Gaia and Ouranos and conceals me upon Crete. Imagine defying the most powerful Titan in the cosmos to protect your child! I command the heavens themselves, young mortal, yet I owe my very existence to her bravery.",
+                    "Rhea is a magnificent Titaness, young mortal! She is associated with motherhood, fertility and the protection of her children. Lions accompany her, a fitting symbol of her strength and majesty. Whilst Kronos demands obedience through fear, my mother commands respect through her wisdom and devotion. Few possess the strength of character that she does!"
+                ],
+                nextState: null,
+                godState: 'rhea'
+            }
+        },
+        hyperion: {
+            low: {
+                message: [
+                    "Hyperion is one of the twelve original Titans and represents heavenly light. A magnificent power, certainly, though the heavens answer to me.",
+                    "Hyperion is the father of Helios, Selene and Eos, who govern the sun, moon and dawn. A rather distinguished family, mortal."
+                ],
+                nextState: null,
+                godState: 'hyperion'
+            },
+            medium: {
+                message: [
+                    "Ah, Hyperion! The Titan of heavenly light and brother to Kronos. His union with Theia produces three remarkable children: Helios, the sun, Selene, the moon, and Eos, the dawn. Few families can boast such a magnificent contribution to the heavens!",
+                    "Hyperion belongs to the first generation of Titans, born to Gaia and Ouranos. His name means 'the one above', a rather grand title, wouldn't you agree? Though I can think of someone considerably more deserving of it!"
+                ],
+                nextState: null,
+                godState: 'hyperion'
+            },
+            high: {
+                message: [
+                    "Hyperion commands my respect, young mortal! Through his union with Theia comes Helios, who drives his radiant chariot across the sky, Selene, who illuminates the night, and Eos, who welcomes each new day with her rosy fingers. Imagine having three children responsible for such magnificent sights! Even I must acknowledge the splendour of his family.",
+                    "Ah, Hyperion, the Titan of heavenly light! His son Helios possesses such remarkable sight that little escapes his attention beneath the sun. His daughter Selene brings her gentle radiance to the night, whilst Eos announces the arrival of each new day. A rather impressive family, I admit! Though magnificent as their celestial duties are, none command the heavens quite like Zeus!"
+                ],
+                nextState: null,
+                godState: 'hyperion'
+            }
+        },
+    }
 }
 
 module.exports = {

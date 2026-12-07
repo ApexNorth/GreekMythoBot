@@ -5,7 +5,7 @@
 }
 
 .god-selection-header {
-    background: url('../assets/selection/olympus-header.png');
+    background: url('../assets/selection/olympus-header.webp');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -227,11 +227,11 @@
 }
 
 .god-group--olympians::after {
-    background-image: url('../assets/selection/titans-sky.png');
+    background-image: url('../assets/selection/titans-sky.webp');
 }
 
 .god-group--titans::after {
-    background-image: url('../assets/selection/primordials-sky.png');
+    background-image: url('../assets/selection/primordials-sky.webp');
 }
 
 /* Era headings */

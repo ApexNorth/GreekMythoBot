@@ -9,6 +9,134 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 7 December 2026: Zeus's real pose pictures (George)
+
+**Added**
+- The 15 real pictures of Zeus (5 moods x 3 frames) replace the placeholders, so he now really moves
+  while he thinks or talks, and each mood has its own gesture: thinking strokes his beard, happy
+  opens his arms wide, neutral explains with an open palm, annoyed wags a finger with a hand on his
+  hip, and angry raises a crackling thunderbolt.
+- The pictures were cut from 5 sprite sheets and lined up by the cloud he stands on, so he doesn't
+  jump when the frames or moods swap. They're WebP, about 100 KB each, and the page only loads the
+  moods it shows.
+
+**Changed**
+- `data/zeusPoses.js` finds the pictures by name (`zeus-<mood>-<frame>.webp`) instead of using the
+  placeholder.
+
+## 6 December 2026: The gods' words type out letter by letter, and Zeus moves while he talks (George)
+
+**Added**
+- A god's new messages (their greeting and every reply) now appear letter by letter, like the text
+  boxes in old video games. Long replies speed up so it never takes more than about 3 seconds. The
+  bubble is full size from the start, so the text doesn't jump around as it types. Earlier messages
+  you come back to show straight away.
+- Screen readers get the whole message at once instead of letter by letter.
+- Each of Zeus's poses now has 3 frames (still, arm halfway, arm up). While he thinks or talks they
+  play in turn, so he gestures as the words appear, then he goes back to standing still. For now all
+  the frames are placeholders using today's Zeus picture; the new art only needs importing in
+  `data/zeusPoses.js`.
+
+**Changed**
+- Send waits until the god has finished "speaking" before you can send the next message, so two
+  replies never type over each other.
+- With "reduce motion" switched on, the text appears all at once and Zeus stays still (NFR-04).
+
+## 6 December 2026: Zeus changes pose, and thinks before he answers (George)
+
+**Added**
+- Zeus's big figure on the chat page now changes pose: a "thinking" pose while he works out his
+  answer, then a pose that matches how he feels about the player (happy 67-100, neutral 34-66,
+  annoyed 1-33, angry 0, the same groups as the favour panel). The old pose fades out and the new
+  one fades in; with "reduce motion" switched on it just swaps (NFR-04).
+- The poses live in `data/zeusPoses.js`. For now they're placeholders that all use today's Zeus
+  picture; the new art only needs to be imported there.
+
+**Changed**
+- Replies now appear about 0.9 seconds after you send a message instead of straight away, so it
+  feels like Zeus is thinking ("…" shows meanwhile). It's always under a second after the reply
+  arrives (NFR-05).
+- `ParallaxScene` can show other pictures in place of a god's figure (used for Zeus's poses).
+
+## 6 December 2026: Delete account button on the Profile page (George)
+
+**Added**
+- A red "Delete account" button next to Log out at the bottom of the Profile page, so players can
+  ask for their account and data to be removed (BE-05, user story US-03 "As a registered user, I
+  want to be able to delete my account").
+- Clicking it opens a pop-up: "Are you sure?" with "Yes, delete it" and "No, keep it". "No" has
+  the focus, so pressing Enter by accident keeps the account. Escape also closes it.
+- "Yes" sends the request and then says "Your request has been submitted. You'll receive an email
+  once your account has been deleted." If the request fails, it says so and offers Try again.
+- For now it uses the pretend server (`requestAccountDeletion` in `demoServer.js`), marked
+  `TODO BACKEND: POST /api/user/deleteAccount`. Nothing is really deleted yet.
+
+## 6 December 2026: Smaller god and background pictures (George)
+
+**Changed**
+- The 119 god pictures, Gods page backgrounds and chat backgrounds are now WebP instead of PNG,
+  at the same size in pixels. Together they went from 156 MB to 18 MB, and the built website
+  from about 120 MB to 17 MB, so pages load much faster on phones and the project zip is
+  smaller. The pictures look the same.
+- The Gods page, chat page, parallax scenes and quiz now load the `.webp` files (only the file
+  endings changed in the code).
+
+**Not changed**
+- Eight pictures that no page uses yet were left as they are (for example `zeus-triumphant.png`
+  and `owl-leaves.png`), so Nora can decide whether to keep them.
+
+## 6 December 2026: Testing log: the whole journey with the real server, and F3 tested again (George)
+
+**Added**
+- A new part of the testing log, "Whole journey with the real server" (tests J1-J15): register,
+  log in, chat with Zeus, favour, coming back to a chat, server stopped, phone size and log out,
+  all with the real Express server and database for the first time. 14 of 15 passed. J3 failed
+  (a wrong password still logs you in) and J5 found that new players can't chat yet: both are in
+  the server code and were passed to Alex.
+- A screenshot of the chat working on a 360-pixel phone (`chat-real-server.jpg`).
+
+**Changed**
+- F3 (Forgot password) now passes, and the summary is 120 tests, 119 passed.
+- "What we haven't tested yet" now only lists the quiz, Profile and profile pictures for the real
+  server, because the rest has been tested with it.
+
+## 6 December 2026: Forgot password gives the same reply for every email (George)
+
+**Fixed**
+- Forgot password showed "Something went wrong" when the email had no account, but the "we've
+  sent you a link" message when it had one. Anyone could use that to find out which emails are
+  signed up (test F3). Now every email gets "If <email> has an account, we've sent it a link...",
+  and "Something went wrong" only shows when the server's reply makes no sense.
+
+## 6 December 2026: The god chat now talks to Nick's chat server (George)
+
+**Changed**
+- Messages on a god's chat page now go to Nick's chat server (`POST /api/chat/message`) and the
+  god's reply appears underneath, so the chat finally answers. Before, your message just sat there.
+- The page keeps the `nextState` from each reply and sends it back with the next message, as Nick
+  asked, so conversations (and the "consult a higher power?" yes/no) carry on properly.
+- When you come back to a god you've talked to before, your last 10 messages with them are shown
+  under "Your last messages with <god>", so it feels like they remember you. Gods you haven't
+  talked to yet still start with their greeting.
+- The Send button shows "Sending..." and the god shows "…" while the reply is on its way, and
+  messages are limited to 200 characters (the most Nick's server accepts).
+- If the server can't be reached, a short note says the god couldn't hear you, instead of nothing.
+- The page never saves messages itself: Nick's server does that, in the order it needs.
+- The Divine Favour panel on the chat page now reads the god's favour from the database
+  (`GET /api/user/userRelationship`), the same number Nick's chat server uses to pick the god's mood.
+  Before, it came from the pretend server, so it could say 64% while the god was acting on 50%.
+- Log in now keeps the player's userID, username and profile picture when the server sends them,
+  so the chat can tell Nick's server who is talking.
+- If the chat doesn't know who you are, it says so and the Send button stays off, instead of every
+  message failing.
+
+**Still to do** (marked `TODO BACKEND` in the code)
+- Log in only replies `{matched: 1}` at the moment, without the userID, so the chat can't reply
+  until the server sends `{userID, username, avatar}`. New players also need a favour row for each
+  god, which the chat server needs.
+
+---
+
 ## 30 November 2026: New look, step 4: the welcome message and a check of every page (George)
 
 **Changed**

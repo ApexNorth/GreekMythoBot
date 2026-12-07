@@ -1,122 +1,122 @@
 // Picture layers for god's chat backgrounds 
 // Zeus images
-import sky from '../assets/backgrounds/zeus/sky.png';
-import clouds from '../assets/backgrounds/zeus/distant-clouds.png';
-import temple from '../assets/backgrounds/zeus/temple-throne.png';
-import zeusCharacter from '../assets/backgrounds/zeus/zeus-character.png';
+import sky from '../assets/backgrounds/zeus/sky.webp';
+import clouds from '../assets/backgrounds/zeus/distant-clouds.webp';
+import temple from '../assets/backgrounds/zeus/temple-throne.webp';
+import zeusCharacter from '../assets/backgrounds/zeus/zeus-character.webp';
 
 // Athena images
-import athenaSky from '../assets/backgrounds/athena/sky.png';
-import athenaLandscape from '../assets/backgrounds/athena/landscape.png';
-import athenaAcropolis from '../assets/backgrounds/athena/acropolis.png';
-import athenaForeground from '../assets/backgrounds/athena/foreground.png';
-import athenaComplete from '../assets/backgrounds/athena/athena-complete.png';
+import athenaSky from '../assets/backgrounds/athena/sky.webp';
+import athenaLandscape from '../assets/backgrounds/athena/landscape.webp';
+import athenaAcropolis from '../assets/backgrounds/athena/acropolis.webp';
+import athenaForeground from '../assets/backgrounds/athena/foreground.webp';
+import athenaComplete from '../assets/backgrounds/athena/athena-complete.webp';
 // Aphrodite images
-import aphroditeSky from '../assets/backgrounds/aphrodite/sky.png';
-import aphroditeSea from '../assets/backgrounds/aphrodite/distant-sea.png';
-import aphroditeTemple from '../assets/backgrounds/aphrodite/temple-waves.png';
-import aphroditeCharacter from '../assets/backgrounds/aphrodite/aphrodite-character.png';
-import aphroditeForeground from '../assets/backgrounds/aphrodite/foreground.png';
-import aphroditeDetails from '../assets/backgrounds/aphrodite/doves-petals.png';
+import aphroditeSky from '../assets/backgrounds/aphrodite/sky.webp';
+import aphroditeSea from '../assets/backgrounds/aphrodite/distant-sea.webp';
+import aphroditeTemple from '../assets/backgrounds/aphrodite/temple-waves.webp';
+import aphroditeCharacter from '../assets/backgrounds/aphrodite/aphrodite-character.webp';
+import aphroditeForeground from '../assets/backgrounds/aphrodite/foreground.webp';
+import aphroditeDetails from '../assets/backgrounds/aphrodite/doves-petals.webp';
 // Ares images
-import aresSky from '../assets/backgrounds/ares/sky.png';
-import aresMountains from '../assets/backgrounds/ares/mountains.png';
-import aresFortress from '../assets/backgrounds/ares/fortress.png';
-import aresCharacter from '../assets/backgrounds/ares/ares-character.png';
-import aresForeground from '../assets/backgrounds/ares/foreground.png';
+import aresSky from '../assets/backgrounds/ares/sky.webp';
+import aresMountains from '../assets/backgrounds/ares/mountains.webp';
+import aresFortress from '../assets/backgrounds/ares/fortress.webp';
+import aresCharacter from '../assets/backgrounds/ares/ares-character.webp';
+import aresForeground from '../assets/backgrounds/ares/foreground.webp';
 // Hermes images
-import hermesSky from '../assets/backgrounds/hermes/sky.png';
-import hermesMountains from '../assets/backgrounds/hermes/mountains.png';
-import hermesCrossroads from '../assets/backgrounds/hermes/crossroads.png';
-import hermesCharacter from '../assets/backgrounds/hermes/hermes-character.png';
-import hermesForeground from '../assets/backgrounds/hermes/foreground.png';
+import hermesSky from '../assets/backgrounds/hermes/sky.webp';
+import hermesMountains from '../assets/backgrounds/hermes/mountains.webp';
+import hermesCrossroads from '../assets/backgrounds/hermes/crossroads.webp';
+import hermesCharacter from '../assets/backgrounds/hermes/hermes-character.webp';
+import hermesForeground from '../assets/backgrounds/hermes/foreground.webp';
 // Poseidon images
-import poseidonSky from '../assets/backgrounds/poseidon/sky.png';
-import poseidonSeascape from '../assets/backgrounds/poseidon/seascape.png';
-import poseidonCharacter from '../assets/backgrounds/poseidon/poseidon.png';
-import poseidonForeground from '../assets/backgrounds/poseidon/foreground.png';
+import poseidonSky from '../assets/backgrounds/poseidon/sky.webp';
+import poseidonSeascape from '../assets/backgrounds/poseidon/seascape.webp';
+import poseidonCharacter from '../assets/backgrounds/poseidon/poseidon.webp';
+import poseidonForeground from '../assets/backgrounds/poseidon/foreground.webp';
 
 // Rhea images
-import rheaSky from '../assets/backgrounds/rhea/sky.png';
-import rheaMountains from '../assets/backgrounds/rhea/mountains.png';
-import rheaMeadow from '../assets/backgrounds/rhea/meadow.png';
-import rheaCharacter from '../assets/backgrounds/rhea/rhea.png';
-import rheaForeground from '../assets/backgrounds/rhea/foreground.png';
+import rheaSky from '../assets/backgrounds/rhea/sky.webp';
+import rheaMountains from '../assets/backgrounds/rhea/mountains.webp';
+import rheaMeadow from '../assets/backgrounds/rhea/meadow.webp';
+import rheaCharacter from '../assets/backgrounds/rhea/rhea.webp';
+import rheaForeground from '../assets/backgrounds/rhea/foreground.webp';
 
 // Themis images
-import themisSky from '../assets/backgrounds/themis/sky.png';
-import themisMountains from '../assets/backgrounds/themis/mountains.png';
-import themisTemple from '../assets/backgrounds/themis/temple.png';
-import themisCharacter from '../assets/backgrounds/themis/themis.png';
-import themisForeground from '../assets/backgrounds/themis/foreground.png';
+import themisSky from '../assets/backgrounds/themis/sky.webp';
+import themisMountains from '../assets/backgrounds/themis/mountains.webp';
+import themisTemple from '../assets/backgrounds/themis/temple.webp';
+import themisCharacter from '../assets/backgrounds/themis/themis.webp';
+import themisForeground from '../assets/backgrounds/themis/foreground.webp';
 
 // Atlas images
-import atlasSky from '../assets/backgrounds/atlas/sky.png';
-import atlasLandscape from '../assets/backgrounds/atlas/landscape.png';
-import atlasCharacter from '../assets/backgrounds/atlas/atlas.png';
-import atlasForeground from '../assets/backgrounds/atlas/foreground.png';
+import atlasSky from '../assets/backgrounds/atlas/sky.webp';
+import atlasLandscape from '../assets/backgrounds/atlas/landscape.webp';
+import atlasCharacter from '../assets/backgrounds/atlas/atlas.webp';
+import atlasForeground from '../assets/backgrounds/atlas/foreground.webp';
 
 // Hyperion images
-import hyperionSky from '../assets/backgrounds/hyperion/sky.png';
-import hyperionMountains from '../assets/backgrounds/hyperion/mountains.png';
-import hyperionTemple from '../assets/backgrounds/hyperion/temple.png';
-import hyperionCharacter from '../assets/backgrounds/hyperion/hyperion.png';
-import hyperionForeground from '../assets/backgrounds/hyperion/foreground.png';
+import hyperionSky from '../assets/backgrounds/hyperion/sky.webp';
+import hyperionMountains from '../assets/backgrounds/hyperion/mountains.webp';
+import hyperionTemple from '../assets/backgrounds/hyperion/temple.webp';
+import hyperionCharacter from '../assets/backgrounds/hyperion/hyperion.webp';
+import hyperionForeground from '../assets/backgrounds/hyperion/foreground.webp';
 
 // Kronos images
-import kronosSky from '../assets/backgrounds/kronos/sky.png';
-import kronosHills from '../assets/backgrounds/kronos/hills.png';
-import kronosFields from '../assets/backgrounds/kronos/fields.png';
-import kronosCharacter from '../assets/backgrounds/kronos/kronos.png';
-import kronosForeground from '../assets/backgrounds/kronos/foreground.png';
+import kronosSky from '../assets/backgrounds/kronos/sky.webp';
+import kronosHills from '../assets/backgrounds/kronos/hills.webp';
+import kronosFields from '../assets/backgrounds/kronos/fields.webp';
+import kronosCharacter from '../assets/backgrounds/kronos/kronos.webp';
+import kronosForeground from '../assets/backgrounds/kronos/foreground.webp';
 
 // Prometheus images
-import prometheusSky from '../assets/backgrounds/prometheus/sky.png';
-import prometheusMountains from '../assets/backgrounds/prometheus/mountains.png';
-import prometheusVillage from '../assets/backgrounds/prometheus/village.png';
-import prometheusCharacter from '../assets/backgrounds/prometheus/prometheus.png';
-import prometheusForeground from '../assets/backgrounds/prometheus/foreground.png';
+import prometheusSky from '../assets/backgrounds/prometheus/sky.webp';
+import prometheusMountains from '../assets/backgrounds/prometheus/mountains.webp';
+import prometheusVillage from '../assets/backgrounds/prometheus/village.webp';
+import prometheusCharacter from '../assets/backgrounds/prometheus/prometheus.webp';
+import prometheusForeground from '../assets/backgrounds/prometheus/foreground.webp';
 
 // Ouranos images
-import ouranosSky from '../assets/backgrounds/ouranos/sky.png';
-import ouranosClouds from '../assets/backgrounds/ouranos/clouds.png';
-import ouranosPillars from '../assets/backgrounds/ouranos/pillars.png';
-import ouranosCharacter from '../assets/backgrounds/ouranos/ouranos.png';
-import ouranosForeground from '../assets/backgrounds/ouranos/foreground.png';
+import ouranosSky from '../assets/backgrounds/ouranos/sky.webp';
+import ouranosClouds from '../assets/backgrounds/ouranos/clouds.webp';
+import ouranosPillars from '../assets/backgrounds/ouranos/pillars.webp';
+import ouranosCharacter from '../assets/backgrounds/ouranos/ouranos.webp';
+import ouranosForeground from '../assets/backgrounds/ouranos/foreground.webp';
 
 // Chronos images
-import chronosSky from '../assets/backgrounds/chronos/sky.png';
-import chronosMandala from '../assets/backgrounds/chronos/mandala.png';
-import chronosDunes from '../assets/backgrounds/chronos/dunes.png';
-import chronosCharacter from '../assets/backgrounds/chronos/chronos.png';
-import chronosForeground from '../assets/backgrounds/chronos/foreground.png';
+import chronosSky from '../assets/backgrounds/chronos/sky.webp';
+import chronosMandala from '../assets/backgrounds/chronos/mandala.webp';
+import chronosDunes from '../assets/backgrounds/chronos/dunes.webp';
+import chronosCharacter from '../assets/backgrounds/chronos/chronos.webp';
+import chronosForeground from '../assets/backgrounds/chronos/foreground.webp';
 
 // Gaia images
-import gaiaSky from '../assets/backgrounds/gaia/sky.png';
-import gaiaMountains from '../assets/backgrounds/gaia/mountains.png';
-import gaiaValley from '../assets/backgrounds/gaia/valley.png';
-import gaiaCharacter from '../assets/backgrounds/gaia/gaia.png';
-import gaiaForeground from '../assets/backgrounds/gaia/foreground.png';
+import gaiaSky from '../assets/backgrounds/gaia/sky.webp';
+import gaiaMountains from '../assets/backgrounds/gaia/mountains.webp';
+import gaiaValley from '../assets/backgrounds/gaia/valley.webp';
+import gaiaCharacter from '../assets/backgrounds/gaia/gaia.webp';
+import gaiaForeground from '../assets/backgrounds/gaia/foreground.webp';
 
 // Nyx images
-import nyxSky from '../assets/backgrounds/nyx/sky.png';
-import nyxMountains from '../assets/backgrounds/nyx/mountains.png';
-import nyxPalace from '../assets/backgrounds/nyx/palace.png';
-import nyxCharacter from '../assets/backgrounds/nyx/nyx.png';
-import nyxForeground from '../assets/backgrounds/nyx/foreground.png';
+import nyxSky from '../assets/backgrounds/nyx/sky.webp';
+import nyxMountains from '../assets/backgrounds/nyx/mountains.webp';
+import nyxPalace from '../assets/backgrounds/nyx/palace.webp';
+import nyxCharacter from '../assets/backgrounds/nyx/nyx.webp';
+import nyxForeground from '../assets/backgrounds/nyx/foreground.webp';
 
 // Tartarus images
-import tartarusSky from '../assets/backgrounds/tartarus/sky.png';
-import tartarusMountains from '../assets/backgrounds/tartarus/mountains.png';
-import tartarusFortress from '../assets/backgrounds/tartarus/fortress.png';
-import tartarusCharacter from '../assets/backgrounds/tartarus/tartarus.png';
-import tartarusForeground from '../assets/backgrounds/tartarus/foreground.png';
+import tartarusSky from '../assets/backgrounds/tartarus/sky.webp';
+import tartarusMountains from '../assets/backgrounds/tartarus/mountains.webp';
+import tartarusFortress from '../assets/backgrounds/tartarus/fortress.webp';
+import tartarusCharacter from '../assets/backgrounds/tartarus/tartarus.webp';
+import tartarusForeground from '../assets/backgrounds/tartarus/foreground.webp';
 
 // Chaos images
-import chaosSky from '../assets/backgrounds/chaos/chaos-sky.png';
-import chaosHalo from '../assets/backgrounds/chaos/chaos-halo.png';
-import chaosCharacter from '../assets/backgrounds/chaos/chaos-character.png';
-import chaosOrb from '../assets/backgrounds/chaos/chaos-orb.png';
+import chaosSky from '../assets/backgrounds/chaos/chaos-sky.webp';
+import chaosHalo from '../assets/backgrounds/chaos/chaos-halo.webp';
+import chaosCharacter from '../assets/backgrounds/chaos/chaos-character.webp';
+import chaosOrb from '../assets/backgrounds/chaos/chaos-orb.webp';
 
 // Each god has image layers with different depths to create the parallax effect
 export const scenes = {

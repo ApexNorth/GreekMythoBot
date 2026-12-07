@@ -346,8 +346,12 @@
   white-space: nowrap;
 }
 
-/* Log out at the bottom of the card, under a line like the section headings */
+/* Log out and Delete account at the bottom of the card, under a line like the section headings */
 .profile-logout {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
   margin-top: 28px;
   padding-top: 20px;
   border-top: 1px solid #b59b65;

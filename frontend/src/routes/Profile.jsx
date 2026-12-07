@@ -6,10 +6,10 @@ import {describeRelationship} from '../utils/relationship.js';
 import {giftPicture} from '../utils/giftPictures.js';
 import CardCorners from '../components/CardCorners.jsx';
 import GoldDivider from '../components/GoldDivider.jsx';
+import DeleteAccount from '../components/DeleteAccount.jsx';
 import './Profile.css';
 
-// TODO BACKEND: set this to false once GET /api/profile and POST /api/user/changeAvatar work on the server.
-const USE_FAKE_SERVER = true;
+const USE_FAKE_SERVER = false;
 
 // Small round pictures of each god (assets/profile/zeus.webp ...), found by god id
 const godPictures = import.meta.glob('../assets/profile/*.webp', {eager: true, import: 'default'});
@@ -26,13 +26,12 @@ const godGroups = [
  * {ok: true, username, avatar (a number, 0 = owl), relationships: [{godName, favor}], gifts: [{giftName, groupName}]}.
  * Throws an error if the server can't be reached.
  */
-async function loadProfile(){
+async function loadProfile(userID){
   // Pretend server (utils/demoServer.js), shared with the Quiz page
   if (USE_FAKE_SERVER) {return getProfile();}
 
-  // TODO BACKEND: GET /api/profile for the logged-in player (uses the login session cookie),
   // built from Alex's userRelationships + userProfile queries
-  const response = await fetch('/api/profile');
+  const response = await fetch(`/api/user/profile?userID=${userID}`);
   return response.json();
 }
 
@@ -40,14 +39,13 @@ async function loadProfile(){
  * Saves the player's new profile picture. avatar is the picture's number (0-5), as the database stores it.
  * Alex's route replies {updated: true, userID, avatar} or {updated: false, error}.
  */
-async function savePicture(avatar){
+async function savePicture(avatar, userID){
   if (USE_FAKE_SERVER) {return saveAvatar(avatar);}
 
-  // TODO BACKEND: Alex's route also needs the player's userID, which the login doesn't give us yet (login session)
   const response = await fetch('/api/user/changeAvatar', {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({avatar}),
+    body: JSON.stringify({avatar, userID}),
   });
   return response.json();
 }
@@ -189,7 +187,7 @@ const doNothing = () => {};
  * and their gifts (FE-31, FE-32). onLogout runs when Log out is clicked (FE-04).
  * onAvatarChange tells the navbar which profile picture to show.
  */
-function Profile({onLogout = () => {}, onAvatarChange = doNothing}){
+function Profile({userID = null, onLogout = () => {}, onAvatarChange = doNothing}){
   const [profile, setProfile] = useState(null);
   const [status, setStatus] = useState('loading');
   const [attempt, setAttempt] = useState(0);
@@ -203,7 +201,7 @@ function Profile({onLogout = () => {}, onAvatarChange = doNothing}){
   // Load the profile when the page opens, and again when "Try again" is clicked
   useEffect(() => {
     let isCurrent = true;
-    loadProfile()
+    loadProfile(userID)
       .then((reply) => {
         if (!isCurrent) {return;}
         const newProfile = readProfile(reply);
@@ -216,7 +214,7 @@ function Profile({onLogout = () => {}, onAvatarChange = doNothing}){
       });
     // Ignore a reply that arrives after the player has left the page
     return () => {isCurrent = false;};
-  }, [attempt, onAvatarChange]);
+  }, [attempt, onAvatarChange, userID]);
 
   // When the picture picker closes, put the keyboard focus back on "Change picture"
   useEffect(() => {
@@ -241,7 +239,7 @@ function Profile({onLogout = () => {}, onAvatarChange = doNothing}){
     setPictureMessage({text: '', isError: false});
     setIsSaving(true);
     try {
-      const reply = await savePicture(avatarToNumber(avatar));
+      const reply = await savePicture(avatarToNumber(avatar), userID);
       if (reply && reply.updated === true && avatarFromNumber(reply.avatar) === avatar){
         setProfile({...profile, avatar});
         onAvatarChange(avatar);
@@ -339,10 +337,11 @@ function Profile({onLogout = () => {}, onAvatarChange = doNothing}){
           </>
         )}
 
-        {/* Log out is always here, even if the profile didn't load */}
+        {/* Log out and Delete account are always here, even if the profile didn't load */}
         {status !== 'loading' && (
           <div className="profile-logout">
             <button type="button" className="profile-button" onClick={handleLogout}>Log out</button>
+            <DeleteAccount userID={userID} onDeleted={handleLogout}/>
           </div>
         )}
       </section>

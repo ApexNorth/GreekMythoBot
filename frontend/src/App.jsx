@@ -24,11 +24,18 @@ function App() {
   // TODO BACKEND: Check the user's login session when the app starts
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [avatar, setAvatar] = useState(DEFAULT_AVATAR);
+  // Who is logged in (the database's userID), so the chat can tell Nick's server who's talking
+  const [userID, setUserID] = useState(null);
 
-  // After logging in, show the player's profile picture in the navbar
-  const handleLogin = () => {
+  // After logging in, remember who it is and show their profile picture in the navbar
+  const handleLogin = (player = {}) => {
     setIsLoggedIn(true);
-    // TODO BACKEND: the login reply should send the player's avatar; until then ask the pretend server
+    setUserID(typeof player.userID === 'number' ? player.userID : null);
+    if (typeof player.avatar === 'number') {
+      setAvatar(avatarFromNumber(player.avatar));
+      return;
+    }
+    // TODO BACKEND: Register doesn't send the player back yet; until then ask the pretend server
     getProfile()
       .then((reply) => {
         if (reply && reply.ok === true) {setAvatar(avatarFromNumber(reply.avatar));}
@@ -40,6 +47,7 @@ function App() {
   const handleLogout = () => {
     setIsLoggedIn(false);
     setAvatar(DEFAULT_AVATAR);
+    setUserID(null);
   };
 
   return (
@@ -71,7 +79,7 @@ function App() {
 
         <Route
           path="/chat/:god"
-          element={isLoggedIn ? <GodChat avatar={avatar} /> : <Navigate to="/login" replace />}
+          element={isLoggedIn ? <GodChat avatar={avatar} userID={userID} /> : <Navigate to="/login" replace />}
         />
 
         <Route
@@ -81,7 +89,7 @@ function App() {
 
         <Route
           path="/profile"
-          element={isLoggedIn ? <Profile onLogout={handleLogout} onAvatarChange={setAvatar} /> : <Navigate to="/login" replace />}
+          element={isLoggedIn ? <Profile userID={userID} onLogout={handleLogout} onAvatarChange={setAvatar} /> : <Navigate to="/login" replace />}
         />
       </Routes>
     </BrowserRouter>

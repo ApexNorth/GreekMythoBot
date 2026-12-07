@@ -5,14 +5,14 @@ import { useState } from 'react';
 import GodProfileModal from './GodProfileModal.jsx';
 import { godDetails } from '../data/godDetails.js';
 
-import olympiansDivider from '../assets/selection/olympians-divider.png';
-import titansDivider from '../assets/selection/titans-divider.png';
-import primordialsDivider from '../assets/selection/primordials-divider.png';
-import headerClouds from '../assets/selection/header-clouds.png';
+import olympiansDivider from '../assets/selection/olympians-divider.webp';
+import titansDivider from '../assets/selection/titans-divider.webp';
+import primordialsDivider from '../assets/selection/primordials-divider.webp';
+import headerClouds from '../assets/selection/header-clouds.webp';
 
 /* God Images and Era Groups */
 
-const imageFiles = import.meta.glob('../assets/gods/*.png', {
+const imageFiles = import.meta.glob('../assets/gods/*.webp', {
   eager: true,
   query: '?url',
   import: 'default'
@@ -84,7 +84,7 @@ function GodSelection() {
       <section className="featured-god">
         <div className="featured-god-content">
           <img
-            src={imageFiles['../assets/gods/zeus.png']}
+            src={imageFiles['../assets/gods/zeus.webp']}
             alt="Illustration of Zeus"
             className="featured-god-image"
           />
@@ -140,7 +140,7 @@ function GodSelection() {
 
           <ul className="god-list">
             {group.gods.map((god) => {
-              const godImage = imageFiles[`../assets/gods/${god.toLowerCase()}.png`];
+              const godImage = imageFiles[`../assets/gods/${god.toLowerCase()}.webp`];
 
               return (
                 <li key={god}>
@@ -183,7 +183,7 @@ function GodSelection() {
       {selectedGod && (
         <GodProfileModal
           god={godDetails[selectedGod.toLowerCase()]}
-          image={imageFiles[`../assets/gods/${selectedGod.toLowerCase()}.png`]}
+          image={imageFiles[`../assets/gods/${selectedGod.toLowerCase()}.webp`]}
           onClose={() => setSelectedGod(null)}
         />
       )}

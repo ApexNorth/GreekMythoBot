@@ -68,7 +68,7 @@ const intents = {
         weight: 2, keywords: ['advice','words of wisdom','give me a tip','wise words','guidance']
     },
     question: {
-        weight: 2, keywords: ['ask you','question','questions','what can i ask','what can we talk about','what can you tell me','what can we discuss','conversation topics','answers','what do you know','learn','help','info','information','can you do','can we do','what can you','tell me']
+        weight: 2, keywords: ['wondering about','ask you','question','questions','what can i ask','what can we talk about','what can you tell me','what can we discuss','conversation topics','answers','what do you know','learn','help','info','information','can you do','can we do','what can you']
     },
     mood: {
         weight: 2, keywords: ['how are you','how are things','how are you doing','how do you feel','how is your day']
@@ -111,6 +111,9 @@ const intents = {
     },
     duties: {
         weight: 3, keywords: ['what do you do','what do you do all day','what do you do every day','daily routine','daily life','daily activities','duties','responsibilities','your job','your role','how do you spend your time','what keeps you busy','occupation','your purpose','what is your job']
+    },
+    titans: {
+        weight: 3, keywords: ["titan", "titans", "titaness", "titanesses"]
     },
     yes: { 
         weight: 0, keywords: ['yes', 'yeah', 'yep', 'sure', 'of course', 'indeed','dont mind', 'do not mind']
