@@ -22,7 +22,8 @@ function Navbar({isLoggedIn, onLogout, avatar}){
 
   return (
     <nav className="navbar" aria-label="Main">
-      <NavLink to={isLoggedIn ? TRAVEL_PAGE : '/'} end className="navbar-logo">The Descent</NavLink>
+      {/* The logo always goes to the homepage, so players can get back to it after logging in */}
+      <NavLink to="/" end className="navbar-logo">The Descent</NavLink>
 
       {isLoggedIn ? (
         // Logged in: back to the gods, your profile, and Log out
