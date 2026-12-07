@@ -1,9 +1,6 @@
 import './GodSelection.css';
 import { useNavigate } from 'react-router-dom';
 import SelectionParallax from './SelectionParallax.jsx';
-import { useState } from 'react';
-import GodProfileModal from './GodProfileModal.jsx';
-import { godDetails } from '../data/godDetails.js';
 
 import olympiansDivider from '../assets/selection/olympians-divider.webp';
 import titansDivider from '../assets/selection/titans-divider.webp';
@@ -57,7 +54,6 @@ function handleSelectionParallax(event) {
 
 function GodSelection() {
   const navigate = useNavigate();
-  const [selectedGod, setSelectedGod] = useState(null);
 
   return (
     <div className="god-selection-page">
@@ -159,7 +155,7 @@ function GodSelection() {
                       <button
                         type="button"
                         className="god-explore-button"
-                        onClick={() => setSelectedGod(god)}
+                        onClick={() => navigate(`/god/${god.toLowerCase()}`)}
                       >
                         <span aria-hidden="true">📖</span> Explore
                       </button>
@@ -179,14 +175,6 @@ function GodSelection() {
           </ul>
         </section>
       ))}
-      {/* Educational god profile */}
-      {selectedGod && (
-        <GodProfileModal
-          god={godDetails[selectedGod.toLowerCase()]}
-          image={imageFiles[`../assets/gods/${selectedGod.toLowerCase()}.webp`]}
-          onClose={() => setSelectedGod(null)}
-        />
-      )}
     </div>
   );
 }

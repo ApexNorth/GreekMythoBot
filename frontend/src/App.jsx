@@ -13,6 +13,7 @@ import GodSelection from './components/GodSelection.jsx';
 import GodChat from './components/GodChat.jsx';
 import {DEFAULT_AVATAR, avatarFromNumber} from './data/avatars.js';
 import {getProfile} from './utils/demoServer.js';
+import GodProfile from './components/GodProfile.jsx';
 import './App.css';
 
 function test(test){
@@ -85,6 +86,13 @@ function App() {
         <Route
           path="/quiz/:god"
           element={isLoggedIn ? <Quiz /> : <Navigate to="/login" replace />}
+        />
+
+        <Route
+          path="/god/:god"
+          element={
+            isLoggedIn ? <GodProfile /> : <Navigate to="/login" replace />
+          }
         />
 
         <Route

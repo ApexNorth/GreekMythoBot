@@ -3,10 +3,17 @@ import { scenes } from './parallaxScenes.js';
 
 /**
  * Displays the background layers for the selected god.
- * characterPictures (optional): pictures to show instead of the god's own figure, e.g. Zeus's poses
- * fading into each other: [{ key, src, className }].
+ *
+ * @param {Object} props - Component properties.
+ * @param {string} props.god - Current god's scene.
+ * @param {Array|null} props.characterPictures - Optional animated character pictures.
+ * @param {string|null} props.supportingGodPicture - Optional supporting god illustration.
  */
-function ParallaxScene({ god, characterPictures = null }) {
+function ParallaxScene({
+    god,
+    characterPictures = null,
+    supportingGodPicture = null
+}) {
     const layers = scenes[god];
 
     if (!layers) return null;
@@ -34,6 +41,16 @@ function ParallaxScene({ god, characterPictures = null }) {
                     />
                 );
             })}
+
+            {/* Supporting god introduced during the conversation */}
+            {supportingGodPicture && (
+                <img
+                    key={supportingGodPicture}
+                    src={supportingGodPicture}
+                    alt=""
+                    className="supporting-god-character"
+                />
+            )}
         </div>
     );
 }

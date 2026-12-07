@@ -2,7 +2,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useState, useRef, useEffect, useCallback } from 'react';
 import './GodChat.css';
 import ParallaxScene from './ParallaxScene.jsx';
-import { scenes } from './parallaxScenes.js';
+import { scenes, supportingGods } from './parallaxScenes.js';
 import olympiansDivider from '../assets/selection/olympians-divider.webp';
 import titansDivider from '../assets/selection/titans-divider.webp';
 import primordialsDivider from '../assets/selection/primordials-divider.webp';
@@ -12,6 +12,8 @@ import { avatarPicture } from '../data/avatars.js';
 import { godDetails } from '../data/godDetails.js';
 import godIds from '../data/godIds.js';
 import { zeusPoses, poseForFavour, TALKING_FRAMES } from '../data/zeusPoses.js';
+import OfferingModal from './OfferingModal.jsx';
+import { moveParallax, resetParallax } from '../utils/parallaxMovement.js';
 
 // How long the god "thinks" before the reply appears, counted from when the message was sent.
 // Under a second, so a reply is never held back more than a second after it arrives (NFR-05).
@@ -42,6 +44,41 @@ async function loadFavour(userID, godID) {
   const rows = await response.json();
   const favor = Array.isArray(rows) && rows[0] ? rows[0].favor : null;
   return typeof favor === 'number' ? Math.min(100, Math.max(0, favor)) : null;
+}
+/**
+ * Retrieves the player's gift inventory from the server.
+ * @param {number} userID - Logged-in player's ID.
+ * @returns {Promise<Array>} Gifts and available quantities.
+ */
+async function loadGiftInventory(userID) {
+  if (userID === null) {
+    throw new Error('Nobody is logged in');
+  }
+
+  const response = await fetch(
+    `/api/user/profile?userID=${encodeURIComponent(userID)}`
+  );
+
+  if (!response.ok) {
+    throw new Error('Could not load gift inventory');
+  }
+
+  const data = await response.json();
+
+  if (!data.ok || !Array.isArray(data.gifts)) {
+    throw new Error('Invalid gift inventory response');
+  }
+
+  return data.gifts
+    .filter((gift) =>
+      typeof gift.giftName === 'string' &&
+      Number.isInteger(gift.giftCount) &&
+      gift.giftCount > 0
+    )
+    .map((gift) => ({
+      name: gift.giftName,
+      quantity: gift.giftCount
+    }));
 }
 
 /** Sends one message to Nick's chat server. Replies {message, nextState}; nextState goes back with the next message. */
@@ -189,6 +226,13 @@ function GodChat({ avatar, userID = null }) {
   const godID = godIds[god];
 
   const [message, setMessage] = useState('');
+
+  // Controls whether the offering modal is open
+  const [isOfferingOpen, setIsOfferingOpen] = useState(false);
+  // Player's gift inventory
+  const [giftInventory, setGiftInventory] = useState([]);
+  const [isInventoryLoading, setIsInventoryLoading] = useState(false);
+  const [inventoryError, setInventoryError] = useState('');
   const messagesRef = useRef(null);
 
   // The conversation, saved with the god it belongs to: {god, messages, historyCount, nextState, isWaiting, isTalking}
@@ -304,6 +348,27 @@ function GodChat({ avatar, userID = null }) {
       return { ...current, ...changes, messages: [...current.messages, ...entries] };
     });
   }
+  /**
+     * Opens the offering modal and retrieves the player's
+     * current gift inventory from the server.
+     */
+    async function handleOpenOffering() {
+      setIsOfferingOpen(true);
+      setIsInventoryLoading(true);
+      setInventoryError('');
+      setGiftInventory([]);
+
+      try {
+        const gifts = await loadGiftInventory(userID);
+        setGiftInventory(gifts);
+      } catch {
+        setInventoryError(
+          'Unable to load your gifts. Please try again.'
+        );
+      } finally {
+        setIsInventoryLoading(false);
+      }
+    }
 
   // Show the player's message, send it to the server, then show the god's reply (or a message if it failed)
   function handleSend() {
@@ -328,48 +393,17 @@ function GodChat({ avatar, userID = null }) {
       });
   }
 
-  // Move background layers when the mouse moves
-  function handleMouseMove(event) {
-    const layers = scenes[god];
-
-    if (!layers) return;
-
-    const area = event.currentTarget.getBoundingClientRect();
-
-    const x = (event.clientX - area.left) / area.width - 0.5;
-    const y = (event.clientY - area.top) / area.height - 0.5;
-
-    const page = event.currentTarget;
-    page.style.setProperty('--parallax-duration', '180ms');
-
-    layers.forEach((layer) => {
-      page.style.setProperty(
-        `--${layer.id}-shift`,
-        `${-x * layer.depth}px, ${-y * layer.depth}px`
-      );
-    });
-  }
-
-  // Return layers to original position
-  function handleMouseLeave(event) {
-    const layers = scenes[god];
-
-    if (!layers) return;
-
-    const page = event.currentTarget;
-    page.style.setProperty('--parallax-duration', '900ms');
-
-    layers.forEach((layer) => {
-      page.style.removeProperty(`--${layer.id}-shift`);
-    });
+  // Zeus is the only god available for direct conversation
+  if (god !== 'zeus') {
+    return <Navigate to="/travel" replace />;
   }
 
 
   return (
     <main
       className={`god-chat-preview ${god}-chat-preview god-chat--${godEras[god] ?? 'olympians'}`}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
+      onMouseMove={(event) => moveParallax(event, scenes[god])}
+      onMouseLeave={(event) => resetParallax(event, scenes[god])}
     >
       <ParallaxScene god={god} characterPictures={zeusPictures} />
 
@@ -506,8 +540,7 @@ function GodChat({ avatar, userID = null }) {
             <button
               type="button"
               className="god-interaction-button"
-              disabled
-              title="Offerings coming soon"
+              onClick={handleOpenOffering}
             >
               <span aria-hidden="true">🏛️</span> Make an Offering
             </button>
@@ -522,6 +555,18 @@ function GodChat({ avatar, userID = null }) {
           </aside>
 
         </div>
+      )}
+
+      {/* Offering selection modal */}
+      {isOfferingOpen && (
+        <OfferingModal
+          gifts={giftInventory}
+          isLoading={isInventoryLoading}
+          error={inventoryError}
+          onRetry={handleOpenOffering}
+          onClose={() => setIsOfferingOpen(false)}
+          onOffer={(gift) => console.log('Selected offering:', gift)}
+        />
       )}
     </main>
   );

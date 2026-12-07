@@ -1,0 +1,176 @@
+/* Educational god profile page */
+.god-profile-page {
+    position: relative;
+    isolation: isolate;
+    min-height: calc(100dvh - 70px);
+    padding: 30px 4%;
+    box-sizing: border-box;
+    overflow: hidden;
+    background-color: #19243d;
+    color: #f5ead6;
+}
+
+/* Back navigation */
+.god-profile-back {
+    position: relative;
+    z-index: 1;
+    display: table;
+    margin-bottom: 24px;
+    padding: 10px 18px;
+
+    background-color: rgba(25, 36, 61, 0.94);
+    border: 1px solid #b59b65;
+    border-radius: 6px;
+    color: #e9c56b;
+    text-decoration: none;
+}
+
+.god-profile-back:hover {
+    text-decoration: underline;
+}
+
+/* Mythology information panel */
+.god-profile-panel {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 480px);
+    max-height: calc(100dvh - 180px);
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 30px;
+
+    background: rgba(25, 36, 61, 0.94);
+    border: 1px solid #b59b65;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+.god-profile-panel h1 {
+    margin: 10px 0 20px;
+    font-family: Georgia, serif;
+    font-size: 42px;
+    color: #e9c56b;
+    text-align: center;
+}
+
+.god-profile-era {
+    display: block;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 13px;
+    color: #d5bd88;
+}
+
+.god-profile-panel h2 {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    color: #e9c56b;
+    margin-top: 24px;
+}
+
+.god-profile-panel p {
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.god-profile-divider {
+    color: #e9c56b;
+    text-align: center;
+    margin: 20px 0;
+}
+
+/* Quiz button */
+.god-profile-quiz-button {
+    display: block;
+    margin-top: 28px;
+    padding: 12px;
+    border: 1px solid #b59b65;
+    border-radius: 6px;
+    background-color: #303d54;
+    color: #e9c56b;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 180ms ease;
+}
+
+.god-profile-quiz-button:hover {
+    background-color: #44536b;
+}
+
+.god-profile-page a:focus-visible {
+    outline: 2px solid #e9c56b;
+    outline-offset: 4px;
+}
+
+/* Smaller screens */
+@media (max-width: 768px) {
+    .god-profile-page {
+        padding: 20px 5%;
+    }
+
+    .god-profile-panel {
+        width: 100%;
+        max-height: none;
+        padding: 22px;
+        margin-top: 35vh;
+    }
+
+    .god-profile-panel h1 {
+        font-size: 34px;
+    }
+}
+
+/* Decorative Greek corners */
+.god-profile-panel .panel-corner {
+    position: absolute;
+    width: 45px;
+    height: 45px;
+    pointer-events: none;
+}
+
+.god-profile-panel .top-left {
+    top: 8px;
+    left: 8px;
+}
+
+.god-profile-panel .top-right {
+    top: 8px;
+    right: 8px;
+    transform: rotate(90deg);
+}
+
+.god-profile-panel .bottom-left {
+    bottom: 8px;
+    left: 8px;
+    transform: rotate(-90deg);
+}
+
+.god-profile-panel .bottom-right {
+    bottom: 8px;
+    right: 8px;
+    transform: rotate(180deg);
+}
+
+/* Disabled chat button for future expansion */
+.god-profile-coming-soon {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px;
+    border: 1px solid #7c8492;
+    border-radius: 6px;
+    background-color: #303746;
+    color: #b5bbc5;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: not-allowed;
+    opacity: 0.75;
+}
+
+/* Reduced-motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .god-profile-quiz-button {
+        transition: none;
+    }
+}
