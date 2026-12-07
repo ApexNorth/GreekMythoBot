@@ -9,6 +9,21 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 7 December 2026: Testing log: "Zeus only" with the real server (George)
+
+**Added**
+- A new section in `docs/testing/testing-log.md`, "Zeus only, with the real server" (Z1-Z19,
+  all passed): the reworded homepage and Meet Zeus, Zeus's card and the other gods on the
+  Profile, and the quiz on the real server (Zeus's favour from the database, gifts saved and shown
+  on the Profile, the server failing while saving, keyboard only, phone to big screen). Three
+  screenshots.
+
+**Changed**
+- The summary is now 139 tests, 138 passed. J3 (wrong password), J5 (new players had no favour)
+  and J9 (the quiz showed a different favour) are fixed and moved out of "Still open". The old
+  Homepage, Profile and Quiz sections say what changed on 7 December, and "What we haven't
+  tested yet" lists the parts waiting for the server.
+
 ## 7 December 2026: Keyboard focus lands on the quiz score again (George)
 
 **Fixed**
