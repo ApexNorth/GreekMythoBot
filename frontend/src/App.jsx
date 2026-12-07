@@ -84,7 +84,7 @@ function App() {
 
         <Route
           path="/quiz/:god"
-          element={isLoggedIn ? <Quiz /> : <Navigate to="/login" replace />}
+          element={isLoggedIn ? <Quiz userID={userID} /> : <Navigate to="/login" replace />}
         />
 
         <Route

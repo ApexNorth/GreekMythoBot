@@ -9,6 +9,23 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 7 December 2026: The quiz uses the real server (George)
+
+**Changed**
+- The quiz now uses Nick's real server instead of the pretend one, so it shows the same numbers as
+  everywhere else (George: everything has to match the server). Zeus's favour bar comes from the
+  database (`GET /api/user/userRelationship`), and a gift for 3 or more right answers is saved on the
+  player's profile with `POST /api/gift/addGift`, so it shows up on the Profile straight away. It is
+  always a gift from that god's group that the player doesn't have yet.
+- Answers are marked on the page (the questions are in the front end for now).
+- `data/gifts.js` now has each gift's giftID from the database (they start at 2), which `addGift` needs.
+
+**Removed**
+- Things the server can't save yet: Zeus's quiz changing his favour, the 2 tries a day ("Come back
+  tomorrow" and "Reset for demo") and the favour change messages. They come back once Nick adds the
+  routes (marked `TODO BACKEND` at the top of `Quiz.jsx`).
+- The quiz parts of the pretend server (`utils/demoServer.js`), and the quiz styles nothing uses now.
+
 ## 7 December 2026: "The world of the myths" and new feature cards on the homepage (George)
 
 **Changed**
