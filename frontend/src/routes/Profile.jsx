@@ -2,11 +2,14 @@ import {useState, useEffect, useRef, startTransition} from 'react';
 import {Link, useNavigate} from 'react-router-dom';
 import {getProfile, saveAvatar} from '../utils/demoServer.js';
 import {avatars, avatarPicture, avatarName, avatarToNumber, avatarFromNumber} from '../data/avatars.js';
-import {describeRelationship} from '../utils/relationship.js';
+import {describeRelationship, FAVOUR_GOD} from '../utils/relationship.js';
+import {zeusPoses, poseForFavour} from '../data/zeusPoses.js';
+import godIds from '../data/godIds.js';
 import {giftPicture} from '../utils/giftPictures.js';
 import CardCorners from '../components/CardCorners.jsx';
 import GoldDivider from '../components/GoldDivider.jsx';
 import DeleteAccount from '../components/DeleteAccount.jsx';
+import ComingSoon from '../components/ComingSoon.jsx';
 import './Profile.css';
 
 const USE_FAKE_SERVER = false;
@@ -50,6 +53,19 @@ async function savePicture(avatar, userID){
   return response.json();
 }
 
+/**
+ * The gods the player has met: the ones whose picture appeared while Zeus talked about them.
+ * Accepts names ('Athena' / 'athena') or godIDs (3). Returns a list of lowercase names, or null if the server didn't say.
+ * TODO BACKEND: the profile reply needs metGods (Nick, agreed 7 Dec); until then the page doesn't show met / not met.
+ */
+function readMetGods(list){
+  if (!Array.isArray(list)) {return null;}
+  const names = Object.keys(godIds);
+  return list
+    .map((item) => (typeof item === 'number' ? names.find((name) => godIds[name] === item) : String(item).toLowerCase()))
+    .filter((name) => names.includes(name));
+}
+
 /** Turns the server's reply into the profile the page shows, or null if the reply doesn't make sense (NFR-12). */
 function readProfile(reply){
   if (!reply || reply.ok !== true) {return null;}
@@ -75,6 +91,7 @@ function readProfile(reply){
     username: typeof reply.username === 'string' ? reply.username : '',
     avatar: avatarFromNumber(reply.avatar),
     levels,
+    metGods: readMetGods(reply.metGods),
     gifts,
   };
 }
@@ -149,29 +166,60 @@ function AvatarPicker({current, isSaving, onSave, onCancel}){
   );
 }
 
-/** One god's row: picture, name, how they feel about you and a bar out of 100. */
-function GodRelationship({name, level}){
-  const id = name.toLowerCase();
+/** The feather icon from the wireframe, shown next to how a god feels about you. */
+function FeatherIcon(){
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <path d="M20 4c-7 0-12 5-12 12v4h4c7 0 12-5 8-16zM4 20l9-9"/>
+    </svg>
+  );
+}
+
+/** Zeus's card: the pose that matches how he feels about the player, the mood in words and his favour out of 100. */
+function ZeusCard({level}){
   const {word, mood} = describeRelationship(level);
+  const picture = zeusPoses[poseForFavour(level)].frames[0];
 
   return (
-    <li className={`god-row god-row-${mood}`}>
-      {/* Decorative: the god's name is written right next to it */}
+    <section className={`zeus-card god-row-${mood}`} aria-labelledby="zeus-heading">
+      {/* Decorative: his name and mood are written right next to it */}
+      <img className="zeus-card-picture" src={picture} alt="" width="160" height="240"/>
+      <div className="zeus-card-info">
+        <h2 id="zeus-heading">{FAVOUR_GOD}</h2>
+        <p className="zeus-card-role">King of the gods</p>
+        <p className="god-row-word"><FeatherIcon/>{word}</p>
+        {level !== undefined && (
+          <p className="god-row-level">
+            <meter min="0" max="100" value={level} aria-label={`${FAVOUR_GOD}'s favour`}></meter>
+            <span>{level} / 100</span>
+          </p>
+        )}
+        <p className="zeus-card-tip">Chat with him to get to know him. Gifts you earn in any god&apos;s quiz can be offered to him.</p>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * One of the other gods: picture, name and whether you've met them in Zeus's chat.
+ * isMet is null when the server doesn't say yet, so nothing is shown.
+ * TODO BACKEND: the best quiz score can go here once the server saves it.
+ */
+function GodStatus({name, isMet}){
+  const id = name.toLowerCase();
+  const rowClass = isMet === null ? '' : isMet ? ' god-row-met' : ' god-row-new';
+
+  return (
+    <li className={`god-row${rowClass}`}>
+      {/* Decorative: the god's name is written right next to it (greyed out until you've met them) */}
       <img className="god-row-picture" src={godPictures[`../assets/profile/${id}.webp`]} alt="" width="64" height="64"/>
 
       <div className="god-row-info">
         <h4>{name}</h4>
-        <p className="god-row-word">
-          {/* Feather icon from the wireframe */}
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-            <path d="M20 4c-7 0-12 5-12 12v4h4c7 0 12-5 8-16zM4 20l9-9"/>
-          </svg>
-          {word}
-        </p>
-        {level !== undefined && (
-          <p className="god-row-level">
-            <meter min="0" max="100" value={level} aria-label={`${name}'s relationship`}></meter>
-            <span>{level} / 100</span>
+        {isMet !== null && (
+          <p className="god-row-word">
+            <FeatherIcon/>
+            {isMet ? "Met in Zeus's chat" : 'Not met yet'}
           </p>
         )}
       </div>
@@ -297,24 +345,32 @@ function Profile({userID = null, onLogout = () => {}, onAvatarChange = doNothing
               <button type="button" ref={changeRef} className="profile-button profile-button-light" onClick={handleChangePicture}>Change picture</button>
             )}
             <p className={`avatar-message${pictureMessage.isError ? ' avatar-message-error' : ''}`} role="status">{pictureMessage.text}</p>
-            <p className="profile-note">See how you're getting on with the gods of Olympus.</p>
+            <p className="profile-note">See how you&apos;re getting on with Zeus, and what you&apos;ve learned about the other gods.</p>
 
-            {/* Relationships with every god, in the same groups as God Selection (FE-32) */}
-            <section className="profile-section" aria-labelledby="relationships-heading">
-              <h2 id="relationships-heading">Relationships</h2>
+            {/* Zeus is the only god with favour (team decision, 7 Dec) */}
+            <ZeusCard level={profile.levels[FAVOUR_GOD.toLowerCase()]}/>
 
-              {Object.keys(profile.levels).length === 0 && (
-                <p className="profile-note">
-                  You haven't met any gods yet. <Link to="/travel">Choose a god</Link> to start chatting.
-                </p>
-              )}
+            {/* The other gods, in the same groups as God Selection, and whether you've met them (once the server says) */}
+            <section className="profile-section" aria-labelledby="other-gods-heading">
+              <h2 id="other-gods-heading">The other gods</h2>
+              <p className="profile-note">
+                You meet them when Zeus tells you about them. <Link to="/travel">Take their quizzes</Link> to earn gifts for Zeus.
+              </p>
+              <ComingSoon
+                title="Get to know the other gods"
+                now="Their quizzes earn gifts you can offer to Zeus."
+              />
 
               {godGroups.map((group) => (
                 <div key={group.name} className="god-group-block">
                   <h3>{group.name}</h3>
                   <ul className="god-rows">
-                    {group.gods.map((name) => (
-                      <GodRelationship key={name} name={name} level={profile.levels[name.toLowerCase()]}/>
+                    {group.gods.filter((name) => name !== FAVOUR_GOD).map((name) => (
+                      <GodStatus
+                        key={name}
+                        name={name}
+                        isMet={profile.metGods === null ? null : profile.metGods.includes(name.toLowerCase())}
+                      />
                     ))}
                   </ul>
                 </div>

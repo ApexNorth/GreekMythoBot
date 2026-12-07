@@ -2,16 +2,17 @@ import {useState, useEffect, useRef} from 'react';
 import {Link, useParams} from 'react-router-dom';
 import SelectionParallax from '../components/SelectionParallax.jsx';
 import quizzes from '../data/quizzes.js';
-import {getQuizInfo, sendAnswer, startQuiz, finishQuiz, resetQuizTries} from '../utils/demoServer.js';
-import {describeRelationship} from '../utils/relationship.js';
+import {describeRelationship, FAVOUR_GOD} from '../utils/relationship.js';
 import {giftPicture} from '../utils/giftPictures.js';
+import {godGiftGroups, giftGroups, giftIds} from '../data/gifts.js';
+import godIds from '../data/godIds.js';
 import './Quiz.css';
 
-// TODO BACKEND: set this to false once the quiz routes (info, start, answer, finish) work on the server.
-const USE_FAKE_SERVER = true;
+// TODO BACKEND: things Nick's server can't save yet, so the quiz leaves them out for now (George, 7 Dec):
+// Zeus's quiz changing his favour (+5 right, -3 wrong), 2 tries per god per day, and the best score.
+// They need routes like POST /api/user/changeFavour { userID, godID, change } and POST /api/quiz/result { userID, godID, score }.
 
-// Quiz rules (George, 26 Nov). The server checks them; the page only uses them for its messages.
-const TRIES_PER_DAY = 2;
+// 3 or more right answers earn a gift (George, 26 Nov)
 const GIFT_SCORE = 3;
 const CANT_REACH = "We can't reach the server right now. Please try again in a moment.";
 
@@ -23,71 +24,46 @@ function toGodName(id){
   return id.charAt(0).toUpperCase() + id.slice(1);
 }
 
-/** Asks the server how much this god likes the player and how many tries are left today: {ok, godName, favor, triesLeft}. */
-async function loadQuizInfo(godName){
-  if (USE_FAKE_SERVER) {return getQuizInfo(godName);}
-
-  // TODO BACKEND: GET the god's favour (Alex's fetchRelationship) + quiz tries left today (2 per god, new ones each day)
-  const response = await fetch(`/api/quiz/info?god=${encodeURIComponent(godName)}`);
+/** Asks the server for Zeus's favour with this player. Alex's route replies [{godName, favor}]. */
+async function loadZeusFavour(userID){
+  const response = await fetch(`/api/user/userRelationship?userID=${userID}&godID=${godIds.zeus}`);
   return response.json();
 }
 
-/** Starts the quiz, using up one of today's tries: {ok: true, triesLeft} or {ok: false, error: 'no-tries'}. */
-async function startTry(godName){
-  if (USE_FAKE_SERVER) {return startQuiz(godName);}
+/** Asks the server for the player's profile, to see which gifts they already have: {ok, gifts: [{giftName}]}. */
+async function loadProfileGifts(userID){
+  const response = await fetch(`/api/user/profile?userID=${userID}`);
+  return response.json();
+}
 
-  // TODO BACKEND: POST /api/quiz/start { godName }, counts a try (refuse with 'no-tries' after 2 today)
-  const response = await fetch('/api/quiz/start', {
+/** Saves an earned gift on the player's profile. Alex's route replies {inserted: true, ...} or {inserted: false, error}. */
+async function saveGift(userID, giftID){
+  const response = await fetch('/api/gift/addGift', {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({godName}),
+    body: JSON.stringify({userID, giftID}),
   });
   return response.json();
 }
 
-/** Sends one answer. The server marks it and saves the new favour: {ok, correct, answer, favor}. */
-async function checkAnswer(godName, questionNumber, choice){
-  if (USE_FAKE_SERVER) {return sendAnswer(godName, questionNumber, choice);}
-
-  // TODO BACKEND: POST /api/quiz/answer { godName, questionNumber, choice } (+5 favour right, -3 wrong, kept 0-100)
-  const response = await fetch('/api/quiz/answer', {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({godName, questionNumber, choice}),
-  });
-  return response.json();
-}
-
-/**
- * Ends the quiz. The server adds up the right answers itself (never trust the browser's score) and,
- * for 3 or more, gives a gift from the god's gift group: {ok, score, gift: {giftName, groupName} or null, hasAllGifts}.
- */
-async function finishTry(godName){
-  if (USE_FAKE_SERVER) {return finishQuiz(godName);}
-
-  // TODO BACKEND: POST /api/quiz/finish { godName }, saves the gift in the player's profile
-  const response = await fetch('/api/quiz/finish', {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({godName}),
-  });
-  return response.json();
-}
-
-/** Tries left from the server (0, 1 or 2), or null if it isn't a sensible number (NFR-12). */
-function readTries(value){
-  return Number.isInteger(value) && value >= 0 ? Math.min(TRIES_PER_DAY, value) : null;
-}
-
-/** The gift from the server's reply as {name, group}, or null if there isn't a proper one. */
-function readGift(gift){
-  if (!gift || typeof gift.giftName !== 'string' || gift.giftName === '') {return null;}
-  return {name: gift.giftName, group: typeof gift.groupName === 'string' ? gift.groupName : ''};
-}
-
-/** A favour number from the server, kept between 0 and 100, or null if it isn't a number (NFR-12). */
-function readFavour(value){
+/** Zeus's favour from the server's reply, kept between 0 and 100, or null if it isn't a number (NFR-12). */
+function readFavour(reply){
+  const value = Array.isArray(reply) && reply[0] ? reply[0].favor : null;
   return Number.isFinite(value) ? Math.min(100, Math.max(0, value)) : null;
+}
+
+/** The names of the gifts the player already has, or null if the reply doesn't make sense (NFR-12). */
+function readOwnedGifts(reply){
+  if (!reply || reply.ok !== true || !Array.isArray(reply.gifts)) {return null;}
+  return reply.gifts.filter((gift) => gift && typeof gift.giftName === 'string').map((gift) => gift.giftName);
+}
+
+/** A random gift from the god's gift group that the player doesn't have yet, or null if they have them all. */
+function pickGift(godName, owned){
+  const groupName = godGiftGroups[godName];
+  const choices = (giftGroups[groupName] ?? []).filter((giftName) => !owned.includes(giftName));
+  if (choices.length === 0) {return null;}
+  return {name: choices[Math.floor(Math.random() * choices.length)], group: groupName};
 }
 
 /** A short line under the score, so every result feels like progress. */
@@ -96,29 +72,6 @@ function describeScore(score, total, name){
   if (score >= total - 1) {return `Great work! ${name} is pleased with you.`;}
   if (score > 0) {return 'Good try! Every answer teaches you something new.';}
   return 'Not this time, but now you know the answers.';
-}
-
-/** What the last answer did to the god's favour, in words, e.g. "+5 favour. Zeus now likes you!" */
-function describeChange(name, before, after){
-  const change = after - before;
-  let text = change > 0 ? `+${change} favour.` : `${change} favour.`;
-  if (change === 0) {text = after === 0 ? `${name}'s favour can't go any lower.` : `${name} can't like you any more than this!`;}
-
-  // Say so when the god's mood changes, worded for going up or down (e.g. Neutral -> Likes you)
-  const oldMood = describeRelationship(before).mood;
-  const newMood = describeRelationship(after).mood;
-  const better = {
-    dislike: `${name} isn't angry with you any more.`,
-    neutral: `${name} now feels neutral about you.`,
-    like: `${name} now likes you!`,
-  };
-  const worse = {
-    neutral: `${name} doesn't like you as much now.`,
-    dislike: `${name} now dislikes you.`,
-    angry: `${name} is now angry with you!`,
-  };
-  const moods = change > 0 ? better : worse;
-  return oldMood === newMood ? text : `${text} ${moods[newMood]}`;
 }
 
 /** The god's favour: their mood in words, a bar out of 100 and the number (same words as Profile). */
@@ -135,26 +88,32 @@ function FavourBar({name, favour}){
   );
 }
 
-/** The end of the quiz: the gift the god gave (picture + name), or how to earn one. */
+/** The end of the quiz: the gift the player earned for Zeus (picture + name), or how to earn one. */
 function QuizGift({name, score, reward}){
+  const isZeus = name === FAVOUR_GOD;
   if (reward && reward.gift){
     const picture = giftPicture(reward.gift.name);
     return (
       <div className="quiz-gift">
         {/* Decorative: the gift's name is written right below */}
         {picture && <img src={picture} alt="" width="96" height="96"/>}
-        <p>{name} gave you a gift: <strong>{reward.gift.name}</strong>! You&apos;ll find it on your Profile.</p>
+        <p>
+          {isZeus ? 'You earned a gift' : `${name} gave you a gift to offer Zeus`}: <strong>{reward.gift.name}</strong>!
+          You&apos;ll find it on your Profile, ready to offer to Zeus.
+        </p>
       </div>
     );
   }
-  if (reward && reward.hasAllGifts) {return <p>{name} is pleased, but you already have every gift {name} can give.</p>;}
+  if (reward && reward.hasAllGifts) {return <p>Well done, but you already have every gift this quiz can give.</p>;}
   if (score >= GIFT_SCORE) {return null;}
-  return <p>Get {GIFT_SCORE} or more right to earn a gift from {name}.</p>;
+  return <p>Get {GIFT_SCORE} or more right to earn a gift to offer Zeus.</p>;
 }
 
 /** One god's quiz: 4 questions, one at a time, then the score and maybe a gift. id is e.g. 'zeus'. */
-function GodQuiz({id}){
+function GodQuiz({id, userID}){
   const name = toGodName(id);
+  // Only Zeus has favour, so only his quiz shows his favour bar (read from the server)
+  const hasFavour = name === FAVOUR_GOD;
   const quiz = quizzes[id];
   const picture = godPictures[`../assets/gods/${id}.webp`];
 
@@ -162,139 +121,88 @@ function GodQuiz({id}){
   const [number, setNumber] = useState(0);
   const [picked, setPicked] = useState(null);
   const [result, setResult] = useState(null);
-  const [isSending, setIsSending] = useState(false);
   const [score, setScore] = useState(0);
   const [hint, setHint] = useState('');
   const [favour, setFavour] = useState(null);
-  const [startFavour, setStartFavour] = useState(null);
-  const [favourStatus, setFavourStatus] = useState('loading');
-  const [triesLeft, setTriesLeft] = useState(null);
+  const [favourStatus, setFavourStatus] = useState(hasFavour ? 'loading' : 'none');
   const [isBusy, setIsBusy] = useState(false);
   const [reward, setReward] = useState(null);
   const headingRef = useRef(null);
   const nextRef = useRef(null);
-  const startRef = useRef(null);
-  const focusStart = useRef(false);
 
   const isChecked = result !== null;
   const total = quiz ? quiz.questions.length : 0;
   const question = quiz ? quiz.questions[number] : null;
 
-  // When the page opens, load how much the god likes the player and how many tries are left today
+  // In Zeus's quiz, load his favour with this player from the server when the page opens
   useEffect(() => {
-    if (!quiz) {return;}
+    if (!quiz || !hasFavour) {return;}
     let isCurrent = true;
-    loadQuizInfo(name)
+    loadZeusFavour(userID)
       .then((reply) => {
         if (!isCurrent) {return;}
-        const isOk = reply && reply.ok === true;
-        const level = isOk ? readFavour(reply.favor) : null;
-        const tries = isOk ? readTries(reply.triesLeft) : null;
+        const level = readFavour(reply);
         setFavour(level);
-        setStartFavour(level);
         setFavourStatus(level === null ? 'failed' : 'ready');
-        setTriesLeft(tries);
-        if (tries === 0) {setStage('no-tries');}
       })
       .catch(() => {
         if (isCurrent) {setFavourStatus('failed');}
       });
     // Ignore a reply that arrives after the player has left the page
     return () => {isCurrent = false;};
-  }, [quiz, name]);
+  }, [quiz, hasFavour, userID]);
 
   // Move the keyboard focus to whatever just changed, so keyboard and screen reader users keep their place
   useEffect(() => {
-    if (stage === 'intro'){
-      // After "Reset for demo", go straight to the Start button
-      if (focusStart.current) {startRef.current?.focus();}
-      focusStart.current = false;
-      return;
-    }
+    if (stage === 'intro') {return;}
     if (isChecked) {nextRef.current?.focus();}
     else {headingRef.current?.focus();}
   }, [stage, number, isChecked]);
 
-  // Start the quiz: the server uses up one of today's tries (or says there are none left)
-  const handleStart = async () => {
-    setHint('');
-    setIsBusy(true);
-    try {
-      const reply = await startTry(name);
-      if (reply && reply.ok === true){
-        setTriesLeft(readTries(reply.triesLeft));
-        setStage('question');
-      } else if (reply && reply.error === 'no-tries'){
-        setTriesLeft(0);
-        setStage('no-tries');
-      } else {
-        setHint('Something went wrong starting the quiz. Please try again.');
-      }
-    } catch {
-      setHint(CANT_REACH);
-    }
-    setIsBusy(false);
-  };
-
-  // Demo only: give the tries back so the quiz can be shown again
-  const handleReset = async () => {
-    setHint('');
-    setIsBusy(true);
-    try {
-      const reply = await resetQuizTries(name);
-      if (reply && reply.ok === true){
-        setTriesLeft(readTries(reply.triesLeft));
-        focusStart.current = true;
-        setStage('intro');
-      } else {
-        setHint('Something went wrong. Please try again.');
-      }
-    } catch {
-      setHint(CANT_REACH);
-    }
-    setIsBusy(false);
-  };
-
-  // Send the picked answer; the server marks it and changes the god's favour
-  const handleCheck = async (e) => {
+  // Mark the picked answer (the questions and answers are in the front end for now, data/quizzes.js)
+  // TODO BACKEND: once the questions are in the database, the server should mark the answers instead
+  const handleCheck = (e) => {
     e.preventDefault();
     if (picked === null) {
       setHint('Pick an answer first.');
       return;
     }
     setHint('');
-    setIsSending(true);
-    try {
-      const reply = await checkAnswer(name, number, picked);
-      const newFavour = reply && reply.ok === true ? readFavour(reply.favor) : null;
-      if (newFavour === null || typeof reply.correct !== 'boolean' || !Number.isInteger(reply.answer)){
-        setHint('Something went wrong checking your answer. Please try again.');
-      } else {
-        // No "before" number if the favour didn't load at the start, so no change to describe
-        const change = favour === null ? '' : describeChange(name, favour, newFavour);
-        setResult({correct: reply.correct, answer: reply.answer, change});
-        setFavour(newFavour);
-        if (reply.correct) {setScore(score + 1);}
-      }
-    } catch {
-      setHint(CANT_REACH);
-    }
-    setIsSending(false);
+    const correct = picked === question.answer;
+    setResult({correct, answer: question.answer});
+    if (correct) {setScore(score + 1);}
   };
 
-  // After the last answer: the server adds up the score and decides the gift, then show the results
+  // Show the results (clearing the last answer, so the focus moves to the score heading)
+  const showResults = (newReward) => {
+    setReward(newReward);
+    setPicked(null);
+    setResult(null);
+    setStage('results');
+  };
+
+  // After the last answer: for 3 or more right, save a gift the player doesn't have yet, then show the results
   const handleFinish = async () => {
+    if (score < GIFT_SCORE){
+      showResults(null);
+      return;
+    }
     setHint('');
     setIsBusy(true);
     try {
-      const reply = await finishTry(name);
-      if (reply && reply.ok === true){
-        setReward({gift: readGift(reply.gift), hasAllGifts: reply.hasAllGifts === true});
-        setPicked(null);
-        setResult(null);
-        setStage('results');
+      const owned = readOwnedGifts(await loadProfileGifts(userID));
+      const gift = owned ? pickGift(name, owned) : null;
+      if (owned === null){
+        setHint('Something went wrong saving your gift. Please try again.');
+      } else if (gift === null){
+        showResults({gift: null, hasAllGifts: true});
       } else {
-        setHint('Something went wrong adding up your score. Please try again.');
+        const reply = await saveGift(userID, giftIds[gift.name]);
+        if (reply && reply.inserted === true){
+          showResults({gift, hasAllGifts: false});
+        } else {
+          setHint('Something went wrong saving your gift. Please try again.');
+        }
       }
     } catch {
       setHint(CANT_REACH);
@@ -330,40 +238,18 @@ function GodQuiz({id}){
           </>
         )}
 
-        {/* How much the god likes the player, updated after every answer */}
+        {/* Zeus's quiz: how much he likes the player, from the server */}
         {quiz && favourStatus === 'loading' && <p className="quiz-favour-note" role="status">Loading {name}&apos;s favour...</p>}
         {quiz && favourStatus === 'failed' && <p className="quiz-favour-note">We couldn&apos;t load {name}&apos;s favour right now.</p>}
         {quiz && favour !== null && <FavourBar name={name} favour={favour}/>}
 
         {quiz && stage === 'intro' && (
           <>
-            {favour === 0 && (
-              <p className="quiz-angry">{name} is angry with you right now. Do well in the quiz to win back {name}&apos;s favour.</p>
-            )}
-            <p>How well do you know {name}? Answer {total} questions to find out. Get {GIFT_SCORE} or more right to earn a gift!</p>
-            {triesLeft !== null && <p className="quiz-tries">Tries left today: {triesLeft} of {TRIES_PER_DAY}</p>}
-            <button type="button" ref={startRef} className="quiz-button" onClick={handleStart} disabled={isBusy}>
-              {isBusy ? 'Starting...' : 'Start quiz'}
-            </button>
-            <p className="quiz-hint quiz-hint-below" role="status">{hint}</p>
-          </>
-        )}
-
-        {/* Both of today's tries used */}
-        {quiz && stage === 'no-tries' && (
-          <>
-            <h2 ref={headingRef} tabIndex="-1">Come back tomorrow</h2>
-            <p>You&apos;ve used both of today&apos;s tries for {name}&apos;s quiz. {name} will be ready for you again tomorrow.</p>
-            <Link className="quiz-button" to="/travel">Back to the gods</Link>
-            {/* Demo only: this link disappears once the real server is used */}
-            {USE_FAKE_SERVER && (
-              <p className="quiz-demo">
-                <button type="button" className="quiz-link-button" onClick={handleReset} disabled={isBusy}>
-                  {isBusy ? 'Resetting...' : 'Reset for demo'}
-                </button>
-              </p>
-            )}
-            <p className="quiz-hint" role="status">{hint}</p>
+            <p>
+              How well do you know {name}? Answer {total} questions to find out.
+              Get {GIFT_SCORE} or more right to earn a gift you can offer to {hasFavour ? 'him' : 'Zeus'}!
+            </p>
+            <button type="button" className="quiz-button" onClick={() => setStage('question')}>Start quiz</button>
           </>
         )}
 
@@ -372,7 +258,7 @@ function GodQuiz({id}){
           <form onSubmit={handleCheck} noValidate>
             <h2 ref={headingRef} tabIndex="-1">Question {number + 1} of {total}</h2>
 
-            <fieldset className="quiz-question" disabled={isChecked || isSending}>
+            <fieldset className="quiz-question" disabled={isChecked}>
               <legend>{question.question}</legend>
               <div className="quiz-choices">
                 {question.choices.map((choice, index) => {
@@ -400,17 +286,15 @@ function GodQuiz({id}){
             {isChecked ? (
               <>
                 <div className="quiz-feedback" role="status">
-                  <p><strong>{result.correct ? 'Correct!' : 'Not quite.'}</strong> {result.change}</p>
+                  <p><strong>{result.correct ? 'Correct!' : 'Not quite.'}</strong></p>
                   <p>Did you know? {question.fact}</p>
                 </div>
                 <button type="button" ref={nextRef} className="quiz-button" onClick={handleNext} disabled={isBusy}>
-                  {number + 1 < total ? 'Next question' : isBusy ? 'Adding up...' : 'See my score'}
+                  {number + 1 < total ? 'Next question' : isBusy ? 'Saving your gift...' : 'See my score'}
                 </button>
               </>
             ) : (
-              <button type="submit" className="quiz-button" disabled={isSending}>
-                {isSending ? 'Checking...' : 'Check answer'}
-              </button>
+              <button type="submit" className="quiz-button">Check answer</button>
             )}
           </form>
         )}
@@ -419,12 +303,7 @@ function GodQuiz({id}){
           <>
             <h2 ref={headingRef} tabIndex="-1">You got {score} out of {total}!</h2>
             <p>{describeScore(score, total, name)}</p>
-            {startFavour !== null && favour !== null && (
-              <p>{name}&apos;s favour went from {startFavour} to {favour}.</p>
-            )}
             <QuizGift name={name} score={score} reward={reward}/>
-            {triesLeft === 1 && <p>You have 1 more try at {name}&apos;s quiz today.</p>}
-            {triesLeft === 0 && <p>That was your last try for today. Come back tomorrow!</p>}
             <Link className="quiz-button" to="/travel">Back to the gods</Link>
           </>
         )}
@@ -433,11 +312,11 @@ function GodQuiz({id}){
   );
 }
 
-/** Quiz page (/quiz/zeus). The key starts a fresh quiz if the address changes to another god. */
-function Quiz(){
+/** Quiz page (/quiz/zeus). userID says whose gifts to save. The key starts a fresh quiz if the address changes to another god. */
+function Quiz({userID = null}){
   const {god = ''} = useParams();
   const id = god.toLowerCase();
-  return <GodQuiz key={id} id={id}/>;
+  return <GodQuiz key={id} id={id} userID={userID}/>;
 }
 
 export default Quiz;
