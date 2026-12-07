@@ -1,6 +1,9 @@
 import './GodSelection.css';
 import { useNavigate } from 'react-router-dom';
 import SelectionParallax from './SelectionParallax.jsx';
+import { useState } from 'react';
+import GodProfileModal from './GodProfileModal.jsx';
+import { godDetails } from '../data/godDetails.js';
 
 import olympiansDivider from '../assets/selection/olympians-divider.png';
 import titansDivider from '../assets/selection/titans-divider.png';
@@ -54,6 +57,7 @@ function handleSelectionParallax(event) {
 
 function GodSelection() {
   const navigate = useNavigate();
+  const [selectedGod, setSelectedGod] = useState(null);
 
   return (
     <div className="god-selection-page">
@@ -66,7 +70,7 @@ function GodSelection() {
           aria-hidden="true"
           className="god-header-clouds"
           />
-        <h2>Choose a Greek God</h2>
+        <h1>The Pantheon</h1>
 
         <div className="god-header-divider" aria-hidden="true">
           <span className="god-header-divider-line"></span>
@@ -74,8 +78,41 @@ function GodSelection() {
           <span className="god-header-divider-line"></span>
         </div>
 
-        <p>Select a god to begin your journey.</p>
+        <p>Explore the ancient gods and uncover the secrets of Greek mythology.</p>
       </header>
+      {/* Featured god — main conversation character */}
+      <section className="featured-god">
+        <div className="featured-god-content">
+          <img
+            src={imageFiles['../assets/gods/zeus.png']}
+            alt="Illustration of Zeus"
+            className="featured-god-image"
+          />
+
+          <div className="featured-god-details">
+            <span className="featured-god-label">
+              Begin your journey
+            </span>
+
+            <h2>Zeus</h2>
+            <h3>King of the Gods</h3>
+
+            <p>
+              Enter the halls of Olympus and speak with Zeus.
+              Discover ancient myths, earn his favour and uncover
+              the stories of the gods.
+            </p>
+
+            <button
+              type="button"
+              className="featured-god-button"
+              onClick={() => navigate('/chat/zeus')}
+            >
+              Speak with Zeus
+            </button>
+          </div>
+        </div>
+      </section>
 
       {godGroups.map((group) => (
         <section
@@ -121,10 +158,10 @@ function GodSelection() {
                     <div className="god-card-actions">
                       <button
                         type="button"
-                        className="god-chat-button"
-                        onClick={() => navigate(`/chat/${god.toLowerCase()}`)}
+                        className="god-explore-button"
+                        onClick={() => setSelectedGod(god)}
                       >
-                        <span aria-hidden="true">💬</span> Chat
+                        <span aria-hidden="true">📖</span> Explore
                       </button>
 
                       <button
@@ -142,6 +179,14 @@ function GodSelection() {
           </ul>
         </section>
       ))}
+      {/* Educational god profile */}
+      {selectedGod && (
+        <GodProfileModal
+          god={godDetails[selectedGod.toLowerCase()]}
+          image={imageFiles[`../assets/gods/${selectedGod.toLowerCase()}.png`]}
+          onClose={() => setSelectedGod(null)}
+        />
+      )}
     </div>
   );
 }
