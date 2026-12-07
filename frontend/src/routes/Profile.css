@@ -382,12 +382,6 @@
   fill: #e9c56b;
 }
 
-.god-row-quiz {
-  margin: 2px 0 0;
-  font-size: 0.9rem;
-  color: #e6c990;
-}
-
 /* Bar out of 100: dark track with a gold fill, like the chat's favour bar */
 .god-row-level meter {
   flex: 1;

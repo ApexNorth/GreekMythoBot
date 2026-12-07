@@ -269,7 +269,7 @@ function Home(){
                 </div>
               </div>
               <h3>Win Zeus&apos;s favour</h3>
-              <p>Your friendship with Zeus grows with what you say, the quizzes you ace and the gifts you give. Annoy him too much and he&apos;ll stop talking to you!</p>
+              <p>Your friendship with Zeus grows with what you say and the gifts you give him. Annoy him too much and he&apos;ll stop talking to you!</p>
             </article>
 
             <article className="feature-card">
@@ -281,7 +281,7 @@ function Home(){
                 <p className="quiz-example-choice">The Underworld</p>
               </div>
               <h3>Take 18 quizzes</h3>
-              <p>All 18 gods have a short quiz about their myths. Zeus&apos;s quiz wins his favour, and 3 out of 4 in any quiz earns you a gift.</p>
+              <p>All 18 gods have a short quiz about their myths. Get 3 out of 4 in any quiz to earn a gift for Zeus.</p>
             </article>
 
             <article className="feature-card">
@@ -301,7 +301,7 @@ function Home(){
                 ))}
               </div>
               <h3>Meet the other gods</h3>
-              <p>When Zeus tells you about another god, they appear beside him. Your Profile keeps track of every god you&apos;ve met and your best score in their quiz.</p>
+              <p>When Zeus tells you about another god, they appear beside him. Your Profile keeps track of every god you&apos;ve met.</p>
             </article>
           </div>
         </div>

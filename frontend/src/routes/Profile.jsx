@@ -1,6 +1,6 @@
 import {useState, useEffect, useRef, startTransition} from 'react';
 import {Link, useNavigate} from 'react-router-dom';
-import {getProfile, saveAvatar, getQuizScores} from '../utils/demoServer.js';
+import {getProfile, saveAvatar} from '../utils/demoServer.js';
 import {avatars, avatarPicture, avatarName, avatarToNumber, avatarFromNumber} from '../data/avatars.js';
 import {describeRelationship, FAVOUR_GOD} from '../utils/relationship.js';
 import {zeusPoses, poseForFavour} from '../data/zeusPoses.js';
@@ -37,12 +37,6 @@ async function loadProfile(userID){
   return response.json();
 }
 
-/** Asks for the player's best quiz scores: {ok, scores: [{godName, best, total}]}. */
-function loadQuizScores(){
-  // TODO BACKEND: quiz scores aren't saved on the server yet, so they come from the pretend server like the Quiz page
-  return getQuizScores();
-}
-
 /**
  * Saves the player's new profile picture. avatar is the picture's number (0-5), as the database stores it.
  * Alex's route replies {updated: true, userID, avatar} or {updated: false, error}.
@@ -60,28 +54,15 @@ async function savePicture(avatar, userID){
 
 /**
  * The gods the player has met: the ones whose picture appeared while Zeus talked about them.
- * Accepts names ('Athena' / 'athena') or godIDs (3). Returns a list of lowercase names.
- * TODO BACKEND: the profile reply needs metGods (Nick, agreed 7 Dec); until then nobody is met yet.
+ * Accepts names ('Athena' / 'athena') or godIDs (3). Returns a list of lowercase names, or null if the server didn't say.
+ * TODO BACKEND: the profile reply needs metGods (Nick, agreed 7 Dec); until then the page doesn't show met / not met.
  */
 function readMetGods(list){
-  if (!Array.isArray(list)) {return [];}
+  if (!Array.isArray(list)) {return null;}
   const names = Object.keys(godIds);
   return list
     .map((item) => (typeof item === 'number' ? names.find((name) => godIds[name] === item) : String(item).toLowerCase()))
     .filter((name) => names.includes(name));
-}
-
-/** Turns the quiz scores reply into {athena: {best, total}}, keeping only sensible numbers (NFR-12). */
-function readQuizScores(reply){
-  const scores = {};
-  if (reply && reply.ok === true && Array.isArray(reply.scores)){
-    reply.scores.forEach((item) => {
-      if (item && typeof item.godName === 'string' && Number.isInteger(item.best) && Number.isInteger(item.total)){
-        scores[item.godName.toLowerCase()] = {best: item.best, total: item.total};
-      }
-    });
-  }
-  return scores;
 }
 
 /** Turns the server's reply into the profile the page shows, or null if the reply doesn't make sense (NFR-12). */
@@ -212,30 +193,33 @@ function ZeusCard({level}){
             <span>{level} / 100</span>
           </p>
         )}
-        <p className="zeus-card-tip">Chat with him and take his quiz to win his favour. Gifts you earn in any quiz can be offered to him.</p>
+        <p className="zeus-card-tip">Chat with him to get to know him. Gifts you earn in any god&apos;s quiz can be offered to him.</p>
       </div>
     </section>
   );
 }
 
-/** One of the other gods: picture, name, whether you've met them in Zeus's chat and your best quiz score. */
-function GodStatus({name, isMet, score}){
+/**
+ * One of the other gods: picture, name and whether you've met them in Zeus's chat.
+ * isMet is null when the server doesn't say yet, so nothing is shown.
+ * TODO BACKEND: the best quiz score can go here once the server saves it.
+ */
+function GodStatus({name, isMet}){
   const id = name.toLowerCase();
+  const rowClass = isMet === null ? '' : isMet ? ' god-row-met' : ' god-row-new';
 
   return (
-    <li className={`god-row ${isMet ? 'god-row-met' : 'god-row-new'}`}>
+    <li className={`god-row${rowClass}`}>
       {/* Decorative: the god's name is written right next to it (greyed out until you've met them) */}
       <img className="god-row-picture" src={godPictures[`../assets/profile/${id}.webp`]} alt="" width="64" height="64"/>
 
       <div className="god-row-info">
         <h4>{name}</h4>
-        <p className="god-row-word">
-          <FeatherIcon/>
-          {isMet ? "Met in Zeus's chat" : 'Not met yet'}
-        </p>
-        {/* Nothing here if the scores couldn't be loaded */}
-        {score !== null && (
-          <p className="god-row-quiz">{score ? `Best quiz score: ${score.best} of ${score.total}` : 'Quiz not taken yet'}</p>
+        {isMet !== null && (
+          <p className="god-row-word">
+            <FeatherIcon/>
+            {isMet ? "Met in Zeus's chat" : 'Not met yet'}
+          </p>
         )}
       </div>
     </li>
@@ -257,7 +241,6 @@ function Profile({userID = null, onLogout = () => {}, onAvatarChange = doNothing
   const [isPicking, setIsPicking] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [pictureMessage, setPictureMessage] = useState({text: '', isError: false});
-  const [quizScores, setQuizScores] = useState(null);
   const changeRef = useRef(null);
   const wasPicking = useRef(false);
   const navigate = useNavigate();
@@ -279,17 +262,6 @@ function Profile({userID = null, onLogout = () => {}, onAvatarChange = doNothing
     // Ignore a reply that arrives after the player has left the page
     return () => {isCurrent = false;};
   }, [attempt, onAvatarChange, userID]);
-
-  // Load the best quiz scores; if they can't be loaded, the page just doesn't show them
-  useEffect(() => {
-    let isCurrent = true;
-    loadQuizScores()
-      .then((reply) => {
-        if (isCurrent) {setQuizScores(readQuizScores(reply));}
-      })
-      .catch(() => {});
-    return () => {isCurrent = false;};
-  }, [attempt]);
 
   // When the picture picker closes, put the keyboard focus back on "Change picture"
   useEffect(() => {
@@ -377,7 +349,7 @@ function Profile({userID = null, onLogout = () => {}, onAvatarChange = doNothing
             {/* Zeus is the only god with favour (team decision, 7 Dec) */}
             <ZeusCard level={profile.levels[FAVOUR_GOD.toLowerCase()]}/>
 
-            {/* The other gods, in the same groups as God Selection: met or not, and the best quiz score */}
+            {/* The other gods, in the same groups as God Selection, and whether you've met them (once the server says) */}
             <section className="profile-section" aria-labelledby="other-gods-heading">
               <h2 id="other-gods-heading">The other gods</h2>
               <p className="profile-note">
@@ -392,8 +364,7 @@ function Profile({userID = null, onLogout = () => {}, onAvatarChange = doNothing
                       <GodStatus
                         key={name}
                         name={name}
-                        isMet={profile.metGods.includes(name.toLowerCase())}
-                        score={quizScores === null ? null : quizScores[name.toLowerCase()] ?? false}
+                        isMet={profile.metGods === null ? null : profile.metGods.includes(name.toLowerCase())}
                       />
                     ))}
                   </ul>

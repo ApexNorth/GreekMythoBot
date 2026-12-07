@@ -9,6 +9,15 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 7 December 2026: The Profile only shows what the server knows (George)
+
+**Changed**
+- The other gods no longer show a best quiz score: the server doesn't save quiz scores yet.
+- "Met in Zeus's chat" / "Not met yet" only shows once the server's profile reply has `metGods`
+  (Nick agreed to add it). Until then each god shows just their picture and name, instead of
+  saying "Not met yet" for gods the player may have met.
+- Zeus's card and the homepage no longer say his quiz wins his favour.
+
 ## 7 December 2026: The quiz uses the real server (George)
 
 **Changed**
