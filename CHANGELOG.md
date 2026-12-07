@@ -9,6 +9,15 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 7 December 2026: A more powerful Meet Zeus (George)
+
+**Changed**
+- Meet Zeus now fills the width of the screen with a stormy night sky, faint gold lightning bolts
+  that flash now and then, and a golden glow behind Zeus. He's bigger, raises his thunderbolt and
+  floats gently. The heading is bigger, with "King of the gods" above it and three badges for his
+  powers. Zeus is the main character of the site, so his section should stand out. With "reduce
+  motion" turned on, nothing moves.
+
 ## 7 December 2026: A bigger "His mood follows your favour" section (George)
 
 **Changed**

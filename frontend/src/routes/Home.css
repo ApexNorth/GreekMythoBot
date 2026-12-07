@@ -636,18 +636,70 @@
   border-radius: 4px;
 }
 
-/* Meet Zeus: his picture, then the example chat and his moods (side by side on big screens) */
-.zeus-intro {
+/* Meet Zeus: a stormy night sky with a golden glow behind Zeus, full width */
+.home-zeus {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 22%, rgba(233, 197, 107, 0.3) 0%, rgba(233, 197, 107, 0) 45%),
+    linear-gradient(180deg, #0d1428 0%, #1a2142 55%, #241d45 100%);
+  border-bottom: 2px solid var(--card-border);
+}
+
+@media (min-width: 900px) {
+  .home-zeus {
+    background:
+      radial-gradient(ellipse at 30% 50%, rgba(233, 197, 107, 0.3) 0%, rgba(233, 197, 107, 0) 42%),
+      linear-gradient(180deg, #0d1428 0%, #1a2142 55%, #241d45 100%);
+  }
+}
+
+/* Faint gold lightning bolts in the background */
+.zeus-storm {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.zeus-bolt {
+  position: absolute;
+  fill: #e9c56b;
+  opacity: 0.12;
+}
+
+.zeus-bolt-one { top: 6%; left: 5%; width: 56px; transform: rotate(-12deg); }
+.zeus-bolt-two { bottom: 8%; right: 4%; width: 90px; transform: rotate(14deg); }
+.zeus-bolt-three { bottom: 12%; left: 9%; width: 36px; transform: rotate(6deg); }
+
+/* Zeus first, then the words and the chat (side by side on big screens) */
+.zeus-layout {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 24px;
-  margin-top: 32px;
+}
+
+.zeus-figure {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+/* The golden light behind him */
+.zeus-figure::before {
+  content: '';
+  position: absolute;
+  inset: 4% -10% 0;
+  background: radial-gradient(closest-side, rgba(255, 218, 119, 0.4) 0%, rgba(255, 218, 119, 0.15) 60%, rgba(255, 218, 119, 0) 100%);
 }
 
 .zeus-intro-picture {
-  width: min(280px, 70%);
+  position: relative;
+  width: min(340px, 85%);
   height: auto;
+  filter: drop-shadow(0 0 24px rgba(255, 218, 119, 0.35));
 }
 
 .zeus-intro-details {
@@ -657,15 +709,103 @@
 }
 
 @media (min-width: 900px) {
-  .zeus-intro {
+  .zeus-layout {
     flex-direction: row;
     justify-content: center;
-    gap: 48px;
+    gap: 40px;
+  }
+
+  .zeus-figure {
+    width: auto;
   }
 
   .zeus-intro-picture {
-    width: 340px;
+    width: 460px;
   }
+}
+
+/* Big glowing heading with a small "King of the gods" line above it */
+.home-zeus .zeus-eyebrow {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-align: center;
+  text-transform: uppercase;
+  color: #e9d5a5;
+}
+
+.home-zeus h2 {
+  margin: 4px 0 8px;
+  font-size: clamp(2.6rem, 6vw, 4rem);
+  text-align: center;
+  text-shadow: 0 0 24px rgba(233, 197, 107, 0.45);
+}
+
+.home-zeus .zeus-lead {
+  margin: 12px 0 20px;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--cream);
+}
+
+/* His powers as gold badges */
+.zeus-powers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.zeus-powers li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--cream);
+  background: rgba(21, 26, 42, 0.7);
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+}
+
+.zeus-powers svg {
+  flex-shrink: 0;
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+/* Gentle movement for people who haven't turned on "reduce motion": Zeus floats, the lightning flashes now and then */
+@media (prefers-reduced-motion: no-preference) {
+  .zeus-intro-picture {
+    animation: zeus-float 6s ease-in-out infinite;
+  }
+
+  .zeus-bolt {
+    animation: zeus-flash 7s linear infinite;
+  }
+
+  .zeus-bolt-two { animation-delay: 2.5s; }
+  .zeus-bolt-three { animation-delay: 4.8s; }
+}
+
+@keyframes zeus-float {
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes zeus-flash {
+  0%, 90%, 100% { opacity: 0.12; }
+  92% { opacity: 0.6; }
+  94% { opacity: 0.2; }
+  96% { opacity: 0.5; }
 }
 
 .zeus-example-chat {

@@ -8,7 +8,7 @@ import olympusMountains from '../assets/home/olympus-mountains.webp';
 import olympusCliffs from '../assets/home/olympus-cliffs.webp';
 import titansRuins from '../assets/home/titans-ruins.webp';
 import primordialsNight from '../assets/home/primordials-night.webp';
-import zeusSpeaking from '../assets/backgrounds/zeus/zeus-neutral-3.webp';
+import zeusThunder from '../assets/backgrounds/zeus/zeus-angry-3.webp';
 import zeusHappy from '../assets/home/zeus-mood-happy.webp';
 import zeusNeutral from '../assets/home/zeus-mood-neutral.webp';
 import zeusAnnoyed from '../assets/home/zeus-mood-annoyed.webp';
@@ -36,6 +36,13 @@ const zeusMoods = [
   {id: 'dislike', picture: zeusAnnoyed, word: 'Dislikes you', range: 'Favour 1 to 33', text: 'Hand on hip, he wags his finger at you.'},
   {id: 'neutral', picture: zeusNeutral, word: 'Neutral', range: 'Favour 34 to 66', text: 'He explains things calmly, with an open palm.'},
   {id: 'like', picture: zeusHappy, word: 'Likes you', range: 'Favour 67 to 100', text: 'He opens his arms wide to welcome you.'},
+];
+
+// Zeus's powers, shown as gold badges in Meet Zeus (each with a small outline icon)
+const zeusPowers = [
+  {text: 'King of Mount Olympus', icon: 'M3 18h18M4 18l-1-10 5 4 4-7 4 7 5-4-1 10'},
+  {text: 'Ruler of the sky', icon: 'M7 18a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.5A4 4 0 1 1 17 18z'},
+  {text: 'Master of the thunderbolt', icon: 'M13 2 4 14h7l-1 8 9-12h-7z'},
 ];
 
 // Three of the gods who can appear beside Zeus, shown on the "Meet the other gods" card
@@ -142,24 +149,42 @@ function Home(){
       </section>
 
       {/* Meet Zeus: the god you chat with, an example conversation, his moods, and other gods appearing as he talks */}
-      <section id="meet-zeus" className="home-section home-zeus" aria-labelledby="zeus-title">
-        <h2 id="zeus-title">Meet Zeus</h2>
-        <GoldDivider kind="olympians"/>
-        <p className="home-section-intro">
-          King of the gods, ruler of the sky and thunder, and your guide to the Greek myths.
-        </p>
+      <section id="meet-zeus" className="home-zeus" aria-labelledby="zeus-title">
+        {/* Decoration: faint lightning bolts flashing in the stormy sky behind him */}
+        <div className="zeus-storm" aria-hidden="true">
+          {['one', 'two', 'three'].map((bolt) => (
+            <svg key={bolt} className={`zeus-bolt zeus-bolt-${bolt}`} viewBox="0 0 40 100"><path d="M24 0 6 56h14L12 100 36 38H22z"/></svg>
+          ))}
+        </div>
 
-        <div className="zeus-intro">
-          <img
-            className="zeus-intro-picture"
-            src={zeusSpeaking}
-            alt="Zeus standing on a cloud, holding out an open hand as he explains something"
-            width="683"
-            height="1024"
-            loading="lazy"
-          />
+        <div className="home-section zeus-layout">
+          {/* Zeus, big, with a golden glow behind him */}
+          <div className="zeus-figure">
+            <img
+              className="zeus-intro-picture"
+              src={zeusThunder}
+              alt="Zeus standing on a cloud, raising a crackling thunderbolt above his head"
+              width="683"
+              height="1024"
+              loading="lazy"
+            />
+          </div>
 
           <div className="zeus-intro-details">
+            <p className="zeus-eyebrow">King of the gods</p>
+            <h2 id="zeus-title">Meet Zeus</h2>
+            <GoldDivider kind="olympians"/>
+            <p className="zeus-lead">Ruler of the sky and thunder, and your guide to the Greek myths.</p>
+
+            <ul className="zeus-powers" role="list">
+              {zeusPowers.map((power) => (
+                <li key={power.text}>
+                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d={power.icon}/></svg>
+                  {power.text}
+                </li>
+              ))}
+            </ul>
+
             {/* An example conversation with the same bubbles as the chat page */}
             <div className="zeus-example-chat">
               <p className="chat-bubble chat-bubble-god"><span className="chat-speaker">Zeus</span>Who dares climb Olympus uninvited?</p>
