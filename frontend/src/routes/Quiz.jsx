@@ -1,5 +1,5 @@
 import {useState, useEffect, useRef} from 'react';
-import {Link, useParams} from 'react-router-dom';
+import {Link, useParams, useLocation} from 'react-router-dom';
 import SelectionParallax from '../components/SelectionParallax.jsx';
 import quizzes from '../data/quizzes.js';
 import {describeRelationship, FAVOUR_GOD} from '../utils/relationship.js';
@@ -112,6 +112,10 @@ function QuizGift({name, score, reward}){
 /** One god's quiz: 4 questions, one at a time, then the score and maybe a gift. id is e.g. 'zeus'. */
 function GodQuiz({id, userID}){
   const name = toGodName(id);
+  // Return to the page that opened the quiz
+  const location = useLocation();
+  const backPath = location.state?.backPath ?? '/travel';
+  const backLabel = location.state?.backLabel ?? 'Back to the Pantheon';
   // Only Zeus has favour, so only his quiz shows his favour bar (read from the server)
   const hasFavour = name === FAVOUR_GOD;
   const quiz = quizzes[id];
@@ -250,6 +254,9 @@ function GodQuiz({id, userID}){
               Get {GIFT_SCORE} or more right to earn a gift you can offer to {hasFavour ? 'him' : 'Zeus'}!
             </p>
             <button type="button" className="quiz-button" onClick={() => setStage('question')}>Start quiz</button>
+            <Link className="quiz-back-button" to={backPath}>
+              ← {backLabel}
+            </Link>
           </>
         )}
 
@@ -304,7 +311,9 @@ function GodQuiz({id, userID}){
             <h2 ref={headingRef} tabIndex="-1">You got {score} out of {total}!</h2>
             <p>{describeScore(score, total, name)}</p>
             <QuizGift name={name} score={score} reward={reward}/>
-            <Link className="quiz-button" to="/travel">Back to the gods</Link>
+            <Link className="quiz-button" to={backPath}>
+              {backLabel}
+            </Link>
           </>
         )}
       </section>

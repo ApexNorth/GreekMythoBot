@@ -59,6 +59,10 @@ function GodProfile() {
 
                 <Link
                     to={`/quiz/${god}`}
+                    state={{
+                        backPath: `/god/${god}`,
+                        backLabel: 'Back to God Profile',
+                    }}
                     className="god-profile-quiz-button"
                 >
                     Take Quiz

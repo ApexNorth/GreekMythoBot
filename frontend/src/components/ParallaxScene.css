@@ -599,8 +599,7 @@
     transform: translate(var(--chaos-orb-shift, 0px 0px));
 }
 
-/* Supporting gods appearing alongside Zeus */
-
+/* Supporting characters in Zeus's conversation */
 .supporting-god-character {
     position: absolute;
     width: min(25vw, 340px);
@@ -610,13 +609,47 @@
     object-fit: contain;
     object-position: center bottom;
     user-select: none;
+    pointer-events: none;
+    animation: supporting-god-enter 0.8s ease-out both;
 }
 
-/* Reduce movement for users who prefer fewer animations */
+.supporting-god-character.supporting-god-leaving {
+    animation: supporting-god-exit 0.8s ease-in both;
+}
 
+@keyframes supporting-god-exit {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes supporting-god-enter {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Accessibility: respect reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
     .parallax-scene .parallax-layer {
         transform: none;
         transition: none;
+    }
+
+    .supporting-god-character {
+        animation: none;
+    }
+
+    .supporting-god-character.supporting-god-leaving {
+        animation: none;
+        opacity: 0;
     }
 }

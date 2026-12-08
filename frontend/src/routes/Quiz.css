@@ -284,6 +284,29 @@
   background: #e5b94c;
 }
 
+/* Secondary navigation button */
+.quiz-back-button {
+  display: block;
+  width: fit-content;
+  margin: 12px auto 0;
+  padding: 10px 16px;
+  color: #e9c56b;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.quiz-back-button:hover {
+  color: #ffda77;
+  text-decoration: underline;
+}
+
+.quiz-back-button:focus-visible {
+  outline: 3px solid #f8eddb;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
 /* The gift the god gave, with its picture */
 .quiz-gift {
   margin: 0 auto 18px;

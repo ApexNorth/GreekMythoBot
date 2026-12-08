@@ -1,4 +1,4 @@
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { useState, useRef, useEffect, useCallback } from 'react';
 import './GodChat.css';
 import ParallaxScene from './ParallaxScene.jsx';
@@ -242,6 +242,8 @@ function GodChat({ avatar, userID = null }) {
   const messages = isChatLoaded ? chat.messages : [];
   const isWaiting = isChatLoaded && chat.isWaiting;
   const isTalking = isChatLoaded && chat.isTalking;
+  // Supporting god introduced during Zeus's conversation
+  const supportingGod = isChatLoaded ? chat.godState ?? null : null;
   // Nick's server needs to know who is talking; without a userID the god can't reply.
   // Send waits until the god has finished "speaking", like in old games.
   const canChat = isChatLoaded && !isWaiting && !isTalking && userID !== null;
@@ -255,7 +257,15 @@ function GodChat({ avatar, userID = null }) {
       if (!isCurrent) return;
       // With no earlier messages, the god's greeting types itself out
       const isGreeting = history.length === 0;
-      setChat({ god, messages: history, historyCount: history.length, nextState: null, isWaiting: false, isTalking: isGreeting });
+      setChat({
+        god,
+        messages: history,
+        historyCount: history.length,
+        nextState: null,
+        godState: null,
+        isWaiting: false,
+        isTalking: isGreeting
+      });
     };
 
     loadChatHistory(userID, godID).then(startChat).catch(() => startChat([]));
@@ -384,8 +394,20 @@ function GodChat({ avatar, userID = null }) {
       .then(async (reply) => {
         if (!reply || typeof reply.message !== 'string') throw new Error('Unexpected reply');
         const nextState = typeof reply.nextState === 'string' ? reply.nextState : null;
+        const godState = typeof reply.godState === 'string'
+          ? reply.godState.toLowerCase()
+          : null;
         await waitForThinking(startedAt);
-        addToChat(sentFor, [{ sender: 'god', text: reply.message, isNew: true }], { nextState, isWaiting: false, isTalking: true });
+        addToChat(
+          sentFor,
+          [{ sender: 'god', text: reply.message, isNew: true }],
+          {
+            nextState,
+            godState,
+            isWaiting: false,
+            isTalking: true
+          }
+        );
       })
       .catch(() => {
         const problem = `${selectedGod.name} couldn't hear you just now. Please try again in a moment.`;
@@ -405,7 +427,11 @@ function GodChat({ avatar, userID = null }) {
       onMouseMove={(event) => moveParallax(event, scenes[god])}
       onMouseLeave={(event) => resetParallax(event, scenes[god])}
     >
-      <ParallaxScene god={god} characterPictures={zeusPictures} />
+      <ParallaxScene
+        god={god}
+        characterPictures={zeusPictures}
+        supportingGodPicture={supportingGods[supportingGod] ?? null}
+      />
 
       <Link to="/travel" className="god-chat-back">
         <span aria-hidden="true">←</span> Back to God Selection
@@ -548,7 +574,14 @@ function GodChat({ avatar, userID = null }) {
             <button
               type="button"
               className="god-interaction-button"
-              onClick={() => navigate(`/quiz/${god}`)}
+              onClick={() =>
+                navigate(`/quiz/${god}`, {
+                  state: {
+                    backPath: `/chat/${god}`,
+                    backLabel: "Back to Zeus's Chat",
+                  },
+                })
+              }
             >
               <span aria-hidden="true">🎓</span> Take Quiz
             </button>
