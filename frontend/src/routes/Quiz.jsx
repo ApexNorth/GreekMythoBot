@@ -4,16 +4,18 @@ import SelectionParallax from '../components/SelectionParallax.jsx';
 import quizzes from '../data/quizzes.js';
 import {describeRelationship, FAVOUR_GOD} from '../utils/relationship.js';
 import {giftPicture} from '../utils/giftPictures.js';
-import {godGiftGroups, giftGroups, giftIds} from '../data/gifts.js';
+import {applyFavourChange} from '../utils/favour.js';
 import godIds from '../data/godIds.js';
 import './Quiz.css';
 
-// TODO BACKEND: things Nick's server can't save yet, so the quiz leaves them out for now (George, 7 Dec):
-// Zeus's quiz changing his favour (+5 right, -3 wrong), 2 tries per god per day, and the best score.
-// They need routes like POST /api/user/changeFavour { userID, godID, change } and POST /api/quiz/result { userID, godID, score }.
+// TODO BACKEND: things the server can't save yet, so the quiz leaves them out for now (George, 7 Dec):
+// 2 tries per god per day, and the best score. They need a route like POST /api/quiz/result { userID, godID, score }.
 
 // 3 or more right answers earn a gift (George, 26 Nov)
 const GIFT_SCORE = 3;
+// Zeus's quiz changes his favour: +5 for each right answer, -3 for each wrong one (George, 7 Dec)
+const RIGHT_FAVOUR = 5;
+const WRONG_FAVOUR = 3;
 const CANT_REACH = "We can't reach the server right now. Please try again in a moment.";
 
 // Nora's god pictures (assets/gods/zeus.webp ...), the same ones the Gods page shows
@@ -30,18 +32,12 @@ async function loadZeusFavour(userID){
   return response.json();
 }
 
-/** Asks the server for the player's profile, to see which gifts they already have: {ok, gifts: [{giftName}]}. */
-async function loadProfileGifts(userID){
-  const response = await fetch(`/api/user/profile?userID=${userID}`);
-  return response.json();
-}
-
-/** Saves an earned gift on the player's profile. Alex's route replies {inserted: true, ...} or {inserted: false, error}. */
-async function saveGift(userID, giftID){
-  const response = await fetch('/api/gift/addGift', {
+/** Asks the server to pick a random gift and save it on the player's profile. Replies {inserted: true, gift: {id, name, value, group}} or {inserted: false, error}. */
+async function claimQuizReward(userID){
+  const response = await fetch('/api/gift/quizReward', {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({userID, giftID}),
+    body: JSON.stringify({userID}),
   });
   return response.json();
 }
@@ -52,18 +48,10 @@ function readFavour(reply){
   return Number.isFinite(value) ? Math.min(100, Math.max(0, value)) : null;
 }
 
-/** The names of the gifts the player already has, or null if the reply doesn't make sense (NFR-12). */
-function readOwnedGifts(reply){
-  if (!reply || reply.ok !== true || !Array.isArray(reply.gifts)) {return null;}
-  return reply.gifts.filter((gift) => gift && typeof gift.giftName === 'string').map((gift) => gift.giftName);
-}
-
-/** A random gift from the god's gift group that the player doesn't have yet, or null if they have them all. */
-function pickGift(godName, owned){
-  const groupName = godGiftGroups[godName];
-  const choices = (giftGroups[groupName] ?? []).filter((giftName) => !owned.includes(giftName));
-  if (choices.length === 0) {return null;}
-  return {name: choices[Math.floor(Math.random() * choices.length)], group: groupName};
+/** The gift from the server's reward reply, or null if the reply doesn't make sense (NFR-12). */
+function readRewardGift(reply){
+  if (!reply || reply.inserted !== true || !reply.gift || typeof reply.gift.name !== 'string') {return null;}
+  return {name: reply.gift.name, group: reply.gift.group};
 }
 
 /** A short line under the score, so every result feels like progress. */
@@ -104,7 +92,6 @@ function QuizGift({name, score, reward}){
       </div>
     );
   }
-  if (reward && reward.hasAllGifts) {return <p>Well done, but you already have every gift this quiz can give.</p>;}
   if (score >= GIFT_SCORE) {return null;}
   return <p>Get {GIFT_SCORE} or more right to earn a gift to offer Zeus.</p>;
 }
@@ -133,6 +120,8 @@ function GodQuiz({id, userID}){
   const [reward, setReward] = useState(null);
   const headingRef = useRef(null);
   const nextRef = useRef(null);
+  // Stops Zeus's favour changing twice if the player has to retry saving their gift
+  const favourSavedRef = useRef(false);
 
   const isChecked = result !== null;
   const total = quiz ? quiz.questions.length : 0;
@@ -185,28 +174,38 @@ function GodQuiz({id, userID}){
     setStage('results');
   };
 
-  // After the last answer: for 3 or more right, save a gift the player doesn't have yet, then show the results
+  // In Zeus's quiz, change his favour once: +5 for each right answer, -3 for each wrong one (kept between 0 and 100)
+  const saveQuizFavour = async () => {
+    if (!hasFavour || favourSavedRef.current) {return;}
+    favourSavedRef.current = true;
+    const change = RIGHT_FAVOUR * score - WRONG_FAVOUR * (total - score);
+    try {
+      const newFavour = await applyFavourChange(userID, godIds.zeus, change);
+      if (newFavour !== null){
+        setFavour(newFavour);
+        setFavourStatus('ready');
+      }
+    } catch {
+      // The favour bar keeps its old value if the server can't be reached
+    }
+  };
+
+  // After the last answer: update Zeus's favour, then for 3 or more right the server picks and saves a random gift
   const handleFinish = async () => {
+    setHint('');
+    setIsBusy(true);
+    await saveQuizFavour();
     if (score < GIFT_SCORE){
+      setIsBusy(false);
       showResults(null);
       return;
     }
-    setHint('');
-    setIsBusy(true);
     try {
-      const owned = readOwnedGifts(await loadProfileGifts(userID));
-      const gift = owned ? pickGift(name, owned) : null;
-      if (owned === null){
-        setHint('Something went wrong saving your gift. Please try again.');
-      } else if (gift === null){
-        showResults({gift: null, hasAllGifts: true});
+      const gift = readRewardGift(await claimQuizReward(userID));
+      if (gift){
+        showResults({gift});
       } else {
-        const reply = await saveGift(userID, giftIds[gift.name]);
-        if (reply && reply.inserted === true){
-          showResults({gift, hasAllGifts: false});
-        } else {
-          setHint('Something went wrong saving your gift. Please try again.');
-        }
+        setHint('Something went wrong saving your gift. Please try again.');
       }
     } catch {
       setHint(CANT_REACH);

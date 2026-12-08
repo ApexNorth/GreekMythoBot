@@ -14,6 +14,7 @@ import godIds from '../data/godIds.js';
 import { zeusPoses, poseForFavour, TALKING_FRAMES } from '../data/zeusPoses.js';
 import OfferingModal from './OfferingModal.jsx';
 import { moveParallax, resetParallax } from '../utils/parallaxMovement.js';
+import { applyFavourChange } from '../utils/favour.js';
 
 // How long the god "thinks" before the reply appears, counted from when the message was sent.
 // Under a second, so a reply is never held back more than a second after it arrives (NFR-05).
@@ -72,13 +73,46 @@ async function loadGiftInventory(userID) {
   return data.gifts
     .filter((gift) =>
       typeof gift.giftName === 'string' &&
+      Number.isInteger(gift.giftID) &&
+      Number.isFinite(gift.giftValue) &&
       Number.isInteger(gift.giftCount) &&
       gift.giftCount > 0
     )
     .map((gift) => ({
+      id: gift.giftID,
       name: gift.giftName,
+      value: gift.giftValue,
+      group: gift.groupName,
       quantity: gift.giftCount
     }));
+}
+
+/** Asks the server which gift group the god likes (Alex's route replies [{..., groupName}]). Returns the name or null. */
+async function loadGodGiftGroup(godID) {
+  const response = await fetch(`/api/god/getGod?godID=${encodeURIComponent(godID)}`);
+  if (!response.ok) return null;
+  const rows = await response.json();
+  const groupName = Array.isArray(rows) && rows[0] ? rows[0].groupName : null;
+  return typeof groupName === 'string' ? groupName : null;
+}
+
+/** Removes one of the gift from the player's inventory. Alex's route replies {deleted: true, ...} or {deleted: false, error}. */
+async function removeGift(userID, giftID) {
+  const response = await fetch('/api/gift/deleteGift', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ userID, giftID })
+  });
+  const data = await response.json().catch(() => ({}));
+  return data.deleted === true;
+}
+
+/**
+ * How much a gift changes the god's favour: its value if it is from the god's own
+ * gift group, or minus its value if it is from any other group.
+ */
+function giftFavourChange(gift, godGroup) {
+  return gift.group === godGroup ? gift.value : -gift.value;
 }
 
 /**
@@ -236,6 +270,8 @@ function GodChat({ avatar, userID = null }) {
   const [giftInventory, setGiftInventory] = useState([]);
   const [isInventoryLoading, setIsInventoryLoading] = useState(false);
   const [inventoryError, setInventoryError] = useState('');
+  // Stops a double click offering the same gift twice
+  const isOfferingRef = useRef(false);
   const messagesRef = useRef(null);
   const sceneRef = useRef(null);
 
@@ -398,6 +434,41 @@ function GodChat({ avatar, userID = null }) {
         setIsInventoryLoading(false);
       }
     }
+
+  /**
+   * Offers the selected gift: removes one from the inventory, then changes the god's
+   * favour by the gift's value (up if it is from the god's gift group, down if not).
+   * Favour is always kept between 0 and 100.
+   */
+  async function handleOffer(gift) {
+    if (!gift || isOfferingRef.current) return;
+    isOfferingRef.current = true;
+    setInventoryError('');
+
+    try {
+      const godGroup = await loadGodGiftGroup(godID);
+      if (godGroup === null) {
+        setInventoryError('Unable to make your offering. Please try again.');
+        return;
+      }
+
+      const removed = await removeGift(userID, gift.id);
+      if (!removed) {
+        setInventoryError('Unable to make your offering. Please try again.');
+        return;
+      }
+
+      const newFavour = await applyFavourChange(userID, godID, giftFavourChange(gift, godGroup));
+      if (newFavour !== null) {
+        setFavourReply({ god, favor: newFavour });
+      }
+      setIsOfferingOpen(false);
+    } catch {
+      setInventoryError('Unable to make your offering. Please try again.');
+    } finally {
+      isOfferingRef.current = false;
+    }
+  }
 
   // Show the player's message, send it to the server, then show the god's reply (or a message if it failed)
   function handleSend() {
@@ -617,8 +688,7 @@ function GodChat({ avatar, userID = null }) {
           error={inventoryError}
           onRetry={handleOpenOffering}
           onClose={() => setIsOfferingOpen(false)}
-          // TODO: Connect gift-giving to the backend API.
-          onOffer={(gift) => console.log('Selected offering:', gift)}
+          onOffer={handleOffer}
         />
       )}
     </main>

@@ -72,6 +72,52 @@ router.post("/addGift", (req, res) => {
   }
 });
 
+/**
+ * Quiz reward: picks a random gift from every gift in the database,
+ * saves it to the user's profile and returns it. Duplicates are allowed,
+ * as gifts are used up when offered.
+ */
+router.post("/quizReward", (req, res) => {
+  try {
+    const { userID } = req.body;
+
+    if (!userID) {
+      return res.status(400).json({
+        inserted: false,
+        error: "userID is required"
+      });
+    }
+
+    const reward = gift.randomGift.get();
+
+    if (!reward) {
+      return res.status(404).json({
+        inserted: false,
+        error: "No gifts available"
+      });
+    }
+
+    const result = gift.addGift.run(userID, reward.giftID);
+
+    return res.status(201).json({
+      inserted: result.changes > 0,
+      userID,
+      gift: {
+        id: reward.giftID,
+        name: reward.giftName,
+        value: reward.giftValue,
+        group: reward.groupName
+      }
+    });
+  } catch (error) {
+    console.error("Quiz reward failed", error);
+    return res.status(500).json({
+      inserted: false,
+      error: error.message
+    });
+  }
+});
+
 router.post("/deleteGift", (req, res) => {
   try {
     const { userID, giftID } = req.body;
