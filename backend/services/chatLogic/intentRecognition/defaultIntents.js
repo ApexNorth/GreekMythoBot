@@ -37,6 +37,12 @@ const intents = {
     mother: {
         weight: 3, keywords: ['mother','mom','mum','mummy','mommy']
     },
+    gods: {
+        weight: 2, keywords: ['gods','deities','tell me about the gods','divine beings','divinities','olympians']
+    },
+    primordials:{
+        weight: 3, keywords: ["primordial", "primordials", "primordial gods", "primordial beings", "primordial deities", "protogenoi", "first gods", "original gods"],
+    },
     siblings: {
         weight: 3, keywords: ['brother','brothers','sister','sisters','siblings','sibling']
     },
@@ -116,7 +122,7 @@ const intents = {
         weight: 3, keywords: ["titan", "titans", "titaness", "titanesses"]
     },
     yes: { 
-        weight: 0, keywords: ['yes', 'yeah', 'yep', 'sure', 'of course', 'indeed','dont mind', 'do not mind']
+        weight: 0, keywords: ['yes', 'yeah', 'yep', 'sure', 'of course', 'indeed','dont mind', 'do not mind','thats cool']
     },
     no: {
         weight: 0, keywords:  ['no', 'nope', 'nah', 'not really']

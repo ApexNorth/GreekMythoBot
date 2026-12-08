@@ -172,9 +172,9 @@ const conversationFlows = {
             },
             medium: {
                 message: [
-                    "The Nemean Lion possessed a hide that ordinary weapons could not penetrate.",
-                    "Dionysus is often depicted alongside panthers, creatures associated with his divine power.",
-                    "My son Heracles wore the skin of the Nemean Lion as armour after completing his first labour."
+                    "A wonderful choice, mortal! The Nemean Lion possessed a hide that ordinary weapons could not penetrate.",
+                    "Dionysus is often depicted alongside panthers, creatures associated with his divine power. A good choice indeed, mortal.",
+                    "A fine choice! My son Heracles wore the skin of the Nemean Lion as armour after completing his first labour."
                 ],
                 nextState: null,
                 godState: null
@@ -404,19 +404,266 @@ const conversationFlows = {
         }    
     },
     awaitingSiblingConfirm: {
-        no: {
+        poseidon: {
             low: {
-                message: "So be it, mortal.",
+                message: [
+                    "My brother Poseidon commands the seas, earthquakes and horses. A formidable god, though hardly my equal.",
+                    "Poseidon rules the oceans and wields a magnificent trident. His temper is almost as troublesome as his pride."
+                ],
+                nextState: null,
+                godState: 'poseidon'
+            },
+            medium: {
+                message: [
+                    "Ah, Poseidon! My brother commands the seas and shakes the very foundations of the earth with his trident. He possesses tremendous power, though his temper frequently causes trouble! Shall I tell you about his contest for Athens or his rivalry with Odysseus?",
+                    "Poseidon rules the oceans whilst I command the heavens. We share considerable power and, unfortunately, a rather stubborn nature! Would you like to hear about his contest for Athens or his pursuit of Odysseus?"
+                ],
+                nextState: 'awaitingPoseidonDetail',
+                godState: 'poseidon'
+            },
+            high: {
+                message: [
+                    "Ah, my dear brother Poseidon! When his temper erupts, the oceans rage and the earth trembles beneath your feet. Naturally, I understand the occasional need for a dramatic display of power! Though between us, young mortal, my brother takes defeat rather poorly. Shall I tell you about his contest for Athens or his extraordinary grudge against Odysseus?",
+                    "Poseidon commands a magnificent kingdom beneath the waves, young mortal. His power is extraordinary, his pride enormous, and his patience practically nonexistent! Ha! I suppose those qualities run in our family. I love my brother dearly, though he provides me with endless entertainment. Would you like to hear about his contest for Athens or his rivalry with Odysseus?"
+                ],
+                nextState: 'awaitingPoseidonDetail',
+                godState: 'poseidon'
+            }
+        },
+        hades: {
+            low: {
+                message: [
+                    "My brother Hades rules the Underworld and commands the riches beneath the earth. His kingdom is essential to the order of the cosmos.",
+                    "Hades governs the departed, mortal. He is not the god of death itself. That responsibility belongs to Thanatos."
+                ],
                 nextState: null,
                 godState: null
             },
             medium: {
-                message: "Very well. What else would you like to know?",
+                message: [
+                    "Ah, Hades! Mortals frequently misunderstand my brother. He governs the departed with considerable authority and rarely involves himself in our quarrels upon Olympus. Shall I tell you about his marriage to Persephone or his encounter with my son Heracles and the mighty Cerberus?",
+                    "My brother Hades commands the Underworld and possesses immense riches beneath the earth. His kingdom may lack the splendour of Olympus, but its importance is undeniable. Would you like to hear about Persephone or his fearsome guardian Cerberus?"
+                ],
+                nextState: 'awaitingHadesDetail',
+                godState: null
+            },
+            high: {
+                message: [
+                    "Ah, my brother Hades! Your kind often fears him, young mortal, yet he performs one of the most important duties in the cosmos. He maintains order amongst the departed whilst the rest of my family quarrels endlessly upon Olympus. Frankly, I sometimes envy his solitude! Shall I tell you about Persephone or the occasion when my son Heracles ventures into his kingdom to retrieve Cerberus?",
+                    "Hades possesses a magnificent kingdom, unimaginable riches and a rather unusual three-headed companion! Admittedly, his choice of surroundings is considerably gloomier than my own, but I hold great respect for my brother. Unlike Poseidon, he rarely challenges my patience! Would you like to hear about his marriage to Persephone or the tale of Heracles and Cerberus?"
+                ],
+                nextState: 'awaitingHadesDetail',
+                godState: null
+            }
+        },
+        yes: {
+            low: {
+                message: [
+                    "Then choose, mortal. Poseidon, Hades, Hera, Demeter or Hestia?",
+                    "Which of my siblings interests you? Poseidon, Hades, Hera, Demeter or Hestia?"
+                ],
+                nextState: 'awaitingSiblingConfirm',
+                godState: null
+            },
+            medium: {
+                message: [
+                    "Very well! Shall I tell you about Poseidon, Hades, Hera, Demeter or Hestia?",
+                    "Each of my siblings possesses remarkable qualities, mortal. Which interests you most? Poseidon, Hades, Hera, Demeter or Hestia?"
+                ],
+                nextState: 'awaitingSiblingConfirm',
+                godState: null
+            },
+            high: {
+                message: [
+                    "Excellent, young mortal! Shall we explore the mighty Poseidon, the mysterious Hades, the formidable Hera, the nurturing Demeter or the wise Hestia?",
+                    "Ah, my family provides no shortage of magnificent stories! Which of my dear siblings captures your curiosity? Poseidon, Hades, Hera, Demeter or Hestia?"
+                ],
+                nextState: 'awaitingSiblingConfirm',
+                godState: null
+            }
+        },
+        no: {
+            low: {
+                message: [
+                    "So be it, mortal.",
+                    "Very well. Choose another subject."
+                ],
+                nextState: null,
+                godState: null
+            },
+            medium: {
+                message: [
+                    "Very well! My family provides enough drama without discussing them further.",
+                    "As you wish, mortal. What else interests you?"
+                ],
                 nextState: null,
                 godState: null
             },
             high: {
-                message: "Of course, my friend! There are plenty of other stories we can explore.",
+                message: [
+                    "Ha! Perhaps that is for the best, young mortal. Even the King of Olympus requires an occasional break from his family!",
+                    "As you wish! There are plenty of magnificent tales within my realm that do not involve my troublesome siblings. What else shall we explore?"
+                ],
+                nextState: null,
+                godState: null
+            }
+        }
+    },
+    awaitingPoseidonDetail: {
+        athens: {
+            low: {
+                message: [
+                    "Poseidon and Athena compete for the patronage of Athens. My brother offers a saltwater spring, whilst my daughter offers an olive tree. The mortals favour Athena.",
+                    "My brother loses Athens to Athena. Apparently, even the power of the oceans cannot compete with a particularly useful tree."
+                ],
+                nextState: null,
+                godState: 'poseidon'
+            },
+            medium: {
+                message: [
+                    "Poseidon strikes the ground with his magnificent trident, producing a spring of saltwater. Athena simply plants an olive tree, providing the mortals with food, oil and timber. Naturally, they favour her gift! My brother commands the oceans themselves, yet somehow loses a contest to a tree. Ha!",
+                    "My brother Poseidon and my daughter Athena both desire the patronage of Athens. Poseidon demonstrates his tremendous power by creating a saltwater spring, whilst Athena offers something considerably more practical: an olive tree. The mortals choose Athena, much to my brother's displeasure! He certainly does not appreciate defeat."
+                ],
+                nextState: null,
+                godState: 'poseidon'
+            },
+            high: {
+                message: [
+                    "HA! Ah, forgive me, young mortal, but this particular tale never fails to amuse me! My brother Poseidon strikes the earth with his mighty trident, producing a magnificent spring of saltwater. My daughter Athena simply presents the mortals with an olive tree, offering food, oil and timber. They choose Athena! Imagine possessing dominion over every ocean in existence, only to lose a contest to a TREE! Naturally, I take tremendous pride in my daughter's wisdom.",
+                    "Ah, the contest for Athens! My brother arrives with all the grandeur one expects from the ruler of the seas. He strikes the earth, producing a spring of saltwater, undoubtedly expecting the mortals to marvel at his power. Athena, however, understands what humanity truly needs and offers an olive tree. Her wisdom secures victory! Between us, young mortal, I find my brother's reaction almost as entertaining as the contest itself. Perhaps I ought to send him some olives!"
+                ],
+                nextState: null,
+                godState: 'poseidon'
+            }
+        },
+        odysseus: {
+            low: {
+                message: [
+                    "Odysseus blinds Polyphemus, a Cyclops and son of Poseidon. My brother consequently makes his journey home to Ithaca considerably more difficult.",
+                    "Poseidon pursues Odysseus across the seas after the mortal blinds his son. Odysseus foolishly reveals his identity, allowing my brother to direct his vengeance."
+                ],
+                nextState: null,
+                godState: 'poseidon'
+            },
+            medium: {
+                message: [
+                    "Odysseus blinds the Cyclops Polyphemus to escape his cave. His plan is rather ingenious, until the foolish mortal announces his true name whilst sailing away! Polyphemus calls upon his father Poseidon for vengeance, and my brother ensures that Odysseus faces tremendous difficulties upon his journey home. Pride certainly causes trouble, mortal!",
+                    "My brother Poseidon holds a tremendous grudge against Odysseus for blinding his son Polyphemus. He summons storms and makes the mortal's journey across the seas extraordinarily difficult. Athena supports Odysseus, however, and I eventually send Hermes to command Calypso to release him. Keeping peace between gods and mortals is hardly a simple occupation!"
+                ],
+                nextState: null,
+                godState: 'poseidon'
+            },
+            high: {
+                message: [
+                    "Ah, Odysseus! A mortal of extraordinary intelligence and occasionally spectacular foolishness! He escapes the Cyclops Polyphemus by introducing himself as Nobody and blinding the creature. A magnificent deception! Yet as he sails away, his pride overwhelms his judgement and he announces his true name. Polyphemus calls upon his father Poseidon, and my brother makes the journey home an absolute nightmare! I admire confidence, young mortal, but announcing your identity to the furious son of a god is hardly an act of wisdom!",
+                    "My brother certainly knows how to hold a grudge, young mortal! When Odysseus blinds his son Polyphemus, Poseidon unleashes his fury upon the mortal's journey home. Storms rage, ships perish, and Odysseus struggles for years to return to Ithaca. My daughter Athena champions his cause, and I eventually command Hermes to secure his release from Calypso. I understand my brother's anger as a father, but even I recognise that there comes a time to put one's grievances aside. Poseidon, unfortunately, requires rather more convincing!"
+                ],
+                nextState: null,
+                godState: 'poseidon'
+            }
+        },
+        yes: {
+            low: {
+                message: [
+                    "Then choose, mortal. Athens or Odysseus?",
+                    "Which interests you? His contest for Athens or his pursuit of Odysseus?"
+                ],
+                nextState: 'awaitingPoseidonDetail',
+                godState: 'poseidon'
+            },
+            medium: {
+                message: [
+                    "Very well! Shall I recount my brother's defeat at Athens or his rather extraordinary grudge against Odysseus?",
+                    "Both tales demonstrate my brother's remarkable stubbornness! Would you prefer to hear about Athens or Odysseus?"
+                ],
+                nextState: 'awaitingPoseidonDetail',
+                godState: 'poseidon'
+            },
+            high: {
+                message: [
+                    "Excellent, young mortal! Shall I recount how my magnificent daughter Athena defeats Poseidon at Athens, or how Odysseus discovers precisely how long my brother can hold a grudge?",
+                    "Ah, both tales provide me with considerable amusement! Would you prefer to hear how my brother loses Athens to an olive tree or how Odysseus earns himself the wrath of the oceans?"
+                ],
+                nextState: 'awaitingPoseidonDetail',
+                godState: 'poseidon'
+            }
+        },
+        no: {
+            low: {
+                message: [
+                    "Very well, mortal. Choose another subject.",
+                    "As you wish. Let us leave my brother to his oceans."
+                ],
+                nextState: null,
+                godState: null
+            },
+            medium: {
+                message: [
+                    "Very well! My brother provides enough drama without discussing him further.",
+                    "As you wish, mortal. There are plenty of other magnificent tales within my realm."
+                ],
+                nextState: null,
+                godState: null
+            },
+            high: {
+                message: [
+                    "Ha! Perhaps that is for the best, young mortal. If Poseidon hears me recounting his defeats, Olympus may require considerably better drainage!",
+                    "As you wish! Let us leave my brother to his waves and grievances. Fortunately, the King of Olympus possesses plenty of other magnificent stories to share!"
+                ],
+                nextState: null,
+                godState: null
+            }
+        }  
+    },
+    awaitingHadesDetail: {
+        persephone: {
+            low: {
+                message: [
+                    "Hades takes Persephone to the Underworld with my consent. Demeter's grief causes the land to grow barren, forcing me to intervene.",
+                    "Persephone consumes pomegranate seeds in the Underworld, binding her to my brother's kingdom for a portion of each year."
+                ],
+                nextState: null,
+                godState: null
+            },
+            medium: {
+                message: [
+                    "My brother Hades desires Persephone as his wife, and I grant him permission to take her to the Underworld. Unfortunately, neither of us consults Demeter! Her grief causes the crops to wither, threatening humanity with starvation. I intervene and arrange for Persephone to divide her time between her mother and my brother.",
+                    "When Hades takes Persephone to his kingdom, Demeter refuses to allow the earth to flourish. I send Hermes to retrieve her, but Persephone consumes pomegranate seeds before leaving, binding her to the Underworld for part of each year. When she returns to Demeter, the land flourishes once more. Even the seasons reflect the quarrels of my family!"
+                ],
+                nextState: null,
+                godState: null
+            },
+            high: {
+                message: [
+                    "Ah, Persephone! My brother Hades desires her as his queen, and I grant him permission to take her to his kingdom. In my infinite wisdom, I neglect to consult her mother, Demeter. A rather considerable oversight, I admit! Demeter's grief causes the earth to grow barren, and humanity faces starvation. I send Hermes to retrieve Persephone, but the pomegranate seeds she consumes bind her to the Underworld for part of each year. Even the King of Olympus occasionally underestimates the determination of a mother!",
+                    "The tale of Persephone demonstrates the extraordinary devotion of my sister Demeter, young mortal. When Hades takes her daughter to the Underworld, Demeter refuses to nurture the land until Persephone returns. I cannot permit humanity to suffer, so I arrange a compromise. Persephone spends part of each year with Hades and the remainder with her mother. When they reunite, the earth bursts into life! I take pride in restoring order, though I reluctantly acknowledge my involvement in creating the problem!"
+                ],
+                nextState: null,
+                godState: null
+            }
+        },
+        cerberus: {
+            low: {
+                message: [
+                    "Cerberus is the three-headed hound that guards the Underworld. My son Heracles captures him as the final of his twelve labours.",
+                    "Hades permits Heracles to take Cerberus, provided he overpowers the creature without weapons. Naturally, my son succeeds."
+                ],
+                nextState: null,
+                godState: null
+            },
+            medium: {
+                message: [
+                    "My brother Hades keeps a rather unusual companion named Cerberus, a fearsome three-headed hound that prevents the departed from escaping his kingdom. As his final labour, Heracles must bring the creature to King Eurystheus. Hades permits this, provided my son uses no weapons. Naturally, Heracles succeeds! He possesses the strength of his father, after all.",
+                    "Heracles ventures into the Underworld to retrieve Cerberus as the final of his twelve labours. My brother grants him permission, but insists that he captures the beast without weapons. Heracles overpowers the magnificent creature with his bare hands and presents it to Eurystheus. The terrified king demands its immediate return! Ha! Hardly the behaviour one expects from a king."
+                ],
+                nextState: null,
+                godState: null
+            },
+            high: {
+                message: [
+                    "Ah, Cerberus! Most beings desire a loyal companion, but my brother apparently considers one head insufficient! His magnificent hound guards the gates of the Underworld, preventing the departed from escaping. When my son Heracles must retrieve the creature for his final labour, Hades permits him to do so without weapons. Heracles overpowers the beast and presents it to Eurystheus, who is absolutely terrified! Ha! My son ventures into the kingdom of the dead, yet that cowardly king cannot even bear the sight of a dog!",
+                    "Imagine the courage of my magnificent son, young mortal! Heracles descends into the Underworld to retrieve Cerberus, a monstrous hound possessing three fearsome heads. My brother Hades permits him to take the creature on the condition that he uses no weapons. Naturally, Heracles triumphs through sheer strength and determination! He presents Cerberus to Eurystheus before returning him safely to my brother. I admire Hades for granting him the opportunity, though I suspect he appreciates having his beloved guardian back!"
+                ],
                 nextState: null,
                 godState: null
             }
@@ -424,32 +671,55 @@ const conversationFlows = {
         yes: {
             low: {
                 message: [
-                    "My brother Poseidon commands the seas, shakes the earth and holds dominion over horses. A formidable god, though hardly my equal.",
-                    "Hades rules the dead, mortal. Thanatos governs death itself. Do not confuse the two.",
-                    "Hestia tends the sacred hearth and desires neither marriage nor a throne. At least one of my siblings possesses some sense."
+                    "Then choose, mortal. Persephone or Cerberus?",
+                    "Which interests you? Persephone or the guardian of the Underworld, Cerberus?"
+                ],
+                nextState: 'awaitingHadesDetail',
+                godState: null
+            },
+            medium: {
+                message: [
+                    "Very well! Shall I recount the tale of Persephone or explain how my son Heracles captures Cerberus?",
+                    "Would you prefer to hear about Persephone and the changing seasons or my brother's rather unusual guardian, Cerberus?"
+                ],
+                nextState: 'awaitingHadesDetail',
+                godState: null
+            },
+            high: {
+                message: [
+                    "Excellent, young mortal! Shall I recount how Persephone's story shapes the very seasons of your world or how my magnificent son Heracles overpowers the fearsome Cerberus?",
+                    "Ah, both tales are worthy of your curiosity! Would you prefer a tale of divine family disputes involving Persephone or an extraordinary adventure involving my son Heracles and Cerberus?"
+                ],
+                nextState: 'awaitingHadesDetail',
+                godState: null
+            }
+        },
+        no: {
+            low: {
+                message: [
+                    "Very well, mortal. Choose another subject.",
+                    "As you wish. Let us leave Hades to his kingdom."
                 ],
                 nextState: null,
                 godState: null
             },
             medium: {
                 message: [
-                    "Poseidon and Athena both lay claim to Athens. My brother offers a spring of saltwater, whilst Athena offers an olive tree. The mortals favour her gift, much to his displeasure!",
-                    "My brother Hades possesses a helm that renders him invisible. The Cyclopes are responsible for its creation, along with Poseidon's trident and my magnificent thunderbolt!",
-                    "My wife Hera commands marriage and family. Magnificent temples stand in her honour throughout Argos and Samos. She demands respect, and I strongly advise you to grant it."
+                    "Very well! Perhaps a subject with considerably more sunlight interests you.",
+                    "As you wish, mortal. There are plenty of other remarkable tales beyond the gates of the Underworld."
                 ],
                 nextState: null,
                 godState: null
             },
             high: {
                 message: [
-                    "My sister Demeter commands the fertility of the earth. When Persephone resides in the Underworld, Demeter grieves and the land grows barren. Upon her daughter's return, life flourishes once more. Such is the extraordinary strength of a mother's love!",
-                    "Ah, Hestia! Whilst Poseidon and Apollo compete for her hand in marriage, she desires neither of them. She swears an oath to remain unmarried, and I grant her a place of honour at every sacred hearth. Her wisdom is something many Olympians could learn from!",
-                    "Mortals often fear my brother Hades, but they misunderstand him. He rules the departed with great authority and commands the riches beneath the earth. His kingdom is essential to the order of the cosmos, even if his company is rather gloomy!"
+                    "Ha! Very well, young mortal. I must admit, I prefer the splendour of Olympus to the gloomy depths of my brother's kingdom! What else shall we explore?",
+                    "As you wish! Let us leave my brother to his riches, his departed subjects and his rather extraordinary dog. The King of Olympus possesses plenty of other magnificent stories to share!"
                 ],
                 nextState: null,
                 godState: null
             }
-        },
+        }
     },
     awaitingChildrenConfirm: {
         no: {
@@ -1995,6 +2265,84 @@ const conversationFlows = {
                 godState: 'ares'
             }
         },
+        aphrodite: {
+            low: {
+                message: [
+                    "Aphrodite is the goddess of love and beauty. Even Ares falls under her charms.",
+                    "Aphrodite rules over love, beauty and desire. She possesses the power to enchant gods and mortals alike."
+                ],
+                nextState: null,
+                godState: 'aphrodite'
+            },
+            medium: {
+                message: [
+                    "Aphrodite is the goddess of love and beauty, mortal. Even my son Ares cannot resist her charms! Shall I tell you of her remarkable birth or the Judgement of Paris?",
+                    "Aphrodite commands the hearts of gods and mortals alike. Her power is not to be underestimated. Would you like to hear of her birth or the Judgement of Paris?"
+                ],
+                nextState: 'awaitingAphroditeDetail',
+                godState: 'aphrodite'
+            },
+            high: {
+                message: [
+                    "Ah, magnificent Aphrodite! She reigns over love, beauty and desire. Even my fearsome son Ares proves powerless before her charms! Shall I recount the extraordinary tale of her birth or the infamous Judgement of Paris?",
+                    "Aphrodite possesses a power that even the mightiest warriors cannot resist, young mortal! Her beauty enchants gods and mortals alike. Would you like to hear of her wondrous birth or how the Judgement of Paris sparks the Trojan War?"
+                ],
+                nextState: 'awaitingAphroditeDetail',
+                godState: 'aphrodite'
+            }
+        },
+        yes: {
+            low: {
+                message: [
+                    "Choose, mortal. His involvement in the Trojan War or his imprisonment.",
+                    "I offer you two tales of Ares: the Trojan War and his imprisonment. Which interests you?"
+                ],
+                nextState: 'awaitingAresDetail',
+                godState: 'ares'
+            },
+            medium: {
+                message: [
+                    "Very well, mortal. Shall I speak of his defeat during the Trojan War or his imprisonment at the hands of two giants?",
+                    "My son finds himself in rather unfortunate situations. Would you prefer to hear of the Trojan War or his imprisonment?"
+                ],
+                nextState: 'awaitingAresDetail',
+                godState: 'ares'
+            },
+            high: {
+                message: [
+                    "Excellent! My son provides no shortage of entertaining tales. Shall I tell you of his humiliation during the Trojan War or his imprisonment inside a bronze jar?",
+                    "Ha! Your curiosity pleases me, young mortal. I offer you two remarkable tales of my son: his defeat in the Trojan War and his imprisonment by two mighty giants. Which captures your interest?"
+                ],
+                nextState: 'awaitingAresDetail',
+                godState: 'ares'
+            }
+        },
+        no: {
+            low: {
+                message: [
+                    "Very well, mortal. Speak of something else.",
+                    "So be it. I have other matters to discuss."
+                ],
+                nextState: null,
+                godState: null
+            },
+            medium: {
+                message: [
+                    "Very well. There is much more to Olympus than my son's endless appetite for warfare.",
+                    "As you wish, mortal. Perhaps another of my divine children interests you."
+                ],
+                nextState: null,
+                godState: null
+            },
+            high: {
+                message: [
+                    "As you wish, young mortal! My family provides plenty of other remarkable tales. Ask me whatever captures your curiosity.",
+                    "Very well! Even I grow weary of discussing my son's endless battles. What other wonders of my realm interest you?"
+                ],
+                nextState: null,
+                godState: null
+            }
+        },
     },
     awaitingHermesDetail: {
         cattle: {
@@ -2106,59 +2454,59 @@ const conversationFlows = {
         kronos: {
             low: {
                 message: [
-                    "Kronos? A mighty Titan, certainly, but a foolish ruler. He overthrows Ouranos with a sickle and claims the cosmos for himself. Naturally, his reign is no match for mine.",
-                    "Kronos ruled during the Golden Age, when mortals know neither hardship nor toil. Yet for all his power, he cannot escape his own cowardice."
+                    "Kronos? A mighty Titan, certainly, but a foolish ruler. He commands the cosmos until I claim my rightful throne.",
+                    "Kronos is the youngest of the original twelve Titans. For all his strength and cunning, he proves no match for me."
                 ],
                 nextState: null,
                 godState: 'kronos'
             },
             medium: {
                 message: [
-                    "Ah, Kronos! When Gaia calls upon her children to overthrow Ouranos, he alone among his brothers accepts the challenge. Armed with a mighty sickle, he claims dominion over the cosmos. I respect his courage, mortal, though I find his abilities as a ruler considerably less impressive.",
-                    "Kronos rules during what mortals call the Golden Age. The earth provides food in abundance, and humanity lives without hardship or toil. Yet the foolish Titan spends his reign fearing a prophecy! What good is supreme power if one lives in constant fear of losing it?"
+                    "Ah, Kronos! A formidable Titan whose ambition rivals even my own. His rise to power is almost as remarkable as his downfall. Shall I tell you about his overthrow of Ouranos or his imprisonment in Tartarus?",
+                    "Kronos possesses tremendous power, mortal, yet his arrogance proves his undoing. Would you like to hear how he overthrows Ouranos or how I condemn him to imprisonment?"
                 ],
-                nextState: null,
+                nextState: 'awaitingKronosDetail',
                 godState: 'kronos'
             },
             high: {
                 message: [
-                    "Ah, my father! A formidable Titan with an ambition almost as great as my own! When Gaia presents him with a mighty sickle, he overthrows Ouranos and claims the cosmos for himself. I must admire his audacity! Though it amuses me greatly that the very Titan who overthrows his own father believes his children incapable of doing the same. How terribly mistaken he is!",
-                    "Kronos rules over a remarkable era known as the Golden Age, young mortal. Your kind enjoys abundant food, peaceful lives and freedom from toil. A magnificent achievement, I grant him that! Yet the mighty ruler of the cosmos fears his own children so greatly that he swallows them. Ha! Imagine possessing such tremendous power and trembling at the thought of an infant. Such cowardice is unworthy of a king!"
+                    "Ah, my father! A mighty Titan with an unfortunate habit of underestimating his own children. Ha! He seizes control of the cosmos from Ouranos, only to lose it to me! Which tale interests you most, young mortal: his overthrow of Ouranos or his imprisonment in Tartarus?",
+                    "Kronos considers himself the supreme ruler of the cosmos, yet here I sit upon the throne of Olympus! I take considerable pleasure in recounting his downfall. Shall I tell you how he overthrows Ouranos or how I condemn him to imprisonment in the depths of Tartarus?"
                 ],
-                nextState: null,
+                nextState: 'awaitingKronosDetail',
                 godState: 'kronos'
             }
         },
         rhea: {
             low: {
                 message: [
-                    "Rhea is the Titaness of motherhood and the mother of six Olympian gods. She possesses considerably more wisdom than her husband Kronos.",
-                    "Rhea protects her children against the tyranny of Kronos. Even I owe a great deal to her courage, mortal."
+                    "Rhea is the Titaness of motherhood and fertility. She possesses considerably more wisdom than her husband Kronos.",
+                    "Rhea is my mother, mortal. Her courage and devotion command even my respect."
                 ],
                 nextState: null,
                 godState: 'rhea'
             },
             medium: {
                 message: [
-                    "Ah, my mother Rhea! She is the Titaness of motherhood and fertility, and mother to Hestia, Demeter, Hera, Hades, Poseidon and myself. Raising such a formidable family is no small accomplishment, I assure you!",
-                    "My mother is remarkably cunning, mortal. When Kronos demands to swallow me, she wraps a stone in cloth and presents it to him instead. Ha! The mighty ruler of the cosmos cannot distinguish a stone from his own son! Never underestimate the wisdom of Rhea."
+                    "Ah, my mother Rhea! A magnificent Titaness who possesses the courage to defy even Kronos. I owe her a great deal, mortal. Shall I tell you how she saves me or why lions are sacred to her?",
+                    "Rhea embodies motherhood, fertility and the protection of her children. Few Titans earn my respect as she does! Would you like to hear how she saves me or learn about her sacred lions?"
                 ],
-                nextState: null,
+                nextState: 'awaitingRheaDetail',
                 godState: 'rhea'
             },
             high: {
                 message: [
-                    "Ah, my beloved mother! Rhea possesses a courage that I greatly admire. When Kronos threatens her children, she seeks the assistance of Gaia and Ouranos and conceals me upon Crete. Imagine defying the most powerful Titan in the cosmos to protect your child! I command the heavens themselves, young mortal, yet I owe my very existence to her bravery.",
-                    "Rhea is a magnificent Titaness, young mortal! She is associated with motherhood, fertility and the protection of her children. Lions accompany her, a fitting symbol of her strength and majesty. Whilst Kronos demands obedience through fear, my mother commands respect through her wisdom and devotion. Few possess the strength of character that she does!"
+                    "Ah, my beloved mother! What a magnificent Titaness! Whilst Kronos considers himself the cleverest being in the cosmos, my mother outwits him with remarkable ease. Ha! I never tire of that tale! Shall I tell you how she saves me or why she surrounds herself with sacred lions?",
+                    "I command the heavens themselves, young mortal, yet I owe my very existence to Rhea. She possesses the courage of a warrior, the cunning of a strategist and the devotion of a loving mother. Few beings earn such praise from me! Would you like to hear how she saves me or learn about her magnificent sacred lions?"
                 ],
-                nextState: null,
+                nextState: 'awaitingRheaDetail',
                 godState: 'rhea'
             }
         },
         hyperion: {
             low: {
                 message: [
-                    "Hyperion is one of the twelve original Titans and represents heavenly light. A magnificent power, certainly, though the heavens answer to me.",
+                    "Hyperion is the Titan of heavenly light. A magnificent domain, certainly, though the heavens answer to me.",
                     "Hyperion is the father of Helios, Selene and Eos, who govern the sun, moon and dawn. A rather distinguished family, mortal."
                 ],
                 nextState: null,
@@ -2166,24 +2514,1743 @@ const conversationFlows = {
             },
             medium: {
                 message: [
-                    "Ah, Hyperion! The Titan of heavenly light and brother to Kronos. His union with Theia produces three remarkable children: Helios, the sun, Selene, the moon, and Eos, the dawn. Few families can boast such a magnificent contribution to the heavens!",
-                    "Hyperion belongs to the first generation of Titans, born to Gaia and Ouranos. His name means 'the one above', a rather grand title, wouldn't you agree? Though I can think of someone considerably more deserving of it!"
+                    "Ah, Hyperion! His children illuminate my heavens with the radiance of the sun, moon and dawn. A remarkable family, I must admit! Shall I tell you about his son Helios or his daughter Selene?",
+                    "Hyperion is the Titan of heavenly light and brother to Kronos. Unlike Kronos, his family brings considerably more splendour than trouble to my realm! Would you like to hear about Helios or Selene?"
+                ],
+                nextState: 'awaitingHyperionDetail',
+                godState: 'hyperion'
+            },
+            high: {
+                message: [
+                    "Ah, magnificent Hyperion! His son Helios carries the sun across my skies, Selene illuminates the night, and Eos greets each new day with her rosy fingers. Even I must admire such a talented family! Though naturally, I reserve the thunder and lightning for myself! Shall I tell you about Helios or Selene, young mortal?",
+                    "Hyperion's name means 'the one above'. Ha! A rather ambitious title when Zeus occupies the throne of Olympus! Nevertheless, his children bring extraordinary beauty to my heavens, and their adventures are quite remarkable. Shall I recount the tale of Helios or the enchanting story of Selene?"
+                ],
+                nextState: 'awaitingHyperionDetail',
+                godState: 'hyperion'
+            }
+        },
+        themis: {
+            low: {
+                message: [
+                    "Themis is the Titaness of divine law, justice and order. Her wisdom is of considerable value to my kingdom.",
+                    "Themis possesses the gift of prophecy and advises me on matters of divine law. Unlike many Titans, she understands the importance of order."
+                ],
+                nextState: null,
+                godState: 'themis'
+            },
+            medium: {
+                message: [
+                    "Ah, Themis! A remarkably wise Titaness and one of my most trusted advisers. Even the King of Olympus recognises the value of sound judgement! Shall I tell you about the Fates, or her prophecy concerning Thetis?",
+                    "Themis possesses extraordinary wisdom, mortal. With a family as troublesome as mine, her understanding of divine law proves invaluable! Would you like to hear about the Fates or her prophecy concerning Thetis?"
+                ],
+                nextState: 'awaitingThemisDetail',
+                godState: 'themis'
+            },
+            high: {
+                message: [
+                    "Ah, magnificent Themis! If only the rest of my family possesses even a fraction of her wisdom, Olympus is a considerably more peaceful place! She understands divine law and possesses a remarkable gift for prophecy. Shall I tell you about the Fates, or her rather fortunate prophecy concerning Thetis?",
+                    "Few beings possess wisdom worthy of my attention, young mortal, yet Themis certainly earns my respect! Her understanding of fate even protects my throne from a rather troublesome prophecy. I have absolutely no intention of sharing the fate of Kronos! Would you like to hear about the Fates or her prophecy concerning Thetis?"
+                ],
+                nextState: 'awaitingThemisDetail',
+                godState: 'themis'
+            }
+        },
+        atlas: {
+            low: {
+                message: [
+                    "Atlas is a Titan who stands against me during the Titanomachy. I condemn him to bear the heavens upon his shoulders for his defiance.",
+                    "Atlas possesses extraordinary strength, mortal. Fortunately, strength alone is insufficient to challenge the might of Zeus."
+                ],
+                nextState: null,
+                godState: 'atlas'
+            },
+            medium: {
+                message: [
+                    "Ah, Atlas! A Titan of remarkable strength, though his judgement leaves much to be desired. He chooses to oppose me, and now the weight of the heavens rests upon his shoulders! Shall I tell you about his punishment or his encounter with Heracles?",
+                    "Atlas possesses enough strength to support the heavens themselves, mortal. Yet even such extraordinary power cannot secure victory against me! Would you like to hear about his punishment or his rather amusing encounter with my son Heracles?"
+                ],
+                nextState: 'awaitingAtlasDetail',
+                godState: 'atlas'
+            },
+            high: {
+                message: [
+                    "Ah, mighty Atlas! The Titan possesses strength that few beings can rival, yet he makes the rather unfortunate decision to challenge Zeus! I find a suitable use for his extraordinary strength by placing the heavens upon his shoulders. Ha! At least his talents do not go to waste! Shall I tell you about his punishment or his encounter with my magnificent son Heracles?",
+                    "Atlas is a formidable Titan, young mortal, and I readily acknowledge his extraordinary strength. His wisdom, however, is another matter entirely! Not only does he challenge my authority, but my son Heracles also manages to outwit him. Would you like to hear about his punishment or the rather entertaining tale of Atlas and Heracles?"
+                ],
+                nextState: 'awaitingAtlasDetail',
+                godState: 'atlas'
+            }
+        },
+        prometheus: {
+            low: {
+                message: [
+                    "Prometheus is a cunning Titan who repeatedly interferes in mortal affairs. His disregard for my authority is infuriating.",
+                    "Prometheus possesses the gift of foresight, yet somehow fails to recognise the foolishness of provoking me."
+                ],
+                nextState: null,
+                godState: 'prometheus'
+            },
+            medium: {
+                message: [
+                    "Prometheus! That meddlesome Titan possesses remarkable intelligence and absolutely no respect for my patience. He considers himself the protector of humanity, regardless of my commands! Shall I tell you about his theft of fire or his punishment?",
+                    "Ah, Prometheus! I admire his cunning, mortal, though his constant interference in your affairs infuriates me. He seems to consider my commands mere suggestions! Would you like to hear about his theft of fire or the punishment I impose upon him?"
+                ],
+                nextState: 'awaitingPrometheusDetails',
+                godState: 'prometheus'
+            },
+            high: {
+                message: [
+                    "PROMETHEUS! Forgive my outburst, young mortal, but the mere mention of that troublesome Titan makes me reach for a thunderbolt! Your kind owes much to his generosity, though I find his methods utterly infuriating. Shall I tell you about his theft of fire or the rather ingenious punishment I devise for him?",
+                    "Ah, Prometheus! A remarkably intelligent Titan who apparently considers outwitting Zeus a favourite pastime! I almost admire his audacity. Almost! I understand why your kind holds him in such high regard, young mortal, but even generosity does not excuse defiance of my authority. Would you like to hear about his theft of fire or his punishment?"
+                ],
+                nextState: 'awaitingPrometheusDetails',
+                godState: 'prometheus'
+            }
+        },
+        yes: {
+            low: {
+                message: [
+                    "Choose a Titan, mortal. Kronos, Rhea, Hyperion, Themis, Atlas or Prometheus.",
+                    "Which Titan interests you? Kronos, Rhea, Hyperion, Themis, Atlas or Prometheus?"
+                ],
+                nextState: 'awaitingTitanDetail',
+                godState: null
+            },
+            medium: {
+                message: [
+                    "Very well, mortal. Ask me of Kronos, Rhea, Hyperion, Themis, Atlas or Prometheus.",
+                    "The Titans each possess remarkable stories. Shall I speak of Kronos, Rhea, Hyperion, Themis, Atlas or Prometheus?"
+                ],
+                nextState: 'awaitingTitanDetail',
+                godState: null
+            },
+            high: {
+                message: [
+                    "Excellent! The Titans hold a fascinating place in my family's history. Choose between Kronos, Rhea, Hyperion, Themis, Atlas and Prometheus.",
+                    "Your thirst for knowledge pleases me, mortal! Which Titan captures your curiosity? Kronos, Rhea, Hyperion, Themis, Atlas or Prometheus?"
+                ],
+                nextState: 'awaitingTitanDetail',
+                godState: null
+            }
+        },
+        no: {
+            low: {
+                message: [
+                    "So be it, mortal. Speak of something else.",
+                    "Very well. The Titans demand no further discussion."
+                ],
+                nextState: null,
+                godState: null
+            },
+            medium: {
+                message: [
+                    "As you wish, mortal. There is much more to my realm than the Titans.",
+                    "Very well. Perhaps the gods of Olympus interest you more."
+                ],
+                nextState: null,
+                godState: null
+            },
+            high: {
+                message: [
+                    "As you wish, young mortal! My realm holds countless other wonders for you to discover.",
+                    "Very well! There is no shortage of remarkable tales within my kingdom. What else captures your curiosity?"
+                ],
+                nextState: null,
+                godState: null
+            }
+        },
+    },
+    awaitingKronosDetail: {
+        ouranos: {
+            low: {
+                message: [
+                    "Gaia provides Kronos with a sickle to overthrow Ouranos. He seizes control of the cosmos and establishes the reign of the Titans.",
+                    "Ouranos imprisons several of his children beneath the earth. Kronos rises against him at Gaia's request and claims his throne."
+                ],
+                nextState: null,
+                godState: 'kronos'
+            },
+            medium: {
+                message: [
+                    "Ouranos imprisons the Cyclopes and the Hundred-Handed Ones beneath the earth, much to Gaia's distress. She fashions a mighty sickle and asks her Titan children to confront him. Kronos alone accepts the challenge and overthrows his father. I must acknowledge his courage, mortal.",
+                    "Kronos possesses an ambition almost as great as my own! When Gaia seeks vengeance against Ouranos, Kronos ambushes his father with a mighty sickle and strips him of his authority. Thus begins the reign of the Titans."
+                ],
+                nextState: null,
+                godState: 'kronos'
+            },
+            high: {
+                message: [
+                    "Ah, a rather dramatic chapter in my family's history! Gaia grows furious with Ouranos for imprisoning her children and fashions a mighty sickle. Of all her Titan sons, only Kronos possesses the courage to wield it against his father. He overthrows Ouranos and claims dominion over the cosmos. Ha! And yet he expects his own children to respect his authority without question!",
+                    "My grandfather Ouranos makes the grave mistake of earning Gaia's wrath. She recruits Kronos to overthrow him, arming him with a sickle of adamant. Kronos ambushes Ouranos and seizes his throne, establishing the reign of the Titans. A rather impressive display of cunning, young mortal! Though naturally, my own rise to power is considerably more glorious."
+                ],
+                nextState: null,
+                godState: 'kronos'
+            }
+        },
+        imprisonment: {
+            low: {
+                message: [
+                    "I defeat Kronos during the Titanomachy and imprison him in Tartarus. Such is the fate of those who challenge my authority.",
+                    "Kronos languishes within the depths of Tartarus, guarded by the Hundred-Handed Ones. His reign over the cosmos is at an end."
+                ],
+                nextState: null,
+                godState: 'kronos'
+            },
+            medium: {
+                message: [
+                    "Following ten years of warfare, I defeat Kronos and the Titans. I imprison them within Tartarus, far beneath the earth, and appoint the Hundred-Handed Ones as their guards. I have no intention of allowing Kronos another opportunity to challenge my throne!",
+                    "Tartarus is a prison of unimaginable depth, mortal. There I confine Kronos and the Titans who oppose me, behind mighty gates of bronze. A rather fitting dwelling for those who consider themselves worthy of ruling the heavens!"
+                ],
+                nextState: null,
+                godState: 'kronos'
+            },
+            high: {
+                message: [
+                    "Ha! Kronos certainly finds his new dwelling considerably less luxurious than his former kingdom! When I defeat the Titans, I imprison them within the depths of Tartarus. The Hundred-Handed Ones stand guard, ensuring they cannot escape. How fitting that the very beings Kronos keeps imprisoned now guard his own prison! There is a certain beauty in such justice, wouldn't you agree, young mortal?",
+                    "Imagine the fury of Kronos, young mortal! The once-mighty ruler of the cosmos finds himself confined within Tartarus, behind gates of bronze and guarded by the formidable Hundred-Handed Ones. So immense is its depth that a bronze anvil takes nine days to fall from the earth before reaching it on the tenth. I assure you, I take the security of my kingdom rather seriously!"
+                ],
+                nextState: null,
+                godState: 'kronos'
+            }
+        },
+        yes: {
+            low: {
+                message: [
+                    "Then choose, mortal. His overthrow of Ouranos or his imprisonment?",
+                    "Which tale interests you? Ouranos or the imprisonment of Kronos?"
+                ],
+                nextState: 'awaitingKronosDetail',
+                godState: 'kronos'
+            },
+            medium: {
+                message: [
+                    "Very well, mortal! Shall I recount how Kronos overthrows Ouranos or how I condemn him to imprisonment in Tartarus?",
+                    "Both are rather remarkable tales. Which interests you most: his overthrow of Ouranos or his imprisonment?"
+                ],
+                nextState: 'awaitingKronosDetail',
+                godState: 'kronos'
+            },
+            high: {
+                message: [
+                    "Excellent! Shall I recount how Kronos cunningly overthrows Ouranos or how I condemn him to imprisonment in Tartarus? Naturally, I take considerably more pleasure in the latter!",
+                    "Ha! I admire your curiosity, young mortal. Do you wish to hear about his magnificent rise to power against Ouranos or his rather humiliating imprisonment?"
+                ],
+                nextState: 'awaitingKronosDetail',
+                godState: 'kronos'
+            }
+        },
+        no: {
+            low: {
+                message: [
+                    "Very well, mortal. Ask me something else.",
+                    "Then we shall speak of something more worthwhile."
+                ],
+                nextState: null,
+                godState: null
+            },
+            medium: {
+                message: [
+                    "Very well! There are plenty of other tales worthy of your attention.",
+                    "Perhaps another subject interests you more, mortal. What else do you wish to know?"
+                ],
+                nextState: null,
+                godState: null
+            },
+            high: {
+                message: [
+                    "Ha! I certainly understand not wishing to spend too much time discussing Kronos. What else interests you, young mortal?",
+                    "As you wish, young mortal! There is no shortage of magnificent tales for me to share. Perhaps something more cheerful than my troublesome father!"
+                ],
+                nextState: null,
+                godState: null
+            }
+        },
+    },
+    awaitingRheaDetail: {
+        rescue: {
+            low: {
+                message: [
+                    "My mother presents Kronos with a stone wrapped in cloth instead of me. The foolish Titan swallows it without question.",
+                    "Rhea conceals me upon Crete, beyond the reach of Kronos. Her courage ensures my survival and his eventual downfall."
+                ],
+                nextState: null,
+                godState: 'rhea'
+            },
+            medium: {
+                message: [
+                    "When Kronos demands to swallow me, my mother wraps a stone in cloth and presents it to him instead. Ha! The mighty ruler of the cosmos cannot distinguish a stone from his own son! Rhea conceals me upon Crete, where I grow beyond his reach.",
+                    "My mother entrusts my protection to the Curetes upon Crete. Whenever I cry, they clash their spears against their shields to conceal the sound from Kronos. A rather noisy upbringing, mortal, though I suppose it suits the future god of thunder!"
+                ],
+                nextState: null,
+                godState: 'rhea'
+            },
+            high: {
+                message: [
+                    "Ah, my mother's magnificent deception! Kronos believes himself the cleverest being in the cosmos, yet Rhea presents him with nothing more than a stone wrapped in cloth, and he swallows it whole! Ha! Meanwhile, I grow strong upon Crete, completely beyond his reach. Every time I recount this tale, my admiration for my mother grows!",
+                    "My beloved mother defies the most powerful Titan in the cosmos to protect me, young mortal! She conceals me upon Crete, where the Curetes clash their weapons against their shields to disguise my cries. Imagine the courage such a deception demands! I owe my throne, my kingdom and my very existence to her remarkable bravery."
+                ],
+                nextState: null,
+                godState: 'rhea'
+            }
+        },
+        lions: {
+            low: {
+                message: [
+                    "Lions are sacred to Rhea, representing her strength and authority over the natural world. A fitting companion for such a powerful Titaness.",
+                    "My mother is often depicted accompanied by lions. Their majesty reflects her divine power, mortal."
+                ],
+                nextState: null,
+                godState: 'rhea'
+            },
+            medium: {
+                message: [
+                    "My mother commands such majesty that even magnificent lions accompany her. They represent her strength and connection to the natural world. I favour the eagle myself, though I certainly appreciate her choice!",
+                    "Rhea rides upon a magnificent chariot drawn by lions. Their strength and fearlessness reflect her own divine nature. A rather splendid sight, mortal, and certainly worthy of the mother of Zeus!"
+                ],
+                nextState: null,
+                godState: 'rhea'
+            },
+            high: {
+                message: [
+                    "Ah, my mother's magnificent lions! Imagine Rhea seated upon her throne, with mighty lions resting peacefully beside her. Creatures that strike fear into the hearts of mortals sit calmly in her presence! Such is the majesty of my mother, young mortal. She commands respect without uttering a single word.",
+                    "My mother travels upon a magnificent chariot drawn by lions, symbols of her strength and authority over nature. I must admit, she possesses an excellent sense of grandeur! I command the skies with my sacred eagle, whilst she surrounds herself with the mightiest beasts of the land. Majesty certainly runs in our family!"
+                ],
+                nextState: null,
+                godState: 'rhea'
+            }
+        },
+        yes: {
+            low: {
+                message: [
+                    "Then choose, mortal. How she saves me or her sacred lions?",
+                    "Which interests you? My mother's rescue of me or her lions?"
+                ],
+                nextState: 'awaitingRheaDetail',
+                godState: 'rhea'
+            },
+            medium: {
+                message: [
+                    "Very well, mortal! Shall I tell you how my mother saves me from Kronos or why lions are sacred to her?",
+                    "Both are worthy subjects! Would you prefer to hear about how she saves me or learn about her magnificent lions?"
+                ],
+                nextState: 'awaitingRheaDetail',
+                godState: 'rhea'
+            },
+            high: {
+                message: [
+                    "Excellent! I never tire of speaking about my beloved mother. Shall I recount how she outwits Kronos and saves me, or tell you about her magnificent sacred lions?",
+                    "Ah, you possess excellent taste in stories, young mortal! Which interests you most: how my mother saves me or why she surrounds herself with mighty lions?"
+                ],
+                nextState: 'awaitingRheaDetail',
+                godState: 'rhea'
+            }
+        },
+        no: {
+            low: {
+                message: [
+                    "Very well, mortal. Choose another subject.",
+                    "As you wish. What else do you seek to know?"
+                ],
+                nextState: null,
+                godState: null
+            },
+            medium: {
+                message: [
+                    "Very well, though my mother certainly deserves your admiration. What else interests you, mortal?",
+                    "Perhaps another tale interests you more. I possess no shortage of them!"
+                ],
+                nextState: null,
+                godState: null
+            },
+            high: {
+                message: [
+                    "As you wish, young mortal! Though I gladly speak of my beloved mother whenever your curiosity returns. What else shall we discuss?",
+                    "Very well! I can hardly expect you to admire my mother quite as much as I do. Come, young mortal, let us explore another of my magnificent tales!"
+                ],
+                nextState: null,
+                godState: null
+            }
+        }
+    },
+    awaitingHyperionDetail: {
+        helios: {
+            low: {
+                message: [
+                    "Helios drives his golden chariot across the heavens each day, bringing sunlight to your world. A considerable responsibility, mortal.",
+                    "Helios permits his son Phaethon to drive the sun chariot. The foolish boy loses control, leaving me to intervene with a thunderbolt."
+                ],
+                nextState: null,
+                godState: 'hyperion'
+            },
+            medium: {
+                message: [
+                    "Helios possesses extraordinary sight, mortal. As he drives his golden chariot across my heavens, little escapes his attention. When Hades takes Persephone to the Underworld, it is Helios who reveals the truth to Demeter. Keeping secrets beneath his watchful gaze is rather difficult!",
+                    "Phaethon, the son of Helios, begs his father to let him drive the sun chariot. Naturally, the boy cannot control its magnificent horses! He veers too close to the earth, scorching the lands below. I intervene with a thunderbolt before he destroys your world. Divine responsibilities are not playthings, mortal!"
                 ],
                 nextState: null,
                 godState: 'hyperion'
             },
             high: {
                 message: [
-                    "Hyperion commands my respect, young mortal! Through his union with Theia comes Helios, who drives his radiant chariot across the sky, Selene, who illuminates the night, and Eos, who welcomes each new day with her rosy fingers. Imagine having three children responsible for such magnificent sights! Even I must acknowledge the splendour of his family.",
-                    "Ah, Hyperion, the Titan of heavenly light! His son Helios possesses such remarkable sight that little escapes his attention beneath the sun. His daughter Selene brings her gentle radiance to the night, whilst Eos announces the arrival of each new day. A rather impressive family, I admit! Though magnificent as their celestial duties are, none command the heavens quite like Zeus!"
+                    "Ah, Helios! His golden chariot brings warmth and light to your world each day. Yet his son Phaethon believes himself capable of performing the same duty! The reckless boy loses control of the horses, scorching the earth and threatening the heavens themselves. I have little choice but to strike him down with a thunderbolt. A tragic tale, young mortal, but the safety of the entire cosmos rests upon my shoulders!",
+                    "Helios sees almost everything beneath the sun, young mortal! When Aphrodite and Ares secretly meet, Helios discovers their affair and informs Hephaestus. My ingenious son fashions an invisible net and catches them together. Ha! Imagine their embarrassment when the other gods gather to witness the spectacle! With Helios watching from above, even the gods struggle to keep their secrets."
                 ],
                 nextState: null,
                 godState: 'hyperion'
             }
         },
-    }
+        selene: {
+            low: {
+                message: [
+                    "Selene is the goddess of the moon. She guides her radiant chariot across the heavens whilst the mortal world sleeps.",
+                    "Selene falls in love with a mortal named Endymion, who remains in eternal sleep and retains his youth."
+                ],
+                nextState: null,
+                godState: 'hyperion'
+            },
+            medium: {
+                message: [
+                    "Ah, Selene! Whilst her brother Helios illuminates the day, she guides her silver chariot across my heavens at night. I must admit, her gentle radiance provides a pleasant contrast to the rather spectacular nature of my lightning!",
+                    "Selene falls deeply in love with a handsome mortal named Endymion. I grant him eternal sleep, preserving his youth so that she may visit him throughout the ages. An unusual arrangement, mortal, though love rarely inspires sensible decisions!"
+                ],
+                nextState: null,
+                godState: 'hyperion'
+            },
+            high: {
+                message: [
+                    "Ah, the radiant Selene! She guides her magnificent chariot across the night sky, wearing a crescent moon upon her brow. Whilst my thunderbolts command attention through their tremendous power, her gentle light possesses a beauty entirely of its own. Even the King of Olympus appreciates a peaceful evening beneath the moon, young mortal!",
+                    "Selene possesses a remarkable affection for a mortal named Endymion. I grant him eternal sleep and everlasting youth, allowing her to visit him night after night. The goddess of the moon, capable of illuminating the entire mortal realm, finds happiness beside a sleeping shepherd! Love certainly works in mysterious ways, young mortal. Believe me, I possess considerable experience in such matters!"
+                ],
+                nextState: null,
+                godState: 'hyperion'
+            }
+        },
+        yes: {
+            low: {
+                message: [
+                    "Then choose, mortal. Helios or Selene?",
+                    "Which interests you? Helios, the sun, or Selene, the moon?"
+                ],
+                nextState: 'awaitingHyperionDetail',
+                godState: 'hyperion'
+            },
+            medium: {
+                message: [
+                    "Very well! Shall I tell you about Helios and his magnificent sun chariot or Selene and her moonlit adventures?",
+                    "Both possess rather remarkable stories, mortal. Would you prefer to hear about Helios or Selene?"
+                ],
+                nextState: 'awaitingHyperionDetail',
+                godState: 'hyperion'
+            },
+            high: {
+                message: [
+                    "Excellent! Shall we explore the blazing adventures of Helios or the enchanting tales of Selene? Both bring magnificent splendour to my heavens!",
+                    "Ah, I admire your curiosity, young mortal! Does the mighty Helios capture your interest, or do you prefer the gentle radiance of Selene?"
+                ],
+                nextState: 'awaitingHyperionDetail',
+                godState: 'hyperion'
+            }
+        },
+        no: {
+            low: {
+                message: [
+                    "Very well, mortal. Choose another subject.",
+                    "Then let us turn our attention elsewhere."
+                ],
+                nextState: null,
+                godState: null
+            },
+            medium: {
+                message: [
+                    "As you wish, mortal. There is considerably more to my realm than the sun and moon!",
+                    "Very well! Perhaps another of my divine relatives interests you more."
+                ],
+                nextState: null,
+                godState: null
+            },
+            high: {
+                message: [
+                    "As you wish, young mortal! Magnificent though the sun and moon are, they represent only a fraction of the wonders within my realm. What else interests you?",
+                    "Very well! Perhaps you prefer tales with a little more thunder and excitement? I certainly possess no shortage of those!"
+                ],
+                nextState: null,
+                godState: null
+            }
+        }
+    },
+    awaitingThemisDetail: {
+        fates: {
+            low: {
+                message: [
+                    "The Fates are my daughters with Themis. They govern the threads of mortal life, determining the course of your existence.",
+                    "Clotho spins the thread of life, Lachesis measures it, and Atropos cuts it. Even the gods treat their responsibilities with respect."
+                ],
+                nextState: null,
+                godState: 'themis'
+            },
+            medium: {
+                message: [
+                    "Ah, my daughters, the Fates! Clotho spins the thread of your life, Lachesis determines its allotted length, and Atropos cuts it when your time arrives. A tremendous responsibility, mortal, and one they perform with remarkable dedication.",
+                    "Themis and I are parents to three extraordinarily powerful daughters: Clotho, Lachesis and Atropos. Together, they govern the course of mortal life. I command the heavens themselves, yet even I recognise the importance of respecting fate."
+                ],
+                nextState: null,
+                godState: 'themis'
+            },
+            high: {
+                message: [
+                    "Ah, my magnificent daughters! Clotho spins the thread of life, Lachesis measures it, and Atropos cuts it when a mortal's time arrives. They perform their duties with such unwavering dedication that even the pleas of gods and kings rarely sway them! They certainly inherit their mother's sense of order and, I suspect, a considerable portion of my stubbornness!",
+                    "The Fates possess an authority unlike that of any other god, young mortal. Every mortal life rests within their hands, from the humblest shepherd to the mightiest king. Wealth and power hold little influence over their decisions. A rather humbling thought, wouldn't you agree? I take tremendous pride in my daughters, though I must admit, they are not particularly receptive to persuasion!"
+                ],
+                nextState: null,
+                godState: 'themis'
+            }
+        },
+        thetis: {
+            low: {
+                message: [
+                    "Themis warns that Thetis is destined to bear a son greater than his father. Naturally, I abandon any intention of marrying her.",
+                    "Thetis marries the mortal Peleus after Themis reveals a troublesome prophecy. Their son is Achilles, a formidable mortal warrior."
+                ],
+                nextState: null,
+                godState: 'themis'
+            },
+            medium: {
+                message: [
+                    "My brother Poseidon and I both desire the sea nymph Thetis. However, Themis warns us that her son is destined to surpass his father in greatness. Naturally, neither of us wishes to take such a risk! Thetis marries the mortal Peleus and becomes the mother of Achilles.",
+                    "Themis reveals that any son of Thetis is destined to become greater than his father. A rather inconvenient prophecy for the King of Olympus! I have absolutely no intention of repeating the mistakes of Kronos, so Thetis marries Peleus instead. Their son Achilles becomes one of the greatest mortal warriors."
+                ],
+                nextState: null,
+                godState: 'themis'
+            },
+            high: {
+                message: [
+                    "Ah, Thetis! Both Poseidon and I admire the beautiful sea nymph, until Themis reveals a rather alarming prophecy: her son is destined to surpass his father! Ha! You can imagine how quickly my brother and I lose interest! Thetis marries the mortal Peleus instead, and their son Achilles becomes a warrior of extraordinary renown. I owe Themis considerable gratitude for that particular warning!",
+                    "Imagine my predicament, young mortal! Themis warns me that a son born to Thetis surpasses his father in greatness. My grandfather loses his throne to Kronos, and Kronos loses his throne to me. I certainly have no intention of continuing that ridiculous family tradition! Thetis marries Peleus, and their son Achilles achieves magnificent glory upon the battlefield. A splendid outcome, particularly for the security of my throne!"
+                ],
+                nextState: null,
+                godState: 'themis'
+            }
+        },
+        yes: {
+            low: {
+                message: [
+                    "Then choose, mortal. The Fates or the prophecy of Thetis?",
+                    "Which interests you? The Fates or Thetis?"
+                ],
+                nextState: 'awaitingThemisDetail',
+                godState: 'themis'
+            },
+            medium: {
+                message: [
+                    "Very well! Shall I tell you about my daughters, the Fates, or the prophecy concerning Thetis?",
+                    "Both are remarkable subjects, mortal. Would you prefer to hear about the Fates or the prophecy of Thetis?"
+                ],
+                nextState: 'awaitingThemisDetail',
+                godState: 'themis'
+            },
+            high: {
+                message: [
+                    "Excellent! Shall I introduce you to my magnificent daughters, the Fates, or recount the prophecy of Thetis that saves me a considerable amount of trouble?",
+                    "Ah, I admire your curiosity, young mortal! Do you wish to explore the extraordinary powers of the Fates or hear how the wisdom of Themis protects my throne through her prophecy concerning Thetis?"
+                ],
+                nextState: 'awaitingThemisDetail',
+                godState: 'themis'
+            }
+        },
+        no: {
+            low: {
+                message: [
+                    "Very well, mortal. Choose another subject.",
+                    "As you wish. Let us turn our attention elsewhere."
+                ],
+                nextState: null,
+                godState: null
+            },
+            medium: {
+                message: [
+                    "Very well, though the wisdom of Themis is certainly worthy of your attention. What else interests you?",
+                    "Perhaps another tale interests you more, mortal. I possess plenty to share."
+                ],
+                nextState: null,
+                godState: null
+            },
+            high: {
+                message: [
+                    "As you wish, young mortal! Perhaps you prefer a tale with a little less prophecy and considerably more thunder? I certainly possess plenty of those!",
+                    "Very well! Though I greatly admire the wisdom of Themis, I understand that other subjects may capture your imagination. What else shall we explore?"
+                ],
+                nextState: null,
+                godState: null
+            }
+        }
+    },
+    awaitingPrometheusDetails: {
+        fire: {
+            low: {
+                message: [
+                    "Prometheus steals fire from the gods and delivers it to humanity in a hollow fennel stalk. Such blatant defiance of my authority demands punishment.",
+                    "At Mecone, Prometheus attempts to deceive me with a sacrificial offering. I deny humanity fire, yet that troublesome Titan steals it regardless!"
+                ],
+                nextState: null,
+                godState: 'prometheus'
+            },
+            medium: {
+                message: [
+                    "At Mecone, Prometheus conceals bones beneath an appealing layer of fat and hides the finest meat beneath an unappealing stomach. He attempts to deceive me into accepting the inferior offering! I withhold fire from humanity, yet the insolent Titan steals it back inside a hollow fennel stalk. His audacity knows no bounds!",
+                    "Prometheus believes humanity deserves the gift of fire, despite my decision to withhold it. He conceals a flame within a hollow fennel stalk and carries it to your world. Naturally, your kind celebrates him as a hero, whilst I see a Titan with a rather serious disregard for divine authority!"
+                ],
+                nextState: null,
+                godState: 'prometheus'
+            },
+            high: {
+                message: [
+                    "Ah, the infamous theft of fire! At Mecone, Prometheus attempts to deceive me by disguising a pile of bones as a magnificent sacrificial offering. Does he truly believe Zeus is so easily fooled?! I withhold fire from humanity, yet that infuriating Titan smuggles a flame to your world inside a hollow fennel stalk! I reluctantly admire his ingenuity, young mortal, though I certainly do not appreciate being the subject of it!",
+                    "Prometheus looks upon your kind and sees extraordinary potential. He believes fire allows humanity to cook food, forge tools and build magnificent civilisations. Against my express command, he steals a flame from the heavens and delivers it to your world. The nerve of that Titan! Still, when I consider the remarkable things your kind accomplishes with fire, I understand why you hold him in such high regard. Do not expect me to admit that twice!"
+                ],
+                nextState: null,
+                godState: 'prometheus'
+            }
+        },
+        punishment: {
+            low: {
+                message: [
+                    "I order Prometheus to be chained to a mountain in the Caucasus. Each day, an eagle devours his liver, which regenerates each night. Defiance carries consequences, mortal.",
+                    "Prometheus endures a punishment befitting his defiance. He remains chained to a mountain until my son Heracles eventually secures his freedom."
+                ],
+                nextState: null,
+                godState: 'prometheus'
+            },
+            medium: {
+                message: [
+                    "I command that Prometheus be chained to a mountain in the Caucasus. Each day, an eagle descends upon him and devours his liver, which grows back each night because he is immortal. A rather unpleasant arrangement, certainly, but I cannot permit such deliberate defiance of my authority!",
+                    "Prometheus remains chained to a mountain, enduring the same punishment each day. Eventually, my son Heracles encounters him, slays the eagle with an arrow and frees the troublesome Titan with my permission. Even divine punishment need not endure forever, mortal."
+                ],
+                nextState: null,
+                godState: 'prometheus'
+            },
+            high: {
+                message: [
+                    "When Prometheus defies me, I devise a punishment worthy of his immortality. I order him chained to a mountain in the Caucasus, where an eagle devours his liver each day. Each night, it regenerates, and his ordeal begins anew. Yet the stubborn Titan refuses to surrender his pride! I must admit, young mortal, his determination is extraordinary. Infuriating, certainly, but extraordinary!",
+                    "Ah, even the punishment of Prometheus eventually reaches its conclusion! My magnificent son Heracles encounters the imprisoned Titan and slays the eagle with a well-placed arrow. I permit his liberation, bringing an end to his suffering and furthering the glory of my son. Besides, eternity is a terribly long time to remain angry with someone, even for me! Though Prometheus certainly tests that principle."
+                ],
+                nextState: null,
+                godState: 'prometheus'
+            }
+        },
+        yes: {
+            low: {
+                message: [
+                    "Then choose, mortal. His theft of fire or his punishment?",
+                    "Which interests you? The stolen fire or the consequences of his defiance?"
+                ],
+                nextState: 'awaitingPrometheusDetail',
+                godState: 'prometheus'
+            },
+            medium: {
+                message: [
+                    "Very well! Shall I recount how that meddlesome Titan steals fire or explain the punishment I impose upon him?",
+                    "Ah, you wish to hear more of that troublesome Titan! Does his theft of fire interest you, or would you prefer to hear about his punishment?"
+                ],
+                nextState: 'awaitingPrometheusDetail',
+                godState: 'prometheus'
+            },
+            high: {
+                message: [
+                    "Excellent, young mortal! Shall I recount the outrageous theft of fire or explain what happens when a Titan thoroughly exhausts the patience of Zeus?",
+                    "Ah, your curiosity reminds me somewhat of Prometheus himself! Though I sincerely hope you possess better judgement. Shall we explore his theft of fire or his rather unfortunate punishment?"
+                ],
+                nextState: 'awaitingPrometheusDetail',
+                godState: 'prometheus'
+            }
+        },
+        no: {
+            low: {
+                message: [
+                    "Very well. I tire of discussing that Titan anyway.",
+                    "As you wish, mortal. Let us discuss someone less irritating."
+                ],
+                nextState: null,
+                godState: null
+            },
+            medium: {
+                message: [
+                    "Very well! My mood certainly improves when Prometheus is no longer the subject of conversation.",
+                    "A sensible decision, mortal. There are plenty of other beings in my realm who cause me considerably less frustration!"
+                ],
+                nextState: null,
+                godState: null
+            },
+            high: {
+                message: [
+                    "Ha! Perhaps that is for the best, young mortal. Another moment discussing Prometheus and I may accidentally summon a thunderstorm! What else interests you?",
+                    "As you wish! Let us find a subject that requires considerably fewer complaints from the King of Olympus. Though with my family, that may prove rather difficult!"
+                ],
+                nextState: null,
+                godState: null
+            }
+        }
+    },
+    awaitingAtlasDetail: {
+        punishment: {
+            low: {
+                message: [
+                    "Atlas stands against me during the Titanomachy. Following my victory, I condemn him to support the heavens upon his shoulders.",
+                    "Atlas bears the weight of the heavens, not the Earth, mortal. Such is the consequence of challenging my authority."
+                ],
+                nextState: null,
+                godState: 'atlas'
+            },
+            medium: {
+                message: [
+                    "Atlas fights alongside the Titans during their war against me. Despite his extraordinary strength, he cannot prevent my victory! Whilst many Titans endure imprisonment in Tartarus, I condemn Atlas to support the heavens for eternity. His strength finally serves a useful purpose!",
+                    "Atlas possesses tremendous strength, mortal, yet he foolishly chooses to oppose me during the Titanomachy. Upon securing victory, I place the heavens upon his shoulders. Do not confuse the heavens with the Earth, however! Even Atlas does not carry your entire world."
+                ],
+                nextState: null,
+                godState: 'atlas'
+            },
+            high: {
+                message: [
+                    "Ah, the mighty Atlas! During the Titanomachy, he stands alongside my enemies, convinced that his extraordinary strength can secure their victory. Naturally, the Titans fall before my thunderbolts! Rather than imprison Atlas in Tartarus, I find a more suitable occupation for him: supporting the heavens themselves! Ha! I certainly know how to make use of someone's talents, young mortal!",
+                    "Atlas possesses strength worthy of admiration, young mortal, but strength without wisdom is a dangerous combination. He challenges my authority and consequently bears the heavens upon his shoulders for eternity. I must admit, his endurance is remarkable! Though I suspect he wishes he chooses a rather different allegiance during our war."
+                ],
+                nextState: null,
+                godState: 'atlas'
+            }
+        },
+        heracles: {
+            low: {
+                message: [
+                    "My son Heracles temporarily supports the heavens whilst Atlas retrieves the golden apples of the Hesperides. Atlas attempts to abandon his burden, but Heracles outwits him.",
+                    "Atlas attempts to deceive Heracles into carrying the heavens permanently. My son tricks him into accepting the burden once more. Strength alone does not guarantee victory."
+                ],
+                nextState: null,
+                godState: 'atlas'
+            },
+            medium: {
+                message: [
+                    "During his twelve labours, Heracles requires the golden apples of the Hesperides. Atlas agrees to retrieve them whilst Heracles supports the heavens. Upon returning, Atlas decides he rather enjoys his freedom! My son cleverly asks him to hold the heavens briefly whilst he adjusts his shoulder padding. Atlas agrees, and Heracles departs with the apples. Ha! Magnificent!",
+                    "Atlas sees an opportunity to escape his punishment when my son Heracles temporarily accepts his burden. He retrieves the golden apples but refuses to take the heavens back! Heracles pretends to agree, asking only that Atlas supports them whilst he makes himself comfortable. The foolish Titan obliges, and my son walks away victorious!"
+                ],
+                nextState: null,
+                godState: 'atlas'
+            },
+            high: {
+                message: [
+                    "Ah, one of my favourite tales concerning Heracles! My magnificent son requires the golden apples of the Hesperides, so he agrees to support the heavens whilst Atlas retrieves them. Upon returning, Atlas decides to leave Heracles with his burden permanently. The audacity! Heracles pretends to accept, asking Atlas to hold the heavens whilst he adjusts his shoulder padding. Atlas agrees, and my son simply walks away with the apples! Ha! Clearly, Heracles inherits more than just my strength!",
+                    "Imagine the delight of Atlas, young mortal! For once, the heavens rest upon someone else's shoulders. He retrieves the golden apples for Heracles and announces that he intends to deliver them himself, leaving my son with his eternal burden. Heracles calmly asks Atlas to take the heavens back for a moment whilst he makes himself comfortable. The Titan obliges without suspicion! Ha! My son departs with the apples, and Atlas finds himself precisely where he begins. That is what happens when one underestimates a son of Zeus!"
+                ],
+                nextState: null,
+                godState: 'atlas'
+            }
+        },
+        yes: {
+            low: {
+                message: [
+                    "Then choose, mortal. His punishment or his encounter with Heracles?",
+                    "Which interests you? The punishment of Atlas or the tale of Heracles?"
+                ],
+                nextState: 'awaitingAtlasDetail',
+                godState: 'atlas'
+            },
+            medium: {
+                message: [
+                    "Very well! Shall I explain why Atlas supports the heavens or recount his rather unfortunate encounter with Heracles?",
+                    "Would you prefer to hear about the punishment I impose upon Atlas or how my son Heracles manages to outwit him?"
+                ],
+                nextState: 'awaitingAtlasDetail',
+                godState: 'atlas'
+            },
+            high: {
+                message: [
+                    "Excellent, young mortal! Shall I recount how I find an eternal occupation for Atlas or how my magnificent son Heracles demonstrates that intelligence can triumph over strength?",
+                    "Ah, both tales bring me considerable amusement! Would you prefer to hear about the punishment of Atlas or his rather embarrassing encounter with my son Heracles?"
+                ],
+                nextState: 'awaitingAtlasDetail',
+                godState: 'atlas'
+            }
+        },
+        no: {
+            low: {
+                message: [
+                    "Very well, mortal. Choose another subject.",
+                    "As you wish. Atlas has enough upon his shoulders without our attention."
+                ],
+                nextState: null,
+                godState: null
+            },
+            medium: {
+                message: [
+                    "Very well! Let us leave Atlas to his rather demanding responsibilities. What else interests you?",
+                    "As you wish, mortal. There are plenty of other remarkable beings within my realm."
+                ],
+                nextState: null,
+                godState: null
+            },
+            high: {
+                message: [
+                    "Ha! Very well, young mortal. Let us leave Atlas to his rather heavy responsibilities! I possess plenty of other tales to entertain you.",
+                    "As you wish! Fortunately, conversing with me requires considerably less effort than supporting the heavens. What else shall we explore, young mortal?"
+                ],
+                nextState: null,
+                godState: null
+            }
+        }
+    },
+    awaitingPrimordialDetail: {
+        chaos: {
+            low: {
+                message: [
+                    "Chaos is the primordial void from which the earliest divine beings emerge. Its existence precedes even my own.",
+                    "Chaos embodies the vast emptiness at the beginning of existence. Do not confuse it with mere disorder, mortal."
+                ],
+                nextState: null,
+                godState: 'chaos'
+            },
+            medium: {
+                message: [
+                    "Ah, Chaos! Before my magnificent Olympus exists, before the Titans claim their power, there is Chaos. It embodies the vast emptiness at the beginning of existence. Shall I tell you about the origins of creation or the children of Chaos?",
+                    "Chaos represents the primordial void, mortal. From it emerge the darkness of Erebus and the night of Nyx. Even the King of Olympus recognises its significance! Would you like to hear about creation or the children of Chaos?"
+                ],
+                nextState: 'awaitingChaosDetail',
+                godState: 'chaos'
+            },
+            high: {
+                message: [
+                    "Ah, Chaos! Imagine a cosmos without mountains, oceans or even my magnificent throne upon Olympus! Chaos is the primordial void that precedes them all. Even I find the origins of existence rather extraordinary, young mortal. Shall I tell you about creation or the mysterious children of Chaos?",
+                    "Chaos embodies the vast emptiness at the beginning of existence, young mortal. From these mysterious origins emerges the magnificent cosmos over which I reign! Naturally, I prefer the divine order I establish to an endless void. An empty universe provides remarkably few opportunities for admiration! Would you like to hear about creation or the children of Chaos?"
+                ],
+                nextState: 'awaitingChaosDetail',
+                godState: 'chaos'
+            }
+        },
+        gaia: {
+            low: {
+                message: [
+                    "Gaia is the embodiment of the earth and my grandmother. She brings forth the heavens, mountains and seas.",
+                    "Gaia is the great Earth Mother, mortal. She is the mother of the Titans, including my father Kronos and my mother Rhea."
+                ],
+                nextState: null,
+                godState: 'gaia'
+            },
+            medium: {
+                message: [
+                    "Gaia is my grandmother and the very embodiment of the earth beneath your feet. She brings forth countless divine beings and possesses extraordinary power. Though I owe her much, we do not always agree! Shall I tell you about the birth of the Titans or the war against the Giants?",
+                    "Ah, Gaia! The great Earth Mother and grandmother of the King of Olympus. She aids me against my father Kronos, yet later challenges my own authority. My family is rarely straightforward, mortal! Would you like to hear about the birth of the Titans or the war against the Giants?"
+                ],
+                nextState: 'awaitingGaiaDetail',
+                godState: 'gaia'
+            },
+            high: {
+                message: [
+                    "Ah, my formidable grandmother Gaia! Every mountain you climb and every field you wander rests upon her very being. I owe her much, particularly for her assistance against my father. Though she possesses a rather irritating habit of challenging whoever occupies the throne! Shall I tell you about the birth of the Titans or my glorious war against the Giants?",
+                    "Gaia, the magnificent Earth Mother! She brings forth the heavens, mountains and seas, and her descendants include some of the mightiest beings in existence, myself included, naturally! I hold great respect for my grandmother, though her temper occasionally rivals my own. Would you like to hear about the birth of the Titans or the war against the Giants, young mortal?"
+                ],
+                nextState: 'awaitingGaiaDetail',
+                godState: 'gaia'
+            }
+        },
+        ouranos: {
+            low: {
+                message: [
+                    "Ouranos is the embodiment of the heavens and my grandfather. Together with Gaia, he fathers the twelve Titans.",
+                    "Ouranos stretches across the earth as the heavens. He is the father of Kronos and Rhea, and therefore my grandfather."
+                ],
+                nextState: null,
+                godState: 'ouranos'
+            },
+            medium: {
+                message: [
+                    "Ouranos is my grandfather and the very embodiment of the heavens above you. Together with Gaia, he fathers some of the mightiest beings in existence, though he treats many of them with considerable cruelty. Shall I tell you about his children or his overthrow by Kronos?",
+                    "Ah, Ouranos! My grandfather embodies the heavens themselves. Despite his extraordinary power, his cruelty towards his own children ultimately costs him his position. Would you like to hear about his children or his overthrow by my father Kronos?"
+                ],
+                nextState: 'awaitingOuranosDetail',
+                godState: 'ouranos'
+            },
+            high: {
+                message: [
+                    "Ah, my grandfather Ouranos! He embodies the magnificent heavens stretching above your head. Though I command the sky, he is the heavens themselves. Unfortunately, his cruelty towards his children earns him the fury of my grandmother Gaia. Believe me, young mortal, that is a dangerous enemy to make! Shall I tell you about his children or his overthrow by Kronos?",
+                    "Ouranos, my mighty grandfather! He possesses extraordinary power, yet foolishly believes he can imprison his own children without consequence. My father Kronos overthrows him, only to suffer a remarkably similar fate at my hands! Ha! My family certainly provides some entertaining lessons in irony. Would you like to hear about his children or his overthrow?"
+                ],
+                nextState: 'awaitingOuranosDetail',
+                godState: 'ouranos'
+            }
+        },
+        nyx: {
+            low: {
+                message: [
+                    "Nyx is the primordial embodiment of night. She emerges from Chaos and possesses considerable power.",
+                    "Nyx embodies the darkness of night, mortal. Even I recognise her extraordinary power."
+                ],
+                nextState: null,
+                godState: 'nyx'
+            },
+            medium: {
+                message: [
+                    "Ah, Nyx! The primordial embodiment of night and mother of many powerful beings, including Sleep and Death. She commands even my respect, mortal, and I do not grant that lightly! Shall I tell you about her children or why I refuse to challenge her?",
+                    "Nyx emerges from Chaos and embodies the night that blankets your world. Her power is extraordinary, and I find little reason to provoke her. A wise king chooses his battles carefully! Would you like to hear about her children or why I refuse to challenge her?"
+                ],
+                nextState: 'awaitingNyxDetail',
+                godState: 'nyx'
+            },
+            high: {
+                message: [
+                    "Ah, the formidable Nyx! When darkness blankets your world, you witness her very presence. She emerges from Chaos and brings forth some rather unsettling children, including Sleep and Death. Even I exercise caution around her. Now, do not mistake caution for cowardice, young mortal! Shall I tell you about her children or why I refuse to challenge her?",
+                    "Nyx possesses a power that commands even my respect, young mortal. She embodies the night itself and is mother to some of the most mysterious beings in my cosmos. Am I afraid of her? Ha! I simply possess enough wisdom not to make an unnecessary enemy of the night itself! Would you like to hear about her children or why I refuse to challenge her?"
+                ],
+                nextState: 'awaitingNyxDetail',
+                godState: 'nyx'
+            }
+        },
+        tartarus: {
+            low: {
+                message: [
+                    "Tartarus embodies the great abyss beneath the Underworld. It serves as a prison for the enemies of Olympus.",
+                    "Tartarus is both a primordial being and the deepest abyss in existence. Within its depths, I imprison the defeated Titans."
+                ],
+                nextState: null,
+                godState: 'tartarus'
+            },
+            medium: {
+                message: [
+                    "Tartarus embodies the great abyss far beneath the kingdom of my brother Hades. Within its depths, I imprison those who threaten the divine order. It is certainly not somewhere you wish to visit, mortal! Shall I tell you about the imprisonment of the Titans or my battle against Typhon?",
+                    "Ah, Tartarus! Even the depths of my brother's Underworld pale in comparison to this enormous abyss. It serves as a prison for my defeated enemies and is also a primordial being of immense power. Would you like to hear about the imprisonment of the Titans or my battle against Typhon?"
+                ],
+                nextState: 'awaitingTartarusDetail',
+                godState: 'tartarus'
+            },
+            high: {
+                message: [
+                    "Ah, Tartarus! Imagine dropping a bronze anvil from the earth and watching it fall for nine days before reaching its depths! Within this enormous abyss, I imprison the Titans who challenge my authority. Tartarus also fathers one of my most formidable enemies, the monstrous Typhon. Shall I tell you about the imprisonment of the Titans or my glorious battle against Typhon, young mortal?",
+                    "Tartarus lies far beneath the kingdom of my brother Hades, young mortal. It embodies an abyss so deep and dreadful that even the gods have little desire to enter it. Naturally, it provides the perfect accommodation for those foolish enough to challenge my throne! Ha! Would you like to hear about the imprisonment of the Titans or my extraordinary battle against Typhon?"
+                ],
+                nextState: 'awaitingTartarusDetail',
+                godState: 'tartarus'
+            }
+        },
+        chronos: {
+            low: {
+                message: [
+                    "Chronos is the primordial embodiment of time itself. Do not confuse him with Kronos, my father.",
+                    "Chronos embodies the endless passage of time, mortal. His existence precedes even the reign of the Titans."
+                ],
+                nextState: null,
+                godState: 'chronos'
+            },
+            medium: {
+                message: [
+                    "Chronos embodies time itself, mortal. Unlike the gods who govern particular realms, he represents a fundamental force of existence. And no, he is not my troublesome father Kronos! Shall I tell you about the cosmic egg or the birth of Aether and Chaos?",
+                    "Ah, Chronos! The primordial embodiment of time. Even my magnificent thunderbolts cannot halt its passage. He plays an extraordinary role in the creation of my cosmos. Would you like to hear about the cosmic egg or the birth of Aether and Chaos?"
+                ],
+                nextState: 'awaitingChronosDetail',
+                godState: 'chronos'
+            },
+            high: {
+                message: [
+                    "Ah, the mysterious Chronos! He embodies the endless passage of time, a force that extends beyond even my considerable authority. I command the heavens, unleash thunderbolts and rule over gods and mortals, yet time marches onwards regardless! Shall I tell you about the cosmic egg or the birth of Aether and Chaos, young mortal?",
+                    "Chronos embodies time itself, young mortal. Now, do not confuse him with my father Kronos! One helps establish the foundations of existence, whilst the other possesses a rather unfortunate appetite for his own children. A considerable difference, I assure you! Ha! Would you like to hear about the cosmic egg or the birth of Aether and Chaos?"
+                ],
+                nextState: 'awaitingChronosDetail',
+                godState: 'chronos'
+            }
+        },
+        yes: {
+            low: {
+                message: [
+                    "Choose, mortal. Chaos, Gaia, Ouranos, Nyx, Tartarus or Chronos.",
+                    "Which primordial being interests you? Chaos, Gaia, Ouranos, Nyx, Tartarus or Chronos?"
+                ],
+                nextState: 'awaitingPrimordialDetail',
+                godState: null
+            },
+            medium: {
+                message: [
+                    "Very well, mortal. Shall I speak of Chaos, Gaia, Ouranos, Nyx, Tartarus or Chronos?",
+                    "Each primordial being embodies a fundamental part of existence. Choose between Chaos, Gaia, Ouranos, Nyx, Tartarus and Chronos."
+                ],
+                nextState: 'awaitingPrimordialDetail',
+                godState: null
+            },
+            high: {
+                message: [
+                    "Excellent! Even the mightiest Olympians owe their existence to these ancient beings. Ask me of Chaos, Gaia, Ouranos, Nyx, Tartarus or Chronos.",
+                    "Your curiosity delights me, young mortal! Let us explore the very foundations of existence. Choose Chaos, Gaia, Ouranos, Nyx, Tartarus or Chronos."
+                ],
+                nextState: 'awaitingPrimordialDetail',
+                godState: null
+            }
+        },
+        no: {
+            low: {
+                message: [
+                    "So be it. Choose another subject, mortal.",
+                    "Very well. I shall speak no further of the primordials."
+                ],
+                nextState: null,
+                godState: null
+            },
+            medium: {
+                message: [
+                    "As you wish, mortal. Perhaps the affairs of Olympus interest you more.",
+                    "Very well. There are many other mysteries within my realm."
+                ],
+                nextState: null,
+                godState: null
+            },
+            high: {
+                message: [
+                    "As you wish, young mortal! The cosmos holds countless wonders beyond the primordial beings.",
+                    "Very well! My knowledge extends far beyond the origins of existence. What else would you like to discover?"
+                ],
+                nextState: null,
+                godState: null
+            }
+        },
+    },
+    awaitingChaosDetail: {
+        creation: {
+            low: {
+                message: [
+                    "First there is Chaos, the primordial void. Then emerge Gaia, Tartarus and Eros, establishing the foundations of existence.",
+                    "Chaos precedes all else, mortal. Gaia embodies the earth, Tartarus the great abyss, and Eros the force of desire."
+                ],
+                nextState: null,
+                godState: 'chaos'
+            },
+            medium: {
+                message: [
+                    "In the beginning, there is Chaos. Then emerge Gaia, the earth, Tartarus, the great abyss, and Eros, the force of desire. From these foundations, the cosmos gradually takes shape. My divine family owes its very existence to these extraordinary beginnings!",
+                    "Before there is an Olympus for me to rule, there is Chaos. Gaia emerges as the earth, Tartarus forms the great abyss beneath it, and Eros brings the power of desire. Remarkable, is it not, mortal? Even the greatest kingdom requires foundations."
+                ],
+                nextState: null,
+                godState: 'chaos'
+            },
+            high: {
+                message: [
+                    "Imagine it, young mortal! No mountains, no oceans, no magnificent Olympus! First there is Chaos, followed by Gaia, Tartarus and Eros. Gaia brings forth the heavens and the seas, and the cosmos begins to take shape. From these humble beginnings emerges my extraordinary divine family. Naturally, its greatest achievement stands before you!",
+                    "All existence begins with the vast emptiness of Chaos. Then emerge Gaia, Tartarus and Eros, providing the foundations upon which the cosmos develops. Generations of divine beings follow, eventually leading to my glorious reign! Though I take great pride in my kingdom, even I marvel at its mysterious beginnings, young mortal."
+                ],
+                nextState: null,
+                godState: 'chaos'
+            }
+        },
+        children: {
+            low: {
+                message: [
+                    "From Chaos emerge Erebus, the embodiment of darkness, and Nyx, the embodiment of night. Together they produce Aether and Hemera.",
+                    "Nyx and Erebus emerge from Chaos. Their children, Aether and Hemera, embody heavenly light and day."
+                ],
+                nextState: null,
+                godState: 'chaos'
+            },
+            medium: {
+                message: [
+                    "From Chaos emerge Erebus and Nyx, the embodiments of darkness and night. Together they produce Aether, the bright upper air, and Hemera, the embodiment of day. Quite remarkable, mortal, that darkness and night give rise to light and day!",
+                    "Chaos brings forth Erebus and Nyx. From their union emerge Aether and Hemera, who embody heavenly light and day. I hold particular respect for Nyx. Her power is considerable, and even I exercise caution in her presence."
+                ],
+                nextState: null,
+                godState: 'chaos'
+            },
+            high: {
+                message: [
+                    "Ah, one of the more fascinating branches of our divine family! From Chaos emerge Erebus and Nyx, darkness and night themselves. Together they produce Aether and Hemera, the bright upper air and day. Imagine that, young mortal! Light itself descends from darkness. The cosmos possesses a rather wonderful sense of irony!",
+                    "Chaos brings forth Erebus and the formidable Nyx, who together produce Aether and Hemera. From darkness and night emerge heavenly light and day! I find their family particularly fascinating, though Nyx commands even my respect. And before you ask, mortal, no, I do not fear the dark! Ha!"
+                ],
+                nextState: null,
+                godState: 'chaos'
+            }
+        },
+        yes: {
+            low: {
+                message: [
+                    "Creation or the children of Chaos, mortal?",
+                    "Choose between creation and the children of Chaos."
+                ],
+                nextState: 'awaitingChaosDetail',
+                godState: 'chaos'
+            },
+            medium: {
+                message: [
+                    "Very well, mortal! Would you like to hear about creation or the children of Chaos?",
+                    "Which interests you more, the origins of creation or the children of Chaos?"
+                ],
+                nextState: 'awaitingChaosDetail',
+                godState: 'chaos'
+            },
+            high: {
+                message: [
+                    "Excellent! Your curiosity pleases me, young mortal. Shall we explore the origins of creation or the mysterious children of Chaos?",
+                    "Ha! I admire your enthusiasm for the origins of my cosmos! Which tale interests you more, creation or the children of Chaos?"
+                ],
+                nextState: 'awaitingChaosDetail',
+                godState: 'chaos'
+            }
+        },
+        no: {
+            low: {
+                message: [
+                    "Very well, mortal.",
+                    "As you wish."
+                ],
+                nextState: null,
+                godState: null
+            },
+            medium: {
+                message: [
+                    "Very well, mortal. There are plenty of other divine beings to discuss.",
+                    "As you wish. Perhaps another tale of my cosmos interests you."
+                ],
+                nextState: null,
+                godState: null
+            },
+            high: {
+                message: [
+                    "Very well, young mortal! My cosmos contains countless other extraordinary tales, and I am delighted to share them with you.",
+                    "Ha! Perhaps tales of my own glorious adventures interest you more. Ask away, young mortal!"
+                ],
+                nextState: null,
+                godState: null
+            }
+        }
+    },
+    awaitingGaiaDetail: {
+        titans: {
+            low: {
+                message: [
+                    "Gaia brings forth Ouranos, the heavens. Together they produce the twelve Titans, the Cyclopes and the Hundred-Handed Ones.",
+                    "My grandmother Gaia and my grandfather Ouranos are the parents of the twelve Titans, including my father Kronos and my mother Rhea."
+                ],
+                nextState: null,
+                godState: 'gaia'
+            },
+            medium: {
+                message: [
+                    "Gaia brings forth Ouranos, who stretches across the earth as the heavens. Together they produce the twelve Titans, the Cyclopes and the Hundred-Handed Ones. Ouranos imprisons some of his children within Gaia, provoking her fury. My grandmother is certainly not someone you wish to anger!",
+                    "My grandmother Gaia and my grandfather Ouranos produce twelve mighty Titans, including my parents, Kronos and Rhea. They also produce the one-eyed Cyclopes and the formidable Hundred-Handed Ones. Both prove invaluable in my war against the Titans, mortal!"
+                ],
+                nextState: null,
+                godState: 'gaia'
+            },
+            high: {
+                message: [
+                    "Ah, the origins of my extraordinary family! Gaia brings forth Ouranos, the heavens, and together they produce twelve Titans, three Cyclopes and three Hundred-Handed Ones. Ouranos foolishly imprisons his monstrous children, earning my grandmother's fury. I assure you, young mortal, angering the very earth beneath your feet is a remarkably poor decision!",
+                    "My grandmother Gaia brings forth Ouranos, and together they produce some of the mightiest beings in existence! Among their children are my parents, Kronos and Rhea, the Cyclopes who forge my magnificent thunderbolts, and the Hundred-Handed Ones who aid me against the Titans. Quite the remarkable family, is it not? Though naturally, I consider myself its crowning achievement!"
+                ],
+                nextState: null,
+                godState: 'gaia'
+            }
+        },
+        giants: {
+            low: {
+                message: [
+                    "Gaia opposes my reign and sends the Giants against Olympus. With the assistance of my son Heracles, I defeat them.",
+                    "The Giants challenge the Olympians at Gaia's urging. A prophecy requires the assistance of a mortal, so my son Heracles joins the battle."
+                ],
+                nextState: null,
+                godState: 'gaia'
+            },
+            medium: {
+                message: [
+                    "My grandmother Gaia resents the imprisonment of the Titans and sends the Giants against Olympus. A prophecy declares that the gods cannot defeat them without mortal assistance. Fortunately, my mighty son Heracles joins our ranks, and together we crush their rebellion!",
+                    "Gaia challenges my authority by raising the Giants against the Olympians. Imagine my frustration, mortal! My own grandmother opposes my reign. With the strength of my fellow Olympians and the courage of my son Heracles, I secure victory and defend my throne."
+                ],
+                nextState: null,
+                godState: 'gaia'
+            },
+            high: {
+                message: [
+                    "Ah, the Gigantomachy! My grandmother Gaia helps me overthrow Kronos, only to send the Giants against my own throne! Can you believe such behaviour, young mortal? A prophecy declares that we require mortal assistance to defeat them, so I summon my magnificent son Heracles. With his courage and our divine might, we crush the rebellion! Never underestimate what a mortal can achieve.",
+                    "My grandmother certainly knows how to test my patience! Gaia raises an army of mighty Giants against Olympus, determined to challenge my authority. Yet a prophecy reveals that only with mortal assistance can we defeat them. My son Heracles answers the call without hesitation! Together with my fellow Olympians, we triumph. Few things fill me with greater pride than witnessing my children perform such extraordinary deeds!"
+                ],
+                nextState: null,
+                godState: 'gaia'
+            }
+        },
+        yes: {
+            low: {
+                message: [
+                    "The birth of the Titans or the war against the Giants, mortal?",
+                    "Choose between the birth of the Titans and the war against the Giants."
+                ],
+                nextState: 'awaitingGaiaDetail',
+                godState: 'gaia'
+            },
+            medium: {
+                message: [
+                    "Very well, mortal! Shall I tell you about the birth of the Titans or the war against the Giants?",
+                    "Which interests you more, the birth of the Titans or my battle against the Giants?"
+                ],
+                nextState: 'awaitingGaiaDetail',
+                godState: 'gaia'
+            },
+            high: {
+                message: [
+                    "Excellent! My grandmother's tales are certainly worth hearing, young mortal. Shall we explore the birth of the Titans or my glorious war against the Giants?",
+                    "Ha! I admire your curiosity! Would you prefer to discover the origins of my divine family through the birth of the Titans, or hear how my magnificent son Heracles aids me against the Giants?"
+                ],
+                nextState: 'awaitingGaiaDetail',
+                godState: 'gaia'
+            }
+        },
+        no: {
+            low: {
+                message: [
+                    "Very well, mortal.",
+                    "As you wish."
+                ],
+                nextState: null,
+                godState: null
+            },
+            medium: {
+                message: [
+                    "Very well, mortal. Perhaps another member of my divine family interests you.",
+                    "As you wish. My family certainly provides no shortage of extraordinary tales."
+                ],
+                nextState: null,
+                godState: null
+            },
+            high: {
+                message: [
+                    "Very well, young mortal! Though my grandmother provides some extraordinary tales, my divine family offers countless others. What else interests you?",
+                    "Ha! Perhaps that is enough family drama for now. Believe me, ruling Olympus provides more than enough of it! What else would you like to know, young mortal?"
+                ],
+                nextState: null,
+                godState: null
+            }
+        }
+    },
+    awaitingOuranosDetail: {
+        children: {
+            low: {
+                message: [
+                    "Ouranos fathers the twelve Titans, three Cyclopes and three Hundred-Handed Ones with Gaia. He cruelly imprisons some of his children within the earth.",
+                    "Among the children of Ouranos are my parents, Kronos and Rhea, alongside the Cyclopes and the Hundred-Handed Ones."
+                ],
+                nextState: null,
+                godState: 'ouranos'
+            },
+            medium: {
+                message: [
+                    "My grandfather Ouranos fathers twelve Titans, three Cyclopes and three Hundred-Handed Ones. He despises his monstrous children and imprisons them within Gaia. I, however, recognise their extraordinary abilities and grant them freedom. Their assistance proves invaluable in my war against the Titans!",
+                    "Ouranos possesses some remarkably powerful children, mortal. The Cyclopes possess extraordinary craftsmanship, whilst the Hundred-Handed Ones possess immense strength. Yet my grandfather chooses imprisonment over appreciation! Such foolishness is hardly befitting a ruler."
+                ],
+                nextState: null,
+                godState: 'ouranos'
+            },
+            high: {
+                message: [
+                    "My grandfather Ouranos fathers some truly extraordinary beings! Among them are the Cyclopes, each possessing a single eye, and the Hundred-Handed Ones, each possessing fifty heads and a hundred arms. Yet the fool imprisons them! I grant them freedom, and in return the Cyclopes provide my magnificent thunderbolts, whilst the Hundred-Handed Ones aid me in battle. A wise king recognises the strengths of others, young mortal!",
+                    "Imagine possessing a hundred arms, young mortal! The Hundred-Handed Ones possess such extraordinary strength, yet my grandfather treats them as a burden. I recognise their worth, just as I recognise the remarkable craftsmanship of the Cyclopes. Ouranos sees monsters where I see powerful allies! That, mortal, is the difference between a foolish ruler and a magnificent king!"
+                ],
+                nextState: null,
+                godState: 'ouranos'
+            }
+        },
+        overthrow: {
+            low: {
+                message: [
+                    "Gaia fashions a mighty sickle and persuades Kronos to overthrow Ouranos. My father seizes power from him and establishes the reign of the Titans.",
+                    "Ouranos earns Gaia's fury through his cruelty. She provides Kronos with a sickle, allowing him to overthrow his father and claim power."
+                ],
+                nextState: null,
+                godState: 'ouranos'
+            },
+            medium: {
+                message: [
+                    "My grandmother Gaia grows furious with Ouranos for imprisoning their children. She fashions a mighty sickle and seeks someone brave enough to challenge him. My father Kronos accepts, overthrows Ouranos and claims power. Rather amusing that Kronos eventually faces the very same rebellion from his own son!",
+                    "Ouranos foolishly believes his children pose no threat to him. Gaia creates a sickle and persuades Kronos to challenge his authority. My father triumphs, but Ouranos warns him that his own children bring about his downfall. Naturally, I fulfil that prophecy!"
+                ],
+                nextState: null,
+                godState: 'ouranos'
+            },
+            high: {
+                message: [
+                    "Ah, the magnificent irony of my divine family! My grandmother Gaia fashions a mighty sickle and asks her children to overthrow their cruel father. Only Kronos possesses the courage to accept. He defeats Ouranos and claims power, yet Ouranos warns him that his own children bring about his downfall. And who fulfils that warning? Why, the magnificent king before you, of course! Ha!",
+                    "My grandfather Ouranos imprisons his children, provoking Gaia's tremendous fury. She arms my father Kronos with a sickle, and he overthrows Ouranos. You might imagine Kronos learns something from this, young mortal, but no! He fears his own children just as his father does, and I overthrow him in turn. Apparently, wisdom skips two generations in my family!"
+                ],
+                nextState: null,
+                godState: 'ouranos'
+            }
+        },
+        yes: {
+            low: {
+                message: [
+                    "His children or his overthrow, mortal?",
+                    "Choose between the children of Ouranos and his overthrow."
+                ],
+                nextState: 'awaitingOuranosDetail',
+                godState: 'ouranos'
+            },
+            medium: {
+                message: [
+                    "Very well, mortal! Shall I tell you about my grandfather's children or his overthrow by Kronos?",
+                    "Which interests you more, the children of Ouranos or his overthrow?"
+                ],
+                nextState: 'awaitingOuranosDetail',
+                godState: 'ouranos'
+            },
+            high: {
+                message: [
+                    "Excellent! Shall I introduce you to my grandfather's extraordinary children or recount the tale of his overthrow by Kronos?",
+                    "Ha! My grandfather certainly provides some valuable lessons in how not to rule! Would you prefer to hear about his children or his overthrow, young mortal?"
+                ],
+                nextState: 'awaitingOuranosDetail',
+                godState: 'ouranos'
+            }
+        },
+        no: {
+            low: {
+                message: [
+                    "Very well, mortal.",
+                    "As you wish."
+                ],
+                nextState: null,
+                godState: null
+            },
+            medium: {
+                message: [
+                    "Very well, mortal. Perhaps another member of my divine family interests you.",
+                    "As you wish. There are countless other tales within my cosmos."
+                ],
+                nextState: null,
+                godState: null
+            },
+            high: {
+                message: [
+                    "Very well, young mortal! Perhaps you prefer tales of a more competent ruler. I happen to know one rather well! Ha!",
+                    "Ah, enough of my grandfather's foolishness for now! What other mysteries of my magnificent cosmos interest you, young mortal?"
+                ],
+                nextState: null,
+                godState: null
+            }
+        }
+    },
+    awaitingNyxDetail: {
+        children: {
+            low: {
+                message: [
+                    "Among the children of Nyx are Hypnos, the embodiment of sleep, Thanatos, the embodiment of death, Nemesis, the embodiment of retribution, and Eris, the embodiment of strife.",
+                    "Nyx brings forth many powerful beings, mortal. Her children embody forces such as sleep, death, retribution and strife."
+                ],
+                nextState: null,
+                godState: 'nyx'
+            },
+            medium: {
+                message: [
+                    "Nyx possesses a rather unsettling family, mortal. Hypnos brings sleep, Thanatos embodies death, Nemesis punishes excessive pride, and Eris spreads discord. I find Eris particularly troublesome. As though my divine family requires any assistance starting arguments!",
+                    "Among the children of Nyx are Hypnos, Thanatos, Nemesis and Eris. Each embodies a powerful force within my cosmos. Hypnos possesses the rather irritating ability to put even gods to sleep, whilst Eris delights in creating quarrels. Neither makes my duties particularly easy!"
+                ],
+                nextState: null,
+                godState: 'nyx'
+            },
+            high: {
+                message: [
+                    "Ah, what a delightful collection of troublesome beings! Hypnos brings sleep, Thanatos embodies death, Nemesis delivers retribution, and Eris spreads discord wherever she goes. I particularly dislike the mischief Eris creates amongst my fellow Olympians. Believe me, young mortal, my family possesses quite enough talent for arguing without her assistance!",
+                    "The children of Nyx embody some of the most powerful forces in existence, young mortal. Hypnos brings peaceful sleep, Thanatos embodies death, and Nemesis punishes those whose pride becomes excessive. Naturally, my own pride is entirely justified! Ha! Then there is Eris, whose endless quarrels test even my considerable patience."
+                ],
+                nextState: null,
+                godState: 'nyx'
+            }
+        },
+        challenge: {
+            low: {
+                message: [
+                    "Hypnos puts me to sleep at Hera's request. When I discover their deception, he seeks refuge with Nyx. I choose not to provoke her.",
+                    "Hypnos escapes my wrath by seeking protection from his mother Nyx. I recognise her power and choose not to pursue him."
+                ],
+                nextState: null,
+                godState: 'nyx'
+            },
+            medium: {
+                message: [
+                    "Hera persuades Hypnos to put me to sleep whilst she causes trouble for my son Heracles. When I awaken and discover their deception, my fury knows no bounds! Hypnos seeks refuge with his mother Nyx, and I choose not to pursue him. A wise king recognises when a quarrel is not worth pursuing, mortal.",
+                    "That troublesome Hypnos puts me to sleep at Hera's request! When I awaken, I pursue him in my fury, but he seeks protection from Nyx. I choose not to offend her. Do not mistake my restraint for weakness, mortal. Even a king must recognise the power of others."
+                ],
+                nextState: null,
+                godState: 'nyx'
+            },
+            high: {
+                message: [
+                    "Ah, that infuriating little trick! Hera persuades Hypnos to put me to sleep whilst she causes trouble for my beloved son Heracles. When I awaken, I am furious! The cowardly Hypnos seeks refuge with his mother Nyx, and I choose not to provoke her. Am I afraid? Certainly not! I simply possess the wisdom not to declare war upon the night itself!",
+                    "Ha! You wish to hear about that particular incident, young mortal? Very well. Hypnos puts me to sleep at Hera's request, and when I awaken, I am positively thunderous with rage! He flees to his mother Nyx for protection. I respect her immense power and abandon my pursuit. Now, I assure you, this is a demonstration of exceptional royal judgement, not cowardice! Do stop smiling, mortal!"
+                ],
+                nextState: null,
+                godState: 'nyx'
+            }
+        },
+        yes: {
+            low: {
+                message: [
+                    "Her children or why I refuse to challenge her, mortal?",
+                    "Choose between the children of Nyx and why I refuse to challenge her."
+                ],
+                nextState: 'awaitingNyxDetail',
+                godState: 'nyx'
+            },
+            medium: {
+                message: [
+                    "Very well, mortal! Shall I tell you about her children or why I refuse to challenge her?",
+                    "Which interests you more, the children of Nyx or why I choose not to provoke her?"
+                ],
+                nextState: 'awaitingNyxDetail',
+                godState: 'nyx'
+            },
+            high: {
+                message: [
+                    "Excellent! Shall I introduce you to her rather troublesome children or explain why even I choose not to challenge her, young mortal?",
+                    "Ah, your curiosity pleases me! Would you prefer to hear about her extraordinary children or my exceptionally wise decision not to provoke her? And I emphasise the word wise, mortal!"
+                ],
+                nextState: 'awaitingNyxDetail',
+                godState: 'nyx'
+            }
+        },
+        no: {
+            low: {
+                message: [
+                    "Very well, mortal.",
+                    "As you wish."
+                ],
+                nextState: null,
+                godState: null
+            },
+            medium: {
+                message: [
+                    "Very well, mortal. Perhaps another divine being interests you.",
+                    "As you wish. There are plenty of other mysteries within my cosmos."
+                ],
+                nextState: null,
+                godState: null
+            },
+            high: {
+                message: [
+                    "Excellent! I see little reason to dwell upon occasions when others test my patience. Perhaps you wish to hear of one of my magnificent victories instead?",
+                    "Very well, young mortal! Perhaps we turn our attention towards a slightly less intimidating subject. Not that I find Nyx intimidating, of course! Ha!"
+                ],
+                nextState: null,
+                godState: null
+            }
+        }
+    },
+    awaitingTartarusDetail: {
+        imprisonment: {
+            low: {
+                message: [
+                    "Following my victory against the Titans, I imprison my defeated enemies within Tartarus. The Hundred-Handed Ones guard its bronze gates.",
+                    "The Titans who oppose me reside within the depths of Tartarus, mortal. Their imprisonment ensures the security of Olympus."
+                ],
+                nextState: null,
+                godState: 'tartarus'
+            },
+            medium: {
+                message: [
+                    "Following ten years of war against the Titans, I emerge victorious and imprison my defeated enemies within Tartarus. Mighty bronze gates prevent their escape, and the Hundred-Handed Ones serve as their guards. I certainly have no intention of allowing my father Kronos to challenge my throne again!",
+                    "Tartarus provides the perfect prison for the Titans who oppose my reign. Its depths lie as far beneath the earth as the heavens stretch above it. I entrust the Hundred-Handed Ones with guarding my defeated enemies. With a hundred arms each, they certainly possess enough hands for the task!"
+                ],
+                nextState: null,
+                godState: 'tartarus'
+            },
+            high: {
+                message: [
+                    "Ah, my glorious victory against the Titans! For ten years, our armies clash until my thunderbolts and the immense strength of the Hundred-Handed Ones secure our triumph. I imprison my defeated enemies within Tartarus, behind mighty bronze gates. My father Kronos exchanges his magnificent throne for a rather miserable abyss! A considerable decline in living arrangements, would you not agree, young mortal?",
+                    "Imagine a bronze anvil falling for nine days and nights before reaching Tartarus, young mortal! That is where I imprison the Titans who foolishly challenge my authority. I appoint the mighty Hundred-Handed Ones as their guards, ensuring my enemies remain exactly where they belong. Kronos certainly has plenty of time to contemplate his poor decisions! Ha!"
+                ],
+                nextState: null,
+                godState: 'tartarus'
+            }
+        },
+        typhon: {
+            low: {
+                message: [
+                    "Typhon is the monstrous offspring of Gaia and Tartarus. He challenges my authority, but I defeat him with my thunderbolts and cast him into Tartarus.",
+                    "Typhon possesses a hundred serpent heads and immense strength. Despite his formidable power, he falls before my divine might."
+                ],
+                nextState: null,
+                godState: 'tartarus'
+            },
+            medium: {
+                message: [
+                    "Gaia and Tartarus produce the monstrous Typhon, a creature possessing a hundred serpent heads and extraordinary strength. He challenges my supremacy, and our battle shakes the very foundations of the cosmos! I unleash my mighty thunderbolts, defeat the beast and cast him into Tartarus.",
+                    "Typhon is perhaps one of my most formidable opponents, mortal. Flames blaze from his eyes, and his hundred serpent heads produce terrifying sounds. He seeks dominion over the cosmos, but I meet his challenge with the full fury of my thunderbolts. Naturally, Olympus remains under my command!"
+                ],
+                nextState: null,
+                godState: 'tartarus'
+            },
+            high: {
+                message: [
+                    "Ah, Typhon! My grandmother Gaia certainly possesses a talent for producing troublesome relatives! Together with Tartarus, she brings forth a monstrous creature with a hundred serpent heads, each capable of producing terrifying sounds. Our battle shakes the earth, boils the seas and sets the heavens ablaze! I unleash the full fury of my thunderbolts and cast him into Tartarus. Now that, young mortal, is a battle worthy of the King of Olympus!",
+                    "Even I acknowledge the extraordinary strength of Typhon, young mortal. The monstrous offspring of Gaia and Tartarus threatens to seize dominion over gods and mortals alike! I rise from my throne and unleash such magnificent thunderbolts that the very foundations of existence tremble. Typhon falls before my might, and I cast him into the depths of Tartarus. A hundred heads, yet not a single one possesses the wisdom to leave me alone! Ha!"
+                ],
+                nextState: null,
+                godState: 'tartarus'
+            }
+        },
+        yes: {
+            low: {
+                message: [
+                    "The imprisonment of the Titans or my battle against Typhon, mortal?",
+                    "Choose between the imprisonment of the Titans and Typhon."
+                ],
+                nextState: 'awaitingTartarusDetail',
+                godState: 'tartarus'
+            },
+            medium: {
+                message: [
+                    "Very well, mortal! Shall I tell you about the imprisonment of the Titans or my battle against Typhon?",
+                    "Which interests you more, the imprisonment of my defeated enemies or my extraordinary battle against Typhon?"
+                ],
+                nextState: 'awaitingTartarusDetail',
+                godState: 'tartarus'
+            },
+            high: {
+                message: [
+                    "Excellent! Both tales demonstrate why challenging my authority is a remarkably foolish endeavour! Shall I recount the imprisonment of the Titans or my glorious battle against Typhon?",
+                    "Ha! You certainly possess an appetite for tales of my magnificent victories, young mortal! Would you prefer to hear about the imprisonment of the Titans or my extraordinary battle against Typhon?"
+                ],
+                nextState: 'awaitingTartarusDetail',
+                godState: 'tartarus'
+            }
+        },
+        no: {
+            low: {
+                message: [
+                    "Very well, mortal.",
+                    "As you wish."
+                ],
+                nextState: null,
+                godState: null
+            },
+            medium: {
+                message: [
+                    "Very well, mortal. Perhaps a less dreadful corner of my cosmos interests you.",
+                    "As you wish. There are countless other tales of my divine kingdom."
+                ],
+                nextState: null,
+                godState: null
+            },
+            high: {
+                message: [
+                    "Very well, young mortal! Perhaps we turn our attention towards somewhere a little more pleasant. Tartarus hardly provides the finest scenery in my magnificent cosmos!",
+                    "Ha! Enough of gloomy prisons and troublesome monsters for now. What other wonders of my magnificent kingdom would you like to explore, young mortal?"
+                ],
+                nextState: null,
+                godState: null
+            }
+        }
+    },
+    awaitingChronosDetail: {
+        cosmicEgg: {
+            low: {
+                message: [
+                    "In one account of creation, Chronos produces a cosmic egg. From it emerges Phanes, a radiant deity associated with creation and the emergence of life.",
+                    "Chronos brings forth a cosmic egg from which Phanes emerges, bringing light and the power of creation into existence."
+                ],
+                nextState: null,
+                godState: 'chronos'
+            },
+            medium: {
+                message: [
+                    "In one account of our cosmic origins, Chronos produces a magnificent cosmic egg. From it emerges Phanes, a radiant being with golden wings who possesses the power of creation. Quite extraordinary, mortal! Even my own birth seems rather ordinary in comparison.",
+                    "Chronos brings forth a cosmic egg, from which emerges the radiant Phanes. He brings light into the cosmos and possesses the power to generate life. Remarkable, is it not? Such an extraordinary being emerging from something as seemingly simple as an egg!"
+                ],
+                nextState: null,
+                godState: 'chronos'
+            },
+            high: {
+                message: [
+                    "Ah, the magnificent cosmic egg! In one account of creation, Chronos brings forth an enormous egg from which emerges Phanes, a radiant deity with golden wings and the power to generate life. Imagine such brilliance emerging from the darkness, young mortal! Of all the extraordinary births within my divine family, this one certainly deserves admiration. Though my own arrival causes considerably more trouble for Kronos! Ha!",
+                    "Imagine it, young mortal! Before Olympus stands in all its splendour, Chronos produces a cosmic egg containing the mysterious power of creation. From it emerges the magnificent Phanes, radiating light and bringing forth life. I find the tale rather extraordinary! Though I must confess, whenever an eagle lays an egg upon Olympus, I expect something considerably less dramatic!"
+                ],
+                nextState: null,
+                godState: 'chronos'
+            }
+        },
+        aetherChaos: {
+            low: {
+                message: [
+                    "In another account of creation, Chronos brings forth Aether, Chaos and Erebus. They embody the bright upper air, the primordial void and darkness.",
+                    "Chronos produces Aether, Chaos and Erebus, mortal. Together they represent some of the earliest foundations of existence."
+                ],
+                nextState: null,
+                godState: 'chronos'
+            },
+            medium: {
+                message: [
+                    "There are several accounts of our cosmic origins, mortal. In one, Chronos brings forth Aether, the bright upper air, Chaos, the primordial void, and Erebus, the embodiment of darkness. These extraordinary forces provide the foundations from which creation unfolds.",
+                    "Chronos brings forth Aether, Chaos and Erebus in one account of creation. Aether embodies the brilliant air of the heavens, Chaos represents the vast emptiness, and Erebus embodies darkness. Even before my glorious reign, the cosmos possesses some rather magnificent wonders!"
+                ],
+                nextState: null,
+                godState: 'chronos'
+            },
+            high: {
+                message: [
+                    "Ah, the mysterious origins of my magnificent cosmos! In one account, Chronos brings forth Aether, the brilliant upper air, Chaos, the vast primordial void, and Erebus, the embodiment of darkness. Imagine these extraordinary forces emerging as time itself unfolds, young mortal! Even I marvel at the foundations of existence, though naturally, I take great pride in the kingdom that eventually emerges from them!",
+                    "The origins of existence are rather fascinating, young mortal. Some accounts place Chaos first, whilst others describe Chronos bringing forth Aether, Chaos and Erebus. Light, emptiness and darkness emerge as the earliest foundations of creation. Which account is correct, you wonder? Even the mysteries of creation inspire debate amongst mortals! I rather enjoy your curiosity. Never cease questioning the wonders of my cosmos!"
+                ],
+                nextState: null,
+                godState: 'chronos'
+            }
+        },
+        yes: {
+            low: {
+                message: [
+                    "The cosmic egg or the birth of Aether and Chaos, mortal?",
+                    "Choose between the cosmic egg and the birth of Aether and Chaos."
+                ],
+                nextState: 'awaitingChronosDetail',
+                godState: 'chronos'
+            },
+            medium: {
+                message: [
+                    "Very well, mortal! Shall I tell you about the cosmic egg or the birth of Aether and Chaos?",
+                    "Which interests you more, the mysterious cosmic egg or the birth of Aether and Chaos?"
+                ],
+                nextState: 'awaitingChronosDetail',
+                godState: 'chronos'
+            },
+            high: {
+                message: [
+                    "Excellent! Your curiosity about the origins of existence pleases me, young mortal. Shall we explore the mysterious cosmic egg or the birth of Aether and Chaos?",
+                    "Ah, a mortal who appreciates the mysteries of my magnificent cosmos! Would you prefer to hear about the cosmic egg or the extraordinary birth of Aether and Chaos?"
+                ],
+                nextState: 'awaitingChronosDetail',
+                godState: 'chronos'
+            }
+        },
+        no: {
+            low: {
+                message: [
+                    "Very well, mortal.",
+                    "As you wish."
+                ],
+                nextState: null,
+                godState: null
+            },
+            medium: {
+                message: [
+                    "Very well, mortal. Perhaps another mystery of my cosmos interests you.",
+                    "As you wish. There are countless other tales worthy of your attention."
+                ],
+                nextState: null,
+                godState: null
+            },
+            high: {
+                message: [
+                    "Very well, young mortal! Time marches onwards, and I certainly possess no shortage of other tales to share with you!",
+                    "Ha! Perhaps you prefer tales of thunderbolts, mighty battles and magnificent victories to the mysteries of creation. What else interests you, young mortal?"
+                ],
+                nextState: null,
+                godState: null
+            }
+        }
+    },
+    awaitingAphroditeDetail: {
+        birth: {
+            low: {
+                message: [
+                    "Kronos defeats Ouranos, and from the sea foam emerges Aphrodite, the goddess of love and beauty.",
+                    "Aphrodite rises from the sea foam near Cyprus, possessing a beauty unmatched by mortals."
+                ],
+                nextState: null,
+                godState: 'aphrodite'
+            },
+            medium: {
+                message: [
+                    "When Kronos overthrows Ouranos, his divine essence falls into the sea. From the gathering foam emerges Aphrodite, a goddess of extraordinary beauty who comes ashore upon Cyprus.",
+                    "Aphrodite's origins are rather unusual, mortal. She emerges from the sea foam following the downfall of Ouranos. From the moment she reaches land, her extraordinary beauty captivates the divine world."
+                ],
+                nextState: null,
+                godState: 'aphrodite'
+            },
+            high: {
+                message: [
+                    "Ah, a remarkable tale, young mortal! When Kronos overthrows Ouranos, his divine essence falls into the sea. From the swirling foam rises Aphrodite, magnificent and radiant! She travels to Cyprus, where flowers spring beneath her feet. Thus, from an act of violence emerges the goddess of love and beauty. A rather extraordinary contrast!",
+                    "Aphrodite possesses one of the most extraordinary origins among the gods! As Kronos overthrows Ouranos, the sea gathers his divine essence into shimmering foam. From it emerges Aphrodite, whose beauty enchants all who behold her. Even amidst the chaos of divine conflict, beauty finds a way to flourish!"
+                ],
+                nextState: null,
+                godState: 'aphrodite'
+            }
+        },
+        judgementOfParis: {
+            low: {
+                message: [
+                    "Paris must judge whether Hera, Athena or Aphrodite is the fairest. Aphrodite promises him Helen, and his choice brings about the Trojan War.",
+                    "Aphrodite wins the golden apple by promising Paris the love of Helen. His foolish decision brings conflict upon Troy."
+                ],
+                nextState: null,
+                godState: 'aphrodite'
+            },
+            medium: {
+                message: [
+                    "Eris, the goddess of discord, presents a golden apple intended for the fairest goddess. Hera, Athena and Aphrodite each claim it. I appoint Paris to judge between them. Aphrodite promises him the love of Helen, and he chooses her, setting the Trojan War in motion.",
+                    "Hera offers Paris power, Athena offers wisdom and victory, and Aphrodite offers the love of Helen, the most beautiful mortal woman. Paris chooses Aphrodite, despite Helen's marriage to Menelaus. His decision brings terrible consequences upon Troy."
+                ],
+                nextState: null,
+                godState: 'aphrodite'
+            },
+            high: {
+                message: [
+                    "Ah, the golden apple! Eris, goddess of discord, sparks a quarrel between Hera, Athena and Aphrodite over which is the fairest. Naturally, I have little desire to judge such a contest! I appoint Paris, a prince of Troy. Hera offers him power, Athena offers wisdom and victory, and Aphrodite promises him Helen. He chooses Aphrodite, and from that single decision springs the mighty Trojan War!",
+                    "Ha! Even a golden apple brings chaos among the gods! When Hera, Athena and Aphrodite compete for the title of fairest goddess, I entrust the judgement to Paris. Aphrodite promises him the love of Helen, despite her marriage to Menelaus. Paris accepts, and his choice draws gods and mortals into a devastating war. Remember, young mortal, even the smallest decisions can carry enormous consequences!"
+                ],
+                nextState: null,
+                godState: 'aphrodite'
+            }
+        },
+        yes: {
+            low: {
+                message: [
+                    "Choose, mortal. Her birth or the Judgement of Paris.",
+                    "Which tale interests you? Aphrodite's birth or the Judgement of Paris?"
+                ],
+                nextState: 'awaitingAphroditeDetail',
+                godState: 'aphrodite'
+            },
+            medium: {
+                message: [
+                    "Very well, mortal. Shall I recount Aphrodite's remarkable birth or the Judgement of Paris?",
+                    "Choose between her mysterious origins and the Judgement of Paris, which sparks the Trojan War."
+                ],
+                nextState: 'awaitingAphroditeDetail',
+                godState: 'aphrodite'
+            },
+            high: {
+                message: [
+                    "Excellent! Shall I recount her wondrous birth from the sea foam or the infamous Judgement of Paris? Both are remarkable tales, young mortal!",
+                    "Your curiosity pleases me! Would you prefer to discover the extraordinary origins of Aphrodite or how the Judgement of Paris brings gods and mortals into conflict?"
+                ],
+                nextState: 'awaitingAphroditeDetail',
+                godState: 'aphrodite'
+            }
+        },
+        no: {
+            low: {
+                message: [
+                    "So be it, mortal. Choose another subject.",
+                    "Very well. Speak of something else."
+                ],
+                nextState: null,
+                godState: null
+            },
+            medium: {
+                message: [
+                    "As you wish, mortal. Perhaps another Olympian interests you.",
+                    "Very well. There are many other tales within my divine realm."
+                ],
+                nextState: null,
+                godState: null
+            },
+            high: {
+                message: [
+                    "As you wish, young mortal! Olympus holds countless other wonders for you to discover.",
+                    "Very well! My realm is filled with extraordinary beings and magnificent tales. What else captures your curiosity?"
+                ],
+                nextState: null,
+                godState: null
+            }
+        }
+    },
 }
 
+
 module.exports = {
-    conversationFlows
+conversationFlows
 }

@@ -31,7 +31,7 @@ const confirmation = {
 const sharedStates = {
     awaitingUserMood: {
         negative: ['bad','badly','sad', 'upset','terrible','not ok','not okay','not good','not great','not happy','not great','nothing good'],
-        positive: ['good','great','happy','amazing','best day','nothing bad'],
+        positive: ['good','great','happy','amazing','best day'],
         neutral: ['okay','ok','alright','fine']
     },
     awaitingUserAnimal: {
@@ -45,7 +45,6 @@ const sharedStates = {
     },
     awaitingFatherConfirm: confirmation,
     awaitingMotherConfirm: confirmation,
-    awaitingSiblingConfirm: confirmation,
     awaitingLLMConfirm: confirmation
 };
 
