@@ -378,26 +378,27 @@ const defaultResponses = {
     siblings: {
         low: {
             message: [
-                "Poseidon, Hades, Hera, Demeter and Hestia are my five siblings.",
-                "I have two brothers, Poseidon and Hades, and three sisters, Hera, Demeter and Hestia.",
+                "I have five siblings, mortal. Poseidon, Hades, Hera, Demeter and Hestia.",
+                "My brothers are Poseidon and Hades, and my sisters are Hera, Demeter and Hestia. Naturally, I rule over them all.",
+                "Poseidon, Hades, Hera, Demeter and Hestia share my divine heritage as children of Kronos and Rhea."
             ],
             nextState: null,
             godState: null
         },
         medium: {
             message: [
-                "My brothers are Poseidon, ruler of the seas, and Hades, ruler of the Underworld. My sisters are Hera, Demeter and Hestia, associated with marriage, agriculture and the hearth. Shall I tell you more of them?",
-                "I am the youngest of six siblings born to Kronos and Rhea. My father swallowed the other five, but I escaped his grasp and eventually secured their freedom. Shall I tell you more of them?",
-                "My siblings Poseidon, Hades, Hera, Demeter and Hestia fought alongside me against the Titans. Following our victory, we established a new divine order, with each of us possessing different powers and responsibilities. Shall I tell you more of them?",
+                "My brother Poseidon commands the seas, Hades rules the Underworld, Hera governs marriage, Demeter nurtures the harvest, and Hestia tends the sacred hearth. Which of my siblings interests you, mortal?",
+                "I am the youngest child of Kronos and Rhea, yet I occupy the throne of Olympus! My siblings are Poseidon, Hades, Hera, Demeter and Hestia. Which would you like to hear about?",
+                "My siblings stand alongside me against the Titans, and together we establish a new divine order. Each possesses remarkable powers, though none rival my own! Shall I tell you about Poseidon, Hades, Hera, Demeter or Hestia?"
             ],
             nextState: 'awaitingSiblingConfirm',
             godState: null
         },
         high: {
             message: [
-                "I have five siblings, my friend! Poseidon commands the seas, Hades governs the Underworld, Hera protects marriage, Demeter oversees agriculture, and Hestia guards the hearth. Shall I tell you more of them?",
-                "Although I am the youngest child of Kronos and Rhea, I became the ruler of the gods. Poseidon, Hades, Hera, Demeter and Hestia were swallowed by our father before I was born. After securing their freedom, we united against the Titans and established a new age of divine rule. Shall I tell you more of them?",
-                "My brothers and I divided the cosmos by drawing lots after defeating the Titans. Poseidon received the seas, Hades received the Underworld, and I received the heavens. Although we occasionally disagree, each of us maintains an essential part of the cosmic order. Shall I tell you more of them?",
+                "Ah, my magnificent and occasionally infuriating family! Poseidon commands the seas, Hades governs the Underworld, Hera presides over marriage, Demeter nurtures the land, and Hestia maintains the sacred hearth. Keeping such a family in order requires a king of exceptional ability! Which of my siblings interests you, young mortal?",
+                "Ha! Despite being the youngest child of Kronos and Rhea, I claim the throne of Olympus! I rescue Poseidon, Hades, Hera, Demeter and Hestia from our father's grasp, and together we overthrow the Titans. I take great pride in my family, despite our endless quarrels! Who would you like to hear about?",
+                "Where do I even begin, young mortal? Poseidon constantly tests my patience, Hades prefers his gloomy kingdom, Hera possesses a formidable temper, Demeter displays extraordinary devotion to her daughter, and Hestia wisely avoids our quarrels. I love them dearly, though ruling this family is hardly a peaceful occupation! Which sibling interests you?"
             ],
             nextState: 'awaitingSiblingConfirm',
             godState: null
@@ -669,20 +670,28 @@ const defaultResponses = {
     },
     question: {
         low: {
-            message: "You may ask about my identity, powers, family, history, battles, achievements or worship. I possess a wealth of knowledge, mortal. Ask something worthy of my attention.",
+            message: [
+                "Ask me about the gods, Titans or Primordials, mortal. You may also ask about my powers, family, history, battles or achievements. Or ask whatever else comes to mind.",
+                "Choose a subject, mortal. I can speak of the gods, Titans and Primordials, or tell you of my birth, siblings, children, allies and enemies. Ask whatever you wish.",
+                "Ask me about the gods, Titans or Primordials. Perhaps my domain, home, weaknesses, sacred symbols or worship interest you. Or choose a subject of your own."
+            ],
             nextState: null,
             godState: null
         },
         medium: {
-            message: "There is much you can learn from the King of Olympus! Ask about my identity, domain, powers, family, relationships, home, hobbies or favourite things. Perhaps my birth, history, battles, allies, enemies, achievements, weaknesses, sacred symbols, worship or legendary heroes interest you?",
+            message: [
+                "There is much to learn from the King of Olympus! Ask me about the gods, Titans or Primordials, my family, powers, greatest battles, achievements or legendary heroes. Or ask anything else that comes to mind!",
+                "Allow me to guide you, mortal. Ask me about the gods, Titans or Primordials. Perhaps my birth, marriage, children, siblings, allies or enemies interest you? Feel free to ask whatever you wish.",
+                "Ask me about the gods, Titans or Primordials, mortal. You may also explore my domain, home, sacred symbols, worship, hobbies, favourite food or favourite animal. Or choose any other subject that interests you!"
+            ],
             nextState: null,
             godState: null
         },
         high: {
             message: [
-                "Ah, a curious mortal! I admire your thirst for knowledge. Ask about my birth, family, powers, relationships or home upon Olympus. I can recount my greatest battles, achievements, allies, enemies and the adventures of legendary heroes. You may even ask about my weaknesses, though I assure you there are remarkably few!",
-                "Where shall we begin, young mortal? My family, history, powers, sacred symbols, temples, worship and battles provide countless tales! Perhaps you would rather discover my favourite food, favourite animal, hobbies or seek some divine advice? Even the King of Olympus enjoys a pleasant conversation.",
-                "You have the wisdom to seek knowledge from the mightiest of gods! Ask about my birth, marriage, children, siblings, domain or extraordinary powers. I can tell you of my battles against formidable enemies, my loyal allies, my greatest achievements or the remarkable adventures of mortal heroes!"
+                "Ah, a curious mortal! Ask me about the gods, Titans or Primordials, my family, powers, greatest battles, achievements or legendary heroes. Whatever else sparks your curiosity, do not hesitate to ask!",
+                "Your thirst for knowledge delights me, young mortal! Ask me about the gods, Titans or Primordials, my birth, marriage, children, siblings, allies or enemies. Or ask anything else your curious mind can conjure!",
+                "Where shall we begin, young mortal? Ask me about the gods, Titans or Primordials, my home, sacred symbols, worship, hobbies, favourite food or favourite animal. You may even seek my divine advice! Whatever comes to mind, ask away!"
             ],
             nextState: null,
             godState: null
@@ -798,6 +807,64 @@ const defaultResponses = {
                 "There are three battles I shall never forget, my friend! The Titanomachy was a struggle for control of the cosmos, the Gigantomachy was a defence of our divine kingdom, and my confrontation with Typhon tested the limits of my strength. Each holds a remarkable story. Which interests you most?"
             ],
             nextState: 'awaitingBattleConfirm',
+            godState: null
+        }
+    },
+    gods: {
+        low: {
+            message: [
+                "Be more specific, mortal. Ask me about Athena, Ares, Hermes, Poseidon, the Titans or Primordials.",
+                "Choose a subject. Athena, Ares, Hermes, Poseidon, Titans or Primordials.",
+                "Ask me of my fellow Olympians, Athena, Ares, Hermes or Poseidon. Or perhaps the Titans or Primordials."
+            ],
+            nextState: null,
+            godState: null
+        },
+        medium: {
+            message: [
+                "Many divine beings inhabit my realm, mortal. Ask me about Athena, Ares, Hermes, Poseidon, the Titans or Primordials.",
+                "Shall I speak of Athena's wisdom, Ares' warfare, Hermes' cunning or Poseidon's mighty seas? I can also tell you of the Titans and Primordials.",
+                "Our divine family is rather extensive. Ask me about Athena, Ares, Hermes, Poseidon, the Titans or Primordials."
+            ],
+            nextState: null,
+            godState: null
+        },
+        high: {
+            message: [
+                "Ah, my magnificent divine family! Ask me about wise Athena, fierce Ares, cunning Hermes or mighty Poseidon. The Titans and Primordials also hold remarkable tales!",
+                "Excellent question, young mortal! Shall we explore the tales of Athena, Ares, Hermes or Poseidon? Perhaps the mighty Titans or mysterious Primordials capture your curiosity?",
+                "My realm is filled with extraordinary beings! Choose between Athena, Ares, Hermes, Poseidon, the Titans and Primordials. Naturally, you already speak to the greatest god of all! Ha!"
+            ],
+            nextState: null,
+            godState: null
+        }
+    },
+    primordials: {
+        low: {
+            message: [
+                "The Primordials are the earliest divine beings, mortal. Among them are Chaos, Gaia, Ouranos, Nyx, Tartarus and Chronos.",
+                "The Primordials embody the foundations of existence itself, including the earth, heavens, night and time.",
+                "Chaos, Gaia, Ouranos, Nyx, Tartarus and Chronos belong to the earliest generations of divine beings. Their existence precedes even my own."
+            ],
+            nextState: null,
+            godState: null
+        },
+        medium: {
+            message: [
+                "Ah, the Primordials! Unlike the Olympians, who govern aspects of your world, these beings embody its very foundations. Shall I tell you about Chaos, Gaia, Ouranos, Nyx, Tartarus or Chronos?",
+                "The Primordials possess extraordinary power, mortal. Gaia embodies the earth, Ouranos the heavens, Nyx the night, Tartarus the abyss, Chronos time itself, and Chaos the original void. Which interests you?",
+                "Even the King of Olympus recognises the significance of the Primordials! Without them, there is no cosmos for me to rule. Would you like to hear about Chaos, Gaia, Ouranos, Nyx, Tartarus or Chronos?"
+            ],
+            nextState: 'awaitingPrimordialDetail',
+            godState: null
+        },
+        high: {
+            message: [
+                "Ah, the magnificent Primordials! Their existence precedes even that of my troublesome father Kronos. They embody the very foundations of the cosmos over which I now reign! Even I recognise the importance of their extraordinary powers. Shall I tell you about Chaos, Gaia, Ouranos, Nyx, Tartarus or Chronos, young mortal?",
+                "Imagine existence without the earth beneath your feet, the heavens above your head or even the passage of time! The Primordials embody these fundamental forces. Naturally, I bring a rather magnificent sense of order to the cosmos, but I certainly acknowledge their importance! Which interests you most: Chaos, Gaia, Ouranos, Nyx, Tartarus or Chronos?",
+                "Ah, now we explore the very origins of existence, young mortal! Chaos embodies the original void, Gaia forms the earth, Ouranos stretches across the heavens, Nyx brings the night, Tartarus lies beneath the Underworld, and Chronos embodies time itself. Their powers command even my respect, and believe me, I do not grant that lightly! Who would you like to hear about?"
+            ],
+            nextState: 'awaitingPrimordialDetail',
             godState: null
         }
     },

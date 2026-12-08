@@ -1,4 +1,4 @@
-const { sharedStates } = require('../conversationStates/sharedStates');
+const { sharedStates } = require('./sharedConversationIntents');
 const { godResponses } = require('../godResponses/godResponses');
 
 

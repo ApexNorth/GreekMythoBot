@@ -1,4 +1,4 @@
-const { intents } = require('./intents');
+const { intents } = require('./defaultIntents');
 
 
 /**
