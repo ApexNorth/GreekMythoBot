@@ -48,7 +48,8 @@ async function runChat(userMessage) {
         return {
             message: "This god is not available for conversation yet.",
             nextState: null,
-            godState: null
+            godState: null,
+            quizState: null
         };
     }
 
@@ -89,7 +90,8 @@ async function runChat(userMessage) {
                 return {
                     message: 'So be it, mortal.',
                     nextState: null,
-                    godState: null
+                    godState: null,
+                    quizState: null
                 };
             }
         } 

@@ -29,7 +29,7 @@ const intents = {
         weight: 3, keywords: ['what are you','who are you','your name','identity','introduce yourself','tell me about yourself','what is your name','who exactly are you']
     },
     family: {
-        weight: 2, keywords: ['bloodline','relatives','family','family members','family tree','relatives','related to','your parents','ancestry','ancestors','descendants','lineage']
+        weight: 2, keywords: ['bloodline','relatives','family','family members','family tree','related to','your parents','ancestry','ancestors','descendants','lineage']
     },
     father: {
         weight: 3, keywords: ['father','dad','daddy']
@@ -126,6 +126,9 @@ const intents = {
     },
     no: {
         weight: 0, keywords:  ['no', 'nope', 'nah', 'not really']
+    },
+    quiz: {
+        weight: 4, keywords: ["quiz", "quizzes", "test me", "test my knowledge", "challenge me", "trivia", "knowledge test"],
     }
 };
 

@@ -33,22 +33,21 @@ function getFavourLevel(favourScore) {
  * @param {string} godName - Name of the selected God 
  * @param {string} intent - The recognised user intent
  * @param {string} favourLevel - Users favour level (low, medium, or high)
- * @returns {{message: string, nextState: string | null, godState: string | null}}
+ * @returns {{message: string, nextState: string | null, godState: string | null, quizState: string | null}}
  * Returns the selected response, the next conversation state, and a God state
  * for extra images
  */
 function buildResponse(godName, intent, favourLevel) {
     const response =  godResponses[godName].defaultResponses[intent][favourLevel];
 
-    if (Array.isArray(response.message)) {
-        const randomIndex = Math.floor(Math.random() * response.message.length);
-        return {
-            message: response.message[randomIndex],
-            nextState: response.nextState,
-            godState: response.godState ?? null
-        };
+    const message = Array.isArray(response.message) ? response.message[Math.floor(Math.random() * response.message.length)] : response.message;
+
+    return {
+        message,
+        nextState: response.nextState ?? null,
+        godState: response.godState ?? null,
+        quizState: response.quizState ?? null
     };
-    return response;
 };
 
 
@@ -63,7 +62,7 @@ function buildResponse(godName, intent, favourLevel) {
  * @param {string} conversationState - The current conversation state
  * @param {string} intent - The recognised conversation intent
  * @param {string} favourLevel - Users favour level (low, medium, or high)
- * @returns {{message: string, nextState: string | null, godState: string | null}}
+ * @returns {{message: string, nextState: string | null, godState: string | null, quizState: string | null}}
  * Returns the selected response, the next conversation state, and a God state
  * for extra images
  */
@@ -71,15 +70,14 @@ function buildResponse(godName, intent, favourLevel) {
 function buildConversationResponse(godName, conversationState, intent, favourLevel) {
     const response = godResponses[godName].conversationFlows[conversationState][intent][favourLevel];
     
-    if(Array.isArray(response.message)) {
-        const randomIndex = Math.floor(Math.random() * response.message.length);
-        return {
-            message: response.message[randomIndex],
-            nextState: response.nextState,
-            godState: response.godState ?? null
-        };
+    const message = Array.isArray(response.message) ? response.message[Math.floor(Math.random() * response.message.length)] : response.message;
+
+    return {
+        message,
+        nextState: response.nextState ?? null,
+        godState: response.godState ?? null,
+        quizState: response.quizState ?? null
     };
-    return response;
 }
 
 
