@@ -134,7 +134,8 @@ function getFallbackResponse(god) {
         return {
           message: 'The Gods are unable to respond. Please try again.',
           nextState: null,
-          godState: null
+          godState: null,
+          quizState: null
         };
       };
 
@@ -142,7 +143,8 @@ function getFallbackResponse(god) {
     return {
       message: responses[randomIndex],
       nextState: null,
-      godState: null
+      godState: null,
+      quizState: null
     };
 };
 

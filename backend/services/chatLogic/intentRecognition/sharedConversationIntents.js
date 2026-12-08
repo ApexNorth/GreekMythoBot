@@ -43,9 +43,43 @@ const sharedStates = {
         reptile: ['reptile','reptiles','snake','snakes','lizard','lizards','crocodile','crocodiles','turtle','turtles'],
         farm: ['horse','horses','pony','ponies','donkey','donkeys','cow','cows','chicken','chickens','duck','ducks']
     },
+    awaitingQuizCategory: {
+        primordials: ["primordial", "primordials", "primordial gods", "first gods", "protogenoi"],
+        titans: ["titan", "titans"],
+        olympians: ["olympian", "olympians", "olympus", "gods", "gods of olympus"],
+        ...confirmation
+    },
     awaitingFatherConfirm: confirmation,
     awaitingMotherConfirm: confirmation,
-    awaitingLLMConfirm: confirmation
+    awaitingLLMConfirm: confirmation,
+    awaitingPrimordialQuiz: {
+        ...confirmation,
+        chaos: ['chaos', 'khaos', 'void'],
+        gaia: ['gaia', 'gaea', 'earth'],
+        ouranos: ['ouranos', 'uranus', 'sky'],
+        nyx: ['nyx', 'night'],
+        tartarus: ['tartarus', 'abyss'],
+        chronos: ['chronos', 'khronos', 'time'], 
+    },
+    awaitingTitanQuiz: {
+        ...confirmation,
+        kronos: ['kronos', 'cronus', 'cronos'],
+        rhea: ['rhea'],
+        hyperion: ['hyperion'],
+        themis: ['themis'],
+        atlas: ['atlas'],
+        prometheus: ['prometheus'],
+    },
+    awaitingOlympianQuiz: {
+        ...confirmation,
+        zeus: ['zeus', 'you', 'yourself'],
+        poseidon: ['poseidon'],
+        athena: ['athena'],
+        ares: ['ares'],
+        hermes: ['hermes'],
+        aphrodite: ['aphrodite']
+
+    },
 };
 
 

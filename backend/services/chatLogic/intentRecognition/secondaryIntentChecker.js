@@ -25,12 +25,14 @@ function checkSecondaryIntent(message, godName) {
 
     // Combining all God states into one object
     const states = {
-        ...sharedStates,
-        ...godResponses[godName].uniqueStates
+        ...godResponses[godName].uniqueStates,
+        ...sharedStates
     };
 
     // Iterate through the states
     for (const [stateName, state] of Object.entries(states)) {
+        // Skipping accidental quiz triggers
+        if (stateName.includes('Quiz')) continue;
         // In each state, iterate through the intents
         for (const [intent, keywords] of Object.entries(state)) {
                 // skip 'yes' and 'no' due to trigger words in specific branches
