@@ -9,6 +9,159 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 7 December 2026: The gods stand on the ground in the three ages (George)
+
+**Fixed**
+- On big screens, Zeus, Kronos and Chaos in "The world of the myths" now stand at the bottom of
+  their section, on the ground in the picture. Before, they were centred top to bottom, so Kronos
+  looked like he was floating in the air.
+
+## 7 December 2026: A more powerful Meet Zeus (George)
+
+**Changed**
+- Meet Zeus now fills the width of the screen with a stormy night sky, faint gold lightning bolts
+  that flash now and then, and a golden glow behind Zeus. He's bigger, raises his thunderbolt and
+  floats gently. The heading is bigger, with "King of the gods" above it and three badges for his
+  powers. Zeus is the main character of the site, so his section should stand out. With "reduce
+  motion" turned on, nothing moves.
+
+## 7 December 2026: A bigger "His mood follows your favour" section (George)
+
+**Changed**
+- Zeus's moods now have their own section on the homepage, straight after Meet Zeus, instead of a
+  small row of pictures. Four cards go from Angry to Likes you, each with a bigger picture on a
+  glow in the mood's colour, the favour it needs (0, 1 to 33, 34 to 66, 67 to 100) and what Zeus
+  does. A favour scale from 0 to 100 sits underneath. This shows clearly how the chat works.
+- The four mood pictures are bigger (440 pixels tall) so they stay sharp on the larger cards.
+
+## 7 December 2026: "Coming soon" boxes for the other gods (George)
+
+**Added**
+- A "Coming soon" box (`components/ComingSoon.jsx`) on the homepage ("More gods to talk to") and
+  on the Profile ("Get to know the other gods"). It has a gold ribbon, the plans (chatting with the
+  other gods, giving them gifts, winning their favour) and a "For now" line saying what you can
+  already do. So visitors know the other gods are on the way, and nobody thinks the site is broken
+  because only Zeus talks back. On the homepage, six gods are shown greyed out to show they're not
+  ready yet.
+
+## 7 December 2026: The navbar logo always goes to the homepage (George)
+
+**Changed**
+- Clicking "The Descent" in the navbar now goes to the homepage even when you're logged in. Before,
+  it went to the Gods page once you'd logged in, so there was no way back to the homepage.
+
+## 7 December 2026: Testing log: "Zeus only" with the real server (George)
+
+**Added**
+- A new section in `docs/testing/testing-log.md`, "Zeus only, with the real server" (Z1-Z19,
+  all passed): the reworded homepage and Meet Zeus, Zeus's card and the other gods on the
+  Profile, and the quiz on the real server (Zeus's favour from the database, gifts saved and shown
+  on the Profile, the server failing while saving, keyboard only, phone to big screen). Three
+  screenshots.
+
+**Changed**
+- The summary is now 139 tests, 138 passed. J3 (wrong password), J5 (new players had no favour)
+  and J9 (the quiz showed a different favour) are fixed and moved out of "Still open". The old
+  Homepage, Profile and Quiz sections say what changed on 7 December, and "What we haven't
+  tested yet" lists the parts waiting for the server.
+
+## 7 December 2026: Keyboard focus lands on the quiz score again (George)
+
+**Fixed**
+- After the last question, keyboard and screen reader users lost their place: the focus went back
+  to the top of the page instead of the "You got 3 out of 4!" heading. Found while testing the
+  real-server quiz; the last answer is now cleared before the results show, like before.
+
+## 7 December 2026: The Profile only shows what the server knows (George)
+
+**Changed**
+- The other gods no longer show a best quiz score: the server doesn't save quiz scores yet.
+- "Met in Zeus's chat" / "Not met yet" only shows once the server's profile reply has `metGods`
+  (Nick agreed to add it). Until then each god shows just their picture and name, instead of
+  saying "Not met yet" for gods the player may have met.
+- Zeus's card and the homepage no longer say his quiz wins his favour.
+
+## 7 December 2026: The quiz uses the real server (George)
+
+**Changed**
+- The quiz now uses Nick's real server instead of the pretend one, so it shows the same numbers as
+  everywhere else (George: everything has to match the server). Zeus's favour bar comes from the
+  database (`GET /api/user/userRelationship`), and a gift for 3 or more right answers is saved on the
+  player's profile with `POST /api/gift/addGift`, so it shows up on the Profile straight away. It is
+  always a gift from that god's group that the player doesn't have yet.
+- Answers are marked on the page (the questions are in the front end for now).
+- `data/gifts.js` now has each gift's giftID from the database (they start at 2), which `addGift` needs.
+
+**Removed**
+- Things the server can't save yet: Zeus's quiz changing his favour, the 2 tries a day ("Come back
+  tomorrow" and "Reset for demo") and the favour change messages. They come back once Nick adds the
+  routes (marked `TODO BACKEND` at the top of `Quiz.jsx`).
+- The quiz parts of the pretend server (`utils/demoServer.js`), and the quiz styles nothing uses now.
+
+## 7 December 2026: "The world of the myths" and new feature cards on the homepage (George)
+
+**Changed**
+- "Meet the gods" is now "The world of the myths": the three ages are there to learn about (Zeus can
+  tell you about them all), each one says "6 gods, 6 quizzes to take", and "Meet the Titans" is now
+  "The age of the Titans". The old wording made it sound like you could visit and chat with each god.
+- The "Explore" button now takes you to "Meet Zeus", the first section under the welcome.
+- "Test what you know" is now "Take 18 quizzes".
+
+**Removed**
+- The "Travel between worlds" card. Players don't travel to each god's world any more; it's replaced
+  by a "Meet the other gods" card (they appear beside Zeus when he talks about them, and the Profile
+  keeps track of who you've met and your quiz scores).
+
+## 7 December 2026: "Meet Zeus" on the homepage (George)
+
+**Added**
+- A "Meet Zeus" section right under the welcome: a big picture of Zeus, a short example chat with him
+  (in the same bubbles as the chat page), a line saying that when Zeus talks about another god their
+  picture appears beside him, and his four moods (Likes you, Neutral, Dislikes you, Angry) with the
+  matching pictures. Visitors can see straight away who they'll be talking to.
+- Four small mood pictures for it (`assets/home/zeus-mood-*.webp`, about 20 KB each), so the homepage
+  doesn't load the big chat pictures.
+
+## 7 December 2026: The homepage says you chat with Zeus (George)
+
+**Changed**
+- The homepage no longer suggests you can chat with every god: "Chat with Zeus, king of the gods",
+  the parents section and the sign-up section ("Zeus is waiting") now match how the game works.
+- The feature cards say "Talk to Zeus" and "Win Zeus's favour", and "Give gifts" is now "Earn gifts":
+  score 3 out of 4 in any god's quiz, collect the gift on your Profile and offer it to Zeus. The
+  old card promised that every god loves different gifts, which isn't how it works.
+- The page description search engines show (in `index.html`) says the same.
+
+## 7 December 2026: The other gods show "met" and their best quiz score on the Profile (George)
+
+**Changed**
+- The Relationships list is now "The other gods". Their favour bars are gone, because only Zeus has
+  favour. Each god shows "Met in Zeus's chat" (their picture appeared while Zeus talked about them)
+  or "Not met yet" (picture greyed out), and the player's best quiz score ("Best quiz score: 3 of 4"
+  or "Quiz not taken yet").
+- "Met" comes from the server's profile reply as `metGods` (names or godIDs). Nick agreed to add it;
+  until then every god shows "Not met yet". Quiz scores come from the pretend server, like the quiz.
+
+## 7 December 2026: Zeus gets his own card on the Profile page (George)
+
+**Added**
+- A Zeus card at the top of the Profile page: his pose picture that matches how he feels about you
+  (happy, neutral, annoyed or angry), the mood in words, his favour bar out of 100 and a short tip on
+  how to win his favour. Zeus is the only god with favour now, so he gets the spotlight.
+
+**Changed**
+- Zeus no longer appears in the list of gods below the card (the rest of that list changes next).
+
+## 7 December 2026: Only Zeus's quiz changes favour (George)
+
+**Changed**
+- The team agreed that Zeus is our one main god: only Zeus has favour, and only Zeus can receive
+  gifts. The other 17 gods keep their quizzes, but now they give a score only: no favour bar and no
+  +5 / -3. Getting 3 or more right still earns a gift, now described as "a gift to offer Zeus".
+- Zeus's own quiz works as before: every answer changes his favour, and a good score earns a gift.
+- The pretend server only keeps Zeus's favour, and it now remembers each god's best quiz score, so
+  the Profile can show it (next step).
+
 ## 7 December 2026: Zeus's real pose pictures (George)
 
 **Added**
