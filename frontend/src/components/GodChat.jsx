@@ -81,7 +81,10 @@ async function loadGiftInventory(userID) {
     }));
 }
 
-/** Sends one message to Nick's chat server. Replies {message, nextState}; nextState goes back with the next message. */
+/**
+ * Sends a message to the chat server.
+ * Returns the reply, conversation state and supporting god.
+ */
 async function sendChatMessage(userID, godID, message, nextState) {
   if (userID === null) throw new Error('Nobody is logged in');
   const response = await fetch('/api/chat/message', {
@@ -234,9 +237,9 @@ function GodChat({ avatar, userID = null }) {
   const [isInventoryLoading, setIsInventoryLoading] = useState(false);
   const [inventoryError, setInventoryError] = useState('');
   const messagesRef = useRef(null);
+  const sceneRef = useRef(null);
 
-  // The conversation, saved with the god it belongs to: {god, messages, historyCount, nextState, isWaiting, isTalking}
-  // isTalking = the god's newest message is still typing out
+  // Stores messages, conversation state and the active supporting god.
   const [chat, setChat] = useState(null);
   const isChatLoaded = chat !== null && chat.god === god;
   const messages = isChatLoaded ? chat.messages : [];
@@ -244,6 +247,22 @@ function GodChat({ avatar, userID = null }) {
   const isTalking = isChatLoaded && chat.isTalking;
   // Supporting god introduced during Zeus's conversation
   const supportingGod = isChatLoaded ? chat.godState ?? null : null;
+  // Combine Zeus's and the supporting god's parallax layers
+  const activeLayers = [
+    ...(scenes[god] ?? []),
+    ...(scenes[supportingGod] ?? [])
+  ];
+  // Clear movement offsets when a supporting god leaves
+  useEffect(() => {
+    const page = sceneRef.current;
+    const layers = scenes[supportingGod] ?? [];
+
+    return () => {
+      layers.forEach((layer) => {
+        page?.style.removeProperty(`--${layer.id}-shift`);
+      });
+    };
+  }, [supportingGod]);
   // Nick's server needs to know who is talking; without a userID the god can't reply.
   // Send waits until the god has finished "speaking", like in old games.
   const canChat = isChatLoaded && !isWaiting && !isTalking && userID !== null;
@@ -304,7 +323,7 @@ function GodChat({ avatar, userID = null }) {
     setChat((current) => (current === null ? current : { ...current, isTalking: false }));
   }, []);
 
-  // Zeus's pose: thinking while he answers, otherwise how he feels about the player (placeholder pictures for now)
+  /// Select Zeus's pose based on his favour and conversation status.
   const pose = isWaiting ? 'thinking' : poseForFavour(favour);
   const [shownPose, setShownPose] = useState(pose);
   const [leavingPose, setLeavingPose] = useState(null);
@@ -423,9 +442,10 @@ function GodChat({ avatar, userID = null }) {
 
   return (
     <main
+      ref={sceneRef}
       className={`god-chat-preview ${god}-chat-preview god-chat--${godEras[god] ?? 'olympians'}`}
-      onMouseMove={(event) => moveParallax(event, scenes[god])}
-      onMouseLeave={(event) => resetParallax(event, scenes[god])}
+      onMouseMove={(event) => moveParallax(event, activeLayers)}
+      onMouseLeave={(event) => resetParallax(event, activeLayers)}
     >
       <ParallaxScene
         god={god}
@@ -445,6 +465,61 @@ function GodChat({ avatar, userID = null }) {
 
       {selectedGod && (
         <div className="god-chat-layout">
+
+          {/* Interaction panel */}
+          <aside className="god-interaction-panel">
+            <PanelCorners />
+            <h2>Divine Favour</h2>
+
+            <div className="god-favour">
+              <div className="god-favour-heading">
+                <span>♡ Favour</span>
+                <span>{favourText}</span>
+              </div>
+
+              <progress
+                className="god-favour-meter"
+                value={favour ?? 0}
+                max={100}
+                aria-label="Divine favour"
+              />
+
+              <div className="god-favour-actions">
+                <div className="god-relationship">
+                  <span>Relationship</span>
+                  <strong>{favourWord}</strong>
+                </div>
+              </div>
+            </div>
+
+            <div className="god-gifts-given">
+              <span>Offerings Made</span>
+              <strong>0</strong>
+            </div>
+
+            <button
+              type="button"
+              className="god-interaction-button"
+              onClick={handleOpenOffering}
+            >
+              <span aria-hidden="true">🏛️</span> Make an Offering
+            </button>
+
+            <button
+              type="button"
+              className="god-interaction-button"
+              onClick={() =>
+                navigate(`/quiz/${god}`, {
+                  state: {
+                    backPath: `/chat/${god}`,
+                    backLabel: "Back to Zeus's Chat",
+                  },
+                })
+              }
+            >
+              <span aria-hidden="true">🎓</span> Take Quiz
+            </button>
+          </aside>
 
           {/* Main chat panel */}
           <div className="god-chat-panel">
@@ -531,62 +606,6 @@ function GodChat({ avatar, userID = null }) {
               </button>
             </div>
           </div>
-
-          {/* Interaction panel */}
-          <aside className="god-interaction-panel">
-            <PanelCorners />
-            <h2>Divine Favour</h2>
-
-            <div className="god-favour">
-              <div className="god-favour-heading">
-                <span>♡ Favour</span>
-                <span>{favourText}</span>
-              </div>
-
-              <progress
-                className="god-favour-meter"
-                value={favour ?? 0}
-                max={100}
-                aria-label="Divine favour"
-              />
-
-              <div className="god-favour-actions">
-                <div className="god-relationship">
-                  <span>Relationship</span>
-                  <strong>{favourWord}</strong>
-                </div>
-              </div>
-            </div>
-
-            <div className="god-gifts-given">
-              <span>Offerings Made</span>
-              <strong>0</strong>
-            </div>
-
-            <button
-              type="button"
-              className="god-interaction-button"
-              onClick={handleOpenOffering}
-            >
-              <span aria-hidden="true">🏛️</span> Make an Offering
-            </button>
-
-            <button
-              type="button"
-              className="god-interaction-button"
-              onClick={() =>
-                navigate(`/quiz/${god}`, {
-                  state: {
-                    backPath: `/chat/${god}`,
-                    backLabel: "Back to Zeus's Chat",
-                  },
-                })
-              }
-            >
-              <span aria-hidden="true">🎓</span> Take Quiz
-            </button>
-          </aside>
-
         </div>
       )}
 
@@ -598,6 +617,7 @@ function GodChat({ avatar, userID = null }) {
           error={inventoryError}
           onRetry={handleOpenOffering}
           onClose={() => setIsOfferingOpen(false)}
+          // TODO: Connect gift-giving to the backend API.
           onOffer={(gift) => console.log('Selected offering:', gift)}
         />
       )}

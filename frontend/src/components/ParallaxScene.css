@@ -599,13 +599,38 @@
     transform: translate(var(--chaos-orb-shift, 0px 0px));
 }
 
+/* Supporting god's environment blended into Olympus */
+.supporting-god-environment {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 60%;
+    overflow: hidden;
+    isolation: isolate;
+    pointer-events: none;
+
+    mask-image: linear-gradient(
+        to right,
+        black 0%,
+        black 45%,
+        transparent 100%
+    );
+
+    animation: supporting-god-enter 0.8s ease-out both;
+}
+
+.supporting-god-environment.supporting-god-leaving {
+    animation: supporting-god-exit 0.8s ease-in both;
+}
+
 /* Supporting characters in Zeus's conversation */
 .supporting-god-character {
     position: absolute;
     width: min(25vw, 340px);
     height: 75%;
     bottom: 0;
-    right: 25%;
+    left: 5%;
     object-fit: contain;
     object-position: center bottom;
     user-select: none;
@@ -644,12 +669,22 @@
         transition: none;
     }
 
-    .supporting-god-character {
+    .supporting-god-character,
+    .supporting-god-environment {
         animation: none;
     }
 
-    .supporting-god-character.supporting-god-leaving {
+    .supporting-god-character.supporting-god-leaving,
+    .supporting-god-environment.supporting-god-leaving {
         animation: none;
         opacity: 0;
+    }
+}
+
+/* Prioritise chat content on smaller screens */
+@media (max-width: 900px) {
+    .zeus-chat-preview .parallax-character,
+    .supporting-god-character {
+        display: none;
     }
 }

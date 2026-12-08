@@ -61,31 +61,28 @@
 
 .god-chat-layout {
   display: flex;
-  align-items: flex-start;
-  gap: 24px;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
 
   width: 100%;
   flex: 1;
   min-height: 0;
-  margin-top: 20px;
+  margin-top: 12px;
 
   position: relative;
   z-index: 1;
 }
-
 /* Main conversation panel */
 
 .god-chat-panel {
-  width: 42%;
-  min-width: min(420px, 100%);
+  width: 100%;
   max-width: 650px;
-  height: 100%;
-  flex-shrink: 0;
+  flex: 1;
   min-height: 0;
   max-height: 750px;
 
-  margin-top: 0px;
-  padding: 24px;
+  padding: 20px 24px;
 
   background-color: var(--panel-background);
   border: 2px solid #b59b65;
@@ -108,17 +105,17 @@
   color: #e9c56b;
   text-align: center;
   letter-spacing: 1px;
-  margin: 0 0 10px;
+  margin: 0 0 6px;
 }
 
-.god-chat-panel>p {
+.god-chat-panel > p {
   font-family: Georgia, 'Times New Roman', serif;
   font-size: 16px;
   font-style: italic;
   text-align: center;
   color: #f8eddb;
   line-height: 1.5;
-  margin: 0 0 12px;
+  margin: 0 0 4px;
 }
 
 .god-chat-divider {
@@ -131,7 +128,7 @@
 
 .god-chat-divider img {
   width: 46%;
-  height: 65px;
+  height: 45px;
   object-fit: cover;
 }
 
@@ -285,8 +282,6 @@
 
 .user-message-row .user-message {
   min-width: 100px;
-  padding: 8px 14px;
-  box-sizing: border-box;
 }
 
 /* The player's own picture is a round medallion, so show all of it */
@@ -328,8 +323,9 @@
 /* God Interaction Panel */
 
 .god-interaction-panel {
-  width: 240px;
-  padding: 18px;
+  width: 100%;
+  max-width: 650px;
+  padding: 12px 24px;
   box-sizing: border-box;
 
   background-color: var(--panel-background);
@@ -339,15 +335,23 @@
 
   color: #f8eddb;
 
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+  "title title"
+  "favour offerings"
+  "favour gift"
+  "favour quiz";
+  gap: 10px;
+  flex-shrink: 0;
   position: relative;
 }
 
 .god-interaction-panel h2 {
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: 24px;
+  font-size: 22px;
+  grid-area: title;
+  margin: 0 0 6px;
   font-weight: bold;
   line-height: normal;
   letter-spacing: normal;
@@ -363,7 +367,11 @@
   border: 1px solid #b59b65;
   border-radius: 8px;
   padding: 12px 14px;
-  margin-bottom: 8px;
+  margin-bottom: 0;
+  grid-area: favour;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .god-favour-heading {
@@ -411,8 +419,9 @@
 
 .god-relationship {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
   font-size: 12px;
   color: #e9d5a5;
 }
@@ -427,12 +436,13 @@
   align-items: center;
   justify-content: space-between;
 
-  padding: 10px 12px;
+  padding: 4px 8px;
   border: 1px solid #b59b65;
   border-radius: 6px;
 
   font-size: 14px;
   color: #f8eddb;
+  grid-area: offerings;
 }
 
 .god-gifts-given strong {
@@ -449,6 +459,14 @@
   color: #25201a;
   font-size: 13px;
   font-weight: 600;
+}
+
+.god-interaction-panel > .god-interaction-button:first-of-type {
+  grid-area: gift;
+}
+
+.god-interaction-panel > .god-interaction-button:last-of-type {
+  grid-area: quiz;
 }
 
 .god-interaction-button:not(:disabled) {
@@ -510,35 +528,45 @@
   height: 28px;
 }
 
-/* Responsive Design */
-
-@media (max-width: 900px),
-(max-height: 700px) {
+/* Responsive layout for smaller screens */
+@media (max-width: 900px), (max-height: 700px) {
   .god-chat-preview {
     height: auto;
     min-height: calc(100dvh - 70px);
   }
 
   .god-chat-panel {
-    width: 100%;
-    min-width: 0;
-    max-width: 650px;
     flex: none;
     height: 600px;
-    margin: 0;
   }
 
   .god-chat-layout {
+    margin-top: 0;
+  }
+}
+
+  /* Chat and interaction layout */
+
+  .god-chat-layout {
+    display: flex;
     flex-direction: column;
     align-items: center;
-    flex: none;
+    gap: 14px;
+
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    margin-top: 0;
+
+    position: relative;
+    z-index: 1;
   }
 
   .god-interaction-panel {
     width: 100%;
     max-width: 650px;
   }
-}
+
 
 /* Small centred notes in the conversation: "Your last messages with..." and "couldn't hear you" */
 .god-chat-note {
@@ -612,5 +640,29 @@
 
   .parallax-layer.zeus-pose-leaving {
     display: none;
+  }
+}
+/* Compact layout for mobile devices */
+@media (max-width: 480px) {
+  .god-interaction-panel {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .god-relationship {
+    flex-wrap: wrap;
+  }
+
+  .god-chat-panel {
+    padding: 16px;
+  }
+
+  .god-chat-avatar {
+    width: 32px;
+    height: 32px;
+  }
+
+  .god-chat-back {
+    margin-bottom: 12px;
   }
 }
