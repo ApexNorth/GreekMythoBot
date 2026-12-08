@@ -302,16 +302,18 @@
   gap: 8px;
   width: fit-content;
 
-  padding: 8px 14px;
+  padding: 10px 20px;
 
-  background-color: var(--panel-background);
+  background-color: #19273f;
   border: 1px solid #b59b65;
-  border-radius: 8px;
+  border-radius: 999px;
 
-  color: #f8eddb;
+  color: #e9c56b;
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
+  position: relative;
+  top: -10px;
 }
 
 .god-chat-back:hover,

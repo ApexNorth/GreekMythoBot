@@ -454,7 +454,7 @@ function GodChat({ avatar, userID = null }) {
       />
 
       <Link to="/travel" className="god-chat-back">
-        <span aria-hidden="true">←</span> Back to God Selection
+        <span aria-hidden="true">←</span> Back to the Pantheon
       </Link>
 
       {!selectedGod && (
