@@ -39,7 +39,8 @@ Each test says which requirement it checks (the FE / NFR numbers from
 | Quiz | 27 November 2026 | `feature/profile-pictures`, commit `f7fdb03` | 22 | 22 | None |
 | Re-check on `main` after merging | 29 November 2026 | `main`, commit `57d1fab` | 8 | 8 | None |
 | Whole journey with the real server | 6 December 2026 | `main`, commit `deb3835`, plus the chat connection | 15 | 14 | 1 (J3, in the server code) |
-| **Total** | | | **120** | **119** | **1 (J3)** |
+| Zeus only, with the real server | 7 December 2026 | `feature/zeus-only`, commit `c88a0b7` (Z16 on `d3906c4`) | 19 | 19 | None (one bug found and fixed while testing, Z16) |
+| **Total** | | | **139** | **138** | **1 (J3, now passes: Z18)** |
 
 Registration was tested on the branch where all of George's pages are joined together
 with Nora's god selection and chat, so everything was tested working together. From
@@ -50,7 +51,9 @@ homepage, the Profile page and the quiz weren't in `main` yet (it still has the 
 row of links and an empty Home page), so on 27 November they were tested on
 `feature/profile-pictures`, the branch where they sit together with Nora's gods page, the
 quiz and profile pictures. On 6 December the whole journey (register, log in, chat with
-Zeus, log out) was tested with the real server for the first time.
+Zeus, log out) was tested with the real server for the first time. On 7 December the
+homepage, Profile and quiz were changed for "Zeus only" and tested again, with the quiz and
+Profile now on the real server too (tests Z1-Z19).
 
 ---
 
@@ -80,6 +83,9 @@ by using these special test details:
 
 Anything else counts as "it worked". **These tests will need doing again once the real
 server is connected.**
+
+**From 7 December** the quiz and Profile use the real server, so the Profile and Quiz rows
+above (and Hermes's tries and "Reset for demo") only apply to the tests from 27 November.
 
 **Log in and Forgot password (from 23 November):** these two pages are now connected to
 the team's server code, so they no longer have a pretend server built in. To test just
@@ -205,6 +211,8 @@ reach the server right now...") and with a nonsense reply ("Something went wrong
 
 **Tested:** 27 November 2026
 
+**Changed on 7 December:** parts of this page changed for "Zeus only". See "Zeus only, with the real server" (Z1-Z19).
+
 ![The top of the homepage on a phone](screenshots/home-top.jpg)
 
 | ID | What we checked | What we did | What should happen | What happened | Result | By hand |
@@ -222,6 +230,8 @@ reach the server right now...") and with a nonsense reply ("Something went wrong
 ## Profile (`/profile`)
 
 **Tested:** 27 November 2026
+
+**Changed on 7 December:** parts of this page changed for "Zeus only". See "Zeus only, with the real server" (Z1-Z19).
 
 ![The top of the Profile page on a phone: your picture, Change picture and the gods](screenshots/profile-top.jpg)
 
@@ -269,6 +279,8 @@ quiz results show up on Profile.
 ## Quiz (`/quiz/<god>`)
 
 **Tested:** 27 November 2026
+
+**Changed on 7 December:** parts of this page changed for "Zeus only". See "Zeus only, with the real server" (Z1-Z19).
 
 ![A quiz on a phone: Kronos's favour bar, question 1 of 4 and an answer picked](screenshots/quiz-phone.jpg)
 
@@ -374,6 +386,53 @@ With both changes, the chat works from start to finish (J6-J15).
 
 ---
 
+## Zeus only, with the real server (7 December)
+
+**Tested:** 7 December 2026, on `feature/zeus-only`, commit `c88a0b7` (Z16 again on `d3906c4`
+after its fix), with the real server from `main` (`4ea9b82`)
+
+![Meet Zeus on the homepage, on a phone](screenshots/home-meet-zeus.jpg)
+
+The team decided that Zeus is the one god you chat with: only Zeus has favour, gifts are for
+Zeus, and the other 17 gods keep their quizzes, which earn gifts to offer him. The homepage,
+Profile and quiz were changed to match, and **the quiz and Profile now use the real server and
+database instead of the pretend server**, so they show the same numbers as the chat. Things the
+server can't save yet (the quiz changing Zeus's favour, 2 tries a day, best quiz scores, which
+gods you've met) are switched off until it can.
+
+The server ran on port 5001 on our test Mac (the AirPlay problem). A new test player was made
+through the Register page. Z6, Z8 and Z14 need replies the database can't give a new player
+(other favour levels, met gods, every gift already owned), so for those the test script
+answered in the server's place.
+
+| ID | What we checked | What we did | What should happen | What happened | Result | By hand |
+|---|---|---|---|---|---|---|
+| Z1 | FE-05: the homepage says you chat with Zeus | Opened the homepage | Zeus is the one you chat with, nothing says you can chat with every god | "Chat with Zeus, king of the gods.", sections Meet Zeus, The world of the myths, What you can do, Can you answer this?, For parents and carers, Begin your descent. None of the old wording ("Pick a god", "Who will you visit first?", "Travel between worlds") is left | ✅ | |
+| Z2 | The Explore button | Clicked "Explore ↓" | Goes to "Meet Zeus" | "Meet Zeus" right at the top of the screen | ✅ | |
+| Z3 | Meet Zeus and the feature cards | Looked at the section and the cards | Zeus described for screen readers, the mood pictures as decoration (their names are written under them), cards that match the game | Zeus: "Zeus standing on a cloud, holding out an open hand as he explains something", the other 7 pictures decoration. Cards: Talk to Zeus, Earn gifts, Win Zeus's favour, Take 18 quizzes, Choose your companion, Meet the other gods | ✅ | |
+| Z4 | NFR-01, NFR-04: homepage sizes and "reduce motion" | Checked at 360, 768, 1440 and 1920 wide; turned on "reduce motion" | No sideways scrolling; no smooth scrolling with "reduce motion" | None at any size; scrolling switched to instant | ✅ | |
+| Z5 | FE-32: Zeus's card on the Profile, from the database | Opened Profile as the new player | Zeus's picture, his mood, his favour from the database (50 for a new player) | "Zeus, King of the gods, Neutral, 50 / 100" and the neutral pose. This also shows the old J5 problem is fixed: new players now get their favour | ✅ | |
+| Z6 | Zeus's pose follows his mood | Test script answered with Zeus at 80, 20 and 0 | The matching pose and words each time | 80: "Likes you", happy pose; 20: "Dislikes you", annoyed pose; 0: "Angry: won't talk to you", angry pose | ✅ | |
+| Z7 | The other gods on the Profile | Looked at "The other gods" | 17 gods (not Zeus), no favour bars, and no "met" words while the server doesn't send them | 17 gods, Zeus not in the list, no bars, no met words. "No gifts yet." for the new player | ✅ | |
+| Z8 | "Met" once the server sends it | Test script added Athena and Kronos (as godID 9) to the reply | "Met in Zeus's chat" for those two, "Not met yet" (greyed picture) for the rest | Athena and Kronos "Met in Zeus's chat", Ares "Not met yet" with a grey picture | ✅ | |
+| Z9 | Zeus's quiz uses the real favour | Opened Zeus's quiz | His favour from the database, what the quiz is, no tries line | "Zeus's favour: Neutral 50 / 100", "Get 3 or more right to earn a gift you can offer to him!" | ✅ | |
+| Z10 | Another god's quiz | Opened Athena's quiz | No favour bar, and the gift is for Zeus | No bar, "Get 3 or more right to earn a gift you can offer to Zeus!" | ✅ | |
+| Z11 | Marking answers | Clicked "Check answer" with nothing picked, then a right and a wrong answer | A hint, then "Correct!" / "Not quite." with the answers marked in words and a fact | "Pick an answer first.", "Correct!" with a "Did you know?" fact, "Not quite." with "✓ Right answer" and "✗ Your answer" | ✅ | |
+| Z12 | A gift for 3 or more right, saved on the server | Got 4 out of 4 in Zeus's quiz, then opened Profile | A gift from Zeus's group, saved in the database and on the Profile | "You earned a gift: Gilded Laurel Wreath!", and Profile listed it (with a Hermes gift from Z15) after loading it from the server | ✅ | |
+| Z13 | No gift for fewer than 3 | Got 1 out of 4 in Athena's quiz | It says how to earn one, nothing saved | "Get 3 or more right to earn a gift to offer Zeus." | ✅ | |
+| Z14 | Every gift already owned | Test script said the player owns all three of Ares's gifts, then got 4 out of 4 | No duplicate, and it says so | "Well done, but you already have every gift this quiz can give." | ✅ | |
+| Z15 | NFR-06: server down while saving the gift | Blocked the save, clicked "See my score", then unblocked and clicked again | A friendly message, still on the last question; trying again saves it | "We can't reach the server right now...", still on "Question 4 of 4"; the second click saved "Mint-Condition Gold Sovereign" | ✅ | |
+| Z16 | NFR-03: quiz by keyboard only | Took Poseidon's (4 right) and Themis's (1 right) quizzes without the mouse | The focus follows: Start, the question, Next, and the score at the end | Start quiz → Question 1 of 4 → Next question (×3) → See my score → "You got 4 out of 4!" / "You got 1 out of 4!". The first run found the focus lost at the end; fixed in `d3906c4` and passed | ✅ | |
+| Z17 | NFR-01: Profile and quiz sizes | Checked both at 360, 768, 1440 and 1920 wide | No sideways scrolling | None | ✅ | |
+| Z18 | J3 again: wrong password | Logged in with a real player's email and a wrong password | Refused | "That email or password isn't right. Check them and try again." (Nick's server now checks the password) | ✅ | |
+| Z19 | The same favour everywhere | Compared Zeus's favour on the quiz and the Profile | The same number from the database | 50 / 100 on both (the old J9 problem, where the quiz showed 64, is gone) | ✅ | |
+
+![Zeus's card on the Profile, from the database](screenshots/profile-zeus-card.jpg)
+
+![Zeus's quiz with the real server: favour from the database and a gift saved on the Profile](screenshots/quiz-real-server.jpg)
+
+---
+
 ## Lighthouse scores
 
 **Tested:** 29 November 2026, on `main`, commit `57d1fab`, phone mode
@@ -429,13 +488,20 @@ mode after logging in, because reloading the page logs you out.
 
 | ID | Where | Problem | What happens next |
 |---|---|---|---|
-| J3 | Log in (server code) | A wrong password still logs you in, because the server only checks the email | Passed to Alex |
-| J5 | Chat (server code) | Log in doesn't send back who the player is, and new players have no favour with the gods, so they can't chat yet | Passed to Alex |
-| J9 | Quiz, Profile | They still use the pretend server, so their favour (Zeus 64) doesn't match the chat's (50 from the database) | Needs the quiz and profile routes on the server |
-| Lighthouse | Every page | A test line in `Chat.jsx` tries to save a chat message on every page load and causes a browser error | Passed to Alex |
 | Lighthouse | Gods page | No "main" landmark | Passed to Nora |
 
 ### Fixed since the first run
+
+- **The `Chat.jsx` test line** that saved a chat message on every page load (29 November):
+  removed from the code by 7 December. Lighthouse hasn't been run again yet, so the Best
+  Practices scores above are still from 29 November.
+
+- **J3: a wrong password logged you in** (6 December): fixed in Nick's server. Test Z18
+  found the wrong password refused on 7 December.
+- **J5: new players had no favour, so they couldn't chat** (6 December): fixed in Nick's
+  server. Log in now sends back the player too. Test Z5 found a new player at 50 with Zeus.
+- **J9: the quiz and Profile showed a different favour from the chat** (6 December): the quiz
+  and Profile now use the real server (7 December). Test Z19 found 50 on both.
 
 - **The gods page scrolled sideways on small phones** (found on 22 November): fixed in
   Nora's new gods page. Tests N4 and Q20 found no sideways scrolling.
@@ -461,16 +527,19 @@ the problems that turned up and got fixed along the way:
 | Quiz | Going straight from one god's quiz to another (for example with the Back button) kept the first quiz's answers and score | Each god now starts a fresh quiz (test Q22) |
 | Quiz | The angry-god warning's tinted background dropped the text contrast to about 4.4 to 1 | The tint was removed (now 5.3 to 1, test Q21) |
 | Profile pictures | The database stores the picture as a number, but the pages used names | The pages now turn each picture into its number when talking to the server (commit `41b9802`, test M7) |
+| Quiz | After the real-server change, the keyboard focus was lost at the end of a quiz instead of moving to the score | Fixed in commit `d3906c4` (test Z16) |
 | Log in, Register | When merging into `main`, both pages clashed with Alex's server code | Alex's code was kept exactly, with our layout and "go to the gods page" added (commit `b0984c6`, tests M1-M8) |
 
 ---
 
 ## What we haven't tested yet
 
-- **The rest of the real server.** Register, Log in, Forgot password and the chat were
-  tested with the real server on 6 December (tests J1-J15 and F3). The quiz, Profile and
-  profile pictures still use the pretend server until the backend routes exist, so they need
-  testing again with real accounts.
+- **The parts waiting for the server.** The quiz changing Zeus's favour, 2 tries a day, best
+  quiz scores and "Met in Zeus's chat" are switched off until Nick's server can save them. They
+  need testing once those routes exist. Profile pictures were not tested again with the real
+  server.
+- **Guest gods in the chat.** Other gods appearing beside Zeus is Nora's chat work and isn't
+  finished yet.
 - **Staying logged in after a refresh.** Refreshing the page logs you out at the moment.
   Keeping you logged in needs a login session on the server.
 - **Other browsers.** We only used Chrome. Safari (iPhone) and Firefox should get a quick
@@ -484,16 +553,17 @@ the problems that turned up and got fixed along the way:
 
 ## Final summary
 
-- **120 tests** across 9 pages, the merged `main` and the whole journey with the real
-  server, **119 passed**. Every page was also checked by hand on its key tests (the "By
+- **139 tests** across 9 pages, the merged `main`, the whole journey with the real server and
+  the "Zeus only" changes, **138 passed**. The one failure (J3, in the server code) passes now
+  (Z18). Every page was also checked by hand on its key tests (the "By
   hand" column).
-- **The real server:** registering, logging in, Forgot password and chatting with Zeus all
-  work with the real server and database (tests J1-J15), once the two login changes passed to
-  Alex are in.
+- **The real server:** registering, logging in, Forgot password, chatting with Zeus, the quiz
+  (Zeus's favour and saving gifts) and the Profile all work with the real server and database
+  (tests J1-J15 and Z1-Z19).
 - **Accessibility:** 100 in Lighthouse on all our pages, keyboard-only use works
   everywhere, contrast is above 4.5 to 1, and "reduce motion" is respected.
 - **Phones to big screens:** no sideways scrolling from 360 to 1920 pixels on any page.
 - **Security:** nothing typed by players is turned into page code, no passwords are saved
   in the browser, and there are no secrets in the code.
 - **No problems left in our pages:** F3 on Forgot password was fixed and passed again on
-  6 December. The problems still open (J3, J5) are in the server code and have been passed on.
+  6 December, and J3, J5 and J9 were fixed by 7 December (tests Z5, Z18, Z19).
