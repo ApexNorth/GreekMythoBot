@@ -37,7 +37,7 @@ INSERT INTO userRelationship (userID, godID, favor)
 SELECT ?, godID, 50 FROM god;
 `),
   updateFavor: db.prepare(`
-UPDATE userRelationship SET favor = ? WHERE userID = ? AND godID = ?;
+UPDATE userRelationship SET favor = MAX(0, MIN(100, ?)) WHERE userID = ? AND godID = ?;
 `),
   userRelationship: db.prepare(`
 SELECT godName, favor
@@ -54,7 +54,7 @@ ON g.godID = ur.godID
 WHERE ur.userID = ?;
 `),
   userProfile: db.prepare(`
-SELECT g.giftName, gg.groupName, COUNT(*) AS giftCount
+SELECT g.giftID, g.giftName, CAST(g.giftValue AS INTEGER) AS giftValue, gg.groupName, COUNT(*) AS giftCount
 FROM profile AS p
 JOIN gifts AS g ON g.giftID = p.giftID
 JOIN giftGroup AS gg ON gg.groupID = g.giftGroupID
@@ -192,6 +192,14 @@ WHERE groupID = ?;
   addGift: db.prepare(`
 INSERT INTO profile VALUES
 (?, ?)
+`),
+  randomGift: db.prepare(`
+SELECT g.giftID, g.giftName, CAST(g.giftValue AS INTEGER) AS giftValue, gg.groupName
+FROM gifts AS g
+JOIN giftGroup AS gg
+ON gg.groupID = g.giftGroupID
+ORDER BY RANDOM()
+LIMIT 1;
 `),
   removeGift: db.prepare(`
 DELETE FROM profile

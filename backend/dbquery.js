@@ -441,7 +441,7 @@ export async function updateFavor(details) {
     const data = await res.json().catch(() => ({}));
     console.log('Update Favor response:', res.status, data);
 
-    return Boolean(data.inserted);
+    return Boolean(data.updated);
   } catch (error) {
     console.error('Error Updating Favor', error);
     return false;
