@@ -421,3 +421,29 @@ export async function changeAvatar(details) {
     return false;
   }
 }
+
+/**
+ * Updates the favor value for the god the user is talking to. 
+ * @param {object} details - The favor, userID and godID.
+ * @return {object} - Returns true/false and an error or success message.
+ */
+export async function updateFavor(details) {
+  try {
+    const { favor, userID, godID } = details;
+
+    const res = await fetch('/api/user/updateFavor', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ favor, userID, godID })
+    });
+    
+
+    const data = await res.json().catch(() => ({}));
+    console.log('Update Favor response:', res.status, data);
+
+    return Boolean(data.inserted);
+  } catch (error) {
+    console.error('Error Updating Favor', error);
+    return false;
+  }
+}

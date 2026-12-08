@@ -1,0 +1,226 @@
+/* Offering modal layout */
+
+.offering-modal {
+    position: fixed;
+    inset: 0;
+    width: min(750px, 92vw);
+    max-height: 85dvh;
+    margin: auto;
+    padding: 35px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    background: #19243d;
+    color: #f8eddb;
+    border: 2px solid #b59b65;
+    border-radius: 16px;
+    box-shadow: 0 12px 45px rgba(0, 0, 0, 0.5);
+    scrollbar-width: thin;
+    scrollbar-color: #b59b65 #19243d;
+}
+
+.offering-modal::backdrop {
+    background: rgba(5, 10, 25, 0.75);
+    backdrop-filter: blur(5px);
+}
+
+/* Modal heading */
+
+.offering-header {
+    text-align: center;
+    padding: 10px 20px;
+}
+
+.offering-label {
+    color: #e9c56b;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.offering-header h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(28px, 4vw, 42px);
+    color: #e9c56b;
+    margin: 12px 0;
+}
+
+.offering-header p {
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 0;
+}
+/* Gift inventory grid */
+
+.offering-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.offering-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 0;
+    min-height: 160px;
+    padding: 18px 12px;
+    border: 1px solid #b59b65;
+    border-radius: 10px;
+    background: #303d54;
+    color: #f8eddb;
+    cursor: pointer;
+    transition: background 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.offering-card:not(:disabled):hover {
+    background: #3b4961;
+    border-color: #e9c56b;
+}
+
+.offering-card.selected {
+    background: #404b60;
+    border-color: #e9c56b;
+    box-shadow: 0 0 0 1px #e9c56b,
+        0 0 18px rgba(233, 197, 107, 0.25);
+}
+
+.offering-card:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.offering-image {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+}
+
+.offering-icon {
+    font-size: 45px;
+}
+
+.offering-name {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.offering-quantity {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    padding: 3px 8px;
+    border-radius: 12px;
+    background: #19243d;
+    color: #e9c56b;
+    font-size: 12px;
+    font-weight: 600;
+}
+/* Offering confirmation */
+
+.offering-footer {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.offering-footer p {
+    color: #e9d5a5;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 16px;
+    margin-bottom: 16px;
+}
+
+.offering-confirm {
+    padding: 12px 28px;
+    border: 1px solid #b59b65;
+    border-radius: 25px;
+    background: #e9d5a5;
+    color: #19243d;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.offering-confirm:not(:disabled):hover {
+    background: #ffda77;
+}
+
+.offering-confirm:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Close button */
+
+.offering-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+    border: 1px solid #b59b65;
+    border-radius: 50%;
+    background: #26334e;
+    color: #e9c56b;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.offering-close:hover {
+    background: #e9c56b;
+    color: #19243d;
+}
+
+.offering-empty {
+    text-align: center;
+    padding: 30px 15px;
+    color: #e9d5a5;
+    line-height: 1.6;
+}
+/* Keyboard accessibility */
+
+.offering-modal button:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 600px) {
+    .offering-modal {
+        padding: 35px 18px 25px;
+    }
+
+    .offering-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .offering-image {
+        width: 70px;
+        height: 70px;
+    }
+
+    .offering-card {
+        min-height: 140px;
+    }
+
+    .offering-confirm {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .offering-card {
+        transition: none;
+    }
+}

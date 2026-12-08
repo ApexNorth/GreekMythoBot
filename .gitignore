@@ -147,3 +147,9 @@ vite.config.ts.timestamp-*
 
 # Turbo Repo
 .turbo
+
+# Node files 
+package-lock.json
+/node_modules
+/frontend/package-lock.json
+/frontend/node_modules

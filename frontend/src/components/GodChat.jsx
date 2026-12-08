@@ -1,16 +1,19 @@
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { useState, useRef, useEffect, useCallback } from 'react';
 import './GodChat.css';
 import ParallaxScene from './ParallaxScene.jsx';
-import { scenes } from './parallaxScenes.js';
+import { scenes, supportingGods } from './parallaxScenes.js';
 import olympiansDivider from '../assets/selection/olympians-divider.webp';
 import titansDivider from '../assets/selection/titans-divider.webp';
 import primordialsDivider from '../assets/selection/primordials-divider.webp';
 import panelCorner from '../assets/ui/panel-corner.webp';
 import { describeRelationship } from '../utils/relationship.js';
 import { avatarPicture } from '../data/avatars.js';
+import { godDetails } from '../data/godDetails.js';
 import godIds from '../data/godIds.js';
 import { zeusPoses, poseForFavour, TALKING_FRAMES } from '../data/zeusPoses.js';
+import OfferingModal from './OfferingModal.jsx';
+import { moveParallax, resetParallax } from '../utils/parallaxMovement.js';
 
 // How long the god "thinks" before the reply appears, counted from when the message was sent.
 // Under a second, so a reply is never held back more than a second after it arrives (NFR-05).
@@ -42,8 +45,46 @@ async function loadFavour(userID, godID) {
   const favor = Array.isArray(rows) && rows[0] ? rows[0].favor : null;
   return typeof favor === 'number' ? Math.min(100, Math.max(0, favor)) : null;
 }
+/**
+ * Retrieves the player's gift inventory from the server.
+ * @param {number} userID - Logged-in player's ID.
+ * @returns {Promise<Array>} Gifts and available quantities.
+ */
+async function loadGiftInventory(userID) {
+  if (userID === null) {
+    throw new Error('Nobody is logged in');
+  }
 
-/** Sends one message to Nick's chat server. Replies {message, nextState}; nextState goes back with the next message. */
+  const response = await fetch(
+    `/api/user/profile?userID=${encodeURIComponent(userID)}`
+  );
+
+  if (!response.ok) {
+    throw new Error('Could not load gift inventory');
+  }
+
+  const data = await response.json();
+
+  if (!data.ok || !Array.isArray(data.gifts)) {
+    throw new Error('Invalid gift inventory response');
+  }
+
+  return data.gifts
+    .filter((gift) =>
+      typeof gift.giftName === 'string' &&
+      Number.isInteger(gift.giftCount) &&
+      gift.giftCount > 0
+    )
+    .map((gift) => ({
+      name: gift.giftName,
+      quantity: gift.giftCount
+    }));
+}
+
+/**
+ * Sends a message to the chat server.
+ * Returns the reply, conversation state and supporting god.
+ */
 async function sendChatMessage(userID, godID, message, nextState) {
   if (userID === null) throw new Error('Nobody is logged in');
   const response = await fetch('/api/chat/message', {
@@ -75,100 +116,6 @@ const godImages = import.meta.glob('../assets/gods/*.webp', {
   import: 'default'
 });
 
-// Stores the information and opening message for each god
-
-const godDetails = {
-  zeus: {
-    name: 'Zeus',
-    description: 'King of the Gods and God of Thunder',
-    openingMessage: 'Who dares climb Olympus uninvited?',
-  },
-  athena: {
-    name: 'Athena',
-    description: 'Goddess of Wisdom and Strategy',
-    openingMessage: 'Wisdom begins with a question. What would you like to know?',
-  },
-  aphrodite: {
-    name: 'Aphrodite',
-    description: 'Goddess of Love, Beauty and Desire',
-    openingMessage: 'Welcome, dear mortal! Tell me, what does your heart desire?',
-  },
-  ares: {
-    name: 'Ares',
-    description: 'God of War and Battle',
-    openingMessage: 'Who enters my battlefield? Speak boldly, mortal. What brings you before Ares?',
-  },
-  hermes: {
-    name: 'Hermes',
-    description: 'Messenger of the Gods and God of Travel and Communication',
-    openingMessage: 'Well, hello there, traveller! Looking for a story or a little adventure?',
-  },
-  poseidon: {
-    name: 'Poseidon',
-    description: 'God of the Sea, Earthquakes and Horses',
-    openingMessage: 'The seas have brought you to my kingdom, traveller. What would you like to discover?',
-  },
-  rhea: {
-    name: 'Rhea',
-    description: 'Titaness of Motherhood and Mother of Zeus',
-    openingMessage: 'Welcome, young traveller. Would you like to hear how I saved Zeus from his father?',
-  },
-  themis: {
-    name: 'Themis',
-    description: 'Titaness of Justice and Divine Order',
-    openingMessage: 'Even the mighty gods must follow divine law. What brings you before me?',
-  },
-  atlas: {
-    name: 'Atlas',
-    description: 'Titan Condemned to Hold Up the Heavens',
-    openingMessage: 'I have carried the heavens for ages, mortal. What brings you here?',
-  },
-  hyperion: {
-    name: 'Hyperion',
-    description: 'Titan of Heavenly Light',
-    openingMessage: 'My children bring the Sun, Moon and Dawn. What would you like to know?',
-  },
-  kronos: {
-    name: 'Kronos',
-    description: 'King of the Titans and Father of Zeus',
-    openingMessage: 'I ruled before the Olympians, mortal. What do you wish to know of my reign?',
-  },
-  prometheus: {
-    name: 'Prometheus',
-    description: 'Titan Who Gave Fire to Humanity',
-    openingMessage: 'I gave humanity the gift of fire. What knowledge do you seek, mortal?',
-  },
-  ouranos: {
-    name: 'Ouranos',
-    description: 'Primordial God of the Sky',
-    openingMessage: 'I am Ouranos, the sky above all creation. What would you like to discover about the first gods?',
-  },
-  chronos: {
-    name: 'Chronos',
-    description: 'Primordial Personification of Time',
-    openingMessage: 'I am Chronos, and time flows through all things. What would you like to discover about eternity?'
-  },
-  gaia: {
-    name: 'Gaia',
-    description: 'Primordial Goddess of the Earth',
-    openingMessage: 'Welcome, young traveller. I am Gaia, the Earth itself. What would you like to discover about our world?',
-  },
-  nyx: {
-    name: 'Nyx',
-    description: 'Primordial Goddess of the Night',
-    openingMessage: 'Welcome to my realm, mortal. Even the mighty gods respect the darkness. What mysteries do you seek?',
-  },
-  tartarus: {
-    name: 'Tartarus',
-    description: 'Primordial God of the Deepest Abyss',
-    openingMessage: 'You have reached the deepest depths, mortal. Few dare to enter my realm. What brings you here?',
-  },
-  chaos: {
-    name: 'Chaos',
-    description: 'Primordial Being of the Void and Beginning of Creation',
-    openingMessage: 'Before the gods, there was only Chaos. From the endless void, creation began. What would you like to discover?',
-  },
-};
 
 /* Era decorations */
 
@@ -282,15 +229,40 @@ function GodChat({ avatar, userID = null }) {
   const godID = godIds[god];
 
   const [message, setMessage] = useState('');
-  const messagesRef = useRef(null);
 
-  // The conversation, saved with the god it belongs to: {god, messages, historyCount, nextState, isWaiting, isTalking}
-  // isTalking = the god's newest message is still typing out
+  // Controls whether the offering modal is open
+  const [isOfferingOpen, setIsOfferingOpen] = useState(false);
+  // Player's gift inventory
+  const [giftInventory, setGiftInventory] = useState([]);
+  const [isInventoryLoading, setIsInventoryLoading] = useState(false);
+  const [inventoryError, setInventoryError] = useState('');
+  const messagesRef = useRef(null);
+  const sceneRef = useRef(null);
+
+  // Stores messages, conversation state and the active supporting god.
   const [chat, setChat] = useState(null);
   const isChatLoaded = chat !== null && chat.god === god;
   const messages = isChatLoaded ? chat.messages : [];
   const isWaiting = isChatLoaded && chat.isWaiting;
   const isTalking = isChatLoaded && chat.isTalking;
+  // Supporting god introduced during Zeus's conversation
+  const supportingGod = isChatLoaded ? chat.godState ?? null : null;
+  // Combine Zeus's and the supporting god's parallax layers
+  const activeLayers = [
+    ...(scenes[god] ?? []),
+    ...(scenes[supportingGod] ?? [])
+  ];
+  // Clear movement offsets when a supporting god leaves
+  useEffect(() => {
+    const page = sceneRef.current;
+    const layers = scenes[supportingGod] ?? [];
+
+    return () => {
+      layers.forEach((layer) => {
+        page?.style.removeProperty(`--${layer.id}-shift`);
+      });
+    };
+  }, [supportingGod]);
   // Nick's server needs to know who is talking; without a userID the god can't reply.
   // Send waits until the god has finished "speaking", like in old games.
   const canChat = isChatLoaded && !isWaiting && !isTalking && userID !== null;
@@ -304,7 +276,15 @@ function GodChat({ avatar, userID = null }) {
       if (!isCurrent) return;
       // With no earlier messages, the god's greeting types itself out
       const isGreeting = history.length === 0;
-      setChat({ god, messages: history, historyCount: history.length, nextState: null, isWaiting: false, isTalking: isGreeting });
+      setChat({
+        god,
+        messages: history,
+        historyCount: history.length,
+        nextState: null,
+        godState: null,
+        isWaiting: false,
+        isTalking: isGreeting
+      });
     };
 
     loadChatHistory(userID, godID).then(startChat).catch(() => startChat([]));
@@ -343,7 +323,7 @@ function GodChat({ avatar, userID = null }) {
     setChat((current) => (current === null ? current : { ...current, isTalking: false }));
   }, []);
 
-  // Zeus's pose: thinking while he answers, otherwise how he feels about the player (placeholder pictures for now)
+  /// Select Zeus's pose based on his favour and conversation status.
   const pose = isWaiting ? 'thinking' : poseForFavour(favour);
   const [shownPose, setShownPose] = useState(pose);
   const [leavingPose, setLeavingPose] = useState(null);
@@ -397,6 +377,27 @@ function GodChat({ avatar, userID = null }) {
       return { ...current, ...changes, messages: [...current.messages, ...entries] };
     });
   }
+  /**
+     * Opens the offering modal and retrieves the player's
+     * current gift inventory from the server.
+     */
+    async function handleOpenOffering() {
+      setIsOfferingOpen(true);
+      setIsInventoryLoading(true);
+      setInventoryError('');
+      setGiftInventory([]);
+
+      try {
+        const gifts = await loadGiftInventory(userID);
+        setGiftInventory(gifts);
+      } catch {
+        setInventoryError(
+          'Unable to load your gifts. Please try again.'
+        );
+      } finally {
+        setIsInventoryLoading(false);
+      }
+    }
 
   // Show the player's message, send it to the server, then show the god's reply (or a message if it failed)
   function handleSend() {
@@ -412,8 +413,20 @@ function GodChat({ avatar, userID = null }) {
       .then(async (reply) => {
         if (!reply || typeof reply.message !== 'string') throw new Error('Unexpected reply');
         const nextState = typeof reply.nextState === 'string' ? reply.nextState : null;
+        const godState = typeof reply.godState === 'string'
+          ? reply.godState.toLowerCase()
+          : null;
         await waitForThinking(startedAt);
-        addToChat(sentFor, [{ sender: 'god', text: reply.message, isNew: true }], { nextState, isWaiting: false, isTalking: true });
+        addToChat(
+          sentFor,
+          [{ sender: 'god', text: reply.message, isNew: true }],
+          {
+            nextState,
+            godState,
+            isWaiting: false,
+            isTalking: true
+          }
+        );
       })
       .catch(() => {
         const problem = `${selectedGod.name} couldn't hear you just now. Please try again in a moment.`;
@@ -421,53 +434,27 @@ function GodChat({ avatar, userID = null }) {
       });
   }
 
-  // Move background layers when the mouse moves
-  function handleMouseMove(event) {
-    const layers = scenes[god];
-
-    if (!layers) return;
-
-    const area = event.currentTarget.getBoundingClientRect();
-
-    const x = (event.clientX - area.left) / area.width - 0.5;
-    const y = (event.clientY - area.top) / area.height - 0.5;
-
-    const page = event.currentTarget;
-    page.style.setProperty('--parallax-duration', '180ms');
-
-    layers.forEach((layer) => {
-      page.style.setProperty(
-        `--${layer.id}-shift`,
-        `${-x * layer.depth}px, ${-y * layer.depth}px`
-      );
-    });
-  }
-
-  // Return layers to original position
-  function handleMouseLeave(event) {
-    const layers = scenes[god];
-
-    if (!layers) return;
-
-    const page = event.currentTarget;
-    page.style.setProperty('--parallax-duration', '900ms');
-
-    layers.forEach((layer) => {
-      page.style.removeProperty(`--${layer.id}-shift`);
-    });
+  // Zeus is the only god available for direct conversation
+  if (god !== 'zeus') {
+    return <Navigate to="/travel" replace />;
   }
 
 
   return (
     <main
+      ref={sceneRef}
       className={`god-chat-preview ${god}-chat-preview god-chat--${godEras[god] ?? 'olympians'}`}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
+      onMouseMove={(event) => moveParallax(event, activeLayers)}
+      onMouseLeave={(event) => resetParallax(event, activeLayers)}
     >
-      <ParallaxScene god={god} characterPictures={zeusPictures} />
+      <ParallaxScene
+        god={god}
+        characterPictures={zeusPictures}
+        supportingGodPicture={supportingGods[supportingGod] ?? null}
+      />
 
       <Link to="/travel" className="god-chat-back">
-        <span aria-hidden="true">←</span> Back to God Selection
+        <span aria-hidden="true">←</span> Back to the Pantheon
       </Link>
 
       {!selectedGod && (
@@ -478,6 +465,61 @@ function GodChat({ avatar, userID = null }) {
 
       {selectedGod && (
         <div className="god-chat-layout">
+
+          {/* Interaction panel */}
+          <aside className="god-interaction-panel">
+            <PanelCorners />
+            <h2>Divine Favour</h2>
+
+            <div className="god-favour">
+              <div className="god-favour-heading">
+                <span>♡ Favour</span>
+                <span>{favourText}</span>
+              </div>
+
+              <progress
+                className="god-favour-meter"
+                value={favour ?? 0}
+                max={100}
+                aria-label="Divine favour"
+              />
+
+              <div className="god-favour-actions">
+                <div className="god-relationship">
+                  <span>Relationship</span>
+                  <strong>{favourWord}</strong>
+                </div>
+              </div>
+            </div>
+
+            <div className="god-gifts-given">
+              <span>Offerings Made</span>
+              <strong>0</strong>
+            </div>
+
+            <button
+              type="button"
+              className="god-interaction-button"
+              onClick={handleOpenOffering}
+            >
+              <span aria-hidden="true">🏛️</span> Make an Offering
+            </button>
+
+            <button
+              type="button"
+              className="god-interaction-button"
+              onClick={() =>
+                navigate(`/quiz/${god}`, {
+                  state: {
+                    backPath: `/chat/${god}`,
+                    backLabel: "Back to Zeus's Chat",
+                  },
+                })
+              }
+            >
+              <span aria-hidden="true">🎓</span> Take Quiz
+            </button>
+          </aside>
 
           {/* Main chat panel */}
           <div className="god-chat-panel">
@@ -564,57 +606,20 @@ function GodChat({ avatar, userID = null }) {
               </button>
             </div>
           </div>
-
-          {/* Interaction panel */}
-          <aside className="god-interaction-panel">
-            <PanelCorners />
-            <h2>Divine Favour</h2>
-
-            <div className="god-favour">
-              <div className="god-favour-heading">
-                <span>♡ Favour</span>
-                <span>{favourText}</span>
-              </div>
-
-              <progress
-                className="god-favour-meter"
-                value={favour ?? 0}
-                max={100}
-                aria-label="Divine favour"
-              />
-
-              <div className="god-favour-actions">
-                <div className="god-relationship">
-                  <span>Relationship</span>
-                  <strong>{favourWord}</strong>
-                </div>
-              </div>
-            </div>
-
-            <div className="god-gifts-given">
-              <span>Offerings Made</span>
-              <strong>0</strong>
-            </div>
-
-            <button
-              type="button"
-              className="god-interaction-button"
-              disabled
-              title="Offerings coming soon"
-            >
-              <span aria-hidden="true">🏛️</span> Make an Offering
-            </button>
-
-            <button
-              type="button"
-              className="god-interaction-button"
-              onClick={() => navigate(`/quiz/${god}`)}
-            >
-              <span aria-hidden="true">🎓</span> Take Quiz
-            </button>
-          </aside>
-
         </div>
+      )}
+
+      {/* Offering selection modal */}
+      {isOfferingOpen && (
+        <OfferingModal
+          gifts={giftInventory}
+          isLoading={isInventoryLoading}
+          error={inventoryError}
+          onRetry={handleOpenOffering}
+          onClose={() => setIsOfferingOpen(false)}
+          // TODO: Connect gift-giving to the backend API.
+          onOffer={(gift) => console.log('Selected offering:', gift)}
+        />
       )}
     </main>
   );
