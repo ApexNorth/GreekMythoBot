@@ -9,6 +9,18 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 9 December 2026: Unit tests for saving Zeus's favour (George)
+
+**Added**
+- `utils/favour.test.js` now also tests `applyFavourChange`, the code that saves Zeus's new
+  favour after a quiz answer. It uses a pretend server, so no real server is needed: it adds
+  the change to the latest favour and saves it for the right player and god, never saves more
+  than 100 or less than 0, saves nothing if the server can't say what the favour is, and gives
+  nothing back if the save failed (so the page never shows a favour that wasn't saved).
+- 8 new tests, 142 in total. To check they can catch a mistake, the 0-100 limit was taken out
+  on purpose: the "never more than 100" and "never less than 0" tests failed, then passed
+  again once it was put back.
+
 ## 9 December 2026: Unit tests for reading the server's replies (George)
 
 **Changed**
