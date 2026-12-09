@@ -5,6 +5,10 @@ import {avatars, avatarPicture, avatarName, avatarToNumber, avatarFromNumber} fr
 import {describeRelationship, FAVOUR_GOD} from '../utils/relationship.js';
 import {zeusPoses, poseForFavour} from '../data/zeusPoses.js';
 import {readProfile} from '../utils/serverReplies.js';
+import godIds from '../data/godIds.js';
+import {godDetails} from '../data/godDetails.js';
+import giftDescriptions from '../data/giftDescriptions.js';
+import HoverInfo from '../components/HoverInfo.jsx';
 import {giftPicture} from '../utils/giftPictures.js';
 import CardCorners from '../components/CardCorners.jsx';
 import GoldDivider from '../components/GoldDivider.jsx';
@@ -53,24 +57,61 @@ async function savePicture(avatar, userID){
   return response.json();
 }
 
-/** One gift: its picture (or a gift box icon if we have no art for it), name and type. */
-function GiftItem({name, type}){
+/** Asks the server which gift group Zeus likes (Alex's route replies [{..., groupName}]). Returns the name or null. */
+async function loadZeusGiftGroup(){
+  const response = await fetch(`/api/god/getGod?godID=${godIds.zeus}`);
+  if (!response.ok) {return null;}
+  const rows = await response.json();
+  const groupName = Array.isArray(rows) && rows[0] ? rows[0].groupName : null;
+  return typeof groupName === 'string' ? groupName : null;
+}
+
+/**
+ * What the info box says about a gift: what it is, what offering it to Zeus does, and how you got it.
+ * zeusGroup is the gift group Zeus likes (null if it couldn't be loaded).
+ */
+function GiftInfo({name, type, value, zeusGroup}){
+  const description = giftDescriptions[name];
+  const hasValue = value !== null && value !== undefined;
+  let offering = null;
+  if (zeusGroup && type) {
+    offering = type === zeusGroup
+      ? `${type}: Zeus loves these. Offering it raises his favour${hasValue ? ` by ${value}` : ''}.`
+      : `${type}: not Zeus's kind of gift. Offering it lowers his favour${hasValue ? ` by ${value}` : ''}.`;
+  }
+
+  return (
+    <>
+      {/* The gift's name is written just above, so the description comes first (in gold, like the gods') */}
+      {description && <p className="hover-info-title">{description}</p>}
+      {offering && <p>{offering}</p>}
+      {/* TODO BACKEND: the server doesn't save which quiz a gift came from. Once the profile reply sends it
+          (e.g. gifts: [{..., quizGod: 'athena'}]), say "Earned in Athena's quiz" here. */}
+      <p>Earned by scoring 3 or more in a quiz.</p>
+    </>
+  );
+}
+
+/** One gift: its picture (or a gift box icon if we have no art for it), name and type. Hover, Tab or tap for more. */
+function GiftItem({name, type, value, zeusGroup}){
   const picture = giftPicture(name);
 
   return (
-    <li className="gift-item">
-      {/* Decorative: the gift's name is written right next to it */}
-      {picture ? (
-        <img className="gift-picture" src={picture} alt="" width="56" height="56"/>
-      ) : (
-        <svg className="gift-picture gift-box" viewBox="0 0 24 24" width="56" height="56" aria-hidden="true">
-          <path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2-4-6-4-6-1s6 1 6 1c2-4 6-4 6-1s-6 1-6 1"/>
-        </svg>
-      )}
-      <div>
-        <p className="gift-name">{name}</p>
-        {type && <p className="gift-type">{type}</p>}
-      </div>
+    <li>
+      <HoverInfo className="gift-item" info={<GiftInfo name={name} type={type} value={value} zeusGroup={zeusGroup}/>}>
+        {/* Decorative: the gift's name is written right next to it */}
+        {picture ? (
+          <img className="gift-picture" src={picture} alt="" width="56" height="56"/>
+        ) : (
+          <svg className="gift-picture gift-box" viewBox="0 0 24 24" width="56" height="56" aria-hidden="true">
+            <path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2-4-6-4-6-1s6 1 6 1c2-4 6-4 6-1s-6 1-6 1"/>
+          </svg>
+        )}
+        <div className="gift-text">
+          <p className="gift-name">{name}</p>
+          {type && <p className="gift-type">{type}</p>}
+        </div>
+      </HoverInfo>
     </li>
   );
 }
@@ -165,21 +206,32 @@ function ZeusCard({level}){
 function GodStatus({name, isMet}){
   const id = name.toLowerCase();
   const rowClass = isMet === null ? '' : isMet ? ' god-row-met' : ' god-row-new';
+  const details = godDetails[id];
+
+  // Hover, Tab or tap shows who the god is (from the same details as the god profile pages)
+  const info = details && (
+    <>
+      <p className="hover-info-title">{details.description}</p>
+      <p>Symbols: {details.symbols}.</p>
+    </>
+  );
 
   return (
-    <li className={`god-row${rowClass}`}>
-      {/* Decorative: the god's name is written right next to it (greyed out until you've met them) */}
-      <img className="god-row-picture" src={godPictures[`../assets/profile/${id}.webp`]} alt="" width="64" height="64"/>
+    <li>
+      <HoverInfo className={`god-row${rowClass}`} info={info}>
+        {/* Decorative: the god's name is written right next to it (greyed out until you've met them) */}
+        <img className="god-row-picture" src={godPictures[`../assets/profile/${id}.webp`]} alt="" width="64" height="64"/>
 
-      <div className="god-row-info">
-        <h4>{name}</h4>
-        {isMet !== null && (
-          <p className="god-row-word">
-            <FeatherIcon/>
-            {isMet ? "Met in Zeus's chat" : 'Not met yet'}
-          </p>
-        )}
-      </div>
+        <div className="god-row-info">
+          <h4>{name}</h4>
+          {isMet !== null && (
+            <p className="god-row-word">
+              <FeatherIcon/>
+              {isMet ? "Met in Zeus's chat" : 'Not met yet'}
+            </p>
+          )}
+        </div>
+      </HoverInfo>
     </li>
   );
 }
@@ -202,6 +254,18 @@ function Profile({userID = null, onLogout = () => {}, onAvatarChange = doNothing
   const changeRef = useRef(null);
   const wasPicking = useRef(false);
   const navigate = useNavigate();
+
+  // Which gift group Zeus likes, for the gift info boxes (left out of them if it can't be loaded)
+  const [zeusGroup, setZeusGroup] = useState(null);
+  useEffect(() => {
+    let isCurrent = true;
+    loadZeusGiftGroup()
+      .then((group) => {
+        if (isCurrent) {setZeusGroup(group);}
+      })
+      .catch(() => {});
+    return () => {isCurrent = false;};
+  }, []);
 
   // Load the profile when the page opens, and again when "Try again" is clicked
   useEffect(() => {
@@ -266,7 +330,7 @@ function Profile({userID = null, onLogout = () => {}, onAvatarChange = doNothing
   };
 
   return (
-    <main className="profile-page">
+    <main id="main" className="profile-page">
       <section className="profile-card" aria-busy={status === 'loading'}>
         <CardCorners/>
         <h1>Profile</h1>
@@ -342,7 +406,7 @@ function Profile({userID = null, onLogout = () => {}, onAvatarChange = doNothing
               ) : (
                 <ul className="gift-list">
                   {profile.gifts.map((gift, index) => (
-                    <GiftItem key={`${gift.name}-${index}`} name={gift.name} type={gift.type}/>
+                    <GiftItem key={`${gift.name}-${index}`} name={gift.name} type={gift.type} value={gift.value} zeusGroup={zeusGroup}/>
                   ))}
                 </ul>
               )}

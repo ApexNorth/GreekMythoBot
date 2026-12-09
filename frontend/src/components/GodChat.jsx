@@ -592,6 +592,7 @@ function GodChat({ avatar, userID = null }) {
 
   return (
     <main
+      id="main"
       ref={sceneRef}
       className={`god-chat-preview ${god}-chat-preview god-chat--${godEras[god] ?? 'olympians'}`}
       onMouseMove={(event) => moveParallax(event, activeLayers)}

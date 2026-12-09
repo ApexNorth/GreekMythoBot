@@ -84,7 +84,7 @@ describe('readProfile (GET /api/user/profile)', () => {
       username: 'George',
       avatar: 5,
       relationships: [{godName: 'Zeus', favor: 64}],
-      gifts: [{giftName: 'Golden Laurel Wreath', groupName: 'Regalia'}],
+      gifts: [{giftID: 18, giftName: 'Golden Laurel Wreath', giftValue: 40, groupName: 'Regalia', giftCount: 1}],
       metGods: ['Athena'],
     };
 
@@ -97,7 +97,7 @@ describe('readProfile (GET /api/user/profile)', () => {
       avatar: 'phoenix',
       levels: {zeus: 64},
       metGods: ['athena'],
-      gifts: [{name: 'Golden Laurel Wreath', type: 'Regalia'}],
+      gifts: [{name: 'Golden Laurel Wreath', type: 'Regalia', value: 40}],
     });
   });
 
@@ -125,13 +125,18 @@ describe('readProfile (GET /api/user/profile)', () => {
     expect(profile.levels).toEqual({zeus: 100});
   });
 
-  test('leaves out gifts with no name and copes with a missing group', () => {
+  test('leaves out gifts with no name and copes with a missing group or value', () => {
     const profile = readProfile({ok: true, gifts: [
       {giftName: 'Faded Papyrus Note'},
       {giftName: ''},
       {groupName: 'Regalia'},
     ]});
-    expect(profile.gifts).toEqual([{name: 'Faded Papyrus Note', type: ''}]);
+    expect(profile.gifts).toEqual([{name: 'Faded Papyrus Note', type: '', value: null}]);
+  });
+
+  test('a gift value written as text is left out instead of shown wrongly', () => {
+    const profile = readProfile({ok: true, gifts: [{giftName: 'Cut Ruby Ring', giftValue: '18'}]});
+    expect(profile.gifts[0].value).toBeNull();
   });
 
   test('a username that isn\'t text becomes empty, and an unknown picture becomes the owl', () => {

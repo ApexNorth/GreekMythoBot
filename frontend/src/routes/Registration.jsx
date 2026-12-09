@@ -119,7 +119,11 @@ function Registration({onLogin = () => {}}){
         <div className="terms">
           <input id="terms" type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)}
             aria-invalid={errors.terms ? 'true' : 'false'} aria-describedby={errors.terms ? 'terms-error' : undefined}/>
-          <label htmlFor="terms">I agree to the Terms and Privacy Policy</label>
+          {/* The links open in a new tab, so nothing typed in the form is lost */}
+          <label htmlFor="terms">
+            I agree to the <Link to="/terms" target="_blank" rel="noopener noreferrer">Terms<span className="new-tab-note"> (opens in a new tab)</span></Link> and
+            the <Link to="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy<span className="new-tab-note"> (opens in a new tab)</span></Link>
+          </label>
         </div>
         {errors.terms && <p id="terms-error" className="input-error terms-error">{errors.terms}</p>}
 

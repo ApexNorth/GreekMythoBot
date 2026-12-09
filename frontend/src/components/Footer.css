@@ -1,0 +1,57 @@
+/* Footer: the same dark navy as the navbar, with a gold line on top */
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 16px 24px;
+  color: #f8eddb;
+  background: #1c2742;
+  border-top: 2px solid #b59b65;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+
+/* Links are at least 44px tall so they're easy to tap */
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #e9c56b;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.footer-links a:focus-visible {
+  outline: 2px solid #ffda77;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.footer-note {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #e9d5a5;
+}
+
+/* Mobile Screens: links above the note, both centred */
+@media (max-width: 600px) {
+  .footer {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-links {
+    justify-content: center;
+  }
+}

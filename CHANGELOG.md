@@ -9,6 +9,138 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 9 December 2026: Testing log for the 9 December changes (George)
+
+**Added**
+- Testing log section "Chat quiz link, Profile info boxes and the reading pages" (tests D1-D25),
+  run on `main` with the real server: starting a quiz from Zeus's chat and coming back to the same
+  conversation, the Profile's god and gift info boxes (checked against the server's values), the
+  skip link, the footer on all 13 pages, About, Privacy, Terms, the Register links and Page not
+  found. All 25 passed (D9 after its fix).
+- 5 screenshots in `docs/testing/screenshots/`.
+
+**Changed**
+- Lighthouse run again on every page (9 December): 100 for accessibility, best practices and SEO
+  on all our pages, up from 96 / 83 on 29 November. Nora's Gods page: 96 (no main landmark).
+- Unit tests: 152 (was 142), totals: 164 browser tests, 163 passed.
+
+**Found and fixed**
+- D9: on the Profile, a god's info box opened over the god below it. Fixed (see the entry below)
+  and tested again: passed.
+
+## 9 December 2026: Profile info opens inside each god and gift (George)
+
+**Fixed**
+- On the Profile, a god's info box opened over the god below it, so moving the pointer straight
+  down from one god to the next kept the first box open and you couldn't reach the next one
+  (testing log D9). Gift boxes opened upwards, so moving up from a gift did the same. The info now
+  opens inside its own god or gift, which grows to show it, so it never covers anything around it.
+  Tab, Escape and tapping on a phone work as before.
+
+**Changed**
+- A gift's info no longer repeats its name (it's written just above); the description comes first,
+  in gold, like the gods'.
+- A short fade when the info opens, switched off with "reduce motion".
+
+## 9 December 2026: Skip link has a proper target on every page (George)
+
+**Fixed**
+- Each page's main area now has `id="main"`, so the "Skip to main content" link points at
+  something real. It already worked (it moves focus with code), but Lighthouse marked pages
+  down for it (Register scored 98 for accessibility). Added to the homepage, the form pages,
+  Profile, the quiz, and Nora's chat and god profile pages (one attribute each). The Gods page
+  has no `<main>` yet, so the link goes to its heading there.
+
+## 9 December 2026: Terms of Use, real links on Register, and a Page not found screen (George)
+
+**Added**
+- A Terms of Use page (`/terms`) in plain words: 13 and over, be respectful and keep personal
+  details out of the chat, Zeus is a character (and AI replies can be wrong), gifts and favour
+  have no real value, how to delete your account, and that the site is a student project.
+- A "Page not found" screen for any address the site doesn't have, with a link back to the
+  homepage. Before, a mistyped address showed an empty page (NFR-06).
+
+**Changed**
+- The Register checkbox now links to the Terms and the Privacy Policy. Before, you had to agree
+  to two pages that didn't exist. The links open in a new tab, so nothing you've typed in the
+  form is lost, and screen readers are told "opens in a new tab".
+
+## 9 December 2026: Privacy Policy page (George)
+
+**Added**
+- A Privacy Policy page (`/privacy`), written for teenagers in plain words, as the ICO
+  Children's Code asks. It starts with "the short version", then a table of everything the
+  server saves and why (email, username, hashed password, date of birth, join date, profile
+  picture, the chat with Zeus, favour, offerings and gifts), what we never ask for, cookies (none)
+  and how Delete account removes everything.
+- It explains the AI helper honestly: only if you say yes when Zeus offers to "consult a power
+  even mightier", the server sends OpenAI your username, your age and your recent messages with
+  Zeus. Never your email, password or date of birth. Checked against the backend code so the page
+  only says true things.
+
+## 9 December 2026: About page (George)
+
+**Added**
+- An About page (`/about`): what The Descent is, what you can do, who it's for (13+), how Zeus
+  answers (written by the team, with the AI helper only if you say yes), a note that myths have
+  more than one version, and that it's a student project with no ads and nothing to buy.
+
+## 9 December 2026: Footer on every page (George)
+
+**Added**
+- A footer on every page with links to About, Privacy and Terms, and "A Bournemouth University
+  student project, 2026", so the reading pages are always one click away. On Zeus's chat page it
+  sits just below the chat, where you scroll to see it.
+- `components/InfoPage.jsx`: one shared layout (navy card on Mount Olympus) for the About,
+  Privacy, Terms and Page not found pages, so they look the same and the code isn't repeated.
+  Footer links open the new page at the top straight away.
+
+## 9 December 2026: Gift info on the Profile page (George)
+
+**Added**
+- Hover over a gift on the Profile (or Tab to it, or tap it) to see what it is, what
+  offering it to Zeus does, and how you got it, e.g. "A bronze tool for measuring the stars
+  and telling the time. Lorecraft: not Zeus's kind of gift. Offering it lowers his favour by
+  16. Earned by scoring 3 or more in a quiz." The box opens above the gift, so it doesn't
+  run off the bottom of the page.
+- `data/giftDescriptions.js`: a short line for each of the 43 gifts, because the database
+  only stores a gift's name, value and group.
+- Which group Zeus likes comes from the server (GET /api/god/getGod), and the favour number
+  is the gift's real value, so the box says exactly what the chat's offering will do.
+- `readProfile` now keeps each gift's value; 1 new unit test (152 in total).
+
+**Not yet**
+- The server doesn't save which god's quiz a gift came from, so the box says "Earned by
+  scoring 3 or more in a quiz" (true, because quizzes are the only way to get a gift). A
+  `TODO BACKEND` note marks where "Earned in Athena's quiz" would go once it is saved.
+
+## 9 December 2026: God info on the Profile page (George)
+
+**Added**
+- Hover over one of the other gods on the Profile (or Tab to them, or tap them) to see who
+  they are and their symbols, e.g. "Goddess of Wisdom and Strategy. Symbols: Owl, olive tree
+  and shield." It uses the same god details as the god profile pages.
+- `components/HoverInfo.jsx`: one small reusable info box. It opens on hover, keyboard focus
+  or a tap, stays open while you move onto it, closes with Escape, and screen readers read
+  the same text, because hover-only boxes can't be used with a keyboard or on a phone
+  (WCAG 1.4.13). A closed box takes no room, so it can't cause sideways scrolling on phones.
+
+## 9 December 2026: "Skip to main content" link (George)
+
+**Added**
+- Pressing Tab on any page now first shows a "Skip to main content" link in the top corner.
+  It moves the keyboard focus straight past the navbar to the page itself, so keyboard users
+  don't have to go through the navbar links on every page (WCAG 2.4.1). On the Gods page,
+  which has no main section yet, it goes to the page heading. Hidden for everyone else.
+
+**Checked**
+- An accessibility check of every page (home, register, log in, forgot and reset password,
+  Gods, god profile, chat, quiz, Profile): every picture has alt text (described where it
+  matters, empty where it is only decoration or the name is written next to it), every
+  button and link has a name, every box has a label, and there are no repeated ids. Left
+  for Nora (her files): the god beside Zeus in the chat isn't announced to screen readers,
+  the Gods page has no `<main>`, and its pictures' alt text repeats the card names.
+
 ## 9 December 2026: Zeus's quiz offers open the quiz, and the chat is kept (George)
 
 **Added**
