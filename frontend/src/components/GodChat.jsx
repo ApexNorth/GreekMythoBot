@@ -14,7 +14,8 @@ import godIds from '../data/godIds.js';
 import { zeusPoses, poseForFavour, TALKING_FRAMES } from '../data/zeusPoses.js';
 import OfferingModal from './OfferingModal.jsx';
 import { moveParallax, resetParallax } from '../utils/parallaxMovement.js';
-import { applyFavourChange } from '../utils/favour.js';
+import { loadRelationship, applyOfferingChange } from '../utils/favour.js';
+import { readQuizGod } from '../utils/serverReplies.js';
 
 // How long the god "thinks" before the reply appears, counted from when the message was sent.
 // Under a second, so a reply is never held back more than a second after it arrives (NFR-05).
@@ -27,6 +28,11 @@ const TYPING_MAX_STEPS = 100;
 // How long each of Zeus's frames shows while he talks
 const FRAME_TIME = 200;
 
+// The conversation as it was when the player left the chat page (e.g. to take a quiz Zeus offered),
+// by player and god, so coming back shows every message, the guest god and where the talk was.
+// Only kept while the site is open: a refresh logs you out, and the last messages load from the server instead.
+const savedChats = new Map();
+
 /** True if the player has asked their device for less motion (NFR-04). */
 function prefersLessMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -38,14 +44,6 @@ function waitForThinking(startedAt) {
   return new Promise((resolve) => setTimeout(resolve, Math.max(0, timeLeft)));
 }
 
-/** Asks the server how much this god likes the player: the same favour (0-100) Nick's chat uses. Returns a number or null. */
-async function loadFavour(userID, godID) {
-  if (userID === null) return null;
-  const response = await fetch(`/api/user/userRelationship?userID=${userID}&godID=${godID}`);
-  const rows = await response.json();
-  const favor = Array.isArray(rows) && rows[0] ? rows[0].favor : null;
-  return typeof favor === 'number' ? Math.min(100, Math.max(0, favor)) : null;
-}
 /**
  * Retrieves the player's gift inventory from the server.
  * @param {number} userID - Logged-in player's ID.
@@ -270,6 +268,8 @@ function GodChat({ avatar, userID = null }) {
   const [giftInventory, setGiftInventory] = useState([]);
   const [isInventoryLoading, setIsInventoryLoading] = useState(false);
   const [inventoryError, setInventoryError] = useState('');
+  // Stores Zeus's reaction to the player's latest offering
+  const [offeringFeedback, setOfferingFeedback] = useState(null);
   // Stops a double click offering the same gift twice
   const isOfferingRef = useRef(false);
   const messagesRef = useRef(null);
@@ -303,10 +303,38 @@ function GodChat({ avatar, userID = null }) {
   // Send waits until the god has finished "speaking", like in old games.
   const canChat = isChatLoaded && !isWaiting && !isTalking && userID !== null;
 
-  // Load the last messages with this god when the page opens (a new conversation if there are none or it fails)
+  // Remember the conversation for when the player comes back. Nothing types itself out again, and a
+  // reply still on its way isn't kept (it is saved on the server, so it loads from there instead).
+  useEffect(() => {
+    if (chat === null || chat.god !== god) return;
+    const key = `${userID}-${god}`;
+    if (chat.isWaiting) {
+      savedChats.delete(key);
+      return;
+    }
+    savedChats.set(key, {
+      ...chat,
+      isTalking: false,
+      isRestored: true,
+      messages: chat.messages.map((entry) => ({ ...entry, isNew: false }))
+    });
+  }, [chat, god, userID]);
+
+  // Load the last messages with this god when the page opens (a new conversation if there are none or it fails).
+  // If the player left this chat earlier in the visit, bring that conversation back instead.
   useEffect(() => {
     if (!godID) return;
     let isCurrent = true;
+
+    const saved = savedChats.get(`${userID}-${god}`);
+    if (saved) {
+      Promise.resolve(saved).then((savedChat) => {
+        if (isCurrent) setChat(savedChat);
+      });
+      return () => {
+        isCurrent = false;
+      };
+    }
 
     const startChat = (history) => {
       if (!isCurrent) return;
@@ -334,21 +362,35 @@ function GodChat({ avatar, userID = null }) {
   const [favourReply, setFavourReply] = useState(null);
   const isFavourLoaded = favourReply !== null && favourReply.god === god;
   const favour = isFavourLoaded ? favourReply.favor : null;
+  const offeringsMade = isFavourLoaded
+    ? favourReply.offeringsMade ?? null
+    : null;
 
-  // Load the god's favour from the database when the page opens (the number Nick's chat server uses)
+ // Load the player's favour and offerings from the database
   useEffect(() => {
     if (!godID) return;
     let isCurrent = true;
 
-    loadFavour(userID, godID)
-      .then((level) => {
-        if (isCurrent) setFavourReply({ god, favor: level });
+    loadRelationship(userID, godID)
+      .then((relationship) => {
+        if (isCurrent) {
+          setFavourReply({
+            god,
+            favor: relationship?.favor ?? null,
+            offeringsMade: relationship?.offeringsMade ?? null
+          });
+        }
       })
       .catch(() => {
-        if (isCurrent) setFavourReply({ god, favor: null });
+        if (isCurrent) {
+          setFavourReply({
+            god,
+            favor: null,
+            offeringsMade: null
+          });
+        }
       });
 
-    // Ignore a reply that arrives after the player has moved to another god
     return () => {
       isCurrent = false;
     };
@@ -421,6 +463,7 @@ function GodChat({ avatar, userID = null }) {
       setIsOfferingOpen(true);
       setIsInventoryLoading(true);
       setInventoryError('');
+      setOfferingFeedback(null);
       setGiftInventory([]);
 
       try {
@@ -458,10 +501,34 @@ function GodChat({ avatar, userID = null }) {
         return;
       }
 
-      const newFavour = await applyFavourChange(userID, godID, giftFavourChange(gift, godGroup));
-      if (newFavour !== null) {
-        setFavourReply({ god, favor: newFavour });
+      const relationship = await applyOfferingChange(
+        userID,
+        godID,
+        giftFavourChange(gift, godGroup)
+      );
+
+      if (relationship === null) {
+        setInventoryError(
+          'Your gift was removed, but the relationship could not be updated.'
+        );
+        return;
       }
+      // Show whether Zeus liked or disliked the offering
+      const likedGift = gift.group === godGroup;
+
+      setOfferingFeedback({
+        positive: likedGift,
+        message: likedGift
+          ? 'Zeus is pleased with your offering!'
+          : 'Zeus is displeased with your offering.'
+      });
+
+      setFavourReply({
+        god,
+        favor: relationship.favor,
+        offeringsMade: relationship.offeringsMade
+      });
+
       setIsOfferingOpen(false);
     } catch {
       setInventoryError('Unable to make your offering. Please try again.');
@@ -487,10 +554,12 @@ function GodChat({ avatar, userID = null }) {
         const godState = typeof reply.godState === 'string'
           ? reply.godState.toLowerCase()
           : null;
+        // Zeus offered a quiz (Nick's quizState): his message gets a button to it
+        const quizGod = readQuizGod(reply);
         await waitForThinking(startedAt);
         addToChat(
           sentFor,
-          [{ sender: 'god', text: reply.message, isNew: true }],
+          [{ sender: 'god', text: reply.message, isNew: true, quizGod }],
           {
             nextState,
             godState,
@@ -503,6 +572,16 @@ function GodChat({ avatar, userID = null }) {
         const problem = `${selectedGod.name} couldn't hear you just now. Please try again in a moment.`;
         addToChat(sentFor, [{ sender: 'error', text: problem }], { isWaiting: false });
       });
+  }
+
+  /** Opens a god's quiz; its back link returns to this chat, where the conversation is kept. */
+  function openQuiz(quizGod) {
+    navigate(`/quiz/${quizGod}`, {
+      state: {
+        backPath: `/chat/${god}`,
+        backLabel: `Back to ${selectedGod.name}'s Chat`,
+      },
+    });
   }
 
   // Zeus is the only god available for direct conversation
@@ -561,11 +640,22 @@ function GodChat({ avatar, userID = null }) {
                   <strong>{favourWord}</strong>
                 </div>
               </div>
+              {offeringFeedback && (
+                <p
+                  className={`offering-feedback ${
+                    offeringFeedback.positive ? 'positive' : 'negative'
+                  }`}
+                  role="status"
+                >
+                  <span aria-hidden="true">✦ </span>
+                  {offeringFeedback.message}
+                </p>
+              )}
             </div>
 
             <div className="god-gifts-given">
               <span>Offerings Made</span>
-              <strong>0</strong>
+              <strong>{offeringsMade ?? '–'}</strong>
             </div>
 
             <button
@@ -579,14 +669,7 @@ function GodChat({ avatar, userID = null }) {
             <button
               type="button"
               className="god-interaction-button"
-              onClick={() =>
-                navigate(`/quiz/${god}`, {
-                  state: {
-                    backPath: `/chat/${god}`,
-                    backLabel: "Back to Zeus's Chat",
-                  },
-                })
-              }
+              onClick={() => openQuiz(god)}
             >
               <span aria-hidden="true">🎓</span> Take Quiz
             </button>
@@ -612,19 +695,33 @@ function GodChat({ avatar, userID = null }) {
               )}
 
               {isChatLoaded && chat.historyCount === 0 && (
-                <GodMessage name={selectedGod.name} picture={godAvatar} text={selectedGod.openingMessage} onTypingDone={stopTalking} />
+                <GodMessage
+                  name={selectedGod.name}
+                  picture={godAvatar}
+                  text={selectedGod.openingMessage}
+                  onTypingDone={chat.isRestored ? null : stopTalking}
+                />
               )}
 
               {messages.map((entry, index) => {
                 if (entry.sender === 'god') {
+                  // The quiz button appears once Zeus has finished saying the line that offers it
+                  const quizName = entry.quizGod ? godDetails[entry.quizGod]?.name ?? entry.quizGod : null;
+                  const showQuizButton = quizName && !(entry.isNew && isTalking);
                   return (
-                    <GodMessage
-                      key={index}
-                      name={selectedGod.name}
-                      picture={godAvatar}
-                      text={entry.text}
-                      onTypingDone={entry.isNew ? stopTalking : null}
-                    />
+                    <div key={index}>
+                      <GodMessage
+                        name={selectedGod.name}
+                        picture={godAvatar}
+                        text={entry.text}
+                        onTypingDone={entry.isNew ? stopTalking : null}
+                      />
+                      {showQuizButton && (
+                        <button type="button" className="god-chat-quiz-button" onClick={() => openQuiz(entry.quizGod)}>
+                          Start {quizName}'s quiz <span aria-hidden="true">→</span>
+                        </button>
+                      )}
+                    </div>
                   );
                 }
 

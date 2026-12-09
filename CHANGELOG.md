@@ -9,6 +9,119 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 9 December 2026: Zeus's quiz offers open the quiz, and the chat is kept (George)
+
+**Added**
+- When you ask Zeus to quiz you ("quiz me", "test me") and pick a god, his reply now has a
+  **"Start <god>'s quiz →"** button under it. Nick's server already said which god in each
+  reply (`quizState`, e.g. `athena`), but the chat page didn't use it, so nothing happened.
+  The button appears once Zeus has finished his line, so you can read it first, and the
+  quiz's back link says "Back to Zeus's Chat". It works for all 18 gods.
+- `readQuizGod` in `utils/serverReplies.js` reads `quizState` and only gives back a god we
+  have a quiz for, so a strange reply never shows a broken button (NFR-12). 9 new unit tests
+  (151 in total).
+
+**Changed**
+- Going from the chat to a quiz and back no longer loses the conversation. Before, only the
+  last 10 messages came back from the server, the god beside Zeus disappeared and the
+  conversation started over. Now every message, the guest god and where you were in the
+  conversation come back, and nothing types itself out again. This is only kept while the
+  site is open and for the same player (nothing is saved in the browser); after a refresh
+  the last 10 messages load from the server as before. The Take Quiz button uses the same
+  code.
+
+## 9 December 2026: Unit tests in the testing log and the README (George)
+
+**Added**
+- A "Unit tests (Vitest)" section in `docs/testing/testing-log.md`: what each of the 6 test
+  files checks, which requirement or test ID it comes from, the results (142 of 142 passed on
+  9 December, commit `c855b26`), the three mistakes put in on purpose to show the tests catch
+  them, and what the unit tests don't cover. "How we test", the summary and the final summary
+  mention them too, so the report can point to one place.
+- A "Running the tests" section in the README, so everyone on the team knows to run
+  `npm test` in the `frontend` folder before pushing a change to a tested file.
+
+## 9 December 2026: Unit tests for saving Zeus's favour (George)
+
+**Added**
+- `utils/favour.test.js` now also tests `applyFavourChange`, the code that saves Zeus's new
+  favour after a quiz answer. It uses a pretend server, so no real server is needed: it adds
+  the change to the latest favour and saves it for the right player and god, never saves more
+  than 100 or less than 0, saves nothing if the server can't say what the favour is, and gives
+  nothing back if the save failed (so the page never shows a favour that wasn't saved).
+- 8 new tests, 142 in total. To check they can catch a mistake, the 0-100 limit was taken out
+  on purpose: the "never more than 100" and "never less than 0" tests failed, then passed
+  again once it was put back.
+
+## 9 December 2026: Unit tests for reading the server's replies (George)
+
+**Changed**
+- The code that reads the server's replies on the Quiz (`readFavour`, `readRewardGift`) and
+  the Profile (`readProfile`, `readMetGods`) now lives in `frontend/src/utils/serverReplies.js`.
+  It was hidden inside the pages, so it couldn't be tested on its own. The code is exactly the
+  same, and both pages still show the real favour, gifts and picture from the server (checked
+  in the browser with a local test player).
+
+**Added**
+- `utils/serverReplies.test.js` (28 tests, 134 in total): each reader gets a normal reply (the
+  same shape as Alex's and Nick's routes) and broken ones: empty, an error message, numbers
+  written as text, favour above 100, gifts with no name, gods that don't exist. None of them
+  break the page; they are left out or replaced (NFR-12: don't break on unexpected data).
+
+## 9 December 2026: Unit tests for favour, Zeus's poses and the profile pictures (George)
+
+**Added**
+- `utils/relationship.test.js`: the favour words ("Dislikes you", "Neutral"...) on both sides
+  of every edge (0, 1, 33, 34, 66, 67, 100), plus "Not met yet" and values outside 0-100.
+  These edges match the ones Nick's chat server uses, so the page and Zeus's replies agree.
+- `data/zeusPoses.test.js`: the right pose for each favour (same edges), the neutral pose
+  when the favour hasn't loaded or is odd, and every pose has its 3 pictures.
+- `utils/favour.test.js`: favour is always a whole number from 0 to 100 before it is saved,
+  even after a big offering or a wrong-group gift.
+- `data/avatars.test.js`: each of the 6 profile pictures is saved as the right number and
+  comes back as the same picture, and anything unexpected from the server shows the owl
+  (NFR-12: don't break on unexpected data).
+- 61 new tests, 106 in total. To check they can catch a mistake, the 33 edge was moved to
+  32 on purpose: both the favour word test and the pose test failed (the pose depends on the
+  word), then passed again once it was put back.
+
+## 9 December 2026: Unit tests for the Register and Log in checks (George)
+
+**Changed**
+- The username, date of birth and captcha checks (from `Registration.jsx`), the "is the
+  password box empty" check (from `Login.jsx`) and `todayAsText` now live in
+  `frontend/src/utils/checks.js` with the other form checks. They were hidden inside the
+  pages, so they couldn't be tested on their own. The code is exactly the same and both
+  pages show the same messages as before (checked in the browser).
+
+**Added**
+- 23 more unit tests in `checks.test.js` (45 in total): the username length edges (2 and 21
+  characters refused, 3 and 20 accepted) and characters, the captcha and Log in password
+  boxes, and the dates. The date tests pretend today is 9 December 2026, so they give the
+  same result on any day: tomorrow is "in the future", 31 December 1899 is too old but
+  1 January 1900 is fine, and someone who turns 13 today can join but someone who turns 13
+  tomorrow can't (R7, the minimum age). To check the tests can catch a mistake, the age was
+  changed to 12 on purpose: the "turns 13 tomorrow" test failed, then passed again once 13
+  was put back.
+
+**Fixed**
+- The first unit test entry below said the email test was R4 in the testing log; it is R3
+  (R4 is the username rules).
+
+## 9 December 2026: Unit tests for the form checks (George)
+
+**Added**
+- Vitest, a test runner built on Vite (which we already use), as a development package in
+  `frontend/package.json`, plus an `npm test` command. Until now our tests were written down
+  in the testing log and run by hand or by browser scripts; unit tests can be re-run by anyone
+  in under a second after every change, so a broken rule shows up straight away.
+- `frontend/src/utils/checks.test.js`: 22 tests for the email, new password and confirm
+  password checks used by Register, Log in and Reset password. They test each rule, empty and
+  spaces-only boxes, and the edges of the password length (7 characters refused, 8 accepted).
+  The expected messages come from FE-03 and the testing log (R3, R5, R6), not from the code.
+  To check the tests can really catch a mistake, the 8-character rule was changed to 7 on
+  purpose: the length test failed, then passed again once the rule was put back.
+
 ## 7 December 2026: The gods stand on the ground in the three ages (George)
 
 **Fixed**

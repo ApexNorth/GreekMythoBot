@@ -490,6 +490,32 @@
   cursor: not-allowed;
 }
 
+/* Button under Zeus's message when he offers a quiz (Nick's quizState) */
+.god-chat-quiz-button {
+  display: block;
+  margin: 8px 0 0 58px;
+  padding: 8px 16px;
+
+  background-color: #e5b94c;
+  border: 1px solid #d4af37;
+  border-radius: 20px;
+
+  color: #1c2130;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.god-chat-quiz-button:hover,
+.god-chat-quiz-button:focus-visible {
+  background-color: #ffda77;
+}
+
+.god-chat-quiz-button:focus-visible {
+  outline: 2px solid #f8eddb;
+  outline-offset: 2px;
+}
+
 /* Decorative Greek key corners */
 :is(.god-chat-panel, .god-interaction-panel)>.panel-corner {
   position: absolute;
@@ -632,6 +658,24 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* Gift offering feedback */
+
+.offering-feedback {
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid rgba(228, 197, 121, 0.25);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.offering-feedback.positive {
+  color: #b8dfb5;
+}
+
+.offering-feedback.negative {
+  color: #efb0a8;
 }
 
 /* Reduce motion: the new pose just appears (NFR-04) */
