@@ -9,6 +9,20 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 9 December 2026: Unit tests for the form checks (George)
+
+**Added**
+- Vitest, a test runner built on Vite (which we already use), as a development package in
+  `frontend/package.json`, plus an `npm test` command. Until now our tests were written down
+  in the testing log and run by hand or by browser scripts; unit tests can be re-run by anyone
+  in under a second after every change, so a broken rule shows up straight away.
+- `frontend/src/utils/checks.test.js`: 22 tests for the email, new password and confirm
+  password checks used by Register, Log in and Reset password. They test each rule, empty and
+  spaces-only boxes, and the edges of the password length (7 characters refused, 8 accepted).
+  The expected messages come from FE-03 and the testing log (R4, R5, R6), not from the code.
+  To check the tests can really catch a mistake, the 8-character rule was changed to 7 on
+  purpose: the length test failed, then passed again once the rule was put back.
+
 ## 7 December 2026: The gods stand on the ground in the three ages (George)
 
 **Fixed**
