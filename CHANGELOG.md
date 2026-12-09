@@ -9,6 +9,20 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 9 December 2026: Profile info opens inside each god and gift (George)
+
+**Fixed**
+- On the Profile, a god's info box opened over the god below it, so moving the pointer straight
+  down from one god to the next kept the first box open and you couldn't reach the next one
+  (testing log D9). Gift boxes opened upwards, so moving up from a gift did the same. The info now
+  opens inside its own god or gift, which grows to show it, so it never covers anything around it.
+  Tab, Escape and tapping on a phone work as before.
+
+**Changed**
+- A gift's info no longer repeats its name (it's written just above); the description comes first,
+  in gold, like the gods'.
+- A short fade when the info opens, switched off with "reduce motion".
+
 ## 9 December 2026: Skip link has a proper target on every page (George)
 
 **Fixed**

@@ -2,12 +2,11 @@ import {useEffect, useId, useState} from 'react';
 import './HoverInfo.css';
 
 /**
- * Wraps an item so a small info box appears when it is hovered, reached with Tab or tapped.
- * Escape hides it, and you can move the pointer onto the box (WCAG 1.4.13). Screen readers read
- * the same text as the item's description. info = what goes in the box; above = open it above the
- * item instead of below (for items near the bottom of the page).
+ * Wraps an item so more info opens inside it when it is hovered, reached with Tab or tapped: the item
+ * grows to show it, so it never covers the items around it. Escape hides it again. Screen readers read
+ * the same text as the item's description. info = what to show.
  */
-function HoverInfo({info, above = false, className = '', children}){
+function HoverInfo({info, className = '', children}){
   const id = useId();
   const [isHovered, setIsHovered] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
@@ -36,7 +35,7 @@ function HoverInfo({info, above = false, className = '', children}){
 
   return (
     <div
-      className={`hover-info${above ? ' hover-info-above' : ''} ${className}`}
+      className={`hover-info${isOpen ? ' hover-info-is-open' : ''} ${className}`}
       tabIndex={0}
       aria-describedby={id}
       onMouseEnter={() => setIsHovered(true)}
