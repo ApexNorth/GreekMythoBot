@@ -9,6 +9,22 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 9 December 2026: "Skip to main content" link (George)
+
+**Added**
+- Pressing Tab on any page now first shows a "Skip to main content" link in the top corner.
+  It moves the keyboard focus straight past the navbar to the page itself, so keyboard users
+  don't have to go through the navbar links on every page (WCAG 2.4.1). On the Gods page,
+  which has no main section yet, it goes to the page heading. Hidden for everyone else.
+
+**Checked**
+- An accessibility check of every page (home, register, log in, forgot and reset password,
+  Gods, god profile, chat, quiz, Profile): every picture has alt text (described where it
+  matters, empty where it is only decoration or the name is written next to it), every
+  button and link has a name, every box has a label, and there are no repeated ids. Left
+  for Nora (her files): the god beside Zeus in the chat isn't announced to screen readers,
+  the Gods page has no `<main>`, and its pictures' alt text repeats the card names.
+
 ## 9 December 2026: Zeus's quiz offers open the quiz, and the chat is kept (George)
 
 **Added**
