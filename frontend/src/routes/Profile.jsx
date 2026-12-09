@@ -82,8 +82,8 @@ function GiftInfo({name, type, value, zeusGroup}){
 
   return (
     <>
-      <p className="hover-info-title">{name}</p>
-      {description && <p>{description}</p>}
+      {/* The gift's name is written just above, so the description comes first (in gold, like the gods') */}
+      {description && <p className="hover-info-title">{description}</p>}
       {offering && <p>{offering}</p>}
       {/* TODO BACKEND: the server doesn't save which quiz a gift came from. Once the profile reply sends it
           (e.g. gifts: [{..., quizGod: 'athena'}]), say "Earned in Athena's quiz" here. */}
@@ -98,7 +98,7 @@ function GiftItem({name, type, value, zeusGroup}){
 
   return (
     <li>
-      <HoverInfo className="gift-item" above info={<GiftInfo name={name} type={type} value={value} zeusGroup={zeusGroup}/>}>
+      <HoverInfo className="gift-item" info={<GiftInfo name={name} type={type} value={value} zeusGroup={zeusGroup}/>}>
         {/* Decorative: the gift's name is written right next to it */}
         {picture ? (
           <img className="gift-picture" src={picture} alt="" width="56" height="56"/>
@@ -107,7 +107,7 @@ function GiftItem({name, type, value, zeusGroup}){
             <path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2-4-6-4-6-1s6 1 6 1c2-4 6-4 6-1s-6 1-6 1"/>
           </svg>
         )}
-        <div>
+        <div className="gift-text">
           <p className="gift-name">{name}</p>
           {type && <p className="gift-type">{type}</p>}
         </div>

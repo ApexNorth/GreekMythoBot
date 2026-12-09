@@ -1,6 +1,6 @@
-/* The item the info belongs to: the box is placed just underneath it */
+/* The item the info belongs to. It wraps, so the info can open on its own line inside the item */
 .hover-info {
-  position: relative;
+  flex-wrap: wrap;
   cursor: help;
 }
 
@@ -9,48 +9,23 @@
   outline-offset: 2px;
 }
 
-/* The info box: the same width as the item, so it never pokes off the side of a phone screen.
-   Hidden with display: none, so a closed box takes no room and can't cause sideways scrolling. */
+/* The info: hidden until the item is hovered, focused or tapped, then a full-width line at the
+   bottom of the item. It sits inside the item, so it never covers the items around it (test D9).
+   Hidden with display: none, so a closed box takes no room. */
 .hover-info-box {
   display: none;
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 0;
-  right: 0;
-  z-index: 5;
-
+  flex: 1 0 100%;
+  box-sizing: border-box;
   padding: 10px 12px;
   background: #151a2a;
   border: 1px solid #e9c56b;
   border-radius: 8px;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
 
   color: #f8eddb;
   font-size: 0.9rem;
   line-height: 1.45;
   text-align: left;
   cursor: auto;
-}
-
-/* An invisible strip over the gap, so the pointer can move from the item onto the box without it closing */
-.hover-info-box::before {
-  content: '';
-  position: absolute;
-  top: -9px;
-  left: 0;
-  right: 0;
-  height: 9px;
-}
-
-/* Opening above the item instead (the invisible strip moves underneath the box) */
-.hover-info-above > .hover-info-box {
-  top: auto;
-  bottom: calc(100% + 8px);
-}
-
-.hover-info-above > .hover-info-box::before {
-  top: auto;
-  bottom: -9px;
 }
 
 .hover-info-open {
@@ -68,4 +43,16 @@
 .hover-info-title {
   color: #e9c56b;
   font-weight: 700;
+}
+
+/* A quick fade in, except for people who have turned on "reduce motion" */
+@media (prefers-reduced-motion: no-preference) {
+  .hover-info-open {
+    animation: hover-info-in 0.15s ease-out;
+  }
+}
+
+@keyframes hover-info-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
