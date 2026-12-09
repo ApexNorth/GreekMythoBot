@@ -9,6 +9,23 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 9 December 2026: Unit tests for favour, Zeus's poses and the profile pictures (George)
+
+**Added**
+- `utils/relationship.test.js`: the favour words ("Dislikes you", "Neutral"...) on both sides
+  of every edge (0, 1, 33, 34, 66, 67, 100), plus "Not met yet" and values outside 0-100.
+  These edges match the ones Nick's chat server uses, so the page and Zeus's replies agree.
+- `data/zeusPoses.test.js`: the right pose for each favour (same edges), the neutral pose
+  when the favour hasn't loaded or is odd, and every pose has its 3 pictures.
+- `utils/favour.test.js`: favour is always a whole number from 0 to 100 before it is saved,
+  even after a big offering or a wrong-group gift.
+- `data/avatars.test.js`: each of the 6 profile pictures is saved as the right number and
+  comes back as the same picture, and anything unexpected from the server shows the owl
+  (NFR-12: don't break on unexpected data).
+- 61 new tests, 106 in total. To check they can catch a mistake, the 33 edge was moved to
+  32 on purpose: both the favour word test and the pose test failed (the pose depends on the
+  word), then passed again once it was put back.
+
 ## 9 December 2026: Unit tests for the Register and Log in checks (George)
 
 **Changed**
