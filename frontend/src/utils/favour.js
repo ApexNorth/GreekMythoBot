@@ -1,4 +1,4 @@
-import {updateFavor} from '../../../backend/dbquery.js';
+import { updateFavor, updateRelationship } from '../../../backend/dbquery.js';
 
 /** Lowest and highest favour a god can have with a player. */
 export const MIN_FAVOUR = 0;
@@ -38,4 +38,55 @@ export async function applyFavourChange(userID, godID, change){
   const saved = await updateFavor({favor, userID, godID});
 
   return saved ? favor : null;
+}
+/**
+ * Retrieves the player's current favour and number
+ * of offerings made to a god.
+ */
+export async function loadRelationship(userID, godID) {
+  if (userID == null) return null;
+
+  const response = await fetch(
+    `/api/user/userRelationship?userID=${userID}&godID=${godID}`
+  );
+
+  if (!response.ok) return null;
+
+  const rows = await response.json();
+  const relationship = rows[0];
+
+  if (!relationship) return null;
+
+  return {
+    favor: relationship.favor,
+    offeringsMade: relationship.offeringsMade ?? 0
+  };
+}
+/**
+ * Updates divine favour and increments the number
+ * of offerings made after a gift is given.
+ */
+export async function applyOfferingChange(userID, godID, change) {
+  const current = await loadRelationship(userID, godID);
+
+  if (
+    !current ||
+    !Number.isFinite(current.favor) ||
+    !Number.isInteger(current.offeringsMade) ||
+    !Number.isFinite(change)
+  ) {
+    return null;
+  }
+
+  const favor = capFavour(current.favor + change);
+  const offeringsMade = current.offeringsMade + 1;
+
+  const saved = await updateRelationship({
+    favor,
+    offeringsMade,
+    userID,
+    godID
+  });
+
+  return saved ? { favor, offeringsMade } : null;
 }

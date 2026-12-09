@@ -634,6 +634,24 @@
   white-space: nowrap;
 }
 
+/* Gift offering feedback */
+
+.offering-feedback {
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid rgba(228, 197, 121, 0.25);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.offering-feedback.positive {
+  color: #b8dfb5;
+}
+
+.offering-feedback.negative {
+  color: #efb0a8;
+}
+
 /* Reduce motion: the new pose just appears (NFR-04) */
 @media (prefers-reduced-motion: reduce) {
   .parallax-layer.zeus-pose-entering {

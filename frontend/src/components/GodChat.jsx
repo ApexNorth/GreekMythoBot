@@ -14,7 +14,7 @@ import godIds from '../data/godIds.js';
 import { zeusPoses, poseForFavour, TALKING_FRAMES } from '../data/zeusPoses.js';
 import OfferingModal from './OfferingModal.jsx';
 import { moveParallax, resetParallax } from '../utils/parallaxMovement.js';
-import { applyFavourChange } from '../utils/favour.js';
+import { loadRelationship, applyOfferingChange } from '../utils/favour.js';
 
 // How long the god "thinks" before the reply appears, counted from when the message was sent.
 // Under a second, so a reply is never held back more than a second after it arrives (NFR-05).
@@ -38,14 +38,6 @@ function waitForThinking(startedAt) {
   return new Promise((resolve) => setTimeout(resolve, Math.max(0, timeLeft)));
 }
 
-/** Asks the server how much this god likes the player: the same favour (0-100) Nick's chat uses. Returns a number or null. */
-async function loadFavour(userID, godID) {
-  if (userID === null) return null;
-  const response = await fetch(`/api/user/userRelationship?userID=${userID}&godID=${godID}`);
-  const rows = await response.json();
-  const favor = Array.isArray(rows) && rows[0] ? rows[0].favor : null;
-  return typeof favor === 'number' ? Math.min(100, Math.max(0, favor)) : null;
-}
 /**
  * Retrieves the player's gift inventory from the server.
  * @param {number} userID - Logged-in player's ID.
@@ -270,6 +262,8 @@ function GodChat({ avatar, userID = null }) {
   const [giftInventory, setGiftInventory] = useState([]);
   const [isInventoryLoading, setIsInventoryLoading] = useState(false);
   const [inventoryError, setInventoryError] = useState('');
+  // Stores Zeus's reaction to the player's latest offering
+  const [offeringFeedback, setOfferingFeedback] = useState(null);
   // Stops a double click offering the same gift twice
   const isOfferingRef = useRef(false);
   const messagesRef = useRef(null);
@@ -334,21 +328,35 @@ function GodChat({ avatar, userID = null }) {
   const [favourReply, setFavourReply] = useState(null);
   const isFavourLoaded = favourReply !== null && favourReply.god === god;
   const favour = isFavourLoaded ? favourReply.favor : null;
+  const offeringsMade = isFavourLoaded
+    ? favourReply.offeringsMade ?? null
+    : null;
 
-  // Load the god's favour from the database when the page opens (the number Nick's chat server uses)
+ // Load the player's favour and offerings from the database
   useEffect(() => {
     if (!godID) return;
     let isCurrent = true;
 
-    loadFavour(userID, godID)
-      .then((level) => {
-        if (isCurrent) setFavourReply({ god, favor: level });
+    loadRelationship(userID, godID)
+      .then((relationship) => {
+        if (isCurrent) {
+          setFavourReply({
+            god,
+            favor: relationship?.favor ?? null,
+            offeringsMade: relationship?.offeringsMade ?? null
+          });
+        }
       })
       .catch(() => {
-        if (isCurrent) setFavourReply({ god, favor: null });
+        if (isCurrent) {
+          setFavourReply({
+            god,
+            favor: null,
+            offeringsMade: null
+          });
+        }
       });
 
-    // Ignore a reply that arrives after the player has moved to another god
     return () => {
       isCurrent = false;
     };
@@ -421,6 +429,7 @@ function GodChat({ avatar, userID = null }) {
       setIsOfferingOpen(true);
       setIsInventoryLoading(true);
       setInventoryError('');
+      setOfferingFeedback(null);
       setGiftInventory([]);
 
       try {
@@ -458,10 +467,34 @@ function GodChat({ avatar, userID = null }) {
         return;
       }
 
-      const newFavour = await applyFavourChange(userID, godID, giftFavourChange(gift, godGroup));
-      if (newFavour !== null) {
-        setFavourReply({ god, favor: newFavour });
+      const relationship = await applyOfferingChange(
+        userID,
+        godID,
+        giftFavourChange(gift, godGroup)
+      );
+
+      if (relationship === null) {
+        setInventoryError(
+          'Your gift was removed, but the relationship could not be updated.'
+        );
+        return;
       }
+      // Show whether Zeus liked or disliked the offering
+      const likedGift = gift.group === godGroup;
+
+      setOfferingFeedback({
+        positive: likedGift,
+        message: likedGift
+          ? 'Zeus is pleased with your offering!'
+          : 'Zeus is displeased with your offering.'
+      });
+
+      setFavourReply({
+        god,
+        favor: relationship.favor,
+        offeringsMade: relationship.offeringsMade
+      });
+
       setIsOfferingOpen(false);
     } catch {
       setInventoryError('Unable to make your offering. Please try again.');
@@ -561,11 +594,22 @@ function GodChat({ avatar, userID = null }) {
                   <strong>{favourWord}</strong>
                 </div>
               </div>
+              {offeringFeedback && (
+                <p
+                  className={`offering-feedback ${
+                    offeringFeedback.positive ? 'positive' : 'negative'
+                  }`}
+                  role="status"
+                >
+                  <span aria-hidden="true">✦ </span>
+                  {offeringFeedback.message}
+                </p>
+              )}
             </div>
 
             <div className="god-gifts-given">
               <span>Offerings Made</span>
-              <strong>0</strong>
+              <strong>{offeringsMade ?? '–'}</strong>
             </div>
 
             <button
