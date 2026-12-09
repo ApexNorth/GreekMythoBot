@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Navbar from './components/Navbar.jsx';
+import Footer from './components/Footer.jsx';
 import Home from './routes/Home.jsx';
 import Chat from './routes/Chat.jsx';
 import Registration from './routes/Registration.jsx';
@@ -100,6 +101,8 @@ function App() {
           element={isLoggedIn ? <Profile userID={userID} onLogout={handleLogout} onAvatarChange={setAvatar} /> : <Navigate to="/login" replace />}
         />
       </Routes>
+
+      <Footer />
     </BrowserRouter>
   );
 }

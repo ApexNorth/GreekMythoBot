@@ -9,6 +9,16 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 9 December 2026: Footer on every page (George)
+
+**Added**
+- A footer on every page with links to About, Privacy and Terms, and "A Bournemouth University
+  student project, 2026", so the reading pages are always one click away. On Zeus's chat page it
+  sits just below the chat, where you scroll to see it.
+- `components/InfoPage.jsx`: one shared layout (navy card on Mount Olympus) for the About,
+  Privacy, Terms and Page not found pages, so they look the same and the code isn't repeated.
+  Footer links open the new page at the top straight away.
+
 ## 9 December 2026: Gift info on the Profile page (George)
 
 **Added**
