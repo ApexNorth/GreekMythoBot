@@ -9,6 +9,25 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 9 December 2026: Gift info on the Profile page (George)
+
+**Added**
+- Hover over a gift on the Profile (or Tab to it, or tap it) to see what it is, what
+  offering it to Zeus does, and how you got it, e.g. "A bronze tool for measuring the stars
+  and telling the time. Lorecraft: not Zeus's kind of gift. Offering it lowers his favour by
+  16. Earned by scoring 3 or more in a quiz." The box opens above the gift, so it doesn't
+  run off the bottom of the page.
+- `data/giftDescriptions.js`: a short line for each of the 43 gifts, because the database
+  only stores a gift's name, value and group.
+- Which group Zeus likes comes from the server (GET /api/god/getGod), and the favour number
+  is the gift's real value, so the box says exactly what the chat's offering will do.
+- `readProfile` now keeps each gift's value; 1 new unit test (152 in total).
+
+**Not yet**
+- The server doesn't save which god's quiz a gift came from, so the box says "Earned by
+  scoring 3 or more in a quiz" (true, because quizzes are the only way to get a gift). A
+  `TODO BACKEND` note marks where "Earned in Athena's quiz" would go once it is saved.
+
 ## 9 December 2026: God info on the Profile page (George)
 
 **Added**
