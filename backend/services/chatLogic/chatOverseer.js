@@ -1,12 +1,10 @@
 const { getFavourScore, getGodDetails } = require('../databaseFunctions/dbRequests');
 const { runLLM } = require('../llm-fallback/llmOverseer');
-const { checkIntent } = require('./intentRecognition/intentChecker');
+const { checkIntent, checkStateIntent, checkSecondaryIntent } = require('./intentRecognition/intentCheckers');
 const { getFavourLevel, buildResponse,buildConversationResponse  } = require('./responseBuilder');
 const { godResponses } = require('./godResponses/godResponses');
 const { validateUserMessage } = require('./validateMessages');
 const { getFallbackResponse } = require('./godResponses/fallbackResponses');
-const { checkStateIntent } = require('./intentRecognition/checkStateIntent');
-const { checkSecondaryIntent } = require('./intentRecognition/secondaryIntentChecker');
 
 
 /**

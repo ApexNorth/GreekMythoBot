@@ -34,7 +34,7 @@ INSERT INTO user (username, userPassword, userEmail, dateOfBirth, created) VALUE
 `),
   addRelationships: db.prepare(`
 INSERT INTO userRelationship (userID, godID, favor)
-SELECT ?, godID, 50 FROM god;
+SELECT ?, godID, 80 FROM god;
 `),
   updateFavor: db.prepare(`
 UPDATE userRelationship SET favor = MAX(0, MIN(100, ?)) WHERE userID = ? AND godID = ?;
