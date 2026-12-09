@@ -9,6 +9,15 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 9 December 2026: Skip link has a proper target on every page (George)
+
+**Fixed**
+- Each page's main area now has `id="main"`, so the "Skip to main content" link points at
+  something real. It already worked (it moves focus with code), but Lighthouse marked pages
+  down for it (Register scored 98 for accessibility). Added to the homepage, the form pages,
+  Profile, the quiz, and Nora's chat and god profile pages (one attribute each). The Gods page
+  has no `<main>` yet, so the link goes to its heading there.
+
 ## 9 December 2026: Terms of Use, real links on Register, and a Page not found screen (George)
 
 **Added**

@@ -15,7 +15,7 @@ function InfoPage({title, updated = '', children}){
   }, [title]);
 
   return (
-    <main className="info-page">
+    <main id="main" className="info-page">
       <article className="info-card">
         <CardCorners/>
         <h1>{title}</h1>

@@ -330,7 +330,7 @@ function Profile({userID = null, onLogout = () => {}, onAvatarChange = doNothing
   };
 
   return (
-    <main className="profile-page">
+    <main id="main" className="profile-page">
       <section className="profile-card" aria-busy={status === 'loading'}>
         <CardCorners/>
         <h1>Profile</h1>
