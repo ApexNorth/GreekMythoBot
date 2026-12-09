@@ -13,6 +13,9 @@ Each test says which requirement it checks (the FE / NFR numbers from
 - **Automated browser tests:** every test is run by a script that opens Chrome and
   clicks, types and checks the result the same way a person would. That makes the tests
   quick to repeat after every change.
+- **Unit tests:** small automated tests (Vitest) that check one function at a time, such as
+  the form checks or the favour rules, without opening a browser. All 142 run in under a
+  second with `npm test`, so they can be run after every change (see "Unit tests (Vitest)").
 - **Checked by hand:** the most important tests are also done by hand by George, in a
   normal browser window. The "By hand" column shows which ones.
 - **Phone size first:** tests use a phone-sized window (390 × 844) unless they say
@@ -41,6 +44,9 @@ Each test says which requirement it checks (the FE / NFR numbers from
 | Whole journey with the real server | 6 December 2026 | `main`, commit `deb3835`, plus the chat connection | 15 | 14 | 1 (J3, in the server code) |
 | Zeus only, with the real server | 7 December 2026 | `feature/zeus-only`, commit `c88a0b7` (Z16 on `d3906c4`) | 19 | 19 | None (one bug found and fixed while testing, Z16) |
 | **Total** | | | **139** | **138** | **1 (J3, now passes: Z18)** |
+
+The table above is the browser tests. On top of those there are **142 unit tests** (9 December
+2026, `feature/unit-tests`, commit `c855b26`), all passing: see "Unit tests (Vitest)" below.
 
 Registration was tested on the branch where all of George's pages are joined together
 with Nora's god selection and chat, so everything was tested working together. From
@@ -433,6 +439,58 @@ answered in the server's place.
 
 ---
 
+## Unit tests (Vitest)
+
+**Run:** 9 December 2026, on `feature/unit-tests`, commit `c855b26` · **Result:** 142 of 142 passed
+(in under a second) · **How to run them:** `npm test` in the `frontend` folder
+
+The browser tests above check whole pages. Unit tests check **one function at a time**: they
+give it an input and check what comes back. They need no browser and no server, so they are
+quick enough to run after every change. They use **Vitest**, the test tool made for Vite (the
+tool our front end is built with). Each test file sits next to the code it tests
+(`checks.js` and `checks.test.js`), and each test follows the same three steps: set up the
+input, call the function, check the answer.
+
+**Where the expected answers come from:** the requirements and the tests above (FE / NFR
+numbers and test IDs like R7), never from reading the code. A test that copies the code would
+pass even when the code is wrong.
+
+**Edges are tested on both sides.** Most bugs hide at the edge of a rule, so every rule with a
+limit is tested just inside and just outside it: a 2 and a 21 character username are refused
+but 3 and 20 are fine, favour 33 is "Dislikes you" but 34 is "Neutral", and someone who turns
+13 today can join but someone who turns 13 tomorrow can't.
+
+| File | What it checks | Requirement / test | Tests | Passed |
+|---|---|---|---|---|
+| `utils/checks.test.js` | The Register, Log in and Reset password checks: email, username (3-20 characters, letters, numbers and _), password rules (8+ characters, capital, small letter, symbol), passwords match, date of birth (not in the future, not before 1900, 13 or older), captcha and empty boxes. The date tests pretend today is 9 December 2026, so they give the same answer on any day | FE-01, FE-02, FE-03, R2-R7, L2, P2 | 45 | 45 |
+| `utils/relationship.test.js` | The favour words ("Dislikes you", "Neutral"...) on both sides of every edge (0, 1, 33, 34, 66, 67, 100), "Not met yet", and values outside 0-100. Same edges as Nick's chat server | FE-32, NFR-12 | 11 | 11 |
+| `data/zeusPoses.test.js` | The right picture of Zeus for each favour (same edges), the neutral picture while the favour loads or if it is odd, and every pose has its 3 pictures | FE-32, NFR-12 | 17 | 17 |
+| `utils/favour.test.js` | Favour is always a whole number from 0 to 100. Saving Zeus's favour after a quiz answer, with a pretend server: the right number for the right player, never above 100 or below 0, nothing saved if the server can't give the current favour, nothing shown if the save failed | NFR-06, NFR-12 | 17 | 17 |
+| `data/avatars.test.js` | The 6 profile pictures are saved as the numbers the database uses (0 = owl ... 5 = phoenix) and load back as the same picture; anything unexpected from the server shows the owl | PP1-PP8, NFR-12 | 24 | 24 |
+| `utils/serverReplies.test.js` | How the Quiz and Profile read the server's replies: a normal reply (the same shape as Alex's and Nick's routes) and broken ones (empty, an error message, numbers written as text, favour above 100, gifts with no name, gods that don't exist). None of them break the page | NFR-12 | 28 | 28 |
+| **Total** | | | **142** | **142** |
+
+**Do the tests catch mistakes?** A test that can never fail proves nothing, so three mistakes
+were put into the code on purpose, one at a time, and taken out again afterwards:
+
+| Mistake put in on purpose | Tests that failed | After putting it back |
+|---|---|---|
+| Minimum age changed from 13 to 12 | 1: "refuses someone who turns 13 tomorrow" | 142 of 142 passed |
+| The edge between "Dislikes you" and "Neutral" moved from 33 to 32 | 2: the favour word for 33 **and** Zeus's picture for 33 (the picture is chosen from the word, so one mistake breaks two pages) | 142 of 142 passed |
+| The 0-100 limit taken out of saving favour | 2: "never saves more than 100" and "never saves less than 0" | 142 of 142 passed |
+
+**Code moved so it could be tested.** Some checks were written inside the pages, where a
+test can't reach them. They were moved, unchanged, into their own files: the username, date of
+birth, captcha and Log in password checks into `utils/checks.js`, and the Quiz and Profile
+reply readers into `utils/serverReplies.js`. Register, Log in, the Quiz and Profile were
+checked in the browser afterwards and show exactly the same messages and data as before.
+
+**What the unit tests don't cover:** how the pages look and what happens when you click (the
+browser tests above do that), the chat page (Nora's) and the server itself (Alex's and
+Nick's).
+
+---
+
 ## Lighthouse scores
 
 **Tested:** 29 November 2026, on `main`, commit `57d1fab`, phone mode
@@ -553,6 +611,9 @@ the problems that turned up and got fixed along the way:
 
 ## Final summary
 
+- **142 unit tests** (Vitest), all passing in under a second, for the form checks, the
+  favour rules, Zeus's pictures, the profile pictures and reading the server's replies. Three
+  mistakes put in on purpose were each caught by the right tests.
 - **139 tests** across 9 pages, the merged `main`, the whole journey with the real server and
   the "Zeus only" changes, **138 passed**. The one failure (J3, in the server code) passes now
   (Z18). Every page was also checked by hand on its key tests (the "By

@@ -5,6 +5,7 @@ import quizzes from '../data/quizzes.js';
 import {describeRelationship, FAVOUR_GOD} from '../utils/relationship.js';
 import {giftPicture} from '../utils/giftPictures.js';
 import {applyFavourChange} from '../utils/favour.js';
+import {readFavour, readRewardGift} from '../utils/serverReplies.js';
 import godIds from '../data/godIds.js';
 import './Quiz.css';
 
@@ -40,18 +41,6 @@ async function claimQuizReward(userID){
     body: JSON.stringify({userID}),
   });
   return response.json();
-}
-
-/** Zeus's favour from the server's reply, kept between 0 and 100, or null if it isn't a number (NFR-12). */
-function readFavour(reply){
-  const value = Array.isArray(reply) && reply[0] ? reply[0].favor : null;
-  return Number.isFinite(value) ? Math.min(100, Math.max(0, value)) : null;
-}
-
-/** The gift from the server's reward reply, or null if the reply doesn't make sense (NFR-12). */
-function readRewardGift(reply){
-  if (!reply || reply.inserted !== true || !reply.gift || typeof reply.gift.name !== 'string') {return null;}
-  return {name: reply.gift.name, group: reply.gift.group};
 }
 
 /** A short line under the score, so every result feels like progress. */

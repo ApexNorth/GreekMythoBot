@@ -4,7 +4,7 @@ import {getProfile, saveAvatar} from '../utils/demoServer.js';
 import {avatars, avatarPicture, avatarName, avatarToNumber, avatarFromNumber} from '../data/avatars.js';
 import {describeRelationship, FAVOUR_GOD} from '../utils/relationship.js';
 import {zeusPoses, poseForFavour} from '../data/zeusPoses.js';
-import godIds from '../data/godIds.js';
+import {readProfile} from '../utils/serverReplies.js';
 import {giftPicture} from '../utils/giftPictures.js';
 import CardCorners from '../components/CardCorners.jsx';
 import GoldDivider from '../components/GoldDivider.jsx';
@@ -51,49 +51,6 @@ async function savePicture(avatar, userID){
     body: JSON.stringify({avatar, userID}),
   });
   return response.json();
-}
-
-/**
- * The gods the player has met: the ones whose picture appeared while Zeus talked about them.
- * Accepts names ('Athena' / 'athena') or godIDs (3). Returns a list of lowercase names, or null if the server didn't say.
- * TODO BACKEND: the profile reply needs metGods (Nick, agreed 7 Dec); until then the page doesn't show met / not met.
- */
-function readMetGods(list){
-  if (!Array.isArray(list)) {return null;}
-  const names = Object.keys(godIds);
-  return list
-    .map((item) => (typeof item === 'number' ? names.find((name) => godIds[name] === item) : String(item).toLowerCase()))
-    .filter((name) => names.includes(name));
-}
-
-/** Turns the server's reply into the profile the page shows, or null if the reply doesn't make sense (NFR-12). */
-function readProfile(reply){
-  if (!reply || reply.ok !== true) {return null;}
-
-  // Keep only relationships that have a god name and a number, kept between 0 and 100
-  const levels = {};
-  if (Array.isArray(reply.relationships)){
-    reply.relationships.forEach((item) => {
-      if (item && typeof item.godName === 'string' && Number.isFinite(item.favor)){
-        levels[item.godName.toLowerCase()] = Math.min(100, Math.max(0, item.favor));
-      }
-    });
-  }
-
-  // Keep only gifts that have a name (giftName and groupName come from the database)
-  const gifts = Array.isArray(reply.gifts)
-    ? reply.gifts
-      .filter((gift) => gift && typeof gift.giftName === 'string' && gift.giftName !== '')
-      .map((gift) => ({name: gift.giftName, type: typeof gift.groupName === 'string' ? gift.groupName : ''}))
-    : [];
-
-  return {
-    username: typeof reply.username === 'string' ? reply.username : '',
-    avatar: avatarFromNumber(reply.avatar),
-    levels,
-    metGods: readMetGods(reply.metGods),
-    gifts,
-  };
 }
 
 /** One gift: its picture (or a gift box icon if we have no art for it), name and type. */

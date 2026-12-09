@@ -3,7 +3,7 @@ import {Link, useNavigate} from 'react-router-dom';
 import SingleInput from '../components/SingleInput.jsx';
 import CloudGate from '../components/CloudGate.jsx';
 import FormCard from '../components/FormCard.jsx';
-import {checkEmail, checkNewPassword, checkConfirmPassword} from '../utils/checks.js';
+import {checkEmail, checkNewPassword, checkConfirmPassword, checkUsername, checkDateOfBirth, checkCaptcha, todayAsText} from '../utils/checks.js';
 import './Registration.css';
 import {addUser} from '../../../backend/dbquery.js';
 
@@ -30,41 +30,6 @@ function generateCaptcha(){
 }
 
 const captchaCode = generateCaptcha();
-
-/** Returns an error message for the username, or '' if it's fine. */
-function checkUsername(value){
-  if (value.trim() === '') {return 'Please choose a username.';}
-  if (value.length < 3 || value.length > 20) {return 'Your username needs 3 to 20 characters.';}
-  if (!/^[A-Za-z0-9_]+$/.test(value)) {return 'Use only letters, numbers and _ (no spaces).';}
-  return '';
-}
-
-/** Returns today's date as 'YYYY-MM-DD' (the same format a date box gives us). */
-function todayAsText(){
-  const now = new Date();
-  const month = String(now.getMonth() + 1).padStart(2, '0');
-  const day = String(now.getDate()).padStart(2, '0');
-  return `${now.getFullYear()}-${month}-${day}`;
-}
-
-/** Returns an error message for the date of birth ('YYYY-MM-DD'), or '' if it's fine. */
-function checkDateOfBirth(value){
-  if (value === '') {return 'Please enter your date of birth.';}
-  if (value > todayAsText()) {return 'That date is in the future. Check it and try again.';}
-  if (value < '1900-01-01') {return 'Please check the year you were born.';}
-  // Players must be 13 or older (team decision, so we don't need a parent's consent under UK rules)
-  const today = todayAsText();
-  const thirteenYearsAgo = (Number(today.slice(0, 4)) - 13) + today.slice(4);
-  if (value > thirteenYearsAgo) {return 'Sorry, you need to be 13 or older to join The Descent.';}
-  return '';
-}
-
-
-/** Returns an error message if the captcha is empty, or ''. The server checks if it's right. */
-function checkCaptcha(value){
-  if (value.trim() === '') {return 'Please type the code you see above.';}
-  return '';
-}
 
 /**
  * Sends the new account to the server. The server replies with
