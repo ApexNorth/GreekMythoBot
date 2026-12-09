@@ -3,15 +3,8 @@ import {Link, useNavigate} from 'react-router-dom';
 import SingleInput from '../components/SingleInput.jsx';
 import CloudGate from '../components/CloudGate.jsx';
 import FormCard from '../components/FormCard.jsx';
-import {checkEmail} from '../utils/checks.js';
+import {checkEmail, checkPassword} from '../utils/checks.js';
 import {fetchUser} from '../../../backend/dbquery.js';
-
-
-/** Returns an error message if the password is empty, or ''. The server checks if it's right. */
-function checkPassword(value){
-  if (value === '') {return 'Please enter your password.';}
-  return '';
-}
 
 /**
  * Sends the email and password to the server. Returns the player {userID, username, avatar}

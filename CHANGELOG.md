@@ -9,6 +9,29 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 9 December 2026: Unit tests for the Register and Log in checks (George)
+
+**Changed**
+- The username, date of birth and captcha checks (from `Registration.jsx`), the "is the
+  password box empty" check (from `Login.jsx`) and `todayAsText` now live in
+  `frontend/src/utils/checks.js` with the other form checks. They were hidden inside the
+  pages, so they couldn't be tested on their own. The code is exactly the same and both
+  pages show the same messages as before (checked in the browser).
+
+**Added**
+- 23 more unit tests in `checks.test.js` (45 in total): the username length edges (2 and 21
+  characters refused, 3 and 20 accepted) and characters, the captcha and Log in password
+  boxes, and the dates. The date tests pretend today is 9 December 2026, so they give the
+  same result on any day: tomorrow is "in the future", 31 December 1899 is too old but
+  1 January 1900 is fine, and someone who turns 13 today can join but someone who turns 13
+  tomorrow can't (R7, the minimum age). To check the tests can catch a mistake, the age was
+  changed to 12 on purpose: the "turns 13 tomorrow" test failed, then passed again once 13
+  was put back.
+
+**Fixed**
+- The first unit test entry below said the email test was R4 in the testing log; it is R3
+  (R4 is the username rules).
+
 ## 9 December 2026: Unit tests for the form checks (George)
 
 **Added**
@@ -19,7 +42,7 @@ Headings to use under each date: **Added** (new things), **Changed**
 - `frontend/src/utils/checks.test.js`: 22 tests for the email, new password and confirm
   password checks used by Register, Log in and Reset password. They test each rule, empty and
   spaces-only boxes, and the edges of the password length (7 characters refused, 8 accepted).
-  The expected messages come from FE-03 and the testing log (R4, R5, R6), not from the code.
+  The expected messages come from FE-03 and the testing log (R3, R5, R6), not from the code.
   To check the tests can really catch a mistake, the 8-character rule was changed to 7 on
   purpose: the length test failed, then passed again once the rule was put back.
 

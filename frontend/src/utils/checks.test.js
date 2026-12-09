@@ -1,10 +1,14 @@
 /**
  * Unit tests for the form checks in checks.js (Register, Log in, Reset password).
  * The expected messages come from FE-03 (a clear message when something is wrong) and the
- * testing log (R4 email, R5 password rules, R6 passwords match). Run them with: npm test
+ * testing log: R3 email, R4 username, R5 password rules, R6 passwords match, R7 date of birth
+ * and minimum age 13, R2/L2 empty boxes. Run them with: npm test
  */
-import {describe, test, expect} from 'vitest';
-import {checkEmail, checkNewPassword, checkConfirmPassword} from './checks.js';
+import {describe, test, expect, beforeEach, afterEach, vi} from 'vitest';
+import {
+  checkEmail, checkNewPassword, checkConfirmPassword, checkPassword,
+  checkUsername, todayAsText, checkDateOfBirth, checkCaptcha,
+} from './checks.js';
 
 const BAD_EMAIL = "That doesn't look like an email. Try something like name@example.com.";
 
@@ -98,5 +102,116 @@ describe('checkConfirmPassword', () => {
 
   test('treats capital and small letters as different', () => {
     expect(checkConfirmPassword('Olympus!1', 'olympus!1')).toBe("The passwords don't match.");
+  });
+});
+
+describe('checkPassword (Log in)', () => {
+  test('asks for the password when the box is empty', () => {
+    expect(checkPassword('')).toBe('Please enter your password.');
+  });
+
+  test('accepts any password that isn\'t empty, because only the server knows if it is right', () => {
+    expect(checkPassword('anything')).toBe('');
+  });
+});
+
+describe('checkUsername', () => {
+  test('accepts letters, numbers and _', () => {
+    expect(checkUsername('Hermes_1')).toBe('');
+  });
+
+  test('asks for a username when the box is empty or only has spaces', () => {
+    expect(checkUsername('')).toBe('Please choose a username.');
+    expect(checkUsername('   ')).toBe('Please choose a username.');
+  });
+
+  // Boundaries: the rule is 3 to 20 characters, so test just inside and just outside both ends
+  test.each([
+    ['2 characters', 'Ze', 'Your username needs 3 to 20 characters.'],
+    ['3 characters', 'Zeu', ''],
+    ['20 characters', 'a'.repeat(20), ''],
+    ['21 characters', 'a'.repeat(21), 'Your username needs 3 to 20 characters.'],
+  ])('%s', (_reason, username, expected) => {
+    expect(checkUsername(username)).toBe(expected);
+  });
+
+  test.each([
+    ['a space', 'Zeus King'],
+    ['a symbol', 'Zeus!'],
+    ['a letter with an accent', 'Zoë_1'],
+  ])('rejects a username with %s', (_reason, username) => {
+    expect(checkUsername(username)).toBe('Use only letters, numbers and _ (no spaces).');
+  });
+});
+
+describe('checkCaptcha', () => {
+  test('asks for the code when the box is empty or only has spaces', () => {
+    expect(checkCaptcha('')).toBe('Please type the code you see above.');
+    expect(checkCaptcha('  ')).toBe('Please type the code you see above.');
+  });
+
+  test('accepts any code, because the server checks if it is right', () => {
+    expect(checkCaptcha('Lo2fOu')).toBe('');
+  });
+});
+
+// The date checks depend on today's date, so these tests pretend today is 9 December 2026
+describe('dates (today is 9 December 2026)', () => {
+  beforeEach(() => {
+    vi.useFakeTimers({toFake: ['Date']});
+    vi.setSystemTime(new Date(2026, 11, 9, 12, 0));
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  test('todayAsText gives the date the way a date box does', () => {
+    expect(todayAsText()).toBe('2026-12-09');
+  });
+
+  test('todayAsText adds a 0 to single-digit months and days', () => {
+    // Arrange: a day in March
+    vi.setSystemTime(new Date(2026, 2, 5, 12, 0));
+
+    // Act
+    const today = todayAsText();
+
+    // Assert
+    expect(today).toBe('2026-03-05');
+  });
+
+  test('asks for a date of birth when the box is empty', () => {
+    expect(checkDateOfBirth('')).toBe('Please enter your date of birth.');
+  });
+
+  test('refuses a date in the future (tomorrow)', () => {
+    expect(checkDateOfBirth('2026-12-10')).toBe('That date is in the future. Check it and try again.');
+  });
+
+  // Boundary: 1 January 1900 is the earliest date allowed
+  test('refuses 31 December 1899', () => {
+    expect(checkDateOfBirth('1899-12-31')).toBe('Please check the year you were born.');
+  });
+
+  test('accepts 1 January 1900', () => {
+    expect(checkDateOfBirth('1900-01-01')).toBe('');
+  });
+
+  // Boundary: the minimum age is 13 (R7), so the day someone turns 13 is the edge
+  test('accepts someone who turns 13 today', () => {
+    expect(checkDateOfBirth('2013-12-09')).toBe('');
+  });
+
+  test('refuses someone who turns 13 tomorrow (still 12 today)', () => {
+    expect(checkDateOfBirth('2013-12-10')).toBe('Sorry, you need to be 13 or older to join The Descent.');
+  });
+
+  test('refuses a baby born today', () => {
+    expect(checkDateOfBirth('2026-12-09')).toBe('Sorry, you need to be 13 or older to join The Descent.');
+  });
+
+  test('accepts an older teenager', () => {
+    expect(checkDateOfBirth('2010-05-01')).toBe('');
   });
 });
