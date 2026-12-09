@@ -9,6 +9,52 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 9 December 2026: Gift info on the Profile page (George)
+
+**Added**
+- Hover over a gift on the Profile (or Tab to it, or tap it) to see what it is, what
+  offering it to Zeus does, and how you got it, e.g. "A bronze tool for measuring the stars
+  and telling the time. Lorecraft: not Zeus's kind of gift. Offering it lowers his favour by
+  16. Earned by scoring 3 or more in a quiz." The box opens above the gift, so it doesn't
+  run off the bottom of the page.
+- `data/giftDescriptions.js`: a short line for each of the 43 gifts, because the database
+  only stores a gift's name, value and group.
+- Which group Zeus likes comes from the server (GET /api/god/getGod), and the favour number
+  is the gift's real value, so the box says exactly what the chat's offering will do.
+- `readProfile` now keeps each gift's value; 1 new unit test (152 in total).
+
+**Not yet**
+- The server doesn't save which god's quiz a gift came from, so the box says "Earned by
+  scoring 3 or more in a quiz" (true, because quizzes are the only way to get a gift). A
+  `TODO BACKEND` note marks where "Earned in Athena's quiz" would go once it is saved.
+
+## 9 December 2026: God info on the Profile page (George)
+
+**Added**
+- Hover over one of the other gods on the Profile (or Tab to them, or tap them) to see who
+  they are and their symbols, e.g. "Goddess of Wisdom and Strategy. Symbols: Owl, olive tree
+  and shield." It uses the same god details as the god profile pages.
+- `components/HoverInfo.jsx`: one small reusable info box. It opens on hover, keyboard focus
+  or a tap, stays open while you move onto it, closes with Escape, and screen readers read
+  the same text, because hover-only boxes can't be used with a keyboard or on a phone
+  (WCAG 1.4.13). A closed box takes no room, so it can't cause sideways scrolling on phones.
+
+## 9 December 2026: "Skip to main content" link (George)
+
+**Added**
+- Pressing Tab on any page now first shows a "Skip to main content" link in the top corner.
+  It moves the keyboard focus straight past the navbar to the page itself, so keyboard users
+  don't have to go through the navbar links on every page (WCAG 2.4.1). On the Gods page,
+  which has no main section yet, it goes to the page heading. Hidden for everyone else.
+
+**Checked**
+- An accessibility check of every page (home, register, log in, forgot and reset password,
+  Gods, god profile, chat, quiz, Profile): every picture has alt text (described where it
+  matters, empty where it is only decoration or the name is written next to it), every
+  button and link has a name, every box has a label, and there are no repeated ids. Left
+  for Nora (her files): the god beside Zeus in the chat isn't announced to screen readers,
+  the Gods page has no `<main>`, and its pictures' alt text repeats the card names.
+
 ## 9 December 2026: Zeus's quiz offers open the quiz, and the chat is kept (George)
 
 **Added**

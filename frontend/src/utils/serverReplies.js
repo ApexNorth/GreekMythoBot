@@ -54,11 +54,15 @@ export function readProfile(reply){
     });
   }
 
-  // Keep only gifts that have a name (giftName and groupName come from the database)
+  // Keep only gifts that have a name (giftName, groupName and giftValue come from the database)
   const gifts = Array.isArray(reply.gifts)
     ? reply.gifts
       .filter((gift) => gift && typeof gift.giftName === 'string' && gift.giftName !== '')
-      .map((gift) => ({name: gift.giftName, type: typeof gift.groupName === 'string' ? gift.groupName : ''}))
+      .map((gift) => ({
+        name: gift.giftName,
+        type: typeof gift.groupName === 'string' ? gift.groupName : '',
+        value: Number.isFinite(gift.giftValue) ? gift.giftValue : null,
+      }))
     : [];
 
   return {

@@ -138,3 +138,30 @@
     transition: none;
   }
 }
+
+/* "Skip to main content": off screen until it gets keyboard focus, then shown over the navbar */
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 10;
+  padding: 10px 16px;
+  background: #e5b94c;
+  border: 2px solid #1c2130;
+  border-radius: 20px;
+  color: #1c2130;
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+  outline: 2px solid #f8eddb;
+  outline-offset: 2px;
+}
+
+/* The main part gets the focus after a skip; it isn't something you click, so no outline box around it */
+main:focus {
+  outline: none;
+}
