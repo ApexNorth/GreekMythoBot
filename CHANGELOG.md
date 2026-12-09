@@ -9,6 +9,21 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 9 December 2026: Unit tests for reading the server's replies (George)
+
+**Changed**
+- The code that reads the server's replies on the Quiz (`readFavour`, `readRewardGift`) and
+  the Profile (`readProfile`, `readMetGods`) now lives in `frontend/src/utils/serverReplies.js`.
+  It was hidden inside the pages, so it couldn't be tested on its own. The code is exactly the
+  same, and both pages still show the real favour, gifts and picture from the server (checked
+  in the browser with a local test player).
+
+**Added**
+- `utils/serverReplies.test.js` (28 tests, 134 in total): each reader gets a normal reply (the
+  same shape as Alex's and Nick's routes) and broken ones: empty, an error message, numbers
+  written as text, favour above 100, gifts with no name, gods that don't exist. None of them
+  break the page; they are left out or replaced (NFR-12: don't break on unexpected data).
+
 ## 9 December 2026: Unit tests for favour, Zeus's poses and the profile pictures (George)
 
 **Added**
