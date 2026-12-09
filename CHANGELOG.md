@@ -9,6 +9,25 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 9 December 2026: Testing log for the 9 December changes (George)
+
+**Added**
+- Testing log section "Chat quiz link, Profile info boxes and the reading pages" (tests D1-D25),
+  run on `main` with the real server: starting a quiz from Zeus's chat and coming back to the same
+  conversation, the Profile's god and gift info boxes (checked against the server's values), the
+  skip link, the footer on all 13 pages, About, Privacy, Terms, the Register links and Page not
+  found. All 25 passed (D9 after its fix).
+- 5 screenshots in `docs/testing/screenshots/`.
+
+**Changed**
+- Lighthouse run again on every page (9 December): 100 for accessibility, best practices and SEO
+  on all our pages, up from 96 / 83 on 29 November. Nora's Gods page: 96 (no main landmark).
+- Unit tests: 152 (was 142), totals: 164 browser tests, 163 passed.
+
+**Found and fixed**
+- D9: on the Profile, a god's info box opened over the god below it. Fixed (see the entry below)
+  and tested again: passed.
+
 ## 9 December 2026: Profile info opens inside each god and gift (George)
 
 **Fixed**
