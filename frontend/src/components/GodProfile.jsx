@@ -21,6 +21,7 @@ function GodProfile() {
 
     return (
         <main
+            id="main"
             className={`god-profile-page ${god}-profile-page`}
             onMouseMove={(event) => moveParallax(event, scenes[god])}
             onMouseLeave={(event) => resetParallax(event, scenes[god])}

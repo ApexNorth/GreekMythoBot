@@ -214,7 +214,7 @@ function GodQuiz({id, userID}){
   };
 
   return (
-    <main className="quiz-page">
+    <main id="main" className="quiz-page">
       <SelectionParallax era={quiz ? quiz.era : 'Olympians'} />
 
       <section className="quiz-card" aria-labelledby="quiz-title">

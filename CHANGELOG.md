@@ -9,6 +9,59 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 9 December 2026: Skip link has a proper target on every page (George)
+
+**Fixed**
+- Each page's main area now has `id="main"`, so the "Skip to main content" link points at
+  something real. It already worked (it moves focus with code), but Lighthouse marked pages
+  down for it (Register scored 98 for accessibility). Added to the homepage, the form pages,
+  Profile, the quiz, and Nora's chat and god profile pages (one attribute each). The Gods page
+  has no `<main>` yet, so the link goes to its heading there.
+
+## 9 December 2026: Terms of Use, real links on Register, and a Page not found screen (George)
+
+**Added**
+- A Terms of Use page (`/terms`) in plain words: 13 and over, be respectful and keep personal
+  details out of the chat, Zeus is a character (and AI replies can be wrong), gifts and favour
+  have no real value, how to delete your account, and that the site is a student project.
+- A "Page not found" screen for any address the site doesn't have, with a link back to the
+  homepage. Before, a mistyped address showed an empty page (NFR-06).
+
+**Changed**
+- The Register checkbox now links to the Terms and the Privacy Policy. Before, you had to agree
+  to two pages that didn't exist. The links open in a new tab, so nothing you've typed in the
+  form is lost, and screen readers are told "opens in a new tab".
+
+## 9 December 2026: Privacy Policy page (George)
+
+**Added**
+- A Privacy Policy page (`/privacy`), written for teenagers in plain words, as the ICO
+  Children's Code asks. It starts with "the short version", then a table of everything the
+  server saves and why (email, username, hashed password, date of birth, join date, profile
+  picture, the chat with Zeus, favour, offerings and gifts), what we never ask for, cookies (none)
+  and how Delete account removes everything.
+- It explains the AI helper honestly: only if you say yes when Zeus offers to "consult a power
+  even mightier", the server sends OpenAI your username, your age and your recent messages with
+  Zeus. Never your email, password or date of birth. Checked against the backend code so the page
+  only says true things.
+
+## 9 December 2026: About page (George)
+
+**Added**
+- An About page (`/about`): what The Descent is, what you can do, who it's for (13+), how Zeus
+  answers (written by the team, with the AI helper only if you say yes), a note that myths have
+  more than one version, and that it's a student project with no ads and nothing to buy.
+
+## 9 December 2026: Footer on every page (George)
+
+**Added**
+- A footer on every page with links to About, Privacy and Terms, and "A Bournemouth University
+  student project, 2026", so the reading pages are always one click away. On Zeus's chat page it
+  sits just below the chat, where you scroll to see it.
+- `components/InfoPage.jsx`: one shared layout (navy card on Mount Olympus) for the About,
+  Privacy, Terms and Page not found pages, so they look the same and the code isn't repeated.
+  Footer links open the new page at the top straight away.
+
 ## 9 December 2026: Gift info on the Profile page (George)
 
 **Added**
