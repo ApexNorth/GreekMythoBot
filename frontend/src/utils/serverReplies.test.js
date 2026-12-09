@@ -1,11 +1,11 @@
 /**
- * Unit tests for serverReplies.js: how the Quiz and Profile pages read the server's replies.
+ * Unit tests for serverReplies.js: how the chat, Quiz and Profile pages read the server's replies.
  * Each reader gets a good reply and broken ones (missing, wrong type, out of range), because
  * NFR-12 says the pages must not break on unexpected data from the server. The good replies
  * have the same shape as Alex's and Nick's routes. Run them with: npm test
  */
 import {describe, test, expect} from 'vitest';
-import {readFavour, readRewardGift, readMetGods, readProfile} from './serverReplies.js';
+import {readFavour, readRewardGift, readMetGods, readProfile, readQuizGod} from './serverReplies.js';
 
 describe('readFavour (GET /api/user/userRelationship)', () => {
   test('reads the favour from a normal reply', () => {
@@ -138,5 +138,38 @@ describe('readProfile (GET /api/user/profile)', () => {
     const profile = readProfile({ok: true, username: 42, avatar: 9});
     expect(profile.username).toBe('');
     expect(profile.avatar).toBe('owl');
+  });
+});
+
+describe('readQuizGod (quizState in a chat reply, POST /api/chat/message)', () => {
+  test('reads the god whose quiz Zeus offered', () => {
+    // Arrange: Nick's reply after the player picks Athena
+    const reply = {message: 'Magnificent!', nextState: null, godState: 'athena', quizState: 'athena'};
+
+    // Act
+    const god = readQuizGod(reply);
+
+    // Assert
+    expect(god).toBe('athena');
+  });
+
+  test('works for a Titan and a Primordial too', () => {
+    expect(readQuizGod({quizState: 'kronos'})).toBe('kronos');
+    expect(readQuizGod({quizState: 'ouranos'})).toBe('ouranos');
+  });
+
+  test('copes with capitals and spaces', () => {
+    expect(readQuizGod({quizState: ' Athena '})).toBe('athena');
+  });
+
+  test.each([
+    ['a normal reply with no quiz', {message: 'Hello', quizState: null}],
+    ['no quizState at all', {message: 'Hello'}],
+    ['a god we have no quiz for', {quizState: 'bob'}],
+    ['a name that would trick a plain lookup', {quizState: 'constructor'}],
+    ['a number', {quizState: 3}],
+    ['nothing', null],
+  ])('gives null for %s, so no quiz button appears', (_reason, reply) => {
+    expect(readQuizGod(reply)).toBeNull();
   });
 });

@@ -9,6 +9,27 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 9 December 2026: Zeus's quiz offers open the quiz, and the chat is kept (George)
+
+**Added**
+- When you ask Zeus to quiz you ("quiz me", "test me") and pick a god, his reply now has a
+  **"Start <god>'s quiz →"** button under it. Nick's server already said which god in each
+  reply (`quizState`, e.g. `athena`), but the chat page didn't use it, so nothing happened.
+  The button appears once Zeus has finished his line, so you can read it first, and the
+  quiz's back link says "Back to Zeus's Chat". It works for all 18 gods.
+- `readQuizGod` in `utils/serverReplies.js` reads `quizState` and only gives back a god we
+  have a quiz for, so a strange reply never shows a broken button (NFR-12). 9 new unit tests
+  (151 in total).
+
+**Changed**
+- Going from the chat to a quiz and back no longer loses the conversation. Before, only the
+  last 10 messages came back from the server, the god beside Zeus disappeared and the
+  conversation started over. Now every message, the guest god and where you were in the
+  conversation come back, and nothing types itself out again. This is only kept while the
+  site is open and for the same player (nothing is saved in the browser); after a refresh
+  the last 10 messages load from the server as before. The Take Quiz button uses the same
+  code.
+
 ## 9 December 2026: Unit tests in the testing log and the README (George)
 
 **Added**
