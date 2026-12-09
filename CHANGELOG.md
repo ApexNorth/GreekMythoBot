@@ -9,6 +9,20 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 9 December 2026: Terms of Use, real links on Register, and a Page not found screen (George)
+
+**Added**
+- A Terms of Use page (`/terms`) in plain words: 13 and over, be respectful and keep personal
+  details out of the chat, Zeus is a character (and AI replies can be wrong), gifts and favour
+  have no real value, how to delete your account, and that the site is a student project.
+- A "Page not found" screen for any address the site doesn't have, with a link back to the
+  homepage. Before, a mistyped address showed an empty page (NFR-06).
+
+**Changed**
+- The Register checkbox now links to the Terms and the Privacy Policy. Before, you had to agree
+  to two pages that didn't exist. The links open in a new tab, so nothing you've typed in the
+  form is lost, and screen readers are told "opens in a new tab".
+
 ## 9 December 2026: Privacy Policy page (George)
 
 **Added**

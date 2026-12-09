@@ -17,6 +17,8 @@ import {getProfile} from './utils/demoServer.js';
 import GodProfile from './components/GodProfile.jsx';
 import About from './routes/About.jsx';
 import Privacy from './routes/Privacy.jsx';
+import Terms from './routes/Terms.jsx';
+import NotFound from './routes/NotFound.jsx';
 import './App.css';
 
 function test(test){
@@ -78,6 +80,7 @@ function App() {
         {/* Reading pages anyone can open, linked from the footer */}
         <Route path="/about" element={<About />} />
         <Route path="/privacy" element={<Privacy />} />
+        <Route path="/terms" element={<Terms />} />
 
         {/* Players must log in before accessing god selection or chat */}
         <Route
@@ -106,6 +109,9 @@ function App() {
           path="/profile"
           element={isLoggedIn ? <Profile userID={userID} onLogout={handleLogout} onAvatarChange={setAvatar} /> : <Navigate to="/login" replace />}
         />
+
+        {/* Any other address: a friendly message instead of a blank page */}
+        <Route path="*" element={<NotFound />} />
       </Routes>
 
       <Footer />
