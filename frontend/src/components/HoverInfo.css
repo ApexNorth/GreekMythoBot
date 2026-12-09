@@ -1,0 +1,71 @@
+/* The item the info belongs to: the box is placed just underneath it */
+.hover-info {
+  position: relative;
+  cursor: help;
+}
+
+.hover-info:focus-visible {
+  outline: 2px solid #e5b94c;
+  outline-offset: 2px;
+}
+
+/* The info box: the same width as the item, so it never pokes off the side of a phone screen.
+   Hidden with display: none, so a closed box takes no room and can't cause sideways scrolling. */
+.hover-info-box {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 5;
+
+  padding: 10px 12px;
+  background: #151a2a;
+  border: 1px solid #e9c56b;
+  border-radius: 8px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+
+  color: #f8eddb;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  text-align: left;
+  cursor: auto;
+}
+
+/* An invisible strip over the gap, so the pointer can move from the item onto the box without it closing */
+.hover-info-box::before {
+  content: '';
+  position: absolute;
+  top: -9px;
+  left: 0;
+  right: 0;
+  height: 9px;
+}
+
+/* Opening above the item instead (the invisible strip moves underneath the box) */
+.hover-info-above > .hover-info-box {
+  top: auto;
+  bottom: calc(100% + 8px);
+}
+
+.hover-info-above > .hover-info-box::before {
+  top: auto;
+  bottom: -9px;
+}
+
+.hover-info-open {
+  display: block;
+}
+
+.hover-info-box p {
+  margin: 0;
+}
+
+.hover-info-box p + p {
+  margin-top: 6px;
+}
+
+.hover-info-title {
+  color: #e9c56b;
+  font-weight: 700;
+}

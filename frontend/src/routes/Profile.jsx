@@ -5,6 +5,8 @@ import {avatars, avatarPicture, avatarName, avatarToNumber, avatarFromNumber} fr
 import {describeRelationship, FAVOUR_GOD} from '../utils/relationship.js';
 import {zeusPoses, poseForFavour} from '../data/zeusPoses.js';
 import {readProfile} from '../utils/serverReplies.js';
+import {godDetails} from '../data/godDetails.js';
+import HoverInfo from '../components/HoverInfo.jsx';
 import {giftPicture} from '../utils/giftPictures.js';
 import CardCorners from '../components/CardCorners.jsx';
 import GoldDivider from '../components/GoldDivider.jsx';
@@ -165,21 +167,32 @@ function ZeusCard({level}){
 function GodStatus({name, isMet}){
   const id = name.toLowerCase();
   const rowClass = isMet === null ? '' : isMet ? ' god-row-met' : ' god-row-new';
+  const details = godDetails[id];
+
+  // Hover, Tab or tap shows who the god is (from the same details as the god profile pages)
+  const info = details && (
+    <>
+      <p className="hover-info-title">{details.description}</p>
+      <p>Symbols: {details.symbols}.</p>
+    </>
+  );
 
   return (
-    <li className={`god-row${rowClass}`}>
-      {/* Decorative: the god's name is written right next to it (greyed out until you've met them) */}
-      <img className="god-row-picture" src={godPictures[`../assets/profile/${id}.webp`]} alt="" width="64" height="64"/>
+    <li>
+      <HoverInfo className={`god-row${rowClass}`} info={info}>
+        {/* Decorative: the god's name is written right next to it (greyed out until you've met them) */}
+        <img className="god-row-picture" src={godPictures[`../assets/profile/${id}.webp`]} alt="" width="64" height="64"/>
 
-      <div className="god-row-info">
-        <h4>{name}</h4>
-        {isMet !== null && (
-          <p className="god-row-word">
-            <FeatherIcon/>
-            {isMet ? "Met in Zeus's chat" : 'Not met yet'}
-          </p>
-        )}
-      </div>
+        <div className="god-row-info">
+          <h4>{name}</h4>
+          {isMet !== null && (
+            <p className="god-row-word">
+              <FeatherIcon/>
+              {isMet ? "Met in Zeus's chat" : 'Not met yet'}
+            </p>
+          )}
+        </div>
+      </HoverInfo>
     </li>
   );
 }

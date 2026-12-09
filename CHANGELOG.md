@@ -9,6 +9,17 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 9 December 2026: God info on the Profile page (George)
+
+**Added**
+- Hover over one of the other gods on the Profile (or Tab to them, or tap them) to see who
+  they are and their symbols, e.g. "Goddess of Wisdom and Strategy. Symbols: Owl, olive tree
+  and shield." It uses the same god details as the god profile pages.
+- `components/HoverInfo.jsx`: one small reusable info box. It opens on hover, keyboard focus
+  or a tap, stays open while you move onto it, closes with Escape, and screen readers read
+  the same text, because hover-only boxes can't be used with a keyboard or on a phone
+  (WCAG 1.4.13). A closed box takes no room, so it can't cause sideways scrolling on phones.
+
 ## 9 December 2026: "Skip to main content" link (George)
 
 **Added**
