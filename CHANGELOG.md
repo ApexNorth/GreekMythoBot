@@ -9,6 +9,13 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 9 December 2026: About page (George)
+
+**Added**
+- An About page (`/about`): what The Descent is, what you can do, who it's for (13+), how Zeus
+  answers (written by the team, with the AI helper only if you say yes), a note that myths have
+  more than one version, and that it's a student project with no ads and nothing to buy.
+
 ## 9 December 2026: Footer on every page (George)
 
 **Added**
