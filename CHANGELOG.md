@@ -9,6 +9,17 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 9 December 2026: Unit tests in the testing log and the README (George)
+
+**Added**
+- A "Unit tests (Vitest)" section in `docs/testing/testing-log.md`: what each of the 6 test
+  files checks, which requirement or test ID it comes from, the results (142 of 142 passed on
+  9 December, commit `c855b26`), the three mistakes put in on purpose to show the tests catch
+  them, and what the unit tests don't cover. "How we test", the summary and the final summary
+  mention them too, so the report can point to one place.
+- A "Running the tests" section in the README, so everyone on the team knows to run
+  `npm test` in the `frontend` folder before pushing a change to a tested file.
+
 ## 9 December 2026: Unit tests for saving Zeus's favour (George)
 
 **Added**
