@@ -9,6 +9,19 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 9 December 2026: Privacy Policy page (George)
+
+**Added**
+- A Privacy Policy page (`/privacy`), written for teenagers in plain words, as the ICO
+  Children's Code asks. It starts with "the short version", then a table of everything the
+  server saves and why (email, username, hashed password, date of birth, join date, profile
+  picture, the chat with Zeus, favour, offerings and gifts), what we never ask for, cookies (none)
+  and how Delete account removes everything.
+- It explains the AI helper honestly: only if you say yes when Zeus offers to "consult a power
+  even mightier", the server sends OpenAI your username, your age and your recent messages with
+  Zeus. Never your email, password or date of birth. Checked against the backend code so the page
+  only says true things.
+
 ## 9 December 2026: About page (George)
 
 **Added**

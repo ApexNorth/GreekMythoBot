@@ -16,6 +16,7 @@ import {DEFAULT_AVATAR, avatarFromNumber} from './data/avatars.js';
 import {getProfile} from './utils/demoServer.js';
 import GodProfile from './components/GodProfile.jsx';
 import About from './routes/About.jsx';
+import Privacy from './routes/Privacy.jsx';
 import './App.css';
 
 function test(test){
@@ -76,6 +77,7 @@ function App() {
 
         {/* Reading pages anyone can open, linked from the footer */}
         <Route path="/about" element={<About />} />
+        <Route path="/privacy" element={<Privacy />} />
 
         {/* Players must log in before accessing god selection or chat */}
         <Route
