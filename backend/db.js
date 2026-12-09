@@ -39,19 +39,26 @@ SELECT ?, godID, 50 FROM god;
   updateFavor: db.prepare(`
 UPDATE userRelationship SET favor = MAX(0, MIN(100, ?)) WHERE userID = ? AND godID = ?;
 `),
+  updateOfferingsMade: db.prepare(`  
+UPDATE userRelationship SET offeringsMade = ? WHERE userID = ? AND godID = ?;
+`),
   userRelationship: db.prepare(`
-SELECT godName, favor
+SELECT godName, favor, offeringsMade
 FROM userRelationship AS ur
 JOIN god AS g
 ON g.godID = ur.godID
 WHERE ur.userID = ? AND ur.godID = ?;
 `),
   userRelationships: db.prepare(`
-SELECT godName, favor
+SELECT godName, favor, offeringsMade
 FROM userRelationship AS ur
 JOIN god as g
 ON g.godID = ur.godID
 WHERE ur.userID = ?;
+`),
+  updateRelationship: db.prepare(`
+UPDATE userRelationship SET favor = MAX(0, MIN(100, ?)), offeringsMade = ?
+WHERE userID = ? AND godID = ?;
 `),
   userProfile: db.prepare(`
 SELECT g.giftID, g.giftName, CAST(g.giftValue AS INTEGER) AS giftValue, gg.groupName, COUNT(*) AS giftCount
