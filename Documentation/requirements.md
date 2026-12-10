@@ -12,7 +12,9 @@ The frontend will be developed using React and will communicate with the Express
 
 ---
 ## Functional Requirements
-Functional requirements describe what the application must do:
+Functional requirements describe what the application must do. They are grouped by the part of the website they belong to.
+
+### Account Management
 
 | ID | Requirement | MoSCoW | Reason | How it will be tested |
 |---|---|---|---|---|
@@ -20,8 +22,18 @@ Functional requirements describe what the application must do:
 | FE-02 | The system shall provide a login form for registered users. | Must | Allow users to access their account. | Log in using valid details. |
 | FE-03 | The system shall display an error message when registration or login is unsuccessful. | Must | Helps users understand what went wrong. | Enter incorrect details and check that an appropriate error message appears. |
 | FE-04 | The system shall provide an option for users to log out. | Must | Allows users to end their session. | Log in, select log out and check that the user is logged out. |
+
+### Application Introduction
+
+| ID | Requirement | MoSCoW | Reason | How it will be tested |
+|---|---|---|---|---|
 | FE-05 | The system shall display an opening screen when the website loads. | Must | Gives users a starting point. | Open the website and check the initial screen. |
 | FE-06 | The system shall animate clouds opening to reveal the god selection screen. | Should | Makes the introduction more engaging. | Check that the animation plays correctly. |
+
+### Character Selection and Navigation
+
+| ID | Requirement | MoSCoW | Reason | How it will be tested |
+|---|---|---|---|---|
 | FE-07 | The system shall display selectable cards for the available Greek gods. | Must | Allows users to choose who they want to interact with. | Check that all configured cards appear. |
 | FE-08 | Each god selection card shall display the god’s name and an image. | Must | Helps users recognize the characters. | Check each card’s content. |
 | FE-09 | The system shall open the selected god’s conversation page when their card is clicked. | Must | Allows users to begin conversation. | Select different gods and check the correct page opens. |
@@ -29,6 +41,11 @@ Functional requirements describe what the application must do:
 | FE-11 | The system shall allow users to return to the god selection screen. | Must | Allows users to explore other gods. | Open a conversation, return to the selection screen and choose another god. |
 | FE-12 | The system shall display the cloud transition when returning from a conversation to the god selection screen. | Should | Keep the navigation visually consistent. | Return from a conversation and check that the clouds close and reopen correctly. |
 | FE-13 | The system shall allow users to explore gods from the Olympian, Titan and Primordial groups. | Must | Allows users to explore different areas of Greek mythology. | Navigate between the groups and check that the correct gods are displayed. |
+
+### Conversational Interface
+
+| ID | Requirement | MoSCoW | Reason | How it will be tested |
+|---|---|---|---|---|
 | FE-14 | The system shall display a chat interface for the selected Greek god. | Must | Allows users to communicate with the character. | Select different gods and check that the correct chat interface opens. |
 | FE-15 | The system shall provide a text input field where users can type their own messages. | Must | Allows users to ask questions freely. | Type a message and check that the input field works correctly. |
 | FE-16 | The system shall allow users to send messages using a send button or the Enter key. | Must | Makes sending messages simple. | Send messages using both methods and check they are submitted. |
@@ -41,11 +58,21 @@ Functional requirements describe what the application must do:
 | FE-23 | The system shall provide an option to restart the conversation with the selected god. | Should | Allows users to explore the conversation again. | Start a conversation, restart it and check that it returns to the beginning. |
 | FE-24 | The system shall provide simple instructions for example questions to help users start a conversation. | Could | Help users who are unsure what to ask. | Open a new conversation and check that the guidance is visible. |
 | FE-25 | The system shall provide an option to retry when message fails to send. | Should | Allows users to continue after a connection problem. | Disconnect the backend, send a message and check that a retry option appears. |
+
+### Gift and Relationship System
+
+| ID | Requirement | MoSCoW | Reason | How it will be tested |
+|---|---|---|---|---|
 | FE-26 | The system shall display the available gifts that users can give to a god. | Must | Allows users to see which gifts they can choose from. | Open the gift section and check that the available gifts appear. |
 | FE-27 | The system shall allow users to select and give a gift to their chosen god. | Must | Provides another way for users to interact with the gods. | Select a gift and check that it is submitted successfully. |
 | FE-28 | The system shall display the updated relationship level after a gift is given. | Must | Shows users how their actions affect the relationship. | Give different gifts and check that the relationship level updates correctly. |
 | FE-29 | The system shall display a message when a god refuses to continue the conversation because the relationship level is too low. | Must | Help users understand the consequences of their actions. | Set a relationship below agreed limit and check that the message appears. |
 | FE-30 | The system shall display feedback showing whether a god liked or disliked a gift. | Should | Helps users understand how their gift affected the god. | Give different gifts and check that the correct feedback appears. |
+
+### User Profile
+
+| ID | Requirement | MoSCoW | Reason | How it will be tested |
+|---|---|---|---|---|
 | FE-31 | The system shall provide a profile page for registered users. | Must | Allow users to view their profile and relationship with different gods. | Log in and check that the profile page can be opened. |
 | FE-32 | The system shall display the user’s relationship level with each available god on their profile. | Must | Allows users to see how their relationships have developed. | Give gifts to different gods and check that the correct relationship levels appear on the profile. |
 
