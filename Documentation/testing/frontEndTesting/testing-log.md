@@ -46,7 +46,8 @@ Each test says which requirement it checks (the FE / NFR numbers from
 | Zeus only, with the real server | 7 December 2026 | `feature/zeus-only`, commit `c88a0b7` (Z16 on `d3906c4`) | 19 | 19 | None (one bug found and fixed while testing, Z16) |
 | Chat quiz link, Profile info boxes, reading pages | 9 December 2026 | `main`, commit `4ea842d` (D8, D9, D12, D13 again after the fix, `529b0ee`) | 25 | 25 | 1 found and fixed (D9) |
 | Sound effects | 10 December 2026 | `feature/sounds`, commit `f13baaf` | 16 | 16 | None (one found and fixed while building) |
-| **Total** | | | **180** | **179** | **2 (J3, now passes: Z18; D9, fixed the same day)** |
+| Tab icon and mouse pointer | 10 December 2026 | `main`, commit `2d3e748` | 9 | 9 | None |
+| **Total** | | | **189** | **188** | **2 (J3, now passes: Z18; D9, fixed the same day)** |
 
 The table above is the browser tests. On top of those there are **182 unit tests** (10 December
 2026, `feature/sounds`, commit `f13baaf`), all passing: see "Unit tests (Vitest)" below.
@@ -65,7 +66,8 @@ homepage, Profile and quiz were changed for "Zeus only" and tested again, with t
 Profile now on the real server too (tests Z1-Z19). On 9 December the chat's quiz button, the
 Profile's info boxes, the skip link and the new footer and reading pages were tested on `main`
 with the real server (tests D1-D25), and Lighthouse was run again on every page. On 10 December
-the new sound effects and the sound on/off button were tested with the real server (tests S1-S16).
+the new sound effects and the sound on/off button were tested with the real server (tests S1-S16),
+and then the new tab icon and the stone mouse pointer on `main` (tests C1-C9).
 
 ---
 
@@ -552,6 +554,44 @@ was tightened and the button made a little smaller there, and S15 then passed.
 
 ---
 
+## Tab icon and mouse pointer (10 December)
+
+**Tested:** 10 December 2026, on `main`, commit `2d3e748`, with the real server and database
+(port 5001 on our test Mac). The logged-in pages used a new test player made through the Register
+page.
+
+Two changes to how the site looks in the browser:
+
+- **The tab icon (favicon, PR #86):** a gold Greek temple on Nora's navy replaces Vite's purple
+  lightning logo, which had been there since the project was created. There is also a 32 px
+  version for browsers that can't show the main one, and a 180 px version for iPhone and iPad home
+  screens.
+- **The mouse pointer (PR #87):** a carved-stone arrow on every page, with a sharper 64 px version
+  for high-resolution screens. Links and buttons still show the hand and text boxes the text
+  cursor, so it stays clear what you can click and type in.
+
+**How we checked the pointer:** the browser draws the pointer itself, so a test browser can't
+photograph it. We checked the page's own rules for which pointer each part of the page uses, and
+looked at the pointer pictures on a light and a dark background (picture below).
+
+| ID | What we checked | What we did | What should happen | What happened | Result | By hand |
+|---|---|---|---|---|---|---|
+| C1 | NFR-08: the new tab icon | Opened the icon file the page links to | The gold temple on navy, not the old Vite logo | The temple, in the navbar's gold (#e9c56b) on navy (#1c2742); the old purple logo is gone | ✅ | |
+| C2 | The backup icons | Checked every icon the page lists and opened each one | All three load, at the right sizes | The main icon, the 32 × 32 backup and the 180 × 180 home-screen icon all loaded | ✅ | |
+| C3 | The icon is readable when small | Looked at it at 16, 32 and 64 px on a light and a dark tab bar | The temple shape is still clear at 16 px | Roof, columns and steps are all clear at every size, on both bars | ✅ | |
+| C4 | The pointer pictures | Opened both pointer pictures | Both load, at 32 × 32 and 64 × 64 | Both loaded at the right sizes | ✅ | |
+| C5 | The stone arrow on every page | Checked the pointer over plain parts of 13 pages: Homepage, Register, Log in, Forgot password, About, Privacy, Terms, Page not found, the Gods page, Zeus's god page, Zeus's chat, Zeus's quiz and Profile | The stone arrow, with the click point at its tip | The stone arrow on all 13, click point at the tip (1, 0) | ✅ | |
+| C6 | NFR-09: links and buttons still look clickable | Checked a link and a button on the same 13 pages | The hand | The hand on all of them | ✅ | |
+| C7 | Text boxes still look like text boxes | Checked the boxes on Register, Log in, Forgot password and Zeus's chat | The text cursor | The text cursor on all four | ✅ | |
+| C8 | NFR-02: the pointer is easy to see | Looked at both pointer pictures on the light sky and on Nora's dark navy | Clear on both | The light stone edge shows on the navy and the darker sides show on the sky | ✅ | |
+| C9 | No errors | Watched the browser's error log through C1-C8, and ran Lighthouse on the Homepage | No errors, scores unchanged | No errors; Lighthouse 100 / 100 / 100 | ✅ | |
+
+![The tab icon at 16, 32 and 64 px, on a light and a dark tab bar](screenshots/favicon-sizes.jpg)
+
+![The stone pointer at 32 and 64 px, on the light sky and on Nora's navy](screenshots/cursor-backgrounds.jpg)
+
+---
+
 ## Unit tests (Vitest)
 
 **Run:** 10 December 2026, on `feature/sounds`, commit `f13baaf` (first written on `feature/unit-tests`,
@@ -641,6 +681,8 @@ mode after logging in, because reloading the page logs you out.
   passed it on.
 - **10 December, after adding the sound button:** Log in (which has the navbar) was checked again
   in phone mode: still **100 / 100 / 100**.
+- **10 December, after the new tab icon and mouse pointer:** the Homepage was checked again in
+  phone mode: still **100 / 100 / 100**.
 - Lighthouse also lists an `llms.txt` file (a note for AI tools) as missing. That's a newer
   "agentic browsing" check, not part of the three scores.
 
@@ -747,9 +789,10 @@ the problems that turned up and got fixed along the way:
   favour rules, Zeus's pictures, the profile pictures, reading the server's replies and the
   sound effects. Three
   mistakes put in on purpose were each caught by the right tests.
-- **180 tests** across 9 pages, the merged `main`, the whole journey with the real server, the
+- **189 tests** across 9 pages, the merged `main`, the whole journey with the real server, the
   "Zeus only" changes, the 9 December changes (the chat's quiz button, the Profile's info
-  boxes and the reading pages) and the sound effects (10 December), **179 passed**. J3 (in the server code) passes now (Z18). D9 (an
+  boxes and the reading pages), the sound effects, and the tab icon and mouse pointer
+  (10 December), **188 passed**. J3 (in the server code) passes now (Z18). D9 (an
   info box covering the next god on the Profile) was found, fixed and passed again on 9 December. Every page was also checked by hand on its key tests (the "By
   hand" column).
 - **The real server:** registering, logging in, Forgot password, chatting with Zeus, starting a

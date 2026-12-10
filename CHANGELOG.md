@@ -9,6 +9,19 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 10 December 2026: Testing log for the tab icon and mouse pointer (George)
+
+**Added**
+- Testing log section "Tab icon and mouse pointer" (tests C1-C9), run on `main`: the new temple
+  icon and its backups load at the right sizes and read clearly at 16 px; the stone arrow shows on
+  all 13 pages with the click point at its tip, while links and buttons keep the hand and text
+  boxes the text cursor; the arrow is easy to see on light and dark backgrounds. All 9 passed.
+- 2 pictures: the icon at three sizes and the pointer on light and dark backgrounds.
+
+**Changed**
+- Totals: 189 browser tests, 188 passed (unit tests unchanged at 182). Homepage checked again in
+  Lighthouse: still 100 / 100 / 100.
+
 ## 10 December 2026: Frontend requirements brought up to date (George, agreed with Nick)
 
 **Changed**
