@@ -9,6 +9,19 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 10 December 2026: Start again button in Zeus's chat, and the example questions taken out (George)
+
+**Added**
+- FE-23: a "Start again" button under the message box in Zeus's chat. It clears the conversation on
+  screen, the guest god leaves, Zeus's greeting types out again and the conversation starts from the
+  beginning (the server's conversation stage is reset too). The cursor goes back to the message box.
+  It only shows once there is a conversation, and is switched off while Zeus is replying. Earlier
+  messages stay saved on the server, so they come back the next time you log in.
+
+**Removed**
+- The four example questions at the start of a chat (added earlier today, FE-24). George decided
+  not to have them. FE-24 is now listed as not built. `ChatSuggestions.jsx` + `.css` deleted.
+
 ## 10 December 2026: Retry button for a message that didn't send (George)
 
 **Added**

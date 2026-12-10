@@ -759,3 +759,10 @@
     transition: none;
   }
 }
+
+/* Start again (FE-23): a small button under the message box, on the right */
+.god-chat-tools {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}

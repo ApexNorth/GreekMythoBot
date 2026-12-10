@@ -13,7 +13,6 @@ import { godDetails } from '../data/godDetails.js';
 import godIds from '../data/godIds.js';
 import { zeusPoses, poseForFavour, TALKING_FRAMES } from '../data/zeusPoses.js';
 import OfferingModal from './OfferingModal.jsx';
-import ChatSuggestions from './ChatSuggestions.jsx';
 import FavourChange from './FavourChange.jsx';
 import { useCloudTravel } from '../utils/cloudTravel.js';
 import { moveParallax, resetParallax } from '../utils/parallaxMovement.js';
@@ -281,6 +280,7 @@ function GodChat({ avatar, userID = null }) {
   // Stops a double click offering the same gift twice
   const isOfferingRef = useRef(false);
   const messagesRef = useRef(null);
+  const inputRef = useRef(null);
   const sceneRef = useRef(null);
 
   // Stores messages, conversation state and the active supporting god.
@@ -549,9 +549,9 @@ function GodChat({ avatar, userID = null }) {
   }
 
   // Show the player's message, send it to the server, then show the god's reply (or a message if it failed).
-  // picked = an example question the player clicked; otherwise what they typed is sent.
-  function handleSend(picked) {
-    const text = (typeof picked === 'string' ? picked : message).trim();
+  // again = the words of a failed message to send again (Retry); otherwise what they typed is sent.
+  function handleSend(again) {
+    const text = (typeof again === 'string' ? again : message).trim();
     if (text === '' || !canChat) return;
 
     const sentFor = god;
@@ -587,6 +587,23 @@ function GodChat({ avatar, userID = null }) {
         // retryText lets the Retry button send the same message again (FE-25)
         addToChat(sentFor, [{ sender: 'error', text: problem, retryText: text }], { isWaiting: false });
       });
+  }
+
+  // Start again (FE-23): a fresh conversation on screen. The greeting types out again and the guest god
+  // leaves. Earlier messages stay saved on the server.
+  function handleRestart() {
+    if (!canChat) return;
+    setChat({
+      god,
+      messages: [],
+      historyCount: 0,
+      nextState: null,
+      godState: null,
+      isWaiting: false,
+      isTalking: true
+    });
+    setMessage('');
+    inputRef.current?.focus();
   }
 
   // Retry (FE-25): take away the failed message and its error, then send the same words again
@@ -805,13 +822,9 @@ function GodChat({ avatar, userID = null }) {
               )}
             </div>
 
-            {/* Example questions until the player has sent their first message (FE-24) */}
-            {god === 'zeus' && userID !== null && !messages.some((entry) => entry.sender === 'user') && (
-              <ChatSuggestions name={selectedGod.name} onPick={handleSend} disabled={!canChat} />
-            )}
-
             <div className="god-chat-input">
               <input
+                ref={inputRef}
                 type="text"
                 maxLength={200}
                 placeholder={`Ask ${selectedGod.name} a question...`}
@@ -829,6 +842,15 @@ function GodChat({ avatar, userID = null }) {
                 {isWaiting ? 'Sending...' : 'Send'}
               </button>
             </div>
+
+            {/* Start again (FE-23), once there is a conversation to start over */}
+            {isChatLoaded && (chat.historyCount > 0 || messages.length > 0) && (
+              <div className="god-chat-tools">
+                <button type="button" className="god-chat-restart" onClick={handleRestart} disabled={!canChat}>
+                  <span aria-hidden="true">↺</span> Start again
+                </button>
+              </div>
+            )}
           </div>
         </div>
       )}
