@@ -2,6 +2,7 @@ import {NavLink, useNavigate} from 'react-router-dom';
 import './Navbar.css';
 import { startTransition } from 'react';
 import {avatarPicture} from '../data/avatars.js';
+import SoundToggle from './SoundToggle.jsx';
 
 // TODO: change this to the god selection page's address once that page is in main.
 const TRAVEL_PAGE = '/travel';
@@ -38,8 +39,9 @@ function Navbar({isLoggedIn, onLogout, avatar}){
         <NavLink to="/" end className="navbar-logo">The Descent</NavLink>
 
         {isLoggedIn ? (
-          // Logged in: back to the gods, your profile, and Log out
+          // Logged in: sound on/off, back to the gods, your profile, and Log out
           <div className="navbar-links">
+            <SoundToggle/>
             <NavLink to={TRAVEL_PAGE} className="navbar-link">Gods</NavLink>
             <NavLink to="/profile" className="navbar-link navbar-icon" aria-label="Profile">
               {/* The player's profile picture; alt="" because the link already says "Profile" */}
@@ -48,8 +50,9 @@ function Navbar({isLoggedIn, onLogout, avatar}){
             <button type="button" className="navbar-link navbar-button" onClick={handleLogout}>Log out</button>
           </div>
         ) : (
-          // Logged out: Log in, and Register as a pill button
+          // Logged out: sound on/off, Log in, and Register as a pill button
           <div className="navbar-links">
+            <SoundToggle/>
             <NavLink to="/login" className="navbar-link">Log in</NavLink>
             <NavLink to="/registration" className="navbar-link navbar-button">Register</NavLink>
           </div>

@@ -165,3 +165,19 @@
 main:focus {
   outline: none;
 }
+
+/* Small phones (up to 400px): a bit tighter, so the logged-in navbar with the sound button fits on one line at 360px */
+@media (max-width: 400px) {
+  .navbar {
+    padding: 10px 8px;
+    gap: 6px;
+  }
+
+  .navbar-logo {
+    font-size: 1rem;
+  }
+
+  .navbar-link {
+    padding: 0 8px;
+  }
+}

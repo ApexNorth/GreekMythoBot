@@ -9,6 +9,19 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 10 December 2026: Sound effects, step 4: sound on/off button (George)
+
+**Added**
+- A round speaker button in the navbar (`components/SoundToggle.jsx` + `.css`) turns every sound
+  effect on or off, logged in or out. Players in a classroom or a quiet room can switch sound off.
+  It works with the keyboard and tells screen readers whether sound is on (`aria-pressed`). When
+  sound is off, the ring goes dashed and the speaker shows a cross, so it isn't shown by the icon
+  alone. The choice lasts until the page is closed, because nothing is saved in the browser.
+
+**Changed**
+- Navbar on small phones (up to 400px): slightly tighter spacing and a smaller logo, so the
+  logged-in navbar with the new button still fits on one line at 360px (NFR-01).
+
 ## 10 December 2026: Sound effects, step 3: Zeus's chat (George)
 
 **Added**

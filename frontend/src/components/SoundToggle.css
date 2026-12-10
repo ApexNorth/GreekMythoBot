@@ -1,0 +1,52 @@
+/* Sound on/off: a round button with a gold ring, like the profile picture next to it */
+.sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  cursor: pointer;
+  color: #f8eddb;
+  background: transparent;
+  border: 2px solid #b59b65;
+  border-radius: 50%;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.sound-toggle:hover {
+  border-color: #ffda77;
+  background: rgba(255, 218, 119, 0.12);
+}
+
+.sound-toggle:focus-visible {
+  outline: 3px solid #ffda77;
+  outline-offset: 3px;
+}
+
+/* Sound off: the ring goes dashed, so it's clear at a glance (not only by the icon) */
+.sound-toggle.sound-off {
+  border-style: dashed;
+}
+
+/* Mobile Screens: a little smaller so the navbar still fits on one line at 360px */
+@media (max-width: 600px) {
+  .sound-toggle {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Small phones (up to 400px): smaller again, still well over the 24px minimum tap size */
+@media (max-width: 400px) {
+  .sound-toggle {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sound-toggle {
+    transition: none;
+  }
+}
