@@ -9,6 +9,13 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 10 December 2026: Sound effects, step 3: Zeus's chat (George)
+
+**Added**
+- Zeus hums thoughtfully (`thinking_m`) while he works out a reply.
+- Making an offering plays the gift sound, then Zeus approves (`approval_m`) if he liked the
+  gift or grunts (`grunt_m`) if he didn't, matching the "pleased" / "displeased" message.
+
 ## 10 December 2026: Sound effects, step 2: the quizzes (George)
 
 **Added**
