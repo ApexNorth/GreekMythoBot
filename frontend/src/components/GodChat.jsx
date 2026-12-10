@@ -14,6 +14,7 @@ import godIds from '../data/godIds.js';
 import { zeusPoses, poseForFavour, TALKING_FRAMES } from '../data/zeusPoses.js';
 import OfferingModal from './OfferingModal.jsx';
 import ChatSuggestions from './ChatSuggestions.jsx';
+import FavourChange from './FavourChange.jsx';
 import { moveParallax, resetParallax } from '../utils/parallaxMovement.js';
 import { loadRelationship, applyOfferingChange } from '../utils/favour.js';
 import { readQuizGod } from '../utils/serverReplies.js';
@@ -636,7 +637,8 @@ function GodChat({ avatar, userID = null }) {
             <div className="god-favour">
               <div className="god-favour-heading">
                 <span>♡ Favour</span>
-                <span>{favourText}</span>
+                {/* A "+12" / "−12" floats up here after an offering */}
+                <span className="favour-change-anchor">{favourText}<FavourChange favour={favour} /></span>
               </div>
 
               <progress

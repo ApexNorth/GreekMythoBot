@@ -9,6 +9,17 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 10 December 2026: Finishing touches, step 7: see your favour change (George)
+
+**Added**
+- When Zeus's favour changes, a small green "+12" or coral "−3" now floats up next to the favour
+  number and fades away: after a quiz (on the quiz's favour bar) and after an offering (in the chat's
+  Divine Favour panel). It shows the real change, so if favour is already near 100 it shows only
+  what was actually added. This makes it clear what each action did (an idea from Nora's issue #34).
+  With "reduce motion" on it doesn't move, only fades. Screen readers skip it, because both pages
+  already say the result in words. `components/FavourChange.jsx` + `.css`; one line each in
+  `Quiz.jsx` and Nora's `GodChat.jsx`.
+
 ## 10 December 2026: Finishing touches, step 6: example questions in Zeus's chat (George)
 
 **Added**

@@ -1,0 +1,46 @@
+/* The "+5" / "−3" that floats up from a favour number: the number's box is the anchor */
+.favour-change-anchor {
+  position: relative;
+  display: inline-block;
+}
+
+.favour-change {
+  position: absolute;
+  bottom: 100%;
+  right: 0;
+  padding: 1px 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  white-space: nowrap;
+  border-radius: 999px;
+  pointer-events: none;
+  animation: favour-change-float 2.2s ease-out forwards;
+}
+
+/* Up: green; down: coral (both on dark navy, contrast well over 4.5:1) */
+.favour-change-up {
+  color: #10301a;
+  background: #8fe3a0;
+}
+
+.favour-change-down {
+  color: #3a0f08;
+  background: #ffb3a1;
+}
+
+@keyframes favour-change-float {
+  0% { transform: translateY(6px); opacity: 0; }
+  15% { transform: translateY(0); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translateY(-18px); opacity: 0; }
+}
+
+/* Reduced motion (NFR-04): it stays still and only fades */
+@keyframes favour-change-fade {
+  0%, 70% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .favour-change { animation-name: favour-change-fade; }
+}
