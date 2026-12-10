@@ -9,6 +9,22 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 10 December 2026: Testing log for the sound effects (George)
+
+**Added**
+- Testing log section "Sound effects" (tests S1-S16), run on `feature/sounds` with the real
+  server: the clouds when signing up and logging in (and silence when logging in fails), each
+  god's voice in the quizzes, the gift sound, Zeus thinking and reacting to offerings he likes and
+  doesn't like, the sound on/off button by keyboard, sound really staying off, a sound file that
+  can't load, and the navbar from 360 to 1920 wide. All 16 passed.
+- 2 screenshots of the navbar with sound on and off.
+
+**Changed**
+- Totals: 180 browser tests, 179 passed; 182 unit tests (was 152). Log in checked again in
+  Lighthouse after adding the button: still 100 / 100 / 100.
+- "What we haven't tested yet" now says someone should listen to the sounds, because the tests
+  check which sound plays and when, not how it sounds.
+
 ## 10 December 2026: Sound effects, step 4: sound on/off button (George)
 
 **Added**

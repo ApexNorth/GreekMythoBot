@@ -15,7 +15,7 @@ Each test says which requirement it checks (the FE / NFR numbers from
   clicks, types and checks the result the same way a person would. That makes the tests
   quick to repeat after every change.
 - **Unit tests:** small automated tests (Vitest) that check one function at a time, such as
-  the form checks or the favour rules, without opening a browser. All 152 run in under a
+  the form checks or the favour rules, without opening a browser. All 182 run in under a
   second with `npm test`, so they can be run after every change (see "Unit tests (Vitest)").
 - **Checked by hand:** the most important tests are also done by hand by George, in a
   normal browser window. The "By hand" column shows which ones.
@@ -45,10 +45,11 @@ Each test says which requirement it checks (the FE / NFR numbers from
 | Whole journey with the real server | 6 December 2026 | `main`, commit `deb3835`, plus the chat connection | 15 | 14 | 1 (J3, in the server code) |
 | Zeus only, with the real server | 7 December 2026 | `feature/zeus-only`, commit `c88a0b7` (Z16 on `d3906c4`) | 19 | 19 | None (one bug found and fixed while testing, Z16) |
 | Chat quiz link, Profile info boxes, reading pages | 9 December 2026 | `main`, commit `4ea842d` (D8, D9, D12, D13 again after the fix, `529b0ee`) | 25 | 25 | 1 found and fixed (D9) |
-| **Total** | | | **164** | **163** | **2 (J3, now passes: Z18; D9, fixed the same day)** |
+| Sound effects | 10 December 2026 | `feature/sounds`, commit `f13baaf` | 16 | 16 | None (one found and fixed while building) |
+| **Total** | | | **180** | **179** | **2 (J3, now passes: Z18; D9, fixed the same day)** |
 
-The table above is the browser tests. On top of those there are **152 unit tests** (9 December
-2026, `main`, commit `4ea842d`), all passing: see "Unit tests (Vitest)" below.
+The table above is the browser tests. On top of those there are **182 unit tests** (10 December
+2026, `feature/sounds`, commit `f13baaf`), all passing: see "Unit tests (Vitest)" below.
 
 Registration was tested on the branch where all of George's pages are joined together
 with Nora's god selection and chat, so everything was tested working together. From
@@ -63,7 +64,8 @@ Zeus, log out) was tested with the real server for the first time. On 7 December
 homepage, Profile and quiz were changed for "Zeus only" and tested again, with the quiz and
 Profile now on the real server too (tests Z1-Z19). On 9 December the chat's quiz button, the
 Profile's info boxes, the skip link and the new footer and reading pages were tested on `main`
-with the real server (tests D1-D25), and Lighthouse was run again on every page.
+with the real server (tests D1-D25), and Lighthouse was run again on every page. On 10 December
+the new sound effects and the sound on/off button were tested with the real server (tests S1-S16).
 
 ---
 
@@ -500,10 +502,60 @@ Three things were added on 9 December:
 
 ---
 
+## Sound effects (10 December)
+
+**Tested:** 10 December 2026, on `feature/sounds`, commit `f13baaf`, with the real server and
+database (port 5001 on our test Mac). The player was a new test player made through the Register
+page.
+
+Alex added the site's sounds (`sound.jsx` and 8 sounds in `frontend/public/sound/`), but no page
+played them yet. Four changes connect them:
+
+- **The clouds** whoosh as they part after signing up or logging in.
+- **The quizzes:** each god reacts to an answer in their own voice, approving a right answer
+  and grunting at a wrong one. Goddesses use Alex's female sounds, the other gods the male ones.
+  Earning a gift plays the gift sound.
+- **Zeus's chat:** Zeus hums while he thinks of a reply. An offering plays the gift sound, then
+  Zeus approves or grunts, matching the "pleased" / "displeased" message.
+- **A sound on/off button** in the navbar, for players in a classroom or a quiet room.
+
+**How we checked which sound played:** a small script in the test browser noted every sound the
+page started, with its file name and volume. So these tests check which sound plays, when, and
+how loud, not what it sounds like (see "What we haven't tested yet").
+
+| ID | What we checked | What we did | What should happen | What happened | Result | By hand |
+|---|---|---|---|---|---|---|
+| S1 | No sound until the player does something | Opened the homepage and waited | Nothing plays on its own | Nothing played | ✅ | |
+| S2 | FE-06: the clouds when signing up | Registered a new player | The cloud sound plays once as the clouds part, at volume 0.6 | `clouds.mp3` once, volume 0.6, then the gods page with nothing else | ✅ | |
+| S3 | No sound when logging in fails | Logged out, then logged in with the wrong password | The clouds stay shut and nothing plays | Clouds shut, nothing played | ✅ | |
+| S4 | The clouds when logging in | Logged in with the right password | The cloud sound plays once | `clouds.mp3` once | ✅ | |
+| S5 | A goddess reacts in her own voice | Athena's quiz: right, wrong, right, wrong | Female approval for right, female grunt for wrong, no gift sound at 2 out of 4 | `approval_f`, `grunt_f`, `approval_f`, `grunt_f`; "You got 2 out of 4", no gift sound | ✅ | |
+| S6 | A god reacts in his own voice | Poseidon's quiz, every answer wrong | Four male grunts, no gift sound | `grunt_m` four times; "You got 0 out of 4", no gift sound | ✅ | |
+| S7 | Earning a gift | Zeus's quiz, every answer right | Four male approvals, then the gift sound when the gift is given | `approval_m` four times, then `gift.mp3`; "You got 4 out of 4" and the gift | ✅ | |
+| S8 | Zeus thinking | Sent "Hello Zeus" in the chat | One thinking sound while he works out his reply, nothing more when it arrives | `thinking_m` once, nothing when the reply came | ✅ | |
+| S9 | FE-30: an offering Zeus likes | Offered a gift from Zeus's own group | The gift sound, then approval about a second later, with "pleased" | `gift.mp3`, then `approval_m`; "Zeus is pleased with your offering!" | ✅ | |
+| S10 | FE-30: an offering Zeus doesn't like | Offered the Bronze Dagger, a gift from the other group (given to the test player with Alex's addGift route, because a new player only owns quiz gifts) | The gift sound, then a grunt, with "displeased" | `gift.mp3`, then `grunt_m`; "Zeus is displeased with your offering." | ✅ | |
+| S11 | NFR-03: the sound button by keyboard | Pressed Tab from the top of the homepage, then Space | The button is reached after the logo with a clear outline, Space turns sound off, and screen readers are told | Reached third (after the skip link and logo), 3px gold outline; "Sound effects" button, pressed changed from true to false; tooltip "Turn sound on"; the ring went dashed and the speaker shows a cross | ✅ | |
+| S12 | Sound off means silent | With sound off, answered a quiz question, then went to other pages and logged out | Nothing plays, and sound stays off | Nothing played; still off on the quiz and after logging out | ✅ | |
+| S13 | Turning sound back on | Moved to the button and pressed Enter | Sound is on again | Pressed changed back to true, and the next quiz answer played its sound | ✅ | |
+| S14 | NFR-06: a sound that can't load | Blocked the sound files, then logged in | The page works as normal, just without the sound | Logged in and reached the gods page as usual. The only signs were two messages in the browser's error log about the missing file | ✅ | |
+| S15 | NFR-01: the navbar with the new button | Checked the navbar logged in at 360, 390, 768, 1440 and 1920 wide, and logged out at 360, 390 and 1920 | One line, no sideways scrolling | One line and no sideways scrolling at every size. The button is 36px on small phones and 44px elsewhere (the smallest allowed is 24px) | ✅ | |
+| S16 | No errors | Watched the browser's error log through S1-S13 and S15 | No errors | None | ✅ | |
+
+**Found and fixed while building:** the first version of the button made the logged-in navbar
+26px too wide at 360px, so the page scrolled sideways. The spacing on small phones (up to 400px)
+was tightened and the button made a little smaller there, and S15 then passed.
+
+![The navbar on a phone with sound on](screenshots/sound-navbar-on.jpg)
+
+![The same navbar with sound off: a cross on the speaker and a dashed ring](screenshots/sound-navbar-off.jpg)
+
+---
+
 ## Unit tests (Vitest)
 
-**Run:** 9 December 2026, on `main`, commit `4ea842d` (first written on `feature/unit-tests`,
-commit `c855b26`, with 142 tests) · **Result:** 152 of 152 passed (in under a second) · **How to run them:** `npm test` in the `frontend` folder
+**Run:** 10 December 2026, on `feature/sounds`, commit `f13baaf` (first written on `feature/unit-tests`,
+commit `c855b26`, with 142 tests; 152 on 9 December) · **Result:** 182 of 182 passed (in under a second) · **How to run them:** `npm test` in the `frontend` folder
 
 The browser tests above check whole pages. Unit tests check **one function at a time**: they
 give it an input and check what comes back. They need no browser and no server, so they are
@@ -529,7 +581,8 @@ but 3 and 20 are fine, favour 33 is "Dislikes you" but 34 is "Neutral", and some
 | `utils/favour.test.js` | Favour is always a whole number from 0 to 100. Saving Zeus's favour after a quiz answer, with a pretend server: the right number for the right player, never above 100 or below 0, nothing saved if the server can't give the current favour, nothing shown if the save failed | NFR-06, NFR-12 | 17 | 17 |
 | `data/avatars.test.js` | The 6 profile pictures are saved as the numbers the database uses (0 = owl ... 5 = phoenix) and load back as the same picture; anything unexpected from the server shows the owl | PP1-PP8, NFR-12 | 24 | 24 |
 | `utils/serverReplies.test.js` | How the Quiz, Profile and chat read the server's replies: a normal reply (the same shape as Alex's and Nick's routes) and broken ones (empty, an error message, numbers written as text, favour above 100, gifts with no name or value, gods that don't exist). Also which god's quiz the chat's button opens (D3), including names in capitals or with spaces, and gods with no quiz. None of them break the page | NFR-12, D3, D11 | 38 | 38 |
-| **Total** | | | **152** | **152** |
+| `utils/soundEffects.test.js` | Sounds play at the set volume, the on/off switch really silences them (and only a real "on" turns them on), a sound that fails can never break the page, and each god's voice: the six goddesses use the female sounds, everyone else (and anything odd) the male ones | S5-S14, NFR-06, NFR-12 | 30 | 30 |
+| **Total** | | | **182** | **182** |
 
 **Do the tests catch mistakes?** A test that can never fail proves nothing, so three mistakes
 were put into the code on purpose (when there were 142 tests), one at a time, and taken out again afterwards:
@@ -586,6 +639,8 @@ mode after logging in, because reloading the page logs you out.
 - **The Gods page (96):** it still has no "main" landmark, which screen readers use to jump to the
   main content, so the skip link has nothing to jump to there either. It's Nora's page, so we've
   passed it on.
+- **10 December, after adding the sound button:** Log in (which has the navbar) was checked again
+  in phone mode: still **100 / 100 / 100**.
 - Lighthouse also lists an `llms.txt` file (a note for AI tools) as missing. That's a newer
   "agentic browsing" check, not part of the three scores.
 
@@ -673,6 +728,10 @@ the problems that turned up and got fixed along the way:
   offering are Nora's chat work, and aren't in this log.
 - **Staying logged in after a refresh.** Refreshing the page logs you out at the moment.
   Keeping you logged in needs a login session on the server.
+- **Listening to the sounds.** The sound tests (S1-S16) check which sound plays, when and how
+  loud, not what it sounds like. Someone should listen through on a laptop and a phone, and check
+  that two sounds close together (for example clicking quickly through a goddess's quiz, whose
+  approval sound is 3 seconds long) don't get annoying.
 - **Other browsers.** We only used Chrome. Safari (iPhone) and Firefox should get a quick
   check before the deadline.
 - **A real screen reader.** Lighthouse checks the labels and descriptions, but nobody has
@@ -684,12 +743,13 @@ the problems that turned up and got fixed along the way:
 
 ## Final summary
 
-- **152 unit tests** (Vitest), all passing in under a second, for the form checks, the
-  favour rules, Zeus's pictures, the profile pictures and reading the server's replies. Three
+- **182 unit tests** (Vitest), all passing in under a second, for the form checks, the
+  favour rules, Zeus's pictures, the profile pictures, reading the server's replies and the
+  sound effects. Three
   mistakes put in on purpose were each caught by the right tests.
-- **164 tests** across 9 pages, the merged `main`, the whole journey with the real server, the
-  "Zeus only" changes and the 9 December changes (the chat's quiz button, the Profile's info
-  boxes and the reading pages), **163 passed**. J3 (in the server code) passes now (Z18). D9 (an
+- **180 tests** across 9 pages, the merged `main`, the whole journey with the real server, the
+  "Zeus only" changes, the 9 December changes (the chat's quiz button, the Profile's info
+  boxes and the reading pages) and the sound effects (10 December), **179 passed**. J3 (in the server code) passes now (Z18). D9 (an
   info box covering the next god on the Profile) was found, fixed and passed again on 9 December. Every page was also checked by hand on its key tests (the "By
   hand" column).
 - **The real server:** registering, logging in, Forgot password, chatting with Zeus, starting a
