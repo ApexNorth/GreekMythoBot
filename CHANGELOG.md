@@ -9,6 +9,17 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 10 December 2026: Pantheon favicon (George)
+
+**Changed**
+- The browser tab icon is now a gold Greek temple on Nora's navy, matching the navbar and the
+  "The Descent" logo. It replaces Vite's purple lightning logo, which had been there since the
+  project was created. Simple, thick shapes, so it still reads at 16 pixels.
+
+**Added**
+- `favicon-32.png` for browsers that can't show SVG icons, and `apple-touch-icon.png` (180 px)
+  for when someone adds the site to an iPhone or iPad home screen.
+
 ## 10 December 2026: Tidy-up (George)
 
 **Removed**
