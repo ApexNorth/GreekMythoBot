@@ -9,6 +9,17 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 10 December 2026: Finishing touches, step 6: example questions in Zeus's chat (George)
+
+**Added**
+- FE-24: a new conversation with Zeus now shows "Not sure what to ask Zeus? Try one of these:" with
+  four example questions ("Who are you?", "Tell me about Athena", "Tell me a myth", "Can I take
+  your quiz?"). Clicking one (or pressing Enter on it) sends it as your message. Each was checked
+  against Nick's chat server first, so Zeus gives a real answer to every one (Athena even appears
+  beside him). They are switched off while Zeus is replying and disappear after your first message.
+  `components/ChatSuggestions.jsx` + `.css`; a few lines in Nora's `GodChat.jsx` (the send function
+  can now be given a question to send).
+
 ## 10 December 2026: Finishing touches, step 5: "Did you know?" myth facts (George)
 
 **Added**

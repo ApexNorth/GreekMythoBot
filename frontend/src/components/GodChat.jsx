@@ -13,6 +13,7 @@ import { godDetails } from '../data/godDetails.js';
 import godIds from '../data/godIds.js';
 import { zeusPoses, poseForFavour, TALKING_FRAMES } from '../data/zeusPoses.js';
 import OfferingModal from './OfferingModal.jsx';
+import ChatSuggestions from './ChatSuggestions.jsx';
 import { moveParallax, resetParallax } from '../utils/parallaxMovement.js';
 import { loadRelationship, applyOfferingChange } from '../utils/favour.js';
 import { readQuizGod } from '../utils/serverReplies.js';
@@ -544,9 +545,10 @@ function GodChat({ avatar, userID = null }) {
     }
   }
 
-  // Show the player's message, send it to the server, then show the god's reply (or a message if it failed)
-  function handleSend() {
-    const text = message.trim();
+  // Show the player's message, send it to the server, then show the god's reply (or a message if it failed).
+  // picked = an example question the player clicked; otherwise what they typed is sent.
+  function handleSend(picked) {
+    const text = (typeof picked === 'string' ? picked : message).trim();
     if (text === '' || !canChat) return;
 
     const sentFor = god;
@@ -763,6 +765,11 @@ function GodChat({ avatar, userID = null }) {
                 </p>
               )}
             </div>
+
+            {/* Example questions until the player has sent their first message (FE-24) */}
+            {god === 'zeus' && userID !== null && !messages.some((entry) => entry.sender === 'user') && (
+              <ChatSuggestions name={selectedGod.name} onPick={handleSend} disabled={!canChat} />
+            )}
 
             <div className="god-chat-input">
               <input
