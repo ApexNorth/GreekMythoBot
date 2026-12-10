@@ -1,6 +1,6 @@
 import {NavLink, useNavigate} from 'react-router-dom';
 import './Navbar.css';
-import { startTransition } from 'react';
+import { startTransition, useState, useEffect } from 'react';
 import {avatarPicture} from '../data/avatars.js';
 
 // TODO: change this to the god selection page's address once that page is in main.
@@ -13,6 +13,26 @@ const TRAVEL_PAGE = '/travel';
  */
 function Navbar({isLoggedIn, onLogout, avatar}){
   const navigate = useNavigate();
+  const [serverStatus, setServerStatus] = useState('checking');
+
+  // Check whether the backend server is responding
+  useEffect(() => {
+    const checkServer = async () => {
+      try {
+        const response = await fetch('/api');
+        setServerStatus(response.ok ? 'online' : 'offline');
+      } catch {
+        setServerStatus('offline');
+      }
+    };
+
+    checkServer();
+
+    // Recheck the connection every 30 seconds
+    const interval = setInterval(checkServer, 30000);
+
+    return () => clearInterval(interval);
+  }, []);
 
   // Navigate home before updating the login state
   const handleLogout = () => {
@@ -36,6 +56,15 @@ function Navbar({isLoggedIn, onLogout, avatar}){
       <nav className="navbar" aria-label="Main">
         {/* The logo always goes to the homepage, so players can get back to it after logging in */}
         <NavLink to="/" end className="navbar-logo">The Descent</NavLink>
+        <div className={`server-status ${serverStatus}`} role="status">
+          <span className="server-status-dot" aria-hidden="true"></span>
+
+          {serverStatus === 'checking'
+            ? 'Reaching Olympus...'
+            : serverStatus === 'online'
+              ? 'Olympus connected'
+              : 'Olympus unreachable'}
+        </div>
 
         {isLoggedIn ? (
           // Logged in: back to the gods, your profile, and Log out

@@ -77,7 +77,12 @@ function GodSelection() {
         <p>Explore the ancient gods and uncover the secrets of Greek mythology.</p>
       </header>
       {/* Featured god — main conversation character */}
-      <section className="featured-god">
+      <section
+        className="featured-god"
+        onMouseMove={handleSelectionParallax}
+      >
+        <SelectionParallax era="Olympians" />
+
         <div className="featured-god-content">
           <img
             src={imageFiles['../assets/gods/zeus.webp']}
