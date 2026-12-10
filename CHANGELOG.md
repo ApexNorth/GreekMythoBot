@@ -9,6 +9,23 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 10 December 2026: Frontend requirements brought up to date (George, agreed with Nick)
+
+**Changed**
+- `Documentation/requirements.md` now matches the site as built. FE-07, FE-09, FE-10, FE-11, FE-14,
+  FE-19, FE-27, FE-31 and FE-32 are reworded for the team's decision to focus on Zeus (one chat, other
+  gods as guests). FE-24 (example questions) is marked "Won't (this time)". The intro now says ages
+  13-16 (players must be 13 or over), as the site does.
+
+**Added**
+- 22 new requirements for features built during development, in the existing groups plus two new
+  ones: FE-33 to FE-36 (forgotten password, date of birth and 13+, captcha and Terms, delete
+  account), FE-37 to FE-39 (homepage, About/Privacy/Terms, page not found), FE-40 to FE-41 (god
+  pages, myth facts), FE-42 to FE-44 (guest gods, Zeus's poses and typing, conversation kept),
+  FE-45 to FE-46 (offerings counter, favour change), **Quizzes** FE-47 to FE-51, FE-52 to FE-53
+  (profile pictures, gifts on the profile), **Sound** FE-54, and NFR-15 to NFR-16 (page titles,
+  skip link). Numbers continue from FE-32 so nothing is renumbered.
+
 ## 10 December 2026: Skip link works on the Pantheon page (George)
 
 **Fixed**
