@@ -9,6 +9,58 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 10 December 2026: Testing log linked to the new requirements (George)
+
+**Added**
+- A "Requirements coverage" section in the testing log: every FE and NFR requirement from
+  `Documentation/requirements.md` with the tests and unit test files that check it, and a note for
+  the ones with no test (mostly Nora's pages or decided by the server). 59 of the 69 requirements
+  we plan to meet have at least one test; FE-24 is "Won't" this time.
+
+**Changed**
+- About 100 older tests now show the new requirement numbers they already covered (for example
+  the quiz tests show FE-47 to FE-49, the profile picture tests FE-52, Forgot and Reset password
+  FE-33, the sound tests FE-54). Only the "What we checked" labels changed, not the results.
+  T11 now says FE-12 (clouds on the way back) instead of FE-10. "What we haven't tested yet" now
+  lists the Delete account button, which isn't written up in the log.
+
+## 10 December 2026: Testing log for the finishing touches, Retry and Start again (George)
+
+**Added**
+- Tests T1-T16 in `Documentation/testing/frontEndTesting/testing-log.md`, run on `main` with the
+  real server: page titles, the logged-in homepage, "Lost in Tartarus", "Did you know?", the
+  perfect-score laurel, the floating favour change (quiz and offering), the clouds to and from
+  Zeus's chat (with reduce motion and double clicks), Retry, Start again, the Pantheon's skip link
+  and 360 px phones. All 16 pass; T14 (Start again) failed first and passed after the fix.
+- Three screenshots: the laurel, the clouds parting and the Retry button.
+
+**Changed**
+- Totals: 205 browser tests, 204 passed; 217 unit tests (page titles and myth facts added to the
+  unit test table). Lighthouse: the Pantheon is now 100 for accessibility (was 96), the Homepage
+  still 100 / 100 / 100. "Still open" problems: none. "What we haven't tested yet" no longer lists
+  the quiz changing Zeus's favour, which now works with the real server.
+
+## 10 December 2026: Start again no longer leaves Send switched off (George)
+
+**Fixed**
+- Pressing Start again in the same visit (without leaving the chat first) left the Send button
+  switched off for good: Zeus's greeting was already typed out, so it never said it had finished
+  and the chat kept waiting. The greeting now starts typing afresh every time Start again is
+  pressed, and Send comes back when it's done. Found while testing for the testing log.
+
+## 10 December 2026: Testing log for the tab icon and mouse pointer (George)
+
+**Added**
+- Testing log section "Tab icon and mouse pointer" (tests C1-C9), run on `main`: the new temple
+  icon and its backups load at the right sizes and read clearly at 16 px; the stone arrow shows on
+  all 13 pages with the click point at its tip, while links and buttons keep the hand and text
+  boxes the text cursor; the arrow is easy to see on light and dark backgrounds. All 9 passed.
+- 2 pictures: the icon at three sizes and the pointer on light and dark backgrounds.
+
+**Changed**
+- Totals: 189 browser tests, 188 passed (unit tests unchanged at 182). Homepage checked again in
+  Lighthouse: still 100 / 100 / 100.
+
 ## 10 December 2026: Frontend requirements brought up to date (George, agreed with Nick)
 
 **Changed**
