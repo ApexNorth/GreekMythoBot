@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
+import PageTitle from './components/PageTitle.jsx';
 import Home from './routes/Home.jsx';
 import Chat from './routes/Chat.jsx';
 import Registration from './routes/Registration.jsx';
@@ -58,10 +59,12 @@ function App() {
 
   return (
     <BrowserRouter>
+      {/* The tab title follows the page (e.g. "Log in · The Descent") */}
+      <PageTitle />
       <Navbar isLoggedIn={isLoggedIn} onLogout={handleLogout} avatar={avatar} />
 
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<Home isLoggedIn={isLoggedIn} />} />
         <Route path="/chat" element={<Chat />} />
 
         <Route
@@ -111,7 +114,7 @@ function App() {
         />
 
         {/* Any other address: a friendly message instead of a blank page */}
-        <Route path="*" element={<NotFound />} />
+        <Route path="*" element={<NotFound isLoggedIn={isLoggedIn} />} />
       </Routes>
 
       <Footer />

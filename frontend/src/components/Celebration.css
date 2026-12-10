@@ -1,0 +1,55 @@
+/* Perfect score: a laurel wreath grows in and gold stars burst out from the middle, then fade */
+.celebration {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 150px;
+  margin: 4px auto 0;
+  pointer-events: none;
+}
+
+.celebration-wreath {
+  animation: celebration-wreath-in 0.7s ease-out both;
+}
+
+.celebration-star {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  color: #ffda77;
+  font-size: 1.3rem;
+  line-height: 1;
+  opacity: 0;
+  animation: celebration-burst 1.4s ease-out 0.2s both;
+}
+
+/* Each star flies out in its own direction (every 30 degrees, alternating near and far) */
+.celebration-star:nth-child(2) { --angle: 0deg; --distance: 110px; animation-delay: 0.00s; }
+.celebration-star:nth-child(3) { --angle: 30deg; --distance: 80px; animation-delay: 0.08s; }
+.celebration-star:nth-child(4) { --angle: 60deg; --distance: 110px; animation-delay: 0.16s; }
+.celebration-star:nth-child(5) { --angle: 90deg; --distance: 80px; animation-delay: 0.00s; }
+.celebration-star:nth-child(6) { --angle: 120deg; --distance: 110px; animation-delay: 0.08s; }
+.celebration-star:nth-child(7) { --angle: 150deg; --distance: 80px; animation-delay: 0.16s; }
+.celebration-star:nth-child(8) { --angle: 180deg; --distance: 110px; animation-delay: 0.00s; }
+.celebration-star:nth-child(9) { --angle: 210deg; --distance: 80px; animation-delay: 0.08s; }
+.celebration-star:nth-child(10) { --angle: 240deg; --distance: 110px; animation-delay: 0.16s; }
+.celebration-star:nth-child(11) { --angle: 270deg; --distance: 80px; animation-delay: 0.00s; }
+.celebration-star:nth-child(12) { --angle: 300deg; --distance: 110px; animation-delay: 0.08s; }
+.celebration-star:nth-child(13) { --angle: 330deg; --distance: 80px; animation-delay: 0.16s; }
+
+@keyframes celebration-wreath-in {
+  from { transform: scale(0.4) rotate(-20deg); opacity: 0; }
+  to { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+@keyframes celebration-burst {
+  0% { transform: translate(-50%, -50%) rotate(var(--angle)) translateY(0) scale(0.4); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translate(-50%, -50%) rotate(var(--angle)) translateY(calc(var(--distance) * -1)) scale(1); opacity: 0; }
+}
+
+/* Reduced motion (NFR-04): just the wreath, still, with no stars flying */
+@media (prefers-reduced-motion: reduce) {
+  .celebration-wreath { animation: none; }
+  .celebration-star { display: none; }
+}

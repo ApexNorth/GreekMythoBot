@@ -113,8 +113,9 @@ const godEras = [
 /**
  * Homepage: an advert for The Descent that anyone can explore without an account.
  * It shows what the game is about, and signing up is only needed to actually play.
+ * isLoggedIn swaps the sign-up buttons for ways back into the game.
  */
-function Home(){
+function Home({isLoggedIn = false}){
   return (
     <main id="main" className="home-page">
       {/* Welcome section: Olympus picture with the name, what it is, and where to go next */}
@@ -141,9 +142,11 @@ function Home(){
             about all 18 Greek gods in their quizzes. A fun new way to learn the Greek myths, made for ages 13 and up.
           </p>
           <div className="home-actions">
-            {/* Main button scrolls down to explore; signing up is the second choice */}
+            {/* Main button scrolls down to explore; signing up (or, once logged in, Zeus's chat) is the second choice */}
             <a href="#meet-zeus" className="home-button home-button-main">Explore ↓</a>
-            <Link to="/registration" className="home-button">Sign up free</Link>
+            {isLoggedIn
+              ? <Link to="/chat/zeus" className="home-button">Chat with Zeus</Link>
+              : <Link to="/registration" className="home-button">Sign up free</Link>}
           </div>
         </div>
       </section>
@@ -395,19 +398,33 @@ function Home(){
         </ul>
       </section>
 
-      {/* Begin your descent: the one big sign-up push, at the very end of the page */}
+      {/* Begin your descent: the one big sign-up push at the very end (logged in: back into the game) */}
       <section className="home-signup" aria-labelledby="signup-title">
-        <div className="home-section">
-          <h2 id="signup-title">Begin your descent</h2>
-          <GoldDivider kind="primordials"/>
-          <p className="home-section-intro">
-            Zeus is waiting. Create a free account to start chatting with him.
-          </p>
-          <Link to="/registration" className="home-button home-button-signup">Create your free account</Link>
-          <p className="home-login">
-            Already have one? <Link to="/login">Log in</Link>
-          </p>
-        </div>
+        {isLoggedIn ? (
+          <div className="home-section">
+            <h2 id="signup-title">Your descent continues</h2>
+            <GoldDivider kind="primordials"/>
+            <p className="home-section-intro">
+              Zeus is waiting for you. Carry on your conversation, or meet the other gods in the Pantheon.
+            </p>
+            <Link to="/chat/zeus" className="home-button home-button-signup">Chat with Zeus</Link>
+            <p className="home-login">
+              Or <Link to="/travel">visit the Pantheon</Link>
+            </p>
+          </div>
+        ) : (
+          <div className="home-section">
+            <h2 id="signup-title">Begin your descent</h2>
+            <GoldDivider kind="primordials"/>
+            <p className="home-section-intro">
+              Zeus is waiting. Create a free account to start chatting with him.
+            </p>
+            <Link to="/registration" className="home-button home-button-signup">Create your free account</Link>
+            <p className="home-login">
+              Already have one? <Link to="/login">Log in</Link>
+            </p>
+          </div>
+        )}
       </section>
     </main>
   );

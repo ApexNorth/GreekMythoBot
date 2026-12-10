@@ -9,6 +9,38 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 10 December 2026: Finishing touches, step 4: a themed "Page not found" (George)
+
+**Changed**
+- An address the site doesn't have now shows "Lost in Tartarus", with Tartarus's picture and a
+  short line about the pit beneath the underworld, so even a mistake stays in the world of the
+  myths. A gold "Climb back to Olympus" button goes to the homepage, and players who are logged in
+  also get a link to the Pantheon.
+
+## 10 December 2026: Finishing touches, step 3: a celebration for a perfect quiz score (George)
+
+**Added**
+- Getting every question right now shows a gold laurel wreath (the ancient Greek prize for winners)
+  with a burst of gold stars above "You got 4 out of 4!", so a perfect score feels special. It is
+  decoration only, so screen readers skip it and still hear the score. With "reduce motion" turned
+  on, the wreath simply appears and no stars fly (NFR-04). `components/Celebration.jsx` + `.css`.
+
+## 10 December 2026: Finishing touches, step 2: the homepage knows you're logged in (George)
+
+**Changed**
+- Logged-in players no longer see "Sign up free" and "Create your free account" on the homepage.
+  The top button becomes "Chat with Zeus", and the last section becomes "Your descent continues"
+  with "Chat with Zeus" and a link to the Pantheon. Logged-out visitors see the page as before.
+
+## 10 December 2026: Finishing touches, step 1: a title for every page (George)
+
+**Added**
+- The browser tab now says which page you're on, e.g. "Log in · The Descent", "Zeus's quiz · The
+  Descent" or "The Pantheon · The Descent", instead of "The Descent" everywhere. Easier with several
+  tabs open and in the browser history, and screen readers read it out first (WCAG 2.4.2, page
+  titled). `utils/pageTitles.js` + `components/PageTitle.jsx`, one line in `App.jsx`.
+- 22 unit tests for the titles, including addresses the site doesn't have (204 in total).
+
 ## 10 December 2026: Stone arrow mouse pointer (George)
 
 **Added**

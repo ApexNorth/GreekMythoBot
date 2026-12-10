@@ -1,6 +1,7 @@
 import {useState, useEffect, useRef} from 'react';
 import {Link, useParams, useLocation} from 'react-router-dom';
 import SelectionParallax from '../components/SelectionParallax.jsx';
+import Celebration from '../components/Celebration.jsx';
 import quizzes from '../data/quizzes.js';
 import {describeRelationship, FAVOUR_GOD} from '../utils/relationship.js';
 import {giftPicture} from '../utils/giftPictures.js';
@@ -300,6 +301,8 @@ function GodQuiz({id, userID}){
 
         {quiz && stage === 'results' && (
           <>
+            {/* A wreath and a burst of stars for a perfect score */}
+            {score === total && <Celebration/>}
             <h2 ref={headingRef} tabIndex="-1">You got {score} out of {total}!</h2>
             <p>{describeScore(score, total, name)}</p>
             <QuizGift name={name} score={score} reward={reward}/>
