@@ -1,0 +1,79 @@
+/* The cloud wall that closes and parts between the Pantheon and Zeus's chat (FE-10, FE-12) */
+.cloud-travel {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  overflow: hidden;
+}
+
+.cloud-travel-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Closing (0.7s): the walls slide in from the sides and Olympus fades in behind them */
+.cloud-travel-closing .cloud-travel-sky,
+.cloud-travel-closing .cloud-travel-frame {
+  animation: cloud-travel-fade-in 0.7s ease-in both;
+}
+
+.cloud-travel-closing .cloud-travel-left {
+  animation: cloud-travel-left-in 0.7s ease-in both;
+}
+
+.cloud-travel-closing .cloud-travel-right {
+  animation: cloud-travel-right-in 0.7s ease-in both;
+}
+
+/* Opening (1.1s): the reverse, a little slower, so the new page is revealed */
+.cloud-travel-opening .cloud-travel-sky,
+.cloud-travel-opening .cloud-travel-frame {
+  animation: cloud-travel-fade-out 1.1s ease-out both;
+}
+
+.cloud-travel-opening .cloud-travel-left {
+  animation: cloud-travel-left-out 1.1s ease-out both;
+}
+
+.cloud-travel-opening .cloud-travel-right {
+  animation: cloud-travel-right-out 1.1s ease-out both;
+}
+
+@keyframes cloud-travel-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cloud-travel-left-in {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes cloud-travel-right-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+/* Separate "out" animations: the browser only restarts an animation when its name changes */
+@keyframes cloud-travel-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes cloud-travel-left-out {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+@keyframes cloud-travel-right-out {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+
+/* Reduced motion: the page changes straight away, so this never shows; hidden just in case (NFR-04) */
+@media (prefers-reduced-motion: reduce) {
+  .cloud-travel { display: none; }
+}

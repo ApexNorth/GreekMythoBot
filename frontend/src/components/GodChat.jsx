@@ -13,6 +13,9 @@ import { godDetails } from '../data/godDetails.js';
 import godIds from '../data/godIds.js';
 import { zeusPoses, poseForFavour, TALKING_FRAMES } from '../data/zeusPoses.js';
 import OfferingModal from './OfferingModal.jsx';
+import ChatSuggestions from './ChatSuggestions.jsx';
+import FavourChange from './FavourChange.jsx';
+import { useCloudTravel } from '../utils/cloudTravel.js';
 import { moveParallax, resetParallax } from '../utils/parallaxMovement.js';
 import { loadRelationship, applyOfferingChange } from '../utils/favour.js';
 import { readQuizGod } from '../utils/serverReplies.js';
@@ -258,6 +261,8 @@ function GodMessage({ name, picture, text, isThinking = false, onTypingDone = nu
 function GodChat({ avatar, userID = null }) {
   const { god } = useParams();
   const navigate = useNavigate();
+  // Back to the Pantheon goes through the clouds too (FE-12)
+  const travelTo = useCloudTravel();
   const selectedGod = godDetails[god];
   const godAvatar = godImages[`../assets/gods/${god}.webp`];
   const divider = eraDividers[godEras[god]];
@@ -544,9 +549,10 @@ function GodChat({ avatar, userID = null }) {
     }
   }
 
-  // Show the player's message, send it to the server, then show the god's reply (or a message if it failed)
-  function handleSend() {
-    const text = message.trim();
+  // Show the player's message, send it to the server, then show the god's reply (or a message if it failed).
+  // picked = an example question the player clicked; otherwise what they typed is sent.
+  function handleSend(picked) {
+    const text = (typeof picked === 'string' ? picked : message).trim();
     if (text === '' || !canChat) return;
 
     const sentFor = god;
@@ -613,7 +619,16 @@ function GodChat({ avatar, userID = null }) {
         supportingGodPicture={supportingGods[supportingGod] ?? null}
       />
 
-      <Link to="/travel" className="god-chat-back">
+      <Link
+        to="/travel"
+        className="god-chat-back"
+        onClick={(event) => {
+          // A plain click travels through the clouds; Ctrl/Cmd-click still opens a new tab
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;
+          event.preventDefault();
+          travelTo('/travel');
+        }}
+      >
         <span aria-hidden="true">←</span> Back to the Pantheon
       </Link>
 
@@ -634,7 +649,8 @@ function GodChat({ avatar, userID = null }) {
             <div className="god-favour">
               <div className="god-favour-heading">
                 <span>♡ Favour</span>
-                <span>{favourText}</span>
+                {/* A "+12" / "−12" floats up here after an offering */}
+                <span className="favour-change-anchor">{favourText}<FavourChange favour={favour} /></span>
               </div>
 
               <progress
@@ -763,6 +779,11 @@ function GodChat({ avatar, userID = null }) {
                 </p>
               )}
             </div>
+
+            {/* Example questions until the player has sent their first message (FE-24) */}
+            {god === 'zeus' && userID !== null && !messages.some((entry) => entry.sender === 'user') && (
+              <ChatSuggestions name={selectedGod.name} onPick={handleSend} disabled={!canChat} />
+            )}
 
             <div className="god-chat-input">
               <input

@@ -9,6 +9,53 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 10 December 2026: Finishing touches, step 8: cloud transitions between the Pantheon and Zeus's chat (George)
+
+**Added**
+- FE-10 and FE-12: "Speak with Zeus" on the Pantheon page and "Back to the Pantheon" in the chat
+  now travel through the clouds. The cloud wall from the log in page closes over the page you're
+  leaving (0.7 s, with the clouds sound), the new page loads behind it, and then the clouds part to
+  reveal it (1.1 s). The clouds block clicks while they move, so a double click can't send you twice.
+  With "reduce motion" on, the page changes straight away (NFR-04). Ctrl/Cmd-click on the back
+  link still opens a new tab as normal.
+- `components/CloudTravel.jsx` + `.css` and `utils/cloudTravel.js` (any page can use
+  `useCloudTravel()`); `App.jsx` wraps the pages in it; one line each in Nora's `GodSelection.jsx`
+  and `GodChat.jsx`.
+
+## 10 December 2026: Finishing touches, step 7: see your favour change (George)
+
+**Added**
+- When Zeus's favour changes, a small green "+12" or coral "−3" now floats up next to the favour
+  number and fades away: after a quiz (on the quiz's favour bar) and after an offering (in the chat's
+  Divine Favour panel). It shows the real change, so if favour is already near 100 it shows only
+  what was actually added. This makes it clear what each action did (an idea from Nora's issue #34).
+  With "reduce motion" on it doesn't move, only fades. Screen readers skip it, because both pages
+  already say the result in words. `components/FavourChange.jsx` + `.css`; one line each in
+  `Quiz.jsx` and Nora's `GodChat.jsx`.
+
+## 10 December 2026: Finishing touches, step 6: example questions in Zeus's chat (George)
+
+**Added**
+- FE-24: a new conversation with Zeus now shows "Not sure what to ask Zeus? Try one of these:" with
+  four example questions ("Who are you?", "Tell me about Athena", "Tell me a myth", "Can I take
+  your quiz?"). Clicking one (or pressing Enter on it) sends it as your message. Each was checked
+  against Nick's chat server first, so Zeus gives a real answer to every one (Athena even appears
+  beside him). They are switched off while Zeus is replying and disappear after your first message.
+  `components/ChatSuggestions.jsx` + `.css`; a few lines in Nora's `GodChat.jsx` (the send function
+  can now be given a question to send).
+
+## 10 December 2026: Finishing touches, step 5: "Did you know?" myth facts (George)
+
+**Added**
+- A "Did you know?" box on the Pantheon page, under the Zeus section: a random question from the
+  quizzes, its answer and the fact that explains it, with an "Another fact" button that always
+  picks a different one. It reuses the 72 facts already written for the quizzes, so there is
+  something new to learn every visit, and the facts always agree with the quizzes. New facts are
+  read out by screen readers. `utils/mythFacts.js`, `components/MythFact.jsx` + `.css`; 5 lines in
+  Nora's `GodSelection.jsx` to place it.
+- 13 unit tests for picking facts, including that "Another fact" never repeats the one on screen
+  (217 in total).
+
 ## 10 December 2026: Finishing touches, step 4: a themed "Page not found" (George)
 
 **Changed**

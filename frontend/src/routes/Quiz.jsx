@@ -2,6 +2,7 @@ import {useState, useEffect, useRef} from 'react';
 import {Link, useParams, useLocation} from 'react-router-dom';
 import SelectionParallax from '../components/SelectionParallax.jsx';
 import Celebration from '../components/Celebration.jsx';
+import FavourChange from '../components/FavourChange.jsx';
 import quizzes from '../data/quizzes.js';
 import {describeRelationship, FAVOUR_GOD} from '../utils/relationship.js';
 import {giftPicture} from '../utils/giftPictures.js';
@@ -61,7 +62,7 @@ function FavourBar({name, favour}){
       <p className="quiz-favour-word">{name}&apos;s favour: <strong>{word}</strong></p>
       <p className="quiz-favour-level">
         <meter min="0" max="100" value={favour} aria-label={`${name}'s favour`}></meter>
-        <span>{favour} / 100</span>
+        <span className="favour-change-anchor">{favour} / 100<FavourChange favour={favour}/></span>
       </p>
     </div>
   );
