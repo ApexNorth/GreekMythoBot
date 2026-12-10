@@ -15,6 +15,7 @@ import { zeusPoses, poseForFavour, TALKING_FRAMES } from '../data/zeusPoses.js';
 import OfferingModal from './OfferingModal.jsx';
 import ChatSuggestions from './ChatSuggestions.jsx';
 import FavourChange from './FavourChange.jsx';
+import { useCloudTravel } from '../utils/cloudTravel.js';
 import { moveParallax, resetParallax } from '../utils/parallaxMovement.js';
 import { loadRelationship, applyOfferingChange } from '../utils/favour.js';
 import { readQuizGod } from '../utils/serverReplies.js';
@@ -260,6 +261,8 @@ function GodMessage({ name, picture, text, isThinking = false, onTypingDone = nu
 function GodChat({ avatar, userID = null }) {
   const { god } = useParams();
   const navigate = useNavigate();
+  // Back to the Pantheon goes through the clouds too (FE-12)
+  const travelTo = useCloudTravel();
   const selectedGod = godDetails[god];
   const godAvatar = godImages[`../assets/gods/${god}.webp`];
   const divider = eraDividers[godEras[god]];
@@ -616,7 +619,16 @@ function GodChat({ avatar, userID = null }) {
         supportingGodPicture={supportingGods[supportingGod] ?? null}
       />
 
-      <Link to="/travel" className="god-chat-back">
+      <Link
+        to="/travel"
+        className="god-chat-back"
+        onClick={(event) => {
+          // A plain click travels through the clouds; Ctrl/Cmd-click still opens a new tab
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;
+          event.preventDefault();
+          travelTo('/travel');
+        }}
+      >
         <span aria-hidden="true">←</span> Back to the Pantheon
       </Link>
 

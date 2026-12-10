@@ -2,6 +2,7 @@ import './GodSelection.css';
 import { useNavigate } from 'react-router-dom';
 import SelectionParallax from './SelectionParallax.jsx';
 import MythFact from './MythFact.jsx';
+import {useCloudTravel} from '../utils/cloudTravel.js';
 
 import olympiansDivider from '../assets/selection/olympians-divider.webp';
 import titansDivider from '../assets/selection/titans-divider.webp';
@@ -55,6 +56,8 @@ function handleSelectionParallax(event) {
 
 function GodSelection() {
   const navigate = useNavigate();
+  // Going to Zeus's chat closes the clouds over this page, then opens them on the chat (FE-10)
+  const travelTo = useCloudTravel();
 
   return (
     <div className="god-selection-page">
@@ -103,7 +106,7 @@ function GodSelection() {
             <button
               type="button"
               className="featured-god-button"
-              onClick={() => navigate('/chat/zeus')}
+              onClick={() => travelTo('/chat/zeus')}
             >
               Speak with Zeus
             </button>

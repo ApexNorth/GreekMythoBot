@@ -9,6 +9,19 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 10 December 2026: Finishing touches, step 8: cloud transitions between the Pantheon and Zeus's chat (George)
+
+**Added**
+- FE-10 and FE-12: "Speak with Zeus" on the Pantheon page and "Back to the Pantheon" in the chat
+  now travel through the clouds. The cloud wall from the log in page closes over the page you're
+  leaving (0.7 s, with the clouds sound), the new page loads behind it, and then the clouds part to
+  reveal it (1.1 s). The clouds block clicks while they move, so a double click can't send you twice.
+  With "reduce motion" on, the page changes straight away (NFR-04). Ctrl/Cmd-click on the back
+  link still opens a new tab as normal.
+- `components/CloudTravel.jsx` + `.css` and `utils/cloudTravel.js` (any page can use
+  `useCloudTravel()`); `App.jsx` wraps the pages in it; one line each in Nora's `GodSelection.jsx`
+  and `GodChat.jsx`.
+
 ## 10 December 2026: Finishing touches, step 7: see your favour change (George)
 
 **Added**
