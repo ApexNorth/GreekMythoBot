@@ -1,3 +1,5 @@
+import {useEffect} from 'react';
+import {playEffect} from '../utils/soundEffects.js';
 import './CloudGate.css';
 import olympus from '../assets/clouds/olympus.webp';
 import cloudFrame from '../assets/clouds/cloud-frame.webp';
@@ -12,6 +14,11 @@ import cloudRightFront from '../assets/clouds/cloud-right-front.webp';
  * openMessage (e.g. "Welcome, Hermes!") appears over Olympus once the clouds have opened.
  */
 function CloudGate({isOpen = false, openMessage, children}){
+  // The clouds make a whoosh as they part (after logging in or signing up)
+  useEffect(() => {
+    if (isOpen) {playEffect('clouds');}
+  }, [isOpen]);
+
   return (
     <div className={isOpen ? 'cloud-gate open' : 'cloud-gate'}>
       {/* Picture layers, back to front. alt="" because they are only decoration */}

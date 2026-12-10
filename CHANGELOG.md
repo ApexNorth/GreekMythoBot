@@ -9,6 +9,16 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 10 December 2026: Sound effects, step 1: the clouds (George)
+
+**Added**
+- `utils/soundEffects.js`: plays Alex's sounds (`sound.jsx`) at a set volume (0.6), with one
+  on/off switch for every effect. The switch only lasts while the page is open, because the site
+  saves nothing in the browser (see the Privacy page). A sound that can't play never stops the page.
+- The clouds now make a whoosh as they part after logging in or signing up (`clouds.mp3`, in
+  `CloudGate`). Alex's sounds were on main but no page played them yet.
+- 11 unit tests for the sound helper (163 in total).
+
 ## 9 December 2026: Testing log for the 9 December changes (George)
 
 **Added**
