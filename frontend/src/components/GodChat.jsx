@@ -593,15 +593,17 @@ function GodChat({ avatar, userID = null }) {
   // leaves. Earlier messages stay saved on the server.
   function handleRestart() {
     if (!canChat) return;
-    setChat({
+    // round gives the greeting a new key, so it types out again (and says when it's done) every time
+    setChat((current) => ({
       god,
       messages: [],
       historyCount: 0,
       nextState: null,
       godState: null,
       isWaiting: false,
-      isTalking: true
-    });
+      isTalking: true,
+      round: (current?.round ?? 0) + 1
+    }));
     setMessage('');
     inputRef.current?.focus();
   }
@@ -753,6 +755,7 @@ function GodChat({ avatar, userID = null }) {
 
               {isChatLoaded && chat.historyCount === 0 && (
                 <GodMessage
+                  key={`greeting-${chat.round ?? 0}`}
                   name={selectedGod.name}
                   picture={godAvatar}
                   text={selectedGod.openingMessage}

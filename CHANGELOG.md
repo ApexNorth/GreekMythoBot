@@ -9,6 +9,14 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 10 December 2026: Start again no longer leaves Send switched off (George)
+
+**Fixed**
+- Pressing Start again in the same visit (without leaving the chat first) left the Send button
+  switched off for good: Zeus's greeting was already typed out, so it never said it had finished
+  and the chat kept waiting. The greeting now starts typing afresh every time Start again is
+  pressed, and Send comes back when it's done. Found while testing for the testing log.
+
 ## 10 December 2026: Testing log for the tab icon and mouse pointer (George)
 
 **Added**
