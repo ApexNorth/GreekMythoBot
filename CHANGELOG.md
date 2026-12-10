@@ -9,6 +9,15 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 10 December 2026: Finishing touches, step 1: a title for every page (George)
+
+**Added**
+- The browser tab now says which page you're on, e.g. "Log in · The Descent", "Zeus's quiz · The
+  Descent" or "The Pantheon · The Descent", instead of "The Descent" everywhere. Easier with several
+  tabs open and in the browser history, and screen readers read it out first (WCAG 2.4.2, page
+  titled). `utils/pageTitles.js` + `components/PageTitle.jsx`, one line in `App.jsx`.
+- 22 unit tests for the titles, including addresses the site doesn't have (204 in total).
+
 ## 10 December 2026: Stone arrow mouse pointer (George)
 
 **Added**
