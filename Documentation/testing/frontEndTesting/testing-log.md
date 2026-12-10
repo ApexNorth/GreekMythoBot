@@ -47,10 +47,11 @@ Each test says which requirement it checks (the FE / NFR numbers from
 | Chat quiz link, Profile info boxes, reading pages | 9 December 2026 | `main`, commit `4ea842d` (D8, D9, D12, D13 again after the fix, `529b0ee`) | 25 | 25 | 1 found and fixed (D9) |
 | Sound effects | 10 December 2026 | `feature/sounds`, commit `f13baaf` | 16 | 16 | None (one found and fixed while building) |
 | Tab icon and mouse pointer | 10 December 2026 | `main`, commit `2d3e748` | 9 | 9 | None |
-| **Total** | | | **189** | **188** | **2 (J3, now passes: Z18; D9, fixed the same day)** |
+| Finishing touches, Retry and Start again | 10 December 2026 | `main`, commit `9de8011` (T14 again after the fix, `6c4c020`) | 16 | 16 | 1 found and fixed (T14) |
+| **Total** | | | **205** | **204** | **3 (J3, now passes: Z18; D9 and T14, fixed the same day)** |
 
-The table above is the browser tests. On top of those there are **182 unit tests** (10 December
-2026, `feature/sounds`, commit `f13baaf`), all passing: see "Unit tests (Vitest)" below.
+The table above is the browser tests. On top of those there are **217 unit tests** (10 December
+2026, `main`, commit `9de8011`), all passing: see "Unit tests (Vitest)" below.
 
 Registration was tested on the branch where all of George's pages are joined together
 with Nora's god selection and chat, so everything was tested working together. From
@@ -67,7 +68,10 @@ Profile now on the real server too (tests Z1-Z19). On 9 December the chat's quiz
 Profile's info boxes, the skip link and the new footer and reading pages were tested on `main`
 with the real server (tests D1-D25), and Lighthouse was run again on every page. On 10 December
 the new sound effects and the sound on/off button were tested with the real server (tests S1-S16),
-and then the new tab icon and the stone mouse pointer on `main` (tests C1-C9).
+and then the new tab icon and the stone mouse pointer on `main` (tests C1-C9). Last, the finishing
+touches (page titles, the logged-in homepage, the perfect-score laurel, the "page not found" page,
+"Did you know?", the floating favour change and the clouds between the Pantheon and the chat) and
+the chat's Retry and Start again buttons were tested on `main` with the real server (tests T1-T16).
 
 ---
 
@@ -592,10 +596,64 @@ looked at the pointer pictures on a light and a dark background (picture below).
 
 ---
 
+## Finishing touches, Retry and Start again (10 December)
+
+**Tested:** 10 December 2026, on `main`, commit `9de8011`, with the real server and database
+(port 5001 on our test Mac). The logged-in pages used new test players made through the Register
+page (new players start with Zeus's favour at 80). T14 failed on the first run and passed again
+after the fix (commit `6c4c020`, same day).
+
+What was added (PRs #88, #89 and #90):
+
+- **Page titles:** every page has its own name in the browser tab, for example "Zeus's quiz · The Descent".
+- **Homepage when logged in:** "Chat with Zeus" and "Your descent continues" instead of the sign-up buttons.
+- **A laurel wreath and stars** for a perfect quiz score.
+- **"Lost in Tartarus":** a friendlier page for addresses that don't exist.
+- **"Did you know?"** on the Pantheon: a question about a god, its answer and a short fact, with a button for another.
+- **The favour change floats up** ("+12") next to Zeus's favour after a quiz or an offering.
+- **Clouds** close when you leave the Pantheon for Zeus's chat, and open again on the chat (and the same on the way back).
+- **Retry:** if a message to Zeus fails to send, a button sends the same message again.
+- **Start again:** clears the conversation on the screen, and Zeus greets you again.
+- **The Pantheon's main area** is marked, so "Skip to main content" works there too.
+
+| ID | What we checked | What we did | What should happen | What happened | Result | By hand |
+|---|---|---|---|---|---|---|
+| T1 | NFR-15: page titles when logged out | Opened 8 pages: Homepage, Register, Log in, Forgot password, About, Privacy, Terms and an address that doesn't exist | Each tab says which page it is, then "The Descent" | "The Descent" on the homepage; "Sign up · The Descent", "Log in · The Descent", "Forgot password · The Descent", "About · The Descent", "Privacy Policy · The Descent", "Terms of Use · The Descent", "Page not found · The Descent" | ✅ | |
+| T2 | NFR-15: page titles when logged in | Opened the Pantheon, Athena's page, Zeus's quiz, Profile and Zeus's chat | The same pattern, with the god's name where there is one | "The Pantheon", "Athena", "Zeus's quiz", "Your profile", "Zeus's chat", each followed by "· The Descent" | ✅ | |
+| T3 | FE-37: homepage logged out and logged in | Opened the homepage before and after registering | Logged out: the sign-up buttons. Logged in: a way back into the game, no sign-up | Logged out: "Sign up free", "Create your free account", "Log in". Logged in: "Chat with Zeus" (top and bottom), "visit the Pantheon" and the heading "Your descent continues", no sign-up buttons | ✅ | |
+| T4 | FE-39: "page not found" | Opened an address that doesn't exist, logged out and logged in | A friendly message and a way back, never a blank page | "Lost in Tartarus" with "Climb back to Olympus"; logged in it also offers "Or visit the Pantheon" | ✅ | |
+| T5 | FE-41: "Did you know?" | Opened the Pantheon and pressed "Another fact" 10 times | A question, its answer and a fact; a different one each time | 11 facts shown, never the same one twice in a row (10 different ones). The question is shown with its answer, for example "What is Themis the goddess of?" | ✅ | |
+| T6 | FE-51: the perfect-score celebration | Got all 4 of Zeus's questions right | A laurel wreath and stars; the stars fade away; screen readers aren't told about a picture | "You got 4 out of 4!" under a gold laurel with 12 stars; the stars had faded out 2 seconds later; the picture is hidden from screen readers (the heading says the score) | ✅ | |
+| T7 | NFR-04: the celebration with reduce motion | Switched on "reduce motion" on the results | No moving stars or growing wreath | The stars are hidden and the wreath doesn't animate; the favour change just fades | ✅ | |
+| T8 | FE-46 and FE-48: favour floats up after a quiz | Took Zeus's quiz as a new player (favour 80) and got 4 right | Favour goes up 5 for each right answer (to 100), and "+20" floats up next to it | 80 / 100 became 100 / 100, with "+20" floating up | ✅ | |
+| T9 | FE-46, FE-27 and FE-45: favour floats up after an offering | New player: got 3 of 4 right (80 + 15 - 3 = 92, and a gift), then offered the gift to Zeus | Favour changes by the gift's value, the change floats up, and the offerings count goes up | 92% became 100% with "+8" floating up (hidden from screen readers, which hear the new number); "Offerings Made" went to 1 | ✅ | |
+| T10 | FE-10: clouds on the way to the chat | Pressed "Speak with Zeus" on the Pantheon | Clouds close over the Pantheon, the chat opens behind them, then they part | The clouds covered the Pantheon, the chat opened after 0.7 seconds and the clouds were gone after about 2 seconds | ✅ | |
+| T11 | FE-10 and FE-11: clouds on the way back, and double clicks | Pressed "Back to the Pantheon" in the chat, then double-clicked "Speak with Zeus" | The same clouds on the way back; a double click only opens the chat once | Clouds both ways; the double click added just one page to the browser's history | ✅ | |
+| T12 | NFR-04: clouds with reduce motion | Switched on "reduce motion" and pressed "Back to the Pantheon" | No clouds, the page changes straight away | No clouds; the Pantheon opened in under 0.1 seconds | ✅ | |
+| T13 | FE-25: Retry | Made the message to Zeus fail on purpose, then pressed Retry | An error with a Retry button; Retry sends the same message once, and the error goes | "Zeus couldn't hear you just now..." with a Retry button. After Retry: Zeus replied, the message shows once (not twice) and the error and button are gone | ✅ | |
+| T14 | FE-23: Start again | Asked Zeus about Athena (she appeared), then pressed Start again with the keyboard; sent a message, left the chat and came back; pressed Start again again | The conversation clears, Athena leaves, Zeus greets you again, the cursor goes to the message box and you can send straight away | **First run: failed.** Pressing it in the same visit left the Send button switched off for good. Fixed the same day (commit `6c4c020`). **Again after the fix:** the messages cleared, Athena left, Zeus's greeting typed out again, the cursor was in "Message to Zeus" and Send came back; the new conversation was still there after leaving and coming back, and Start again worked again after that | ✅ | |
+| T15 | NFR-16: skip link on the Pantheon | Pressed Tab at the top of the Pantheon, then Enter, then Tab | The skip link comes first and jumps past the navbar | "Skip to main content" came first; the next Tab went to "Speak with Zeus", the first thing on the page | ✅ | |
+| T16 | NFR-01 and no errors | Opened the Homepage, Pantheon, Zeus's chat, Zeus's quiz and "page not found" at 360 px wide, and watched the browser's error log through T1-T15 | No sideways scrolling, no errors | No sideways scrolling on any of them. The only error was the one we caused on purpose for Retry (T13) | ✅ | |
+
+**Lighthouse:** the Homepage (phone mode) and the Pantheon (logged in, snapshot mode) were checked
+after these changes: both **100 / 100 / 100**. The Pantheon was 96 for accessibility on 9 December
+(no main area); see "Lighthouse scores".
+
+**The example questions** (three suggested questions under Zeus's first message, FE-24) were built
+in PR #89 and taken out again in PR #90 before they were tested, so they aren't in this log.
+
+![A perfect score on Zeus's quiz: the laurel wreath and stars above "You got 4 out of 4!"](screenshots/quiz-perfect-laurel.jpg)
+
+![The clouds parting on the way to Zeus's chat](screenshots/cloud-travel-closed.jpg)
+
+![A message that failed to send, with the Retry button under it](screenshots/chat-retry.jpg)
+
+---
+
 ## Unit tests (Vitest)
 
-**Run:** 10 December 2026, on `feature/sounds`, commit `f13baaf` (first written on `feature/unit-tests`,
-commit `c855b26`, with 142 tests; 152 on 9 December) · **Result:** 182 of 182 passed (in under a second) · **How to run them:** `npm test` in the `frontend` folder
+**Run:** 10 December 2026, on `main`, commit `9de8011` (first written on `feature/unit-tests`,
+commit `c855b26`, with 142 tests; 152 on 9 December, 182 earlier on 10 December) · **Result:** 217 of 217 passed (in under a second) · **How to run them:** `npm test` in the `frontend` folder
 
 The browser tests above check whole pages. Unit tests check **one function at a time**: they
 give it an input and check what comes back. They need no browser and no server, so they are
@@ -622,7 +680,9 @@ but 3 and 20 are fine, favour 33 is "Dislikes you" but 34 is "Neutral", and some
 | `data/avatars.test.js` | The 6 profile pictures are saved as the numbers the database uses (0 = owl ... 5 = phoenix) and load back as the same picture; anything unexpected from the server shows the owl | PP1-PP8, NFR-12 | 24 | 24 |
 | `utils/serverReplies.test.js` | How the Quiz, Profile and chat read the server's replies: a normal reply (the same shape as Alex's and Nick's routes) and broken ones (empty, an error message, numbers written as text, favour above 100, gifts with no name or value, gods that don't exist). Also which god's quiz the chat's button opens (D3), including names in capitals or with spaces, and gods with no quiz. None of them break the page | NFR-12, D3, D11 | 38 | 38 |
 | `utils/soundEffects.test.js` | Sounds play at the set volume, the on/off switch really silences them (and only a real "on" turns them on), a sound that fails can never break the page, and each god's voice: the six goddesses use the female sounds, everyone else (and anything odd) the male ones | S5-S14, NFR-06, NFR-12 | 30 | 30 |
-| **Total** | | | **182** | **182** |
+| `utils/pageTitles.test.js` | The name in the browser tab for every page, including a god's own page and quiz, Zeus's chat, an address that doesn't exist, and odd addresses (capitals, a slash at the end, a god that doesn't exist) | NFR-15, T1, T2 | 22 | 22 |
+| `utils/mythFacts.test.js` | Every "Did you know?" fact has a god, a question, an answer and a fact; there are facts for many gods; "Another fact" never shows the same one twice in a row, even with a pretend random number that keeps picking it | FE-41, T5 | 13 | 13 |
+| **Total** | | | **217** | **217** |
 
 **Do the tests catch mistakes?** A test that can never fail proves nothing, so three mistakes
 were put into the code on purpose (when there were 142 tests), one at a time, and taken out again afterwards:
@@ -668,7 +728,7 @@ mode after logging in, because reloading the page logs you out.
 | Profile (logged in) | **100** | **100** | **100** | 100 / 100 / 67 |
 | Quiz (logged in, on a question) | **100** | **100** | **100** | 100 / 100 / 67 |
 | Zeus's chat (Nora's page, logged in) | **100** | **100** | **100** | not run |
-| Gods page (Nora's page, for comparison) | 96 | **100** | **100** | 98 / 100 / 67 |
+| Gods page (Nora's page, for comparison) | 96 (**100** on 10 December) | **100** | **100** | 98 / 100 / 67 |
 
 - **Best Practices is back to 100:** the test line in `Chat.jsx` that caused an error on every
   page has been removed.
@@ -678,11 +738,14 @@ mode after logging in, because reloading the page logs you out.
   (PR #76), and Register scored 100 again.
 - **The Gods page (96):** it still has no "main" landmark, which screen readers use to jump to the
   main content, so the skip link has nothing to jump to there either. It's Nora's page, so we've
-  passed it on.
+  passed it on. **Fixed 10 December** (PR #90): the page's main area is now marked, and it
+  scored **100 / 100 / 100** (logged in, snapshot mode).
 - **10 December, after adding the sound button:** Log in (which has the navbar) was checked again
   in phone mode: still **100 / 100 / 100**.
 - **10 December, after the new tab icon and mouse pointer:** the Homepage was checked again in
   phone mode: still **100 / 100 / 100**.
+- **10 December, after the finishing touches, Retry and Start again:** the Homepage was checked
+  again in phone mode: still **100 / 100 / 100**.
 - Lighthouse also lists an `llms.txt` file (a note for AI tools) as missing. That's a newer
   "agentic browsing" check, not part of the three scores.
 
@@ -707,12 +770,15 @@ mode after logging in, because reloading the page logs you out.
 
 ### Still open
 
-| ID | Where | Problem | What happens next |
-|---|---|---|---|
-| Lighthouse | Gods page | No "main" landmark, so the skip link has nothing to jump to there | Passed to Nora |
+None. The last one (the Gods page had no "main" landmark) was fixed on 10 December.
 
 ### Fixed since the first run
 
+- **T14: Start again left Send switched off** (10 December): pressing it without leaving the
+  chat first meant Zeus's greeting never said it had finished typing, so the chat kept waiting.
+  Fixed the same day (commit `6c4c020`) and the re-test passed.
+- **The Gods page had no "main" landmark** (9 December): now marked (PR #90). Test T15 found the
+  skip link working there, and Lighthouse gave it 100 for accessibility.
 - **The `Chat.jsx` test line** that saved a chat message on every page load (29 November):
   removed from the code by 7 December. Lighthouse on 9 December gave Best Practices 100 on every
   page again.
@@ -762,12 +828,13 @@ the problems that turned up and got fixed along the way:
 
 ## What we haven't tested yet
 
-- **The parts waiting for the server.** The quiz changing Zeus's favour, 2 tries a day, best
-  quiz scores and "Met in Zeus's chat" are switched off until Nick's server can save them. They
-  need testing once those routes exist. Profile pictures were not tested again with the real
+- **The parts waiting for the server.** 2 tries a day, best quiz scores and "Met in Zeus's chat"
+  are switched off until the server can save them. They need testing once those routes exist.
+  (The quiz changing Zeus's favour now works with the real server: tests T8 and T9.) Profile pictures were not tested again with the real
   server.
-- **Guest gods and offerings in the chat.** Other gods appearing beside Zeus and making an
-  offering are Nora's chat work, and aren't in this log.
+- **Guest gods and offerings in full.** Other gods beside Zeus and making an offering are Nora's
+  chat work. This log only touches them on the way (a guest god leaving in T14, an offering in
+  T9); her own checks cover the rest.
 - **Staying logged in after a refresh.** Refreshing the page logs you out at the moment.
   Keeping you logged in needs a login session on the server.
 - **Listening to the sounds.** The sound tests (S1-S16) check which sound plays, when and how
@@ -785,15 +852,16 @@ the problems that turned up and got fixed along the way:
 
 ## Final summary
 
-- **182 unit tests** (Vitest), all passing in under a second, for the form checks, the
-  favour rules, Zeus's pictures, the profile pictures, reading the server's replies and the
-  sound effects. Three
+- **217 unit tests** (Vitest), all passing in under a second, for the form checks, the
+  favour rules, Zeus's pictures, the profile pictures, reading the server's replies, the
+  sound effects, the page titles and the "Did you know?" facts. Three
   mistakes put in on purpose were each caught by the right tests.
-- **189 tests** across 9 pages, the merged `main`, the whole journey with the real server, the
+- **205 tests** across 9 pages, the merged `main`, the whole journey with the real server, the
   "Zeus only" changes, the 9 December changes (the chat's quiz button, the Profile's info
-  boxes and the reading pages), the sound effects, and the tab icon and mouse pointer
-  (10 December), **188 passed**. J3 (in the server code) passes now (Z18). D9 (an
-  info box covering the next god on the Profile) was found, fixed and passed again on 9 December. Every page was also checked by hand on its key tests (the "By
+  boxes and the reading pages), the sound effects, the tab icon and mouse pointer, and the
+  finishing touches with Retry and Start again (10 December), **204 passed**. J3 (in the server
+  code) passes now (Z18). D9 (an info box covering the next god on the Profile) was found, fixed
+  and passed again on 9 December, and T14 (Start again leaving Send switched off) on 10 December. Every page was also checked by hand on its key tests (the "By
   hand" column).
 - **The real server:** registering, logging in, Forgot password, chatting with Zeus, starting a
   quiz from the chat, the quiz (Zeus's favour and saving gifts) and the Profile all work with the

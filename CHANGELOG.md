@@ -9,6 +9,22 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 10 December 2026: Testing log for the finishing touches, Retry and Start again (George)
+
+**Added**
+- Tests T1-T16 in `Documentation/testing/frontEndTesting/testing-log.md`, run on `main` with the
+  real server: page titles, the logged-in homepage, "Lost in Tartarus", "Did you know?", the
+  perfect-score laurel, the floating favour change (quiz and offering), the clouds to and from
+  Zeus's chat (with reduce motion and double clicks), Retry, Start again, the Pantheon's skip link
+  and 360 px phones. All 16 pass; T14 (Start again) failed first and passed after the fix.
+- Three screenshots: the laurel, the clouds parting and the Retry button.
+
+**Changed**
+- Totals: 205 browser tests, 204 passed; 217 unit tests (page titles and myth facts added to the
+  unit test table). Lighthouse: the Pantheon is now 100 for accessibility (was 96), the Homepage
+  still 100 / 100 / 100. "Still open" problems: none. "What we haven't tested yet" no longer lists
+  the quiz changing Zeus's favour, which now works with the real server.
+
 ## 10 December 2026: Start again no longer leaves Send switched off (George)
 
 **Fixed**
