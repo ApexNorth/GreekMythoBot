@@ -9,7 +9,7 @@ Chat with a Greek God and learn about their life and their secrets.
 4. `cd frontend`
 5. `npm install`
 6. `cd ..`
-### API KEY (Program works without this key)
+#### API KEY (Program works without this key)
 7. create a `.env` file and paste the API key from the top of the Project Report into it.
 8. `npm run dev`
 
