@@ -1,6 +1,7 @@
 import './GodSelection.css';
 import { useNavigate } from 'react-router-dom';
 import SelectionParallax from './SelectionParallax.jsx';
+import MythFact from './MythFact.jsx';
 
 import olympiansDivider from '../assets/selection/olympians-divider.webp';
 import titansDivider from '../assets/selection/titans-divider.webp';
@@ -109,6 +110,11 @@ function GodSelection() {
           </div>
         </div>
       </section>
+
+      {/* A random myth fact from the quizzes */}
+      <div className="myth-fact-strip">
+        <MythFact />
+      </div>
 
       {godGroups.map((group) => (
         <section

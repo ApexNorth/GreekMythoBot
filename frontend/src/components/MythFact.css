@@ -1,0 +1,72 @@
+/* "Did you know?" box on the Pantheon page, in Nora's navy card style */
+.myth-fact {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 22px 24px 24px;
+  box-sizing: border-box;
+  text-align: center;
+  color: #f8eddb;
+  background: rgba(59, 73, 97, 0.94);
+  border: 2px solid #b59b65;
+  border-radius: 12px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+}
+
+.myth-fact h2 {
+  margin: 0 0 10px;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-size: 1.5rem;
+  color: #e9c56b;
+}
+
+.myth-fact-question {
+  margin: 0 0 6px;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-size: 1.1rem;
+  font-style: italic;
+}
+
+.myth-fact-text {
+  min-height: 3.2em;
+  margin: 0 0 16px;
+  line-height: 1.6;
+}
+
+.myth-fact-answer {
+  font-weight: 700;
+  color: #e9c56b;
+}
+
+.myth-fact-button {
+  min-height: 44px;
+  padding: 0 22px;
+  font: inherit;
+  font-weight: 700;
+  color: #f8eddb;
+  background: #151a2a;
+  border: 2px solid #d4af37;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.myth-fact-button:hover {
+  color: #1c2130;
+  background: #ffda77;
+}
+
+.myth-fact-button:focus-visible {
+  outline: 3px solid #ffda77;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .myth-fact-button { transition: none; }
+}
+
+/* The strip it sits in on the Pantheon page, continuing the dark blue of the Zeus section above */
+.myth-fact-strip {
+  margin-top: -1px; /* overlaps by a pixel so no hairline shows between the two dark sections */
+  padding: 1px 16px 40px;
+  background: #0d1d43;
+}

@@ -9,6 +9,18 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 10 December 2026: Finishing touches, step 5: "Did you know?" myth facts (George)
+
+**Added**
+- A "Did you know?" box on the Pantheon page, under the Zeus section: a random question from the
+  quizzes, its answer and the fact that explains it, with an "Another fact" button that always
+  picks a different one. It reuses the 72 facts already written for the quizzes, so there is
+  something new to learn every visit, and the facts always agree with the quizzes. New facts are
+  read out by screen readers. `utils/mythFacts.js`, `components/MythFact.jsx` + `.css`; 5 lines in
+  Nora's `GodSelection.jsx` to place it.
+- 13 unit tests for picking facts, including that "Another fact" never repeats the one on screen
+  (217 in total).
+
 ## 10 December 2026: Finishing touches, step 4: a themed "Page not found" (George)
 
 **Changed**
