@@ -126,9 +126,9 @@ the real server sends. Reset password still has its pretend server.
 | R4 | FE-03: username rules | Tried `Zeus King` (has a space) and `Ze` (too short) | "Use only letters, numbers and _" and "needs 3 to 20 characters" | Both messages shown | ✅ | |
 | R5 | FE-03: password rules | Tried passwords that were too short, had no capital, no small letter, no symbol | A different message for each one | "at least 8 characters", "Add at least one capital letter", "...small letter", "...symbol" | ✅ | |
 | R6 | FE-03: passwords match | Typed two different passwords | "The passwords don't match." | Exactly that | ✅ | |
-| R7 | Minimum age 13 (team decision) | Tried a date next year, a date in 1899, someone who is 12, and someone who turns 13 today | Future date, very old date and age 12 are stopped. Age 13 is allowed | "That date is in the future", "Please check the year you were born", "Sorry, you need to be 13 or older to join The Descent." Age 13 was accepted | ✅ | |
-| R8 | Terms must be ticked | Left the Terms box empty | "Please tick the box to agree before you register." | Exactly that | ✅ | |
-| R9 | Registration flowchart: wrong captcha | Typed the captcha `abc` | "That code isn't right", cursor goes back to the captcha box | Both happened | ✅ | |
+| R7 | FE-34: minimum age 13 (team decision) | Tried a date next year, a date in 1899, someone who is 12, and someone who turns 13 today | Future date, very old date and age 12 are stopped. Age 13 is allowed | "That date is in the future", "Please check the year you were born", "Sorry, you need to be 13 or older to join The Descent." Age 13 was accepted | ✅ | |
+| R8 | FE-35: terms must be ticked | Left the Terms box empty | "Please tick the box to agree before you register." | Exactly that | ✅ | |
+| R9 | Registration flowchart, FE-35: wrong captcha | Typed the captcha `abc` | "That code isn't right", cursor goes back to the captcha box | Both happened | ✅ | |
 | R10 | Registration flowchart: email already used | Used `taken@example.com` | "That email already has an account. Try logging in instead." | Exactly that | ✅ | ✅ 22 Nov |
 | R11 | NFR-06: server down | Used `offline@example.com` | A friendly message, never a blank page, and the form keeps what you typed | "We can't reach the server right now..." and nothing was lost | ✅ | ✅ 22 Nov |
 | R12 | NFR-09: button feedback while sending | Clicked Register and looked at the button straight away | The button says "Registering..." and can't be clicked twice | Both true | ✅ | |
@@ -178,11 +178,11 @@ We fixed the tests, ran everything again and all 19 passed.
 
 | ID | What we checked | What we did | What should happen | What happened | Result | By hand |
 |---|---|---|---|---|---|---|
-| F1 | Empty email | Clicked "Send reset link" with nothing typed | "Please enter your email.", cursor on Email | Exactly that | ✅ | ✅ 27 Nov |
-| F2 | Email check | Typed `nope` | "That doesn't look like an email..." | Exactly that | ✅ | |
-| F3 | Privacy: it can't be used to find out who has an account | Asked for a link for an email that has an account and for one that doesn't, with the real server (6 December) | The same reply both times | "If ... has an account, we've sent it a link to choose a new password..." both times | ✅ | |
-| F4 | NFR-06: server down | Used `offline@example.com` | Friendly message | "We can't reach the server right now..." | ✅ | |
-| F5 | Getting around | Clicked "Back to log in" | Goes to Log in | It did | ✅ | |
+| F1 | FE-33: empty email | Clicked "Send reset link" with nothing typed | "Please enter your email.", cursor on Email | Exactly that | ✅ | ✅ 27 Nov |
+| F2 | FE-33: email check | Typed `nope` | "That doesn't look like an email..." | Exactly that | ✅ | |
+| F3 | Privacy, FE-33: it can't be used to find out who has an account | Asked for a link for an email that has an account and for one that doesn't, with the real server (6 December) | The same reply both times | "If ... has an account, we've sent it a link to choose a new password..." both times | ✅ | |
+| F4 | NFR-06, FE-33: server down | Used `offline@example.com` | Friendly message | "We can't reach the server right now..." | ✅ | |
+| F5 | FE-33: getting around | Clicked "Back to log in" | Goes to Log in | It did | ✅ | |
 
 **About F3:** this passed before the page was connected to the server code on
 23 November, then failed on 27 November: the page showed "Something went wrong" when the
@@ -200,11 +200,11 @@ reach the server right now...") and with a nonsense reply ("Something went wrong
 
 | ID | What we checked | What we did | What should happen | What happened | Result | By hand |
 |---|---|---|---|---|---|---|
-| P1 | Broken link | Opened the page without the code from the email | A message saying the link isn't complete, with a link to ask for a new one | "This link has expired or isn't complete. Ask for a new one", and the link goes to Forgot password | ✅ | |
-| P2 | Password rules | Tried empty boxes, a password with no capital, and two different passwords | The same rules and messages as Register | "Please choose a password.", "Add at least one capital letter (A-Z).", "The passwords don't match." | ✅ | ✅ 27 Nov |
-| P3 | Success | Typed a good password twice | "Saving..." on the button, then "Your password has been changed" with a Log in link | All of that | ✅ | ✅ 27 Nov |
-| P4 | Old link | Used `?token=expired` | The "expired" message with a link to ask for a new one | Exactly that | ✅ | |
-| P5 | NFR-06: server down | Used `?token=offline` | Friendly message | "We can't reach the server right now..." | ✅ | |
+| P1 | FE-33: broken link | Opened the page without the code from the email | A message saying the link isn't complete, with a link to ask for a new one | "This link has expired or isn't complete. Ask for a new one", and the link goes to Forgot password | ✅ | |
+| P2 | FE-33: password rules | Tried empty boxes, a password with no capital, and two different passwords | The same rules and messages as Register | "Please choose a password.", "Add at least one capital letter (A-Z).", "The passwords don't match." | ✅ | ✅ 27 Nov |
+| P3 | FE-33: success | Typed a good password twice | "Saving..." on the button, then "Your password has been changed" with a Log in link | All of that | ✅ | ✅ 27 Nov |
+| P4 | FE-33: old link | Used `?token=expired` | The "expired" message with a link to ask for a new one | Exactly that | ✅ | |
+| P5 | NFR-06, FE-33: server down | Used `?token=offline` | Friendly message | "We can't reach the server right now..." | ✅ | |
 
 ---
 
@@ -235,9 +235,9 @@ reach the server right now...") and with a nonsense reply ("Something went wrong
 
 | ID | What we checked | What we did | What should happen | What happened | Result | By hand |
 |---|---|---|---|---|---|---|
-| H1 | FE-05: an opening screen when the website loads | Opened the website | "The Descent" title and all the sections | Title plus "Meet the gods", "What you can do", "For parents and carers" and "Begin your descent" | ✅ | |
-| H2 | The Explore button | Clicked "Explore ↓" | Scrolls down to "Meet the gods" | Scrolled smoothly until "Meet the gods" was right at the top | ✅ | ✅ 27 Nov |
-| H3 | Sign-up and log-in buttons | Clicked "Sign up free", "Create your free account" and "Log in" | The first two go to Register, the last to Log in | All correct | ✅ | ✅ 27 Nov |
+| H1 | FE-05, FE-37: an opening screen when the website loads | Opened the website | "The Descent" title and all the sections | Title plus "Meet the gods", "What you can do", "For parents and carers" and "Begin your descent" | ✅ | |
+| H2 | FE-37: the Explore button | Clicked "Explore ↓" | Scrolls down to "Meet the gods" | Scrolled smoothly until "Meet the gods" was right at the top | ✅ | ✅ 27 Nov |
+| H3 | FE-37: sign-up and log-in buttons | Clicked "Sign up free", "Create your free account" and "Log in" | The first two go to Register, the last to Log in | All correct | ✅ | ✅ 27 Nov |
 | H4 | Accessibility: pictures described for screen readers | Checked every picture | Every picture has a description, or is marked as decoration | All 14 done: the 3 god pictures are described (for example "Zeus holding lightning bolts, with an eagle on his shoulder"), the other 11 are decoration. 13 only load when you scroll to them, so the page opens faster | ✅ | |
 | H5 | NFR-01: phones to big screens | Checked at 360, 768, 1440 and 1920 wide | No sideways scrolling | None | ✅ | |
 | H6 | NFR-04: "reduce motion" | Turned on "reduce motion" and clicked "Explore ↓" | Jumps straight to "Meet the gods" instead of scrolling smoothly | It jumped (without the setting, it scrolls smoothly) | ✅ | ✅ 27 Nov |
@@ -262,7 +262,7 @@ quiz results show up on Profile.
 | PR1 | FE-31: a profile page for logged-in players | Logged in and clicked your picture in the navbar | "Loading your profile..." for a moment, then "Hello, Demo Player!" | Exactly that | ✅ | ✅ 27 Nov |
 | PR2 | The gods in their groups | Looked at the gods | All 18 gods in Olympians, Titans and Primordials | 18 gods in those 3 groups | ✅ | |
 | PR3 | FE-32: relationship with each god. Gifts flowchart: 0 means angry | Looked at the example levels | 67-100 "Likes you", 34-66 "Neutral", 1-33 "Dislikes you", 0 "Angry: won't talk to you", no level "Not met yet" | Gaia "Likes you (90 / 100)", Zeus "Neutral (64 / 100)", Kronos "Dislikes you (20 / 100)", Ares "Angry: won't talk to you (0 / 100)", Poseidon "Not met yet" | ✅ | ✅ 27 Nov |
-| PR4 | Gifts on the profile (ERD) | Looked at the Gifts section | Each gift with its picture, name and group | Worn Copper Coin (Coins), Faded Papyrus Note (Scrolls), Smooth River Pebble (Stones) and Frankincense Resin Bundle (Incense), all with their pictures | ✅ | |
+| PR4 | FE-53: gifts on the profile (ERD) | Looked at the Gifts section | Each gift with its picture, name and group | Worn Copper Coin (Coins), Faded Papyrus Note (Scrolls), Smooth River Pebble (Stones) and Frankincense Resin Bundle (Incense), all with their pictures | ✅ | |
 | PR5 | No Chat buttons on the profile (George's decision) | Looked at every god | No Chat buttons. You choose who to chat with on the gods page | None | ✅ | |
 | PR6 | A brand new player | Used `?test=new` | "You haven't met any gods yet" with a "Choose a god" link, "No gifts yet.", and the owl picture | All shown, and "Choose a god" goes to the gods page | ✅ | |
 | PR7 | NFR-06: server down | Used `?test=offline`, then clicked "Try again" | Friendly message and a Try again button that really asks again | "We can't reach the server right now...", and Try again showed "Loading..." and asked again | ✅ | |
@@ -271,7 +271,7 @@ quiz results show up on Profile.
 | PR10 | NFR-02: readable in dark mode | Turned on dark mode | All headings stay dark on the cream card | All headings dark | ✅ | |
 | PR11 | FE-04: log out from the profile | Clicked the Log out button at the bottom | Back to the homepage, logged out | It did | ✅ | ✅ 27 Nov |
 | PR12 | NFR-03: keyboard | Tabbed from the navbar into the page | Nothing to get stuck on, everything can be reached | After the navbar: "Change picture", then the page's Log out button | ✅ | |
-| PR13 | Quiz results show on Profile | Got 4 out of 4 in Zeus's quiz, then opened Profile | Zeus's new favour and the gift he gave are on Profile | Zeus "Likes you (84 / 100)" and the Gilded Laurel Wreath in the gifts | ✅ | |
+| PR13 | FE-47: quiz results show on Profile | Got 4 out of 4 in Zeus's quiz, then opened Profile | Zeus's new favour and the gift he gave are on Profile | Zeus "Likes you (84 / 100)" and the Gilded Laurel Wreath in the gifts | ✅ | |
 
 ---
 
@@ -283,14 +283,14 @@ quiz results show up on Profile.
 
 | ID | What we checked | What we did | What should happen | What happened | Result | By hand |
 |---|---|---|---|---|---|---|
-| PP1 | New players start with the owl | Opened Profile as a new player | The owl on Profile and in the navbar, described for screen readers | "Your profile picture: Owl" on Profile, the owl in the navbar | ✅ | |
-| PP2 | Opening and closing the picker | Clicked "Change picture", then Cancel; opened it again and pressed Escape | "Choose your picture" with the 6 pictures named; Cancel and Escape close it without changing anything, and the focus goes back to "Change picture" | Owl, Pegasus, Cerberus pup, Dolphin, Hero helmet, Phoenix; both closed it, nothing changed, focus back on "Change picture" | ✅ | ✅ 27 Nov |
-| PP3 | Saving a new picture | Picked Phoenix and clicked "Save picture" | "Saving...", then "Picture changed to Phoenix." and the new picture on Profile | Exactly that | ✅ | ✅ 27 Nov |
-| PP4 | The navbar shows it too | Looked at the navbar after saving, then logged out and in again | The navbar picture changes straight away and is still there after logging in again | Phoenix in the navbar, and still Phoenix after logging in again | ✅ | ✅ 27 Nov |
-| PP5 | NFR-03: keyboard, and not just colour | Opened the picker and used the arrow keys | The arrow keys move between pictures; the picked one has a tick and a thick outline | The focus started on the current picture and moved with the arrows; the picked one showed "✓" and a dark outline | ✅ | ✅ 27 Nov |
-| PP6 | NFR-06: server down while saving | Saved with `?test=offline` | A friendly message, and the picker stays open to try again | "We can't reach the server right now...", picker still open | ✅ | |
-| PP7 | NFR-12: a broken reply while saving | Saved with `?test=junk` | A message, not a crash | "We couldn't save your picture. Please try again.", picker still open | ✅ | |
-| PP8 | NFR-01: phones to big screens | Opened the picker at 360 and 1440 wide | 3 pictures across on phones, 6 on big screens, no sideways scrolling | Exactly that | ✅ | |
+| PP1 | FE-52: new players start with the owl | Opened Profile as a new player | The owl on Profile and in the navbar, described for screen readers | "Your profile picture: Owl" on Profile, the owl in the navbar | ✅ | |
+| PP2 | FE-52: opening and closing the picker | Clicked "Change picture", then Cancel; opened it again and pressed Escape | "Choose your picture" with the 6 pictures named; Cancel and Escape close it without changing anything, and the focus goes back to "Change picture" | Owl, Pegasus, Cerberus pup, Dolphin, Hero helmet, Phoenix; both closed it, nothing changed, focus back on "Change picture" | ✅ | ✅ 27 Nov |
+| PP3 | FE-52: saving a new picture | Picked Phoenix and clicked "Save picture" | "Saving...", then "Picture changed to Phoenix." and the new picture on Profile | Exactly that | ✅ | ✅ 27 Nov |
+| PP4 | FE-52: the navbar shows it too | Looked at the navbar after saving, then logged out and in again | The navbar picture changes straight away and is still there after logging in again | Phoenix in the navbar, and still Phoenix after logging in again | ✅ | ✅ 27 Nov |
+| PP5 | NFR-03, FE-52: keyboard, and not just colour | Opened the picker and used the arrow keys | The arrow keys move between pictures; the picked one has a tick and a thick outline | The focus started on the current picture and moved with the arrows; the picked one showed "✓" and a dark outline | ✅ | ✅ 27 Nov |
+| PP6 | NFR-06, FE-52: server down while saving | Saved with `?test=offline` | A friendly message, and the picker stays open to try again | "We can't reach the server right now...", picker still open | ✅ | |
+| PP7 | NFR-12, FE-52: a broken reply while saving | Saved with `?test=junk` | A message, not a crash | "We couldn't save your picture. Please try again.", picker still open | ✅ | |
+| PP8 | NFR-01, FE-52: phones to big screens | Opened the picker at 360 and 1440 wide | 3 pictures across on phones, 6 on big screens, no sideways scrolling | Exactly that | ✅ | |
 
 ---
 
@@ -310,28 +310,28 @@ day.
 
 | ID | What we checked | What we did | What should happen | What happened | Result | By hand |
 |---|---|---|---|---|---|---|
-| Q1 | Getting to a quiz | Clicked "Quiz" on Zeus's card on the gods page | Zeus's quiz opens | It opened at `/quiz/zeus` | ✅ | |
-| Q2 | Every god has a quiz | Opened the quiz of each of the 18 gods | A quiz for every one, never "There's no quiz for ... yet" | All 18 have a quiz | ✅ | |
-| Q3 | The start screen | Looked at Zeus's start screen | The god's picture, their favour as a word, a bar and a number, what the quiz is, and today's tries | Zeus's picture, "Neutral 64 / 100", "How well do you know Zeus? Answer 4 questions to find out. Get 3 or more right to earn a gift!" and "Tries left today: 2 of 2" | ✅ | |
-| Q4 | An angry god can still be quizzed | Opened Ares's quiz (favour 0) | A warning that he's angry, and the quiz still works | "Ares is angry with you right now. Do well in the quiz to win back Ares's favour." and the quiz started | ✅ | ✅ 27 Nov |
-| Q5 | Checking without picking an answer | Clicked "Check answer" with nothing picked | A message asking for an answer | "Pick an answer first." | ✅ | |
-| Q6 | A right answer | Picked the right answer and clicked "Check answer" | "Checking...", then "Correct!", +5 favour, the right answer marked in words, a fact, and the bar moves | "Correct! +5 favour. Zeus now likes you!", "✓ Right answer", a "Did you know?" fact, and the bar went from 64 to 69 | ✅ | ✅ 27 Nov |
-| Q7 | A wrong answer | Picked a wrong answer | "Not quite.", -3 favour, your answer and the right one both marked in words | "Not quite. -3 favour. Zeus doesn't like you as much now.", "✗ Your answer" and "✓ Right answer" | ✅ | ✅ 27 Nov |
-| Q8 | Favour never goes below 0 | Answered wrong in Ares's quiz at 0, then right | It stays at 0 and says so; a right answer then lifts it | "Ares's favour can't go any lower.", then "Correct! +5 favour. Ares isn't angry with you any more." | ✅ | |
-| Q9 | The results | Finished Zeus's quiz with 3 out of 4 | The score, a short line, and how the favour changed | "You got 3 out of 4!", "Great work! Zeus is pleased with you." and "Zeus's favour went from 64 to 76." | ✅ | |
-| Q10 | A gift for 3 or more right | Same quiz | A gift from the god's gift group, with its picture | "Zeus gave you a gift: Gilded Laurel Wreath! You'll find it on your Profile." with the picture (Zeus gives Gold gifts) | ✅ | ✅ 27 Nov |
-| Q11 | No gift for fewer than 3 | Got 1 out of 4 | It says how to earn one | "Get 3 or more right to earn a gift from Zeus." | ✅ | |
-| Q12 | Every gift already owned | Won Zeus's quiz until all three of his gifts were owned | No duplicate gift, and it says so | Two more gifts, then "Zeus is pleased, but you already have every gift Zeus can give." | ✅ | |
+| Q1 | FE-47, FE-07: getting to a quiz | Clicked "Quiz" on Zeus's card on the gods page | Zeus's quiz opens | It opened at `/quiz/zeus` | ✅ | |
+| Q2 | FE-47: every god has a quiz | Opened the quiz of each of the 18 gods | A quiz for every one, never "There's no quiz for ... yet" | All 18 have a quiz | ✅ | |
+| Q3 | FE-47: the start screen | Looked at Zeus's start screen | The god's picture, their favour as a word, a bar and a number, what the quiz is, and today's tries | Zeus's picture, "Neutral 64 / 100", "How well do you know Zeus? Answer 4 questions to find out. Get 3 or more right to earn a gift!" and "Tries left today: 2 of 2" | ✅ | |
+| Q4 | FE-47: an angry god can still be quizzed | Opened Ares's quiz (favour 0) | A warning that he's angry, and the quiz still works | "Ares is angry with you right now. Do well in the quiz to win back Ares's favour." and the quiz started | ✅ | ✅ 27 Nov |
+| Q5 | FE-47: checking without picking an answer | Clicked "Check answer" with nothing picked | A message asking for an answer | "Pick an answer first." | ✅ | |
+| Q6 | FE-47, FE-48: a right answer | Picked the right answer and clicked "Check answer" | "Checking...", then "Correct!", +5 favour, the right answer marked in words, a fact, and the bar moves | "Correct! +5 favour. Zeus now likes you!", "✓ Right answer", a "Did you know?" fact, and the bar went from 64 to 69 | ✅ | ✅ 27 Nov |
+| Q7 | FE-47, FE-48: a wrong answer | Picked a wrong answer | "Not quite.", -3 favour, your answer and the right one both marked in words | "Not quite. -3 favour. Zeus doesn't like you as much now.", "✗ Your answer" and "✓ Right answer" | ✅ | ✅ 27 Nov |
+| Q8 | FE-48: favour never goes below 0 | Answered wrong in Ares's quiz at 0, then right | It stays at 0 and says so; a right answer then lifts it | "Ares's favour can't go any lower.", then "Correct! +5 favour. Ares isn't angry with you any more." | ✅ | |
+| Q9 | FE-47: the results | Finished Zeus's quiz with 3 out of 4 | The score, a short line, and how the favour changed | "You got 3 out of 4!", "Great work! Zeus is pleased with you." and "Zeus's favour went from 64 to 76." | ✅ | |
+| Q10 | FE-49: a gift for 3 or more right | Same quiz | A gift from the god's gift group, with its picture | "Zeus gave you a gift: Gilded Laurel Wreath! You'll find it on your Profile." with the picture (Zeus gives Gold gifts) | ✅ | ✅ 27 Nov |
+| Q11 | FE-49: no gift for fewer than 3 | Got 1 out of 4 | It says how to earn one | "Get 3 or more right to earn a gift from Zeus." | ✅ | |
+| Q12 | FE-49: every gift already owned | Won Zeus's quiz until all three of his gifts were owned | No duplicate gift, and it says so | Two more gifts, then "Zeus is pleased, but you already have every gift Zeus can give." | ✅ | |
 | Q13 | Two tries a day | Took Zeus's quiz twice, then opened it again | "1 more try", then "last try", then "Come back tomorrow" | "You have 1 more try at Zeus's quiz today.", "That was your last try for today. Come back tomorrow!", then the "Come back tomorrow" screen | ✅ | |
 | Q14 | "Come back tomorrow" and the demo reset | Opened Hermes's quiz, then clicked "Reset for demo" | The "Come back tomorrow" screen, and the reset gives 2 tries back | "Come back tomorrow" straight away; after the reset "Tries left today: 2 of 2", with the focus on "Start quiz" | ✅ | ✅ 27 Nov |
-| Q15 | NFR-06: server down at the start | Opened Athena's quiz with `?test=offline` and clicked Start | A friendly message, and no try used up | "We couldn't load Athena's favour right now.", then "Starting..." and "We can't reach the server right now..."; afterwards she still had both tries | ✅ | |
-| Q16 | NFR-06: server down during the quiz | Checked an answer, and later added up the score, with `?test=offline` | A friendly message, nothing lost, and trying again works | "We can't reach the server right now..." both times; the picked answer stayed picked, and both worked when tried again | ✅ | |
-| Q17 | NFR-12: a broken reply | Checked an answer with `?test=junk` | A message, not a crash | "Something went wrong checking your answer. Please try again." | ✅ | |
-| Q18 | NFR-03: keyboard only | Took Hyperion's whole quiz without the mouse | Tab, the arrow keys (or Space), and Enter are enough, and the focus follows | One Tab to "Start quiz"; Enter moved the focus to "Question 1 of 4"; arrows/Space picked, Enter checked and moved the focus to "Next question"; the results heading got the focus at the end | ✅ | ✅ 27 Nov |
-| Q19 | NFR-04: "reduce motion" | Checked the page's styles with and without "reduce motion" | The favour bar slides normally, but jumps when "reduce motion" is on | Normally it slides over 0.4 seconds; with "reduce motion" the slide is switched off | ✅ | ✅ 27 Nov |
-| Q20 | NFR-01: phones to big screens | Checked a question at 360, 768, 1440 and 1920 wide | No sideways scrolling, big answer boxes on phones | None at any size | ✅ | |
-| Q21 | NFR-02: contrast | Measured the quiz colours on the navy card | At least 4.5 to 1 | Text 7.8, gold headings 5.5, warnings 5.3, "Right answer" green 5.9, button text 8.7 | ✅ | |
-| Q22 | Going back and forth between quizzes | Answered a question in Zeus's quiz, moved to Rhea's, then pressed the browser's Back button | Each god starts fresh, nothing carried over | Rhea's start screen, then a fresh Zeus start screen (this was a bug found and fixed while building) | ✅ | |
+| Q15 | NFR-06, FE-47: server down at the start | Opened Athena's quiz with `?test=offline` and clicked Start | A friendly message, and no try used up | "We couldn't load Athena's favour right now.", then "Starting..." and "We can't reach the server right now..."; afterwards she still had both tries | ✅ | |
+| Q16 | NFR-06, FE-47: server down during the quiz | Checked an answer, and later added up the score, with `?test=offline` | A friendly message, nothing lost, and trying again works | "We can't reach the server right now..." both times; the picked answer stayed picked, and both worked when tried again | ✅ | |
+| Q17 | NFR-12, FE-47: a broken reply | Checked an answer with `?test=junk` | A message, not a crash | "Something went wrong checking your answer. Please try again." | ✅ | |
+| Q18 | NFR-03, FE-47: keyboard only | Took Hyperion's whole quiz without the mouse | Tab, the arrow keys (or Space), and Enter are enough, and the focus follows | One Tab to "Start quiz"; Enter moved the focus to "Question 1 of 4"; arrows/Space picked, Enter checked and moved the focus to "Next question"; the results heading got the focus at the end | ✅ | ✅ 27 Nov |
+| Q19 | NFR-04, FE-47: "reduce motion" | Checked the page's styles with and without "reduce motion" | The favour bar slides normally, but jumps when "reduce motion" is on | Normally it slides over 0.4 seconds; with "reduce motion" the slide is switched off | ✅ | ✅ 27 Nov |
+| Q20 | NFR-01, FE-47: phones to big screens | Checked a question at 360, 768, 1440 and 1920 wide | No sideways scrolling, big answer boxes on phones | None at any size | ✅ | |
+| Q21 | NFR-02, FE-47: contrast | Measured the quiz colours on the navy card | At least 4.5 to 1 | Text 7.8, gold headings 5.5, warnings 5.3, "Right answer" green 5.9, button text 8.7 | ✅ | |
+| Q22 | FE-47: going back and forth between quizzes | Answered a question in Zeus's quiz, moved to Rhea's, then pressed the browser's Back button | Each god starts fresh, nothing carried over | Rhea's start screen, then a fresh Zeus start screen (this was a bug found and fixed while building) | ✅ | |
 
 ![After a right answer: the answer marked "✓ Right answer", +5 favour and a "Did you know?" fact](screenshots/quiz-right.jpg)
 
@@ -357,7 +357,7 @@ Register the test script answers with the same replies Alex's routes send.
 | M4 | Log in works with Alex's server code | Logged in with the right details | "Welcome back!", then the gods page | Exactly that | ✅ | |
 | M5 | Wrong details | Used `wrong@example.com` | "That email or password isn't right." | Exactly that | ✅ | |
 | M6 | NFR-06: server down on Log in | Used `offline@example.com` | "We can't reach the server right now..." | Exactly that | ✅ | |
-| M7 | Profile pictures saved as numbers | Saved the hero helmet, logged out and in again | The saved number comes back as the same picture | The hero helmet came back in the navbar | ✅ | |
+| M7 | FE-52: profile pictures saved as numbers | Saved the hero helmet, logged out and in again | The saved number comes back as the same picture | The hero helmet came back in the navbar | ✅ | |
 | M8 | The new navbar replaced the old row of links | Looked at the top of the page on `main` | The navbar, no old "Home / Chat / Registration / Login" links | Only the navbar | ✅ | |
 
 ---
@@ -386,11 +386,11 @@ Mac. One test player was made through the Register page. The tests ran in two ro
 | J3 | FE-03: wrong password | Logged in with the test player's email and a wrong password | Refused | **Logged in** ("Welcome back!"), because the server code on `main` only checks the email | ❌ | |
 | J4 | The chat without a player ID | Opened Zeus's chat after logging in (round 1: `main` doesn't send the userID yet) | A clear message, no failed messages | "We couldn't find your account details, so Zeus can't reply yet...", Send turned off | ✅ | |
 | J5 | A brand-new player | Chatted as the new test player before they had any favour | The page copes with the server's error | The server answered with an error (no favour for this player), the page said "Zeus couldn't hear you just now..." and the favour panel "Couldn't load it" | ⚠️ | |
-| J6 | FE-14, FE-17: chat with Zeus | Sent "Hello Zeus" and "What are your powers?" | Zeus's replies appear under each message | Both replies appeared, in order | ✅ | |
+| J6 | FE-14, FE-15, FE-16, FE-17: chat with Zeus | Sent "Hello Zeus" and "What are your powers?" | Zeus's replies appear under each message | Both replies appeared, in order | ✅ | |
 | J7 | FE-20: waiting for a reply | Watched the page straight after Send | "Sending..." on the button and "…" from Zeus | Both showed until the reply came | ✅ | |
 | J8 | Conversations carry on | Asked "Who is your father?", then answered "yes" | Zeus carries on about Kronos | He told the story of the Kronia festival; the page had sent back Nick's `awaitingFatherConfirm` state | ✅ | |
 | J9 | FE-28: favour from the database | Looked at the Divine Favour panel | The test player's favour with Zeus (50) | "50%", "Neutral" | ✅ | |
-| J10 | Coming back to a god | Left Zeus's chat and opened it again | The earlier messages are still there | "Your last messages with Zeus" and the earlier messages | ✅ | |
+| J10 | FE-44: coming back to a god | Left Zeus's chat and opened it again | The earlier messages are still there | "Your last messages with Zeus" and the earlier messages | ✅ | |
 | J11 | FE-21: empty and long messages | Typed only spaces; checked the box's limit | Nothing sent; no more than 200 characters | Nothing sent; the box stops at 200 | ✅ | |
 | J12 | Gods without conversations yet | Sent "Hello Athena" on Athena's chat | A clear reply | "This god is not available for conversation yet." | ✅ | |
 | J13 | An address with no god | Opened `/chat/hades` | A clear message | "We couldn't find that god. Go back and choose one from the Gods page." | ✅ | |
@@ -425,25 +425,25 @@ answered in the server's place.
 
 | ID | What we checked | What we did | What should happen | What happened | Result | By hand |
 |---|---|---|---|---|---|---|
-| Z1 | FE-05: the homepage says you chat with Zeus | Opened the homepage | Zeus is the one you chat with, nothing says you can chat with every god | "Chat with Zeus, king of the gods.", sections Meet Zeus, The world of the myths, What you can do, Can you answer this?, For parents and carers, Begin your descent. None of the old wording ("Pick a god", "Who will you visit first?", "Travel between worlds") is left | ✅ | |
+| Z1 | FE-05, FE-37: the homepage says you chat with Zeus | Opened the homepage | Zeus is the one you chat with, nothing says you can chat with every god | "Chat with Zeus, king of the gods.", sections Meet Zeus, The world of the myths, What you can do, Can you answer this?, For parents and carers, Begin your descent. None of the old wording ("Pick a god", "Who will you visit first?", "Travel between worlds") is left | ✅ | |
 | Z2 | The Explore button | Clicked "Explore ↓" | Goes to "Meet Zeus" | "Meet Zeus" right at the top of the screen | ✅ | |
-| Z3 | Meet Zeus and the feature cards | Looked at the section and the cards | Zeus described for screen readers, the mood pictures as decoration (their names are written under them), cards that match the game | Zeus: "Zeus standing on a cloud, holding out an open hand as he explains something", the other 7 pictures decoration. Cards: Talk to Zeus, Earn gifts, Win Zeus's favour, Take 18 quizzes, Choose your companion, Meet the other gods | ✅ | |
+| Z3 | FE-37: meet Zeus and the feature cards | Looked at the section and the cards | Zeus described for screen readers, the mood pictures as decoration (their names are written under them), cards that match the game | Zeus: "Zeus standing on a cloud, holding out an open hand as he explains something", the other 7 pictures decoration. Cards: Talk to Zeus, Earn gifts, Win Zeus's favour, Take 18 quizzes, Choose your companion, Meet the other gods | ✅ | |
 | Z4 | NFR-01, NFR-04: homepage sizes and "reduce motion" | Checked at 360, 768, 1440 and 1920 wide; turned on "reduce motion" | No sideways scrolling; no smooth scrolling with "reduce motion" | None at any size; scrolling switched to instant | ✅ | |
 | Z5 | FE-32: Zeus's card on the Profile, from the database | Opened Profile as the new player | Zeus's picture, his mood, his favour from the database (50 for a new player) | "Zeus, King of the gods, Neutral, 50 / 100" and the neutral pose. This also shows the old J5 problem is fixed: new players now get their favour | ✅ | |
-| Z6 | Zeus's pose follows his mood | Test script answered with Zeus at 80, 20 and 0 | The matching pose and words each time | 80: "Likes you", happy pose; 20: "Dislikes you", annoyed pose; 0: "Angry: won't talk to you", angry pose | ✅ | |
-| Z7 | The other gods on the Profile | Looked at "The other gods" | 17 gods (not Zeus), no favour bars, and no "met" words while the server doesn't send them | 17 gods, Zeus not in the list, no bars, no met words. "No gifts yet." for the new player | ✅ | |
-| Z8 | "Met" once the server sends it | Test script added Athena and Kronos (as godID 9) to the reply | "Met in Zeus's chat" for those two, "Not met yet" (greyed picture) for the rest | Athena and Kronos "Met in Zeus's chat", Ares "Not met yet" with a grey picture | ✅ | |
-| Z9 | Zeus's quiz uses the real favour | Opened Zeus's quiz | His favour from the database, what the quiz is, no tries line | "Zeus's favour: Neutral 50 / 100", "Get 3 or more right to earn a gift you can offer to him!" | ✅ | |
-| Z10 | Another god's quiz | Opened Athena's quiz | No favour bar, and the gift is for Zeus | No bar, "Get 3 or more right to earn a gift you can offer to Zeus!" | ✅ | |
-| Z11 | Marking answers | Clicked "Check answer" with nothing picked, then a right and a wrong answer | A hint, then "Correct!" / "Not quite." with the answers marked in words and a fact | "Pick an answer first.", "Correct!" with a "Did you know?" fact, "Not quite." with "✓ Right answer" and "✗ Your answer" | ✅ | |
-| Z12 | A gift for 3 or more right, saved on the server | Got 4 out of 4 in Zeus's quiz, then opened Profile | A gift from Zeus's group, saved in the database and on the Profile | "You earned a gift: Gilded Laurel Wreath!", and Profile listed it (with a Hermes gift from Z15) after loading it from the server | ✅ | |
-| Z13 | No gift for fewer than 3 | Got 1 out of 4 in Athena's quiz | It says how to earn one, nothing saved | "Get 3 or more right to earn a gift to offer Zeus." | ✅ | |
-| Z14 | Every gift already owned | Test script said the player owns all three of Ares's gifts, then got 4 out of 4 | No duplicate, and it says so | "Well done, but you already have every gift this quiz can give." | ✅ | |
-| Z15 | NFR-06: server down while saving the gift | Blocked the save, clicked "See my score", then unblocked and clicked again | A friendly message, still on the last question; trying again saves it | "We can't reach the server right now...", still on "Question 4 of 4"; the second click saved "Mint-Condition Gold Sovereign" | ✅ | |
-| Z16 | NFR-03: quiz by keyboard only | Took Poseidon's (4 right) and Themis's (1 right) quizzes without the mouse | The focus follows: Start, the question, Next, and the score at the end | Start quiz → Question 1 of 4 → Next question (×3) → See my score → "You got 4 out of 4!" / "You got 1 out of 4!". The first run found the focus lost at the end; fixed in `d3906c4` and passed | ✅ | |
+| Z6 | FE-43: Zeus's pose follows his mood | Test script answered with Zeus at 80, 20 and 0 | The matching pose and words each time | 80: "Likes you", happy pose; 20: "Dislikes you", annoyed pose; 0: "Angry: won't talk to you", angry pose | ✅ | |
+| Z7 | FE-32: the other gods on the Profile | Looked at "The other gods" | 17 gods (not Zeus), no favour bars, and no "met" words while the server doesn't send them | 17 gods, Zeus not in the list, no bars, no met words. "No gifts yet." for the new player | ✅ | |
+| Z8 | FE-32: "Met" once the server sends it | Test script added Athena and Kronos (as godID 9) to the reply | "Met in Zeus's chat" for those two, "Not met yet" (greyed picture) for the rest | Athena and Kronos "Met in Zeus's chat", Ares "Not met yet" with a grey picture | ✅ | |
+| Z9 | FE-48: Zeus's quiz uses the real favour | Opened Zeus's quiz | His favour from the database, what the quiz is, no tries line | "Zeus's favour: Neutral 50 / 100", "Get 3 or more right to earn a gift you can offer to him!" | ✅ | |
+| Z10 | FE-47: another god's quiz | Opened Athena's quiz | No favour bar, and the gift is for Zeus | No bar, "Get 3 or more right to earn a gift you can offer to Zeus!" | ✅ | |
+| Z11 | FE-47: marking answers | Clicked "Check answer" with nothing picked, then a right and a wrong answer | A hint, then "Correct!" / "Not quite." with the answers marked in words and a fact | "Pick an answer first.", "Correct!" with a "Did you know?" fact, "Not quite." with "✓ Right answer" and "✗ Your answer" | ✅ | |
+| Z12 | FE-49: a gift for 3 or more right, saved on the server | Got 4 out of 4 in Zeus's quiz, then opened Profile | A gift from Zeus's group, saved in the database and on the Profile | "You earned a gift: Gilded Laurel Wreath!", and Profile listed it (with a Hermes gift from Z15) after loading it from the server | ✅ | |
+| Z13 | FE-49: no gift for fewer than 3 | Got 1 out of 4 in Athena's quiz | It says how to earn one, nothing saved | "Get 3 or more right to earn a gift to offer Zeus." | ✅ | |
+| Z14 | FE-49: every gift already owned | Test script said the player owns all three of Ares's gifts, then got 4 out of 4 | No duplicate, and it says so | "Well done, but you already have every gift this quiz can give." | ✅ | |
+| Z15 | NFR-06, FE-49: server down while saving the gift | Blocked the save, clicked "See my score", then unblocked and clicked again | A friendly message, still on the last question; trying again saves it | "We can't reach the server right now...", still on "Question 4 of 4"; the second click saved "Mint-Condition Gold Sovereign" | ✅ | |
+| Z16 | NFR-03, FE-47: quiz by keyboard only | Took Poseidon's (4 right) and Themis's (1 right) quizzes without the mouse | The focus follows: Start, the question, Next, and the score at the end | Start quiz → Question 1 of 4 → Next question (×3) → See my score → "You got 4 out of 4!" / "You got 1 out of 4!". The first run found the focus lost at the end; fixed in `d3906c4` and passed | ✅ | |
 | Z17 | NFR-01: Profile and quiz sizes | Checked both at 360, 768, 1440 and 1920 wide | No sideways scrolling | None | ✅ | |
 | Z18 | J3 again: wrong password | Logged in with a real player's email and a wrong password | Refused | "That email or password isn't right. Check them and try again." (Nick's server now checks the password) | ✅ | |
-| Z19 | The same favour everywhere | Compared Zeus's favour on the quiz and the Profile | The same number from the database | 50 / 100 on both (the old J9 problem, where the quiz showed 64, is gone) | ✅ | |
+| Z19 | FE-32: the same favour everywhere | Compared Zeus's favour on the quiz and the Profile | The same number from the database | 50 / 100 on both (the old J9 problem, where the quiz showed 64, is gone) | ✅ | |
 
 ![Zeus's card on the Profile, from the database](screenshots/profile-zeus-card.jpg)
 
@@ -472,29 +472,29 @@ Three things were added on 9 December:
 
 | ID | What we checked | What we did | What should happen | What happened | Result | By hand |
 |---|---|---|---|---|---|---|
-| D1 | Asking Zeus for a quiz | Typed "quiz me" in Zeus's chat | Zeus asks which group of gods | "...Choose between the Primordials, Titans or gods of Olympus." | ✅ | |
-| D2 | Picking a group | Typed "titans" | Zeus lists the Titans | "...Choose between Kronos, Rhea, Hyperion, Themis, Atlas or Prometheus..." | ✅ | |
-| D3 | The quiz button appears when Zeus has finished | Typed "kronos" and watched while Zeus typed his reply | No button while he types, then "Start Kronos's quiz →" | No button while typing, then the button under his reply | ✅ | |
-| D4 | NFR-03: the button by keyboard | Moved the focus to the button and pressed Enter | Kronos's quiz opens, with a way back to the chat | `/quiz/kronos`, "Kronos's quiz", "← Back to Zeus's Chat" | ✅ | |
-| D5 | The quiz from the chat saves its gift | Got 4 out of 4 | A gift saved in the database | "Kronos gave you a gift to offer Zeus: Hammered Gold Bullion Bar!", and it was on the Profile afterwards (D11) | ✅ | |
-| D6 | Back to the chat without losing it | Clicked "Back to Zeus's Chat" | The same conversation, not typed out again, and you can carry on | All 16 messages still there, the quiz button still under Zeus's reply, no re-typing, Send working | ✅ | |
+| D1 | FE-50: asking Zeus for a quiz | Typed "quiz me" in Zeus's chat | Zeus asks which group of gods | "...Choose between the Primordials, Titans or gods of Olympus." | ✅ | |
+| D2 | FE-50: picking a group | Typed "titans" | Zeus lists the Titans | "...Choose between Kronos, Rhea, Hyperion, Themis, Atlas or Prometheus..." | ✅ | |
+| D3 | FE-50: the quiz button appears when Zeus has finished | Typed "kronos" and watched while Zeus typed his reply | No button while he types, then "Start Kronos's quiz →" | No button while typing, then the button under his reply | ✅ | |
+| D4 | NFR-03, FE-50: the button by keyboard | Moved the focus to the button and pressed Enter | Kronos's quiz opens, with a way back to the chat | `/quiz/kronos`, "Kronos's quiz", "← Back to Zeus's Chat" | ✅ | |
+| D5 | FE-50, FE-49: the quiz from the chat saves its gift | Got 4 out of 4 | A gift saved in the database | "Kronos gave you a gift to offer Zeus: Hammered Gold Bullion Bar!", and it was on the Profile afterwards (D11) | ✅ | |
+| D6 | FE-50, FE-44: back to the chat without losing it | Clicked "Back to Zeus's Chat" | The same conversation, not typed out again, and you can carry on | All 16 messages still there, the quiz button still under Zeus's reply, no re-typing, Send working | ✅ | |
 | D7 | FE-32: a god's info box on the Profile | Hovered over Athena | Who she is and her symbols | "Goddess of Wisdom and Strategy. Symbols: Owl, olive tree and shield." | ✅ | |
 | D8 | WCAG 1.4.13: you can move onto the info | Moved the pointer from Athena's name onto her info, then away | It stays open on the info and closes when you leave | Stayed open, closed when the pointer left (after the D9 fix the info is part of her row, so it can't close on the way) | ✅ | |
 | D9 | Moving down the list of gods | Rested on Aphrodite, then moved straight down onto Athena, Poseidon and Atlas; then back up; then the same down the right-hand column | Each god's info in turn | **First run: failed.** Aphrodite's box opened over Athena's row (box from 400 to 475 pixels down the screen, Athena's row from 405 to 495), so the pointer landed on Aphrodite's box and it stayed open. **Fixed** in commit `529b0ee`: the info now opens inside the god's own row, which grows. **Re-test: passed.** Down: Aphrodite, Athena, Poseidon, Atlas; up: the same in reverse; right column: Ares, Hermes. The god beside an open one keeps its size | ✅ | |
 | D10 | NFR-03: info boxes by keyboard and screen reader | Tabbed to Athena, pressed Escape | Opens on Tab, Escape closes it and the focus stays; screen readers are given the same text | Opened on Tab, closed on Escape, focus stayed on Athena; the row is described by the box (a "tooltip") | ✅ | |
-| D11 | A gift's info box matches the server | Hovered over both gifts and compared them with the server's reply | The right group and the gift's real value from the database | Bronze Astrolabe: "Lorecraft: not Zeus's kind of gift. Offering it lowers his favour by 16." Hammered Gold Bullion Bar: "Regalia: Zeus loves these. Offering it raises his favour by 20." The server said Lorecraft 16 and Regalia 20. Both: "Earned by scoring 3 or more in a quiz." | ✅ | |
-| D12 | Gift info doesn't run off the page or cover anything | Hovered over the gifts at the bottom of the Profile (after the D9 fix), at 1440, 768 and 360 wide | The info opens inside the gift's card; closed cards keep the name beside the picture | Opened inside the card, which grew; the Log out buttons moved down instead of being covered. Names beside the pictures at every width | ✅ | |
-| D13 | NFR-01: tapping a gift on a phone | Tapped a gift at 360 pixels wide (before and after the D9 fix) | The info opens and fits on the screen | Opened both times and fitted the screen, no sideways scrolling | ✅ | |
-| D14 | WCAG 2.4.1: the skip link | Opened the homepage, Register, Log in, About and Privacy, pressed Tab once, then Enter | "Skip to main content" appears first, and Enter jumps past the navbar | It appeared on screen on all five, and Enter moved the focus to the page's main area each time | ✅ | |
-| D15 | The footer on every page | Looked for it on the homepage, Register, Log in, Forgot password, About, Privacy, Terms, Page not found, the Gods page, Zeus's chat, a quiz, a god profile and the Profile | On every page; on the chat page just below the chat | On all 13; on the chat page it starts exactly at the bottom of the screen | ✅ | |
-| D16 | Footer links start the page at the top | Scrolled to the bottom of the homepage and clicked About, Privacy and Terms | The new page opens at the top | All three opened at the top (the first try didn't, because of the homepage's smooth scrolling; fixed before merging) | ✅ | |
-| D17 | NFR-03, NFR-09: the footer by keyboard | Tabbed through the footer links and pressed Enter | A visible focus ring, Enter opens the page, links easy to tap | Gold focus ring, Enter opened Privacy, links 44 pixels tall | ✅ | |
-| D18 | The About page | Opened `/about` | What the site is, who it's for, how Zeus answers, who made it | Sections: What is The Descent?, What can you do?, Who is it for?, How does Zeus answer?, About the myths, Who made it? | ✅ | |
-| D19 | NFR-13: the Privacy Policy says what's really saved | Opened `/privacy` and compared it with the database | Everything the server saves, and when the AI helper is sent anything | "Last updated: 9 December 2026", the short version, a table of 8 things that matches the database's tables, "Only if you say yes," for the AI helper, and no cookies | ✅ | |
-| D20 | The Privacy table on a phone | Looked at it 360 pixels wide | Easy to read, no sideways scrolling | The table turns into one item at a time (what, then why) | ✅ | |
-| D21 | The Terms of Use | Opened `/terms` | The rules, in plain words | "Last updated: 9 December 2026", the short version, Who can use The Descent, Being a good guest on Olympus, What Zeus says, Gifts, favour and quizzes, The pictures and words, Your account, Your privacy | ✅ | |
-| D22 | The Register checkbox links | Typed an email, clicked "Privacy Policy" in the checkbox, then clicked the checkbox's words | Opens in a new tab, the form keeps what you typed, the link doesn't tick the box, the words still do | New tab on the Privacy Policy, the email still there, box not ticked; clicking the words ticked it. Screen readers hear "I agree to the Terms (opens in a new tab) and the Privacy Policy (opens in a new tab)" | ✅ | |
-| D23 | NFR-06: an address that doesn't exist | Opened `/abc` | A message and a way home, not a blank page | "Page not found", "Go back to the homepage" (which worked), and the footer | ✅ | |
+| D11 | FE-53: a gift's info box matches the server | Hovered over both gifts and compared them with the server's reply | The right group and the gift's real value from the database | Bronze Astrolabe: "Lorecraft: not Zeus's kind of gift. Offering it lowers his favour by 16." Hammered Gold Bullion Bar: "Regalia: Zeus loves these. Offering it raises his favour by 20." The server said Lorecraft 16 and Regalia 20. Both: "Earned by scoring 3 or more in a quiz." | ✅ | |
+| D12 | FE-53: gift info doesn't run off the page or cover anything | Hovered over the gifts at the bottom of the Profile (after the D9 fix), at 1440, 768 and 360 wide | The info opens inside the gift's card; closed cards keep the name beside the picture | Opened inside the card, which grew; the Log out buttons moved down instead of being covered. Names beside the pictures at every width | ✅ | |
+| D13 | NFR-01, FE-53: tapping a gift on a phone | Tapped a gift at 360 pixels wide (before and after the D9 fix) | The info opens and fits on the screen | Opened both times and fitted the screen, no sideways scrolling | ✅ | |
+| D14 | WCAG 2.4.1, NFR-16: the skip link | Opened the homepage, Register, Log in, About and Privacy, pressed Tab once, then Enter | "Skip to main content" appears first, and Enter jumps past the navbar | It appeared on screen on all five, and Enter moved the focus to the page's main area each time | ✅ | |
+| D15 | FE-38: the footer on every page | Looked for it on the homepage, Register, Log in, Forgot password, About, Privacy, Terms, Page not found, the Gods page, Zeus's chat, a quiz, a god profile and the Profile | On every page; on the chat page just below the chat | On all 13; on the chat page it starts exactly at the bottom of the screen | ✅ | |
+| D16 | FE-38: footer links start the page at the top | Scrolled to the bottom of the homepage and clicked About, Privacy and Terms | The new page opens at the top | All three opened at the top (the first try didn't, because of the homepage's smooth scrolling; fixed before merging) | ✅ | |
+| D17 | NFR-03, NFR-09, FE-38: the footer by keyboard | Tabbed through the footer links and pressed Enter | A visible focus ring, Enter opens the page, links easy to tap | Gold focus ring, Enter opened Privacy, links 44 pixels tall | ✅ | |
+| D18 | FE-38: the About page | Opened `/about` | What the site is, who it's for, how Zeus answers, who made it | Sections: What is The Descent?, What can you do?, Who is it for?, How does Zeus answer?, About the myths, Who made it? | ✅ | |
+| D19 | NFR-13, FE-38: the Privacy Policy says what's really saved | Opened `/privacy` and compared it with the database | Everything the server saves, and when the AI helper is sent anything | "Last updated: 9 December 2026", the short version, a table of 8 things that matches the database's tables, "Only if you say yes," for the AI helper, and no cookies | ✅ | |
+| D20 | FE-38: the Privacy table on a phone | Looked at it 360 pixels wide | Easy to read, no sideways scrolling | The table turns into one item at a time (what, then why) | ✅ | |
+| D21 | FE-38: the Terms of Use | Opened `/terms` | The rules, in plain words | "Last updated: 9 December 2026", the short version, Who can use The Descent, Being a good guest on Olympus, What Zeus says, Gifts, favour and quizzes, The pictures and words, Your account, Your privacy | ✅ | |
+| D22 | FE-35, FE-38: the Register checkbox links | Typed an email, clicked "Privacy Policy" in the checkbox, then clicked the checkbox's words | Opens in a new tab, the form keeps what you typed, the link doesn't tick the box, the words still do | New tab on the Privacy Policy, the email still there, box not ticked; clicking the words ticked it. Screen readers hear "I agree to the Terms (opens in a new tab) and the Privacy Policy (opens in a new tab)" | ✅ | |
+| D23 | NFR-06, FE-39: an address that doesn't exist | Opened `/abc` | A message and a way home, not a blank page | "Page not found", "Go back to the homepage" (which worked), and the footer | ✅ | |
 | D24 | NFR-01: the new pages at every size | Checked About, Privacy, Terms and Page not found at 360, 768, 1440 and 1920 wide | No sideways scrolling | None on any page at any size | ✅ | |
 | D25 | No errors | Watched the browser's error log through all the tests above | No errors | None | ✅ | |
 
@@ -531,22 +531,22 @@ how loud, not what it sounds like (see "What we haven't tested yet").
 
 | ID | What we checked | What we did | What should happen | What happened | Result | By hand |
 |---|---|---|---|---|---|---|
-| S1 | No sound until the player does something | Opened the homepage and waited | Nothing plays on its own | Nothing played | ✅ | |
-| S2 | FE-06: the clouds when signing up | Registered a new player | The cloud sound plays once as the clouds part, at volume 0.6 | `clouds.mp3` once, volume 0.6, then the gods page with nothing else | ✅ | |
-| S3 | No sound when logging in fails | Logged out, then logged in with the wrong password | The clouds stay shut and nothing plays | Clouds shut, nothing played | ✅ | |
-| S4 | The clouds when logging in | Logged in with the right password | The cloud sound plays once | `clouds.mp3` once | ✅ | |
-| S5 | A goddess reacts in her own voice | Athena's quiz: right, wrong, right, wrong | Female approval for right, female grunt for wrong, no gift sound at 2 out of 4 | `approval_f`, `grunt_f`, `approval_f`, `grunt_f`; "You got 2 out of 4", no gift sound | ✅ | |
-| S6 | A god reacts in his own voice | Poseidon's quiz, every answer wrong | Four male grunts, no gift sound | `grunt_m` four times; "You got 0 out of 4", no gift sound | ✅ | |
-| S7 | Earning a gift | Zeus's quiz, every answer right | Four male approvals, then the gift sound when the gift is given | `approval_m` four times, then `gift.mp3`; "You got 4 out of 4" and the gift | ✅ | |
-| S8 | Zeus thinking | Sent "Hello Zeus" in the chat | One thinking sound while he works out his reply, nothing more when it arrives | `thinking_m` once, nothing when the reply came | ✅ | |
-| S9 | FE-30: an offering Zeus likes | Offered a gift from Zeus's own group | The gift sound, then approval about a second later, with "pleased" | `gift.mp3`, then `approval_m`; "Zeus is pleased with your offering!" | ✅ | |
-| S10 | FE-30: an offering Zeus doesn't like | Offered the Bronze Dagger, a gift from the other group (given to the test player with Alex's addGift route, because a new player only owns quiz gifts) | The gift sound, then a grunt, with "displeased" | `gift.mp3`, then `grunt_m`; "Zeus is displeased with your offering." | ✅ | |
-| S11 | NFR-03: the sound button by keyboard | Pressed Tab from the top of the homepage, then Space | The button is reached after the logo with a clear outline, Space turns sound off, and screen readers are told | Reached third (after the skip link and logo), 3px gold outline; "Sound effects" button, pressed changed from true to false; tooltip "Turn sound on"; the ring went dashed and the speaker shows a cross | ✅ | |
-| S12 | Sound off means silent | With sound off, answered a quiz question, then went to other pages and logged out | Nothing plays, and sound stays off | Nothing played; still off on the quiz and after logging out | ✅ | |
-| S13 | Turning sound back on | Moved to the button and pressed Enter | Sound is on again | Pressed changed back to true, and the next quiz answer played its sound | ✅ | |
-| S14 | NFR-06: a sound that can't load | Blocked the sound files, then logged in | The page works as normal, just without the sound | Logged in and reached the gods page as usual. The only signs were two messages in the browser's error log about the missing file | ✅ | |
-| S15 | NFR-01: the navbar with the new button | Checked the navbar logged in at 360, 390, 768, 1440 and 1920 wide, and logged out at 360, 390 and 1920 | One line, no sideways scrolling | One line and no sideways scrolling at every size. The button is 36px on small phones and 44px elsewhere (the smallest allowed is 24px) | ✅ | |
-| S16 | No errors | Watched the browser's error log through S1-S13 and S15 | No errors | None | ✅ | |
+| S1 | FE-54: no sound until the player does something | Opened the homepage and waited | Nothing plays on its own | Nothing played | ✅ | |
+| S2 | FE-06, FE-54: the clouds when signing up | Registered a new player | The cloud sound plays once as the clouds part, at volume 0.6 | `clouds.mp3` once, volume 0.6, then the gods page with nothing else | ✅ | |
+| S3 | FE-54: no sound when logging in fails | Logged out, then logged in with the wrong password | The clouds stay shut and nothing plays | Clouds shut, nothing played | ✅ | |
+| S4 | FE-54: the clouds when logging in | Logged in with the right password | The cloud sound plays once | `clouds.mp3` once | ✅ | |
+| S5 | FE-54: a goddess reacts in her own voice | Athena's quiz: right, wrong, right, wrong | Female approval for right, female grunt for wrong, no gift sound at 2 out of 4 | `approval_f`, `grunt_f`, `approval_f`, `grunt_f`; "You got 2 out of 4", no gift sound | ✅ | |
+| S6 | FE-54: a god reacts in his own voice | Poseidon's quiz, every answer wrong | Four male grunts, no gift sound | `grunt_m` four times; "You got 0 out of 4", no gift sound | ✅ | |
+| S7 | FE-54: earning a gift | Zeus's quiz, every answer right | Four male approvals, then the gift sound when the gift is given | `approval_m` four times, then `gift.mp3`; "You got 4 out of 4" and the gift | ✅ | |
+| S8 | FE-54: Zeus thinking | Sent "Hello Zeus" in the chat | One thinking sound while he works out his reply, nothing more when it arrives | `thinking_m` once, nothing when the reply came | ✅ | |
+| S9 | FE-30, FE-54: an offering Zeus likes | Offered a gift from Zeus's own group | The gift sound, then approval about a second later, with "pleased" | `gift.mp3`, then `approval_m`; "Zeus is pleased with your offering!" | ✅ | |
+| S10 | FE-30, FE-54: an offering Zeus doesn't like | Offered the Bronze Dagger, a gift from the other group (given to the test player with Alex's addGift route, because a new player only owns quiz gifts) | The gift sound, then a grunt, with "displeased" | `gift.mp3`, then `grunt_m`; "Zeus is displeased with your offering." | ✅ | |
+| S11 | NFR-03, FE-54: the sound button by keyboard | Pressed Tab from the top of the homepage, then Space | The button is reached after the logo with a clear outline, Space turns sound off, and screen readers are told | Reached third (after the skip link and logo), 3px gold outline; "Sound effects" button, pressed changed from true to false; tooltip "Turn sound on"; the ring went dashed and the speaker shows a cross | ✅ | |
+| S12 | FE-54: sound off means silent | With sound off, answered a quiz question, then went to other pages and logged out | Nothing plays, and sound stays off | Nothing played; still off on the quiz and after logging out | ✅ | |
+| S13 | FE-54: turning sound back on | Moved to the button and pressed Enter | Sound is on again | Pressed changed back to true, and the next quiz answer played its sound | ✅ | |
+| S14 | NFR-06, FE-54: a sound that can't load | Blocked the sound files, then logged in | The page works as normal, just without the sound | Logged in and reached the gods page as usual. The only signs were two messages in the browser's error log about the missing file | ✅ | |
+| S15 | NFR-01, FE-54: the navbar with the new button | Checked the navbar logged in at 360, 390, 768, 1440 and 1920 wide, and logged out at 360, 390 and 1920 | One line, no sideways scrolling | One line and no sideways scrolling at every size. The button is 36px on small phones and 44px elsewhere (the smallest allowed is 24px) | ✅ | |
+| S16 | FE-54: no errors | Watched the browser's error log through S1-S13 and S15 | No errors | None | ✅ | |
 
 **Found and fixed while building:** the first version of the button made the logged-in navbar
 26px too wide at 360px, so the page scrolled sideways. The spacing on small phones (up to 400px)
@@ -626,12 +626,12 @@ What was added (PRs #88, #89 and #90):
 | T6 | FE-51: the perfect-score celebration | Got all 4 of Zeus's questions right | A laurel wreath and stars; the stars fade away; screen readers aren't told about a picture | "You got 4 out of 4!" under a gold laurel with 12 stars; the stars had faded out 2 seconds later; the picture is hidden from screen readers (the heading says the score) | ✅ | |
 | T7 | NFR-04: the celebration with reduce motion | Switched on "reduce motion" on the results | No moving stars or growing wreath | The stars are hidden and the wreath doesn't animate; the favour change just fades | ✅ | |
 | T8 | FE-46 and FE-48: favour floats up after a quiz | Took Zeus's quiz as a new player (favour 80) and got 4 right | Favour goes up 5 for each right answer (to 100), and "+20" floats up next to it | 80 / 100 became 100 / 100, with "+20" floating up | ✅ | |
-| T9 | FE-46, FE-27 and FE-45: favour floats up after an offering | New player: got 3 of 4 right (80 + 15 - 3 = 92, and a gift), then offered the gift to Zeus | Favour changes by the gift's value, the change floats up, and the offerings count goes up | 92% became 100% with "+8" floating up (hidden from screen readers, which hear the new number); "Offerings Made" went to 1 | ✅ | |
-| T10 | FE-10: clouds on the way to the chat | Pressed "Speak with Zeus" on the Pantheon | Clouds close over the Pantheon, the chat opens behind them, then they part | The clouds covered the Pantheon, the chat opened after 0.7 seconds and the clouds were gone after about 2 seconds | ✅ | |
-| T11 | FE-10 and FE-11: clouds on the way back, and double clicks | Pressed "Back to the Pantheon" in the chat, then double-clicked "Speak with Zeus" | The same clouds on the way back; a double click only opens the chat once | Clouds both ways; the double click added just one page to the browser's history | ✅ | |
+| T9 | FE-46, FE-26, FE-27 and FE-45: favour floats up after an offering | New player: got 3 of 4 right (80 + 15 - 3 = 92, and a gift), then offered the gift to Zeus | Favour changes by the gift's value, the change floats up, and the offerings count goes up | 92% became 100% with "+8" floating up (hidden from screen readers, which hear the new number); "Offerings Made" went to 1 | ✅ | |
+| T10 | FE-10 and FE-09: clouds on the way to the chat | Pressed "Speak with Zeus" on the Pantheon | Clouds close over the Pantheon, the chat opens behind them, then they part | The clouds covered the Pantheon, the chat opened after 0.7 seconds and the clouds were gone after about 2 seconds | ✅ | |
+| T11 | FE-12 and FE-11: clouds on the way back, and double clicks | Pressed "Back to the Pantheon" in the chat, then double-clicked "Speak with Zeus" | The same clouds on the way back; a double click only opens the chat once | Clouds both ways; the double click added just one page to the browser's history | ✅ | |
 | T12 | NFR-04: clouds with reduce motion | Switched on "reduce motion" and pressed "Back to the Pantheon" | No clouds, the page changes straight away | No clouds; the Pantheon opened in under 0.1 seconds | ✅ | |
 | T13 | FE-25: Retry | Made the message to Zeus fail on purpose, then pressed Retry | An error with a Retry button; Retry sends the same message once, and the error goes | "Zeus couldn't hear you just now..." with a Retry button. After Retry: Zeus replied, the message shows once (not twice) and the error and button are gone | ✅ | |
-| T14 | FE-23: Start again | Asked Zeus about Athena (she appeared), then pressed Start again with the keyboard; sent a message, left the chat and came back; pressed Start again again | The conversation clears, Athena leaves, Zeus greets you again, the cursor goes to the message box and you can send straight away | **First run: failed.** Pressing it in the same visit left the Send button switched off for good. Fixed the same day (commit `6c4c020`). **Again after the fix:** the messages cleared, Athena left, Zeus's greeting typed out again, the cursor was in "Message to Zeus" and Send came back; the new conversation was still there after leaving and coming back, and Start again worked again after that | ✅ | |
+| T14 | FE-23 and FE-42: Start again | Asked Zeus about Athena (she appeared), then pressed Start again with the keyboard; sent a message, left the chat and came back; pressed Start again again | The conversation clears, Athena leaves, Zeus greets you again, the cursor goes to the message box and you can send straight away | **First run: failed.** Pressing it in the same visit left the Send button switched off for good. Fixed the same day (commit `6c4c020`). **Again after the fix:** the messages cleared, Athena left, Zeus's greeting typed out again, the cursor was in "Message to Zeus" and Send came back; the new conversation was still there after leaving and coming back, and Start again worked again after that | ✅ | |
 | T15 | NFR-16: skip link on the Pantheon | Pressed Tab at the top of the Pantheon, then Enter, then Tab | The skip link comes first and jumps past the navbar | "Skip to main content" came first; the next Tab went to "Speak with Zeus", the first thing on the page | ✅ | |
 | T16 | NFR-01 and no errors | Opened the Homepage, Pantheon, Zeus's chat, Zeus's quiz and "page not found" at 360 px wide, and watched the browser's error log through T1-T15 | No sideways scrolling, no errors | No sideways scrolling on any of them. The only error was the one we caused on purpose for Retry (T13) | ✅ | |
 
@@ -766,6 +766,132 @@ mode after logging in, because reloading the page logs you out.
 
 ---
 
+## Requirements coverage
+
+Which tests check each requirement in `Documentation/requirements.md` (updated 10 December 2026),
+so you can see at a glance what has been tested and what hasn't. "Unit" means a unit test file (see
+"Unit tests (Vitest)"); "Security" means the security checks above. A requirement can be covered by
+tests written before it had a number: the test labels above were updated to show the new numbers.
+
+**59 of the 69 requirements** we plan to meet have at least one test (FE-24 is "Won't" this time). The others are listed with the reason in the Notes column; most are on Nora's pages or decided by the server, which aren't part of this log.
+
+**Account Management**
+
+| Requirement | Priority | Tests | Unit | Notes |
+|---|---|---|---|---|
+| FE-01: Sign-up form | Must | R1, J1 | `checks.test.js` |  |
+| FE-02: Log in form | Must | L1 | `checks.test.js` |  |
+| FE-03: Clear message when sign-up or log in fails | Must | R2, R3, R4, R5, R6, L2, L3, J2, J3 | `checks.test.js` |  |
+| FE-04: Log out | Must | N3, N6, PR11, J15 | - |  |
+| FE-33: Forgotten password | Should | F1, F2, F3, F4, F5, P1, P2, P3, P4, P5 | - |  |
+| FE-34: Date of birth, 13 and over only | Must | R7 | - |  |
+| FE-35: Captcha and Terms | Should | R8, R9, D22 | - |  |
+| FE-36: Delete account | Should | - | - | **Not in this log yet.** The button was tried when it was built (6 December) but not written up |
+
+**Application Introduction**
+
+| Requirement | Priority | Tests | Unit | Notes |
+|---|---|---|---|---|
+| FE-05: Opening screen | Must | H1, Z1 | - |  |
+| FE-06: Clouds open after sign-up or log in | Should | R13, S2 | - |  |
+| FE-37: Homepage for visitors and players | Should | H1, H2, H3, Z1, Z3, T3 | - |  |
+| FE-38: About, Privacy, Terms and footer | Should | D15, D16, D17, D18, D19, D20, D21, D22 | - |  |
+| FE-39: Page not found | Should | D23, T4 | - |  |
+
+**Character Selection and Navigation**
+
+| Requirement | Priority | Tests | Unit | Notes |
+|---|---|---|---|---|
+| FE-07: A card for each god | Must | Q1 | - |  |
+| FE-08: Name and picture on each card | Must | - | - | Nora's Pantheon page: not in this log |
+| FE-09: Zeus card opens the chat | Must | T10 | - |  |
+| FE-10: Clouds on the way to the chat | Should | T10 | - |  |
+| FE-11: Back to the god selection | Must | N3, T11 | - |  |
+| FE-12: Clouds on the way back | Should | T11 | - |  |
+| FE-13: Olympians, Titans and Primordials | Must | - | - | Nora's Pantheon page: not in this log |
+| FE-40: A page for each god | Should | - | - | Nora's god pages: not in this log |
+| FE-41: "Did you know?" fact | Could | T5 | `mythFacts.test.js` |  |
+
+**Conversational Interface**
+
+| Requirement | Priority | Tests | Unit | Notes |
+|---|---|---|---|---|
+| FE-14: Chat with Zeus | Must | J6 | - |  |
+| FE-15: A box to type in | Must | J6 | - |  |
+| FE-16: Send button and Enter | Must | J6 | - |  |
+| FE-17: Replies shown in order | Must | J6 | - |  |
+| FE-18: Reply when Zeus doesn't understand | Must | - | - | What Zeus says is decided by the server (Nick's): not in this log |
+| FE-19: Zeus's name and picture | Must | - | - | Nora's chat page: not in this log |
+| FE-20: Waiting for a reply | Should | J7 | - |  |
+| FE-21: Empty and long messages | Must | J11 | - |  |
+| FE-22: Scrolls to the newest message | Should | - | - | Nora's chat page: not in this log |
+| FE-23: Start again | Should | T14 | - |  |
+| FE-24: Example questions | Won't (this time) | - | - | Won't (this time): taken out before testing |
+| FE-25: Retry | Should | T13 | - |  |
+| FE-42: Guest gods beside Zeus | Should | T14 | - |  |
+| FE-43: Zeus's poses and typing | Should | Z6 | - |  |
+| FE-44: Conversation kept | Should | J10, D6 | - |  |
+
+**Gift and Relationship System**
+
+| Requirement | Priority | Tests | Unit | Notes |
+|---|---|---|---|---|
+| FE-26: The gifts you can give | Must | T9 | - |  |
+| FE-27: Give Zeus a gift | Must | T9 | - |  |
+| FE-28: New favour shown after a gift | Must | J9 | - |  |
+| FE-29: Zeus refuses to talk when favour is too low | Must | - | - | What Zeus says is decided by the server (Nick's): not in this log |
+| FE-30: Liked or disliked gift | Should | S9, S10 | - |  |
+| FE-45: Offerings counter | Could | T9 | - |  |
+| FE-46: Favour change floats up | Could | T8, T9 | - |  |
+
+**Quizzes**
+
+| Requirement | Priority | Tests | Unit | Notes |
+|---|---|---|---|---|
+| FE-47: A quiz for each god | Should | PR13, Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q9, Q15, Q16, Q17, Q18, Q19, Q20, Q21, Q22, Z10, Z11, Z16 | - |  |
+| FE-48: Zeus's quiz changes his favour | Should | Q6, Q7, Q8, Z9, T8 | - |  |
+| FE-49: A gift for 3 or more right | Should | Q10, Q11, Q12, Z12, Z13, Z14, Z15, D5 | - |  |
+| FE-50: Quiz from Zeus's chat | Should | D1, D2, D3, D4, D5, D6 | - |  |
+| FE-51: Perfect-score celebration | Could | T6 | - |  |
+
+**User Profile**
+
+| Requirement | Priority | Tests | Unit | Notes |
+|---|---|---|---|---|
+| FE-31: Profile page | Must | N3, PR1 | - |  |
+| FE-32: Relationship with Zeus on the Profile | Must | PR3, Z5, Z7, Z8, Z19, D7 | `relationship.test.js`, `zeusPoses.test.js` |  |
+| FE-52: Profile pictures | Should | PP1, PP2, PP3, PP4, PP5, PP6, PP7, PP8, M7 | - |  |
+| FE-53: Gifts on the Profile | Should | PR4, D11, D12, D13 | - |  |
+
+**Sound**
+
+| Requirement | Priority | Tests | Unit | Notes |
+|---|---|---|---|---|
+| FE-54: Sound effects and on/off | Could | S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16 | - |  |
+
+**Non-functional requirements**
+
+| Requirement | Priority | Tests | Unit | Notes |
+|---|---|---|---|---|
+| NFR-01: 360 px to 1920 px, no sideways scrolling | Must | R17, L12, N4, H5, PR9, PP8, Q20, J15, Z4, Z17, D13, D24, S15, T16 | - |  |
+| NFR-02: Readable text, 4.5 to 1 contrast | Must | PR10, Q21, C8 | - |  |
+| NFR-03: Keyboard only | Must | R15, R16, L7, N5, H7, PR12, PP5, Q18, Z16, D4, D10, D17, S11 | - |  |
+| NFR-04: Reduce motion | Should | R18, H6, Q19, Z4, T7, T12 | - |  |
+| NFR-05: Reply shown within 1 second | Should | - | - | Not measured. Zeus's reply starts appearing as soon as it arrives, then types out over up to 3 seconds (FE-43) |
+| NFR-06: Clear message when the server is down | Must | R11, L6, F4, P5, PR7, PP6, Q15, Q16, M6, J14, Z15, D23, S14 | `favour.test.js`, `soundEffects.test.js` |  |
+| NFR-07: Reusable components | Should | - | - | Checked by reading the code, not a test: `FormCard`, `SingleInput` and `CloudGate` are shared by 4 pages each and `InfoPage` by 4 more |
+| NFR-08: Consistent look | Should | N1, C1 | - |  |
+| NFR-09: Feedback on buttons | Should | R12, L5, D17, C6 | - |  |
+| NFR-10: Typed text shown as plain text | Must | L9, Security | - |  |
+| NFR-11: No secrets in the code | Must | Security | - |  |
+| NFR-12: No crash on odd server replies | Must | PR8, PP7, Q17 | `relationship.test.js`, `zeusPoses.test.js`, `favour.test.js`, `avatars.test.js`, `serverReplies.test.js`, `soundEffects.test.js` |  |
+| NFR-13: Only the personal data needed | Must | D19 | - |  |
+| NFR-14: No passwords saved in the browser | Must | R14, L8, Security | - |  |
+| NFR-15: Page titles | Should | T1, T2 | `pageTitles.test.js` |  |
+| NFR-16: Skip link | Should | D14, T15 | - |  |
+
+---
+
 ## Problems found
 
 ### Still open
@@ -841,6 +967,8 @@ the problems that turned up and got fixed along the way:
   loud, not what it sounds like. Someone should listen through on a laptop and a phone, and check
   that two sounds close together (for example clicking quickly through a goddess's quiz, whose
   approval sound is 3 seconds long) don't get annoying.
+- **Delete account.** The button was tried when it was built (6 December) but isn't written up
+  in this log yet (FE-36).
 - **Other browsers.** We only used Chrome. Safari (iPhone) and Firefox should get a quick
   check before the deadline.
 - **A real screen reader.** Lighthouse checks the labels and descriptions, but nobody has
@@ -852,6 +980,9 @@ the problems that turned up and got fixed along the way:
 
 ## Final summary
 
+- **Requirements:** 59 of the 69 front-end requirements we plan to meet have at least one test
+  (see "Requirements coverage"). The rest are on Nora's pages, decided by the server, or listed
+  under "What we haven't tested yet".
 - **217 unit tests** (Vitest), all passing in under a second, for the form checks, the
   favour rules, Zeus's pictures, the profile pictures, reading the server's replies, the
   sound effects, the page titles and the "Did you know?" facts. Three

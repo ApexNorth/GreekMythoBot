@@ -9,6 +9,21 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 10 December 2026: Testing log linked to the new requirements (George)
+
+**Added**
+- A "Requirements coverage" section in the testing log: every FE and NFR requirement from
+  `Documentation/requirements.md` with the tests and unit test files that check it, and a note for
+  the ones with no test (mostly Nora's pages or decided by the server). 59 of the 69 requirements
+  we plan to meet have at least one test; FE-24 is "Won't" this time.
+
+**Changed**
+- About 100 older tests now show the new requirement numbers they already covered (for example
+  the quiz tests show FE-47 to FE-49, the profile picture tests FE-52, Forgot and Reset password
+  FE-33, the sound tests FE-54). Only the "What we checked" labels changed, not the results.
+  T11 now says FE-12 (clouds on the way back) instead of FE-10. "What we haven't tested yet" now
+  lists the Delete account button, which isn't written up in the log.
+
 ## 10 December 2026: Testing log for the finishing touches, Retry and Start again (George)
 
 **Added**
