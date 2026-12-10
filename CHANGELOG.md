@@ -9,6 +9,13 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 10 December 2026: Finishing touches, step 2: the homepage knows you're logged in (George)
+
+**Changed**
+- Logged-in players no longer see "Sign up free" and "Create your free account" on the homepage.
+  The top button becomes "Chat with Zeus", and the last section becomes "Your descent continues"
+  with "Chat with Zeus" and a link to the Pantheon. Logged-out visitors see the page as before.
+
 ## 10 December 2026: Finishing touches, step 1: a title for every page (George)
 
 **Added**

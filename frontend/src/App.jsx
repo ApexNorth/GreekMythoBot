@@ -64,7 +64,7 @@ function App() {
       <Navbar isLoggedIn={isLoggedIn} onLogout={handleLogout} avatar={avatar} />
 
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<Home isLoggedIn={isLoggedIn} />} />
         <Route path="/chat" element={<Chat />} />
 
         <Route
