@@ -1,6 +1,16 @@
 # Greek Mythology Bot
 Chat with a Greek God and learn about their life and their secrets.
 ## Instructions
+## MARKERS, PLEASE READ
+### To run the chatbot, please follow these instructions:
+1. Clone the repo
+2. `cd GreekMythoBot`
+3. `npm install`
+4. `cd frontend`
+5. `npm install`
+6. `cd ..`
+7. `npm run dev`
+
 If you have never used git before :
 ### Installation
 1. Download Git. https://git-scm.com/install/windows
