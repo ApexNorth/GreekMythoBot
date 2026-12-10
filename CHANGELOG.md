@@ -64,6 +64,15 @@ Headings to use under each date: **Added** (new things), **Changed**
   `CloudGate`). Alex's sounds were on main but no page played them yet.
 - 11 unit tests for the sound helper (163 in total).
 
+## 10 December 2026: Frontend requirements grouped (George)
+
+**Changed**
+- `Documentation/requirements.md`: the frontend functional requirements (FE-01 to FE-32) are now
+  split into six groups, like the backend section: Account Management, Application Introduction,
+  Character Selection and Navigation, Conversational Interface, Gift and Relationship System, and
+  User Profile. Easier to find a requirement and to see what each part of the site has to do.
+  The numbers and wording are unchanged, so the testing log, code comments and report still match.
+
 ## 9 December 2026: Testing log for the 9 December changes (George)
 
 **Added**
