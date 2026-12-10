@@ -45,10 +45,9 @@ function prefersLessMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-/** Waits until THINKING_TIME has passed since startedAt, so the reply doesn't pop up instantly. */
-function waitForThinking(startedAt) {
-  const timeLeft = THINKING_TIME - (Date.now() - startedAt);
-  return new Promise((resolve) => setTimeout(resolve, Math.max(0, timeLeft)));
+/** Starts the thinking pause when a message is sent; the reply waits for it, so it doesn't pop up instantly. */
+function startThinking() {
+  return new Promise((resolve) => setTimeout(resolve, THINKING_TIME));
 }
 
 /**
@@ -556,7 +555,7 @@ function GodChat({ avatar, userID = null }) {
     if (text === '' || !canChat) return;
 
     const sentFor = god;
-    const startedAt = Date.now();
+    const thinking = startThinking();
     addToChat(sentFor, [{ sender: 'user', text }], { isWaiting: true });
     setMessage('');
     // A thoughtful hum while the god works out a reply
@@ -571,7 +570,7 @@ function GodChat({ avatar, userID = null }) {
           : null;
         // Zeus offered a quiz (Nick's quizState): his message gets a button to it
         const quizGod = readQuizGod(reply);
-        await waitForThinking(startedAt);
+        await thinking;
         addToChat(
           sentFor,
           [{ sender: 'god', text: reply.message, isNew: true, quizGod }],
@@ -585,8 +584,23 @@ function GodChat({ avatar, userID = null }) {
       })
       .catch(() => {
         const problem = `${selectedGod.name} couldn't hear you just now. Please try again in a moment.`;
-        addToChat(sentFor, [{ sender: 'error', text: problem }], { isWaiting: false });
+        // retryText lets the Retry button send the same message again (FE-25)
+        addToChat(sentFor, [{ sender: 'error', text: problem, retryText: text }], { isWaiting: false });
       });
+  }
+
+  // Retry (FE-25): take away the failed message and its error, then send the same words again
+  function handleRetry(text) {
+    if (!canChat) return;
+    setChat((current) => {
+      if (current === null || current.god !== god) return current;
+      const last = current.messages.length - 1;
+      const isFailedPair = current.messages[last]?.sender === 'error'
+        && current.messages[last - 1]?.sender === 'user'
+        && current.messages[last - 1]?.text === text;
+      return isFailedPair ? { ...current, messages: current.messages.slice(0, -2) } : current;
+    });
+    handleSend(text);
   }
 
   /** Opens a god's quiz; its back link returns to this chat, where the conversation is kept. */
@@ -752,7 +766,18 @@ function GodChat({ avatar, userID = null }) {
                 }
 
                 if (entry.sender === 'error') {
-                  return <p key={index} className="god-chat-note god-chat-error">{entry.text}</p>;
+                  // Only the newest failed message can be retried
+                  const canRetry = entry.retryText && index === messages.length - 1;
+                  return (
+                    <div key={index} className="god-chat-retry">
+                      <p className="god-chat-note god-chat-error">{entry.text}</p>
+                      {canRetry && (
+                        <button type="button" className="god-chat-retry-button" onClick={() => handleRetry(entry.retryText)} disabled={!canChat}>
+                          <span aria-hidden="true">↻</span> Retry
+                        </button>
+                      )}
+                    </div>
+                  );
                 }
 
                 return (

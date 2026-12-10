@@ -9,6 +9,19 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 10 December 2026: Retry button for a message that didn't send (George)
+
+**Added**
+- FE-25: when a message to Zeus fails ("Zeus couldn't hear you just now"), a Retry button now appears
+  under the message. It sends the same words again, so nothing has to be typed twice, and the failed
+  message and its error are replaced by the new attempt. Only the newest failed message can be
+  retried, and the button is switched off while Zeus is replying.
+
+**Changed**
+- The 0.9-second "thinking" pause now starts as a timer the moment a message is sent, instead of
+  reading the clock and measuring later. It behaves the same, and keeps React's code checks happy now
+  that Retry also sends messages. (Nora's `GodChat.jsx` + `GodChat.css`.)
+
 ## 10 December 2026: Finishing touches, step 8: cloud transitions between the Pantheon and Zeus's chat (George)
 
 **Added**
