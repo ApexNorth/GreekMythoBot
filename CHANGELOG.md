@@ -9,6 +9,14 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 10 December 2026: Finishing touches, step 3: a celebration for a perfect quiz score (George)
+
+**Added**
+- Getting every question right now shows a gold laurel wreath (the ancient Greek prize for winners)
+  with a burst of gold stars above "You got 4 out of 4!", so a perfect score feels special. It is
+  decoration only, so screen readers skip it and still hear the score. With "reduce motion" turned
+  on, the wreath simply appears and no stars fly (NFR-04). `components/Celebration.jsx` + `.css`.
+
 ## 10 December 2026: Finishing touches, step 2: the homepage knows you're logged in (George)
 
 **Changed**
