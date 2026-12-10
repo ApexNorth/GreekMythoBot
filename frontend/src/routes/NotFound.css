@@ -1,0 +1,41 @@
+/* Page not found: Tartarus in the middle, then a gold button back home */
+.not-found-picture {
+  display: block;
+  width: 180px;
+  height: auto;
+  margin: 0 auto 16px;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+}
+
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 24px;
+  margin-top: 24px;
+}
+
+/* Gold pill button like the other main buttons (the card's link style is reset here) */
+.info-card a.not-found-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 24px;
+  color: #1c2130;
+  text-decoration: none;
+  background: #e5b94c;
+  border: 2px solid #d4af37;
+  border-radius: 999px;
+  transition: background 0.2s;
+}
+
+.info-card a.not-found-button:hover {
+  background: #ffda77;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .info-card a.not-found-button {
+    transition: none;
+  }
+}

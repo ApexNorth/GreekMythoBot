@@ -114,7 +114,7 @@ function App() {
         />
 
         {/* Any other address: a friendly message instead of a blank page */}
-        <Route path="*" element={<NotFound />} />
+        <Route path="*" element={<NotFound isLoggedIn={isLoggedIn} />} />
       </Routes>
 
       <Footer />

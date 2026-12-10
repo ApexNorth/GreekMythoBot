@@ -9,6 +9,14 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 10 December 2026: Finishing touches, step 4: a themed "Page not found" (George)
+
+**Changed**
+- An address the site doesn't have now shows "Lost in Tartarus", with Tartarus's picture and a
+  short line about the pit beneath the underworld, so even a mistake stays in the world of the
+  myths. A gold "Climb back to Olympus" button goes to the homepage, and players who are logged in
+  also get a link to the Pantheon.
+
 ## 10 December 2026: Finishing touches, step 3: a celebration for a perfect quiz score (George)
 
 **Added**
