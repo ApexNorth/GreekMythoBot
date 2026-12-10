@@ -87,29 +87,57 @@
 
 .featured-god {
     position: relative;
-    padding: 35px 24px 45px;
-    background: linear-gradient(to bottom,
-            #204b94,
-            #0d1d43);
+    isolation: isolate;
+    overflow: hidden;
+    padding: 45px 24px 55px;
+    background: #204b94;
+}
+
+/* Blend the featured section into neighbouring backgrounds */
+.featured-god::before,
+.featured-god::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 55px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.featured-god::before {
+    top: 0;
+    background: linear-gradient(to bottom, #0d1d43, transparent);
+    height: 80px;
+}
+
+.featured-god::after {
+    bottom: 0;
+    height: 100px;
+    background: url('../assets/selection/olympus-sky.webp')
+        center top / cover;
+    mask-image: linear-gradient(to bottom, transparent, #000);
 }
 
 .featured-god-content {
+    position: relative;
+    z-index: 2;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 45px;
-    max-width: 1000px;
+    gap: 35px;
+    max-width: 1100px;
     margin: 0 auto;
-    padding: 30px 40px;
+    padding: 25px 40px;
     border: 2px solid #b59b65;
     border-radius: 16px;
-    background: rgba(25, 36, 61, 0.85);
+    background: rgba(25, 36, 61, 0.75);
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
 }
 
 .featured-god-image {
-    width: 38%;
-    height: 320px;
+    width: 42%;
+    height: 400px;
     object-fit: contain;
     filter: drop-shadow(0 5px 20px rgba(229, 185, 76, 0.25));
 }
@@ -213,7 +241,7 @@
 
 .god-selection-header::after {
     height: 85px;
-    background: linear-gradient(to bottom, transparent, #204b94);
+    background: linear-gradient(to bottom, transparent, #0d1d43);
 }
 
 .god-group--olympians::after,
