@@ -712,3 +712,57 @@
     margin-bottom: 12px;
   }
 }
+/* Retry (FE-25): the error message with a small button under it to send the same message again */
+.god-chat-retry {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.god-chat-retry-button,
+.god-chat-restart {
+  min-height: 40px;
+  padding: 0 16px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: #f8eddb;
+  background: #151a2a;
+  border: 2px solid #b59b65;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.god-chat-retry-button:hover:not(:disabled),
+.god-chat-restart:hover:not(:disabled) {
+  color: #1c2130;
+  background: #ffda77;
+}
+
+.god-chat-retry-button:focus-visible,
+.god-chat-restart:focus-visible {
+  outline: 3px solid #ffda77;
+  outline-offset: 2px;
+}
+
+.god-chat-retry-button:disabled,
+.god-chat-restart:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .god-chat-retry-button,
+  .god-chat-restart {
+    transition: none;
+  }
+}
+
+/* Start again (FE-23): a small button under the message box, on the right */
+.god-chat-tools {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}

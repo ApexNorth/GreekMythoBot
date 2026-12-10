@@ -4,15 +4,15 @@
 
 This document defines the functional and non-functional requirements for the React frontend of The Descent. It is an interactive website that allows users to explore Greek mythology and communicate with different Greek gods.
 
-The application is aimed at younger teenagers, approximately 12-16 years old. The interface should be visually engaging, easy to navigate and suitable for users with little knowledge of Greek mythology. 
+The application is aimed at younger teenagers, approximately 13-16 years old (players must be 13 or over to sign up). The interface should be visually engaging, easy to navigate and suitable for users with little knowledge of Greek mythology. 
 
-The frontend will include registration and login, animated cloud transitions, selectable god cards and individual conversation interfaces. Users will also be able to give gifts, build relationships with different gods and view their relationship level through their profile.
+The frontend will include registration and login, animated cloud transitions, god cards with information pages and quizzes, and a conversation with Zeus, the main character, where other gods appear as guests. Users will also be able to give Zeus gifts, build their relationship with him and view it on their profile.
 
 The frontend will be developed using React and will communicate with the Express backend to retrieve information, process user interactions and display responses.
 
 ---
 ## Functional Requirements
-Functional requirements describe what the application must do. They are grouped by the part of the website they belong to.
+Functional requirements describe what the application must do. They are grouped by the part of the website they belong to. FE-01 to FE-32 are the original requirements (some reworded on 10 December 2026 after the team decided to focus on Zeus); FE-33 onwards were added for features built during development, so the numbers are not in order within each group.
 
 ### Account Management
 
@@ -22,6 +22,10 @@ Functional requirements describe what the application must do. They are grouped 
 | FE-02 | The system shall provide a login form for registered users. | Must | Allow users to access their account. | Log in using valid details. |
 | FE-03 | The system shall display an error message when registration or login is unsuccessful. | Must | Helps users understand what went wrong. | Enter incorrect details and check that an appropriate error message appears. |
 | FE-04 | The system shall provide an option for users to log out. | Must | Allows users to end their session. | Log in, select log out and check that the user is logged out. |
+| FE-33 | The system shall let users who have forgotten their password ask for a reset link and choose a new password. | Should | Lets users get back into their account. | Ask for a reset link, open the reset page and check that a new password can be chosen. |
+| FE-34 | The registration form shall ask for the user's date of birth and refuse anyone under 13. | Must | Under-13s need a parent's consent under UK GDPR, so the site is for ages 13 and up. | Register with a date of birth for someone aged 12 and 13 and check that only the 13-year-old is accepted. |
+| FE-35 | The registration form shall include a captcha and a box to agree to the Terms and Privacy Policy. | Should | Helps stop automated sign-ups and makes sure users agree to the rules. | Try to register with a wrong captcha or without ticking the box and check that it is refused. |
+| FE-36 | The system shall let users delete their account from their profile, after confirming. | Should | Gives users control of their data. | Delete an account, confirm, and check that the user is logged out and cannot log in again. |
 
 ### Application Introduction
 
@@ -29,52 +33,80 @@ Functional requirements describe what the application must do. They are grouped 
 |---|---|---|---|---|
 | FE-05 | The system shall display an opening screen when the website loads. | Must | Gives users a starting point. | Open the website and check the initial screen. |
 | FE-06 | The system shall animate clouds opening to reveal the god selection screen. | Should | Makes the introduction more engaging. | Check that the animation plays correctly. |
+| FE-37 | The opening screen shall explain the game to visitors without an account and invite them to sign up, and give logged-in users a way back into the game. | Should | Parents and new users can see what the site is before signing up. | Open the homepage logged out and logged in and check the buttons shown. |
+| FE-38 | The system shall provide About, Privacy Policy and Terms of Use pages, linked from a footer on every page. | Should | Explains the site and how data is used, in child-friendly language. | Open each page from the footer. |
+| FE-39 | The system shall show a friendly "page not found" screen with a way back for addresses that do not exist. | Should | Users never see a blank page. | Open an address that does not exist and check the message and link. |
 
 ### Character Selection and Navigation
 
 | ID | Requirement | MoSCoW | Reason | How it will be tested |
 |---|---|---|---|---|
-| FE-07 | The system shall display selectable cards for the available Greek gods. | Must | Allows users to choose who they want to interact with. | Check that all configured cards appear. |
+| FE-07 | The system shall display a card for each Greek god, with buttons to explore the god and take their quiz, and a featured card for Zeus to start the conversation. | Must | Allows users to choose what to do with each god. | Check that all 18 god cards and the Zeus card appear with their buttons. |
 | FE-08 | Each god selection card shall display the god’s name and an image. | Must | Helps users recognize the characters. | Check each card’s content. |
-| FE-09 | The system shall open the selected god’s conversation page when their card is clicked. | Must | Allows users to begin conversation. | Select different gods and check the correct page opens. |
-| FE-10 | The system shall animate clouds closing when leaving the god selection screen and reopening on the selected god’s conversation page. | Should | Creates a smooth transition between screens. | Select a god and check that both animations play correctly. |
-| FE-11 | The system shall allow users to return to the god selection screen. | Must | Allows users to explore other gods. | Open a conversation, return to the selection screen and choose another god. |
+| FE-09 | The system shall open Zeus’s conversation page from the featured Zeus card. | Must | Allows users to begin the conversation. | Select Zeus's card and check that his conversation page opens. |
+| FE-10 | The system shall animate clouds closing when leaving the god selection screen and reopening on Zeus’s conversation page. | Should | Creates a smooth transition between screens. | Select a god and check that both animations play correctly. |
+| FE-11 | The system shall allow users to return to the god selection screen. | Must | Allows users to explore other gods. | Open the conversation, return to the selection screen and open another god's page or quiz. |
 | FE-12 | The system shall display the cloud transition when returning from a conversation to the god selection screen. | Should | Keep the navigation visually consistent. | Return from a conversation and check that the clouds close and reopen correctly. |
 | FE-13 | The system shall allow users to explore gods from the Olympian, Titan and Primordial groups. | Must | Allows users to explore different areas of Greek mythology. | Navigate between the groups and check that the correct gods are displayed. |
+| FE-40 | The system shall provide an information page for each god (description, symbols and a short myth), opened from their card. | Should | Teaches users about each god. | Open several gods' pages and check the information is correct. |
+| FE-41 | The god selection screen shall show a random myth fact, with a button for another one. | Could | Gives users something new to learn on each visit. | Open the screen, press the button and check that a different fact appears. |
 
 ### Conversational Interface
 
 | ID | Requirement | MoSCoW | Reason | How it will be tested |
 |---|---|---|---|---|
-| FE-14 | The system shall display a chat interface for the selected Greek god. | Must | Allows users to communicate with the character. | Select different gods and check that the correct chat interface opens. |
+| FE-14 | The system shall display a chat interface for Zeus, the main character. | Must | Allows users to communicate with the character. | Open Zeus's conversation and check that the chat interface appears. |
 | FE-15 | The system shall provide a text input field where users can type their own messages. | Must | Allows users to ask questions freely. | Type a message and check that the input field works correctly. |
 | FE-16 | The system shall allow users to send messages using a send button or the Enter key. | Must | Makes sending messages simple. | Send messages using both methods and check they are submitted. |
 | FE-17 | The system shall display the user’s messages and the god’s responses in the conversation window. | Must | Makes the conversation easy to follow. | Send several messages and check that both sides of the conversation appear in the correct order. |
 | FE-18 | The system shall display a suitable response when the backend cannot recognize the question. | Must | Helps users continue the conversation. | Enter an unrelated or unrecognized question and check that an appropriate response appears. |
-| FE-19 | The system shall display the selected god’s name and image in the conversation interface. | Must | Helps users identify who they are talking to. | Select different gods and check that the correct name and image appear. |
+| FE-19 | The system shall display Zeus’s name and image in the conversation interface. | Must | Helps users identify who they are talking to. | Open the conversation and check that Zeus's name and image appear. |
 | FE-20 | The system shall display a loading indicator while waiting for a response from the backend. | Should | Lets users know their message is being processed. | Send a message with a delayed response and check that the loading indicator appears. |
 | FE-21 | The system shall prevent users from sending empty messages. | Must | Prevents unnecessary requests and improves the chat experience. | Try sending an empty message or only spaces and check that it is not submitted. |
 | FE-22 | The system shall automatically scroll to the newest message when the conversation becomes longer. | Should | Allows users to follow the conversation easily. | Send several messages and check that the latest message remains visible. |
 | FE-23 | The system shall provide an option to restart the conversation with the selected god. | Should | Allows users to explore the conversation again. | Start a conversation, restart it and check that it returns to the beginning. |
-| FE-24 | The system shall provide simple instructions for example questions to help users start a conversation. | Could | Help users who are unsure what to ask. | Open a new conversation and check that the guidance is visible. |
+| FE-24 | The system shall provide simple instructions for example questions to help users start a conversation. | Won't (this time) | Help users who are unsure what to ask. Built and then taken out on 10 December 2026: Zeus's greeting already invites the user to talk. | Not tested (not included). |
 | FE-25 | The system shall provide an option to retry when message fails to send. | Should | Allows users to continue after a connection problem. | Disconnect the backend, send a message and check that a retry option appears. |
+| FE-42 | Other gods shall appear beside Zeus as guests while the conversation is about them. | Should | Keeps the other gods part of the story while Zeus is the main character. | Ask Zeus about Athena and check that she appears, and leaves when the conversation moves on. |
+| FE-43 | Zeus's picture shall change pose with his favour, show a thinking pose while waiting for a reply, and his replies shall appear letter by letter. | Should | Makes Zeus feel alive and shows how he feels about the user. | Check each favour level's pose, and that a reply types itself out. |
+| FE-44 | The conversation shall be kept when the user leaves the chat and comes back, and the last messages shall load from the server when the chat opens. | Should | Users can continue where they left off. | Chat, open another page, come back and check the messages are still there. |
 
 ### Gift and Relationship System
 
 | ID | Requirement | MoSCoW | Reason | How it will be tested |
 |---|---|---|---|---|
 | FE-26 | The system shall display the available gifts that users can give to a god. | Must | Allows users to see which gifts they can choose from. | Open the gift section and check that the available gifts appear. |
-| FE-27 | The system shall allow users to select and give a gift to their chosen god. | Must | Provides another way for users to interact with the gods. | Select a gift and check that it is submitted successfully. |
+| FE-27 | The system shall allow users to select and give a gift to Zeus. | Must | Provides another way for users to interact with the gods. | Select a gift and check that it is submitted successfully. |
 | FE-28 | The system shall display the updated relationship level after a gift is given. | Must | Shows users how their actions affect the relationship. | Give different gifts and check that the relationship level updates correctly. |
 | FE-29 | The system shall display a message when a god refuses to continue the conversation because the relationship level is too low. | Must | Help users understand the consequences of their actions. | Set a relationship below agreed limit and check that the message appears. |
 | FE-30 | The system shall display feedback showing whether a god liked or disliked a gift. | Should | Helps users understand how their gift affected the god. | Give different gifts and check that the correct feedback appears. |
+| FE-45 | The system shall show how many offerings the user has made to Zeus. | Could | Shows the user's progress. | Make an offering and check that the number goes up by one. |
+| FE-46 | The system shall briefly show the change in favour (for example "+12") when it goes up or down. | Could | Makes the effect of each action clear. | Give a gift and finish a quiz and check that the change appears. |
+
+### Quizzes
+
+| ID | Requirement | MoSCoW | Reason | How it will be tested |
+|---|---|---|---|---|
+| FE-47 | The system shall provide a quiz for each of the 18 gods: 4 questions with 3 answers each, shown one at a time, with feedback and a short fact after each answer. | Should | Teaches the myths in a fun way and checks what users have learned. | Take several gods' quizzes and check the questions, feedback and score. |
+| FE-48 | Zeus's quiz shall change his favour: up for each right answer and down for each wrong one, shown on a favour bar. | Should | Links the quiz to the relationship system. | Finish Zeus's quiz and check that his favour changes by the right amount. |
+| FE-49 | Getting 3 or more answers right shall earn a gift, shown with its picture and added to the user's gifts to offer Zeus. | Should | Rewards learning and gives users gifts to offer. | Score 3 or more and check that the gift appears on the results and on the profile. |
+| FE-50 | When Zeus offers a quiz in the conversation, the system shall show a button that opens it, and the quiz shall link back to the chat. | Should | Joins the conversation and the quizzes together. | Ask Zeus for a quiz, open it, go back and check the conversation is still there. |
+| FE-51 | A perfect quiz score shall be celebrated with an animation (not shown when reduced motion is on). | Could | Makes a perfect score feel special. | Get every answer right and check the celebration. |
 
 ### User Profile
 
 | ID | Requirement | MoSCoW | Reason | How it will be tested |
 |---|---|---|---|---|
-| FE-31 | The system shall provide a profile page for registered users. | Must | Allow users to view their profile and relationship with different gods. | Log in and check that the profile page can be opened. |
-| FE-32 | The system shall display the user’s relationship level with each available god on their profile. | Must | Allows users to see how their relationships have developed. | Give gifts to different gods and check that the correct relationship levels appear on the profile. |
+| FE-31 | The system shall provide a profile page for registered users. | Must | Allow users to view their profile and relationship with Zeus. | Log in and check that the profile page can be opened. |
+| FE-32 | The system shall display the user’s relationship level with Zeus on their profile, and list the other gods. | Must | Allows users to see how their relationship has developed. | Give Zeus a gift or take his quiz and check that the new level appears on the profile. |
+| FE-52 | Users shall be able to choose one of 6 profile pictures, shown in the navigation bar and next to their chat messages. | Should | Lets users personalise their account without uploading photos (safer for children). | Choose each picture and check it appears in all three places. |
+| FE-53 | The profile shall list the user's gifts with a picture and a short description of each. | Should | Users can see what they can offer Zeus. | Earn a gift and check it appears with its picture and description. |
+
+### Sound
+
+| ID | Requirement | MoSCoW | Reason | How it will be tested |
+|---|---|---|---|---|
+| FE-54 | The system shall play short sound effects (clouds opening, quiz answers, gifts and Zeus thinking), with a button in the navigation bar to turn them off. | Could | Makes the site more immersive, while letting users choose silence. | Trigger each sound, turn sound off and check that nothing plays. |
 
 ---
 
@@ -96,6 +128,8 @@ Functional requirements describe what the application must do. They are grouped 
 | NFR-12 | The system shall handle invalid or unexpected information from the backend without crashing. | Must | Keeps the application stable when errors occur. | Send invalid test data and check that an appropriate error message appears. |
 | NFR-13 | The frontend shall only request personal information needed for registration and account use. | Must | Helps protect users’ privacy by avoiding unnecessary personal information. | Review the registration form and check what personal information is requested. |
 | NFR-14 | The frontend shall not save users’ passwords in browser storage. | Must | Helps protect users’ login information. | Log in and check that passwords are not stored in local storage or session storage. |
+| NFR-15 | Every page shall have its own title in the browser tab that says which page it is. | Should | Helps users with several tabs open and screen reader users, and complies with WCAG 2.2 criterion 2.4.2. | Open each page and check the tab title. |
+| NFR-16 | Every page shall have a "skip to main content" link for keyboard users. | Should | Lets keyboard users skip the navigation bar, and complies with WCAG 2.2 criterion 2.4.1. | Press Tab on each page and check the link appears and works. |
 
 ---
 

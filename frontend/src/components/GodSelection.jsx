@@ -60,7 +60,7 @@ function GodSelection() {
   const travelTo = useCloudTravel();
 
   return (
-    <div className="god-selection-page">
+    <main id="main" className="god-selection-page">
       <header className="god-selection-header"
         onMouseMove={handleSelectionParallax}
         >
@@ -184,7 +184,7 @@ function GodSelection() {
           </ul>
         </section>
       ))}
-    </div>
+    </main>
   );
 }
 

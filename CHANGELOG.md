@@ -9,6 +9,56 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 10 December 2026: Frontend requirements brought up to date (George, agreed with Nick)
+
+**Changed**
+- `Documentation/requirements.md` now matches the site as built. FE-07, FE-09, FE-10, FE-11, FE-14,
+  FE-19, FE-27, FE-31 and FE-32 are reworded for the team's decision to focus on Zeus (one chat, other
+  gods as guests). FE-24 (example questions) is marked "Won't (this time)". The intro now says ages
+  13-16 (players must be 13 or over), as the site does.
+
+**Added**
+- 22 new requirements for features built during development, in the existing groups plus two new
+  ones: FE-33 to FE-36 (forgotten password, date of birth and 13+, captcha and Terms, delete
+  account), FE-37 to FE-39 (homepage, About/Privacy/Terms, page not found), FE-40 to FE-41 (god
+  pages, myth facts), FE-42 to FE-44 (guest gods, Zeus's poses and typing, conversation kept),
+  FE-45 to FE-46 (offerings counter, favour change), **Quizzes** FE-47 to FE-51, FE-52 to FE-53
+  (profile pictures, gifts on the profile), **Sound** FE-54, and NFR-15 to NFR-16 (page titles,
+  skip link). Numbers continue from FE-32 so nothing is renumbered.
+
+## 10 December 2026: Skip link works on the Pantheon page (George)
+
+**Fixed**
+- The Pantheon page (`/travel`) had no main area marked, so the "Skip to main content" link had
+  nowhere to go and screen readers couldn't jump to the content. Its outer box is now the page's
+  `<main id="main">`, like every other page (NFR-16). One line in Nora's `GodSelection.jsx`.
+
+## 10 December 2026: Start again button in Zeus's chat, and the example questions taken out (George)
+
+**Added**
+- FE-23: a "Start again" button under the message box in Zeus's chat. It clears the conversation on
+  screen, the guest god leaves, Zeus's greeting types out again and the conversation starts from the
+  beginning (the server's conversation stage is reset too). The cursor goes back to the message box.
+  It only shows once there is a conversation, and is switched off while Zeus is replying. Earlier
+  messages stay saved on the server, so they come back the next time you log in.
+
+**Removed**
+- The four example questions at the start of a chat (added earlier today, FE-24). George decided
+  not to have them. FE-24 is now listed as not built. `ChatSuggestions.jsx` + `.css` deleted.
+
+## 10 December 2026: Retry button for a message that didn't send (George)
+
+**Added**
+- FE-25: when a message to Zeus fails ("Zeus couldn't hear you just now"), a Retry button now appears
+  under the message. It sends the same words again, so nothing has to be typed twice, and the failed
+  message and its error are replaced by the new attempt. Only the newest failed message can be
+  retried, and the button is switched off while Zeus is replying.
+
+**Changed**
+- The 0.9-second "thinking" pause now starts as a timer the moment a message is sent, instead of
+  reading the clock and measuring later. It behaves the same, and keeps React's code checks happy now
+  that Retry also sends messages. (Nora's `GodChat.jsx` + `GodChat.css`.)
+
 ## 10 December 2026: Finishing touches, step 8: cloud transitions between the Pantheon and Zeus's chat (George)
 
 **Added**
