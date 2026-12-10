@@ -9,6 +9,15 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 10 December 2026: Stone arrow mouse pointer (George)
+
+**Added**
+- A carved-stone arrow replaces the normal mouse pointer on every page, to fit the ancient Greek
+  look (`frontend/public/cursors/`, 32 px plus a 64 px version for sharp screens). Links and
+  buttons still show the hand and text boxes the text cursor, so it stays clear what you can click
+  and type in. Phones and tablets have no pointer, so nothing changes there. The picture is a stock
+  image and is credited in the project report.
+
 ## 10 December 2026: Pantheon favicon (George)
 
 **Changed**
