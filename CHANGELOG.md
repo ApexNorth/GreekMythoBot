@@ -9,6 +9,13 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 10 December 2026: Skip link works on the Pantheon page (George)
+
+**Fixed**
+- The Pantheon page (`/travel`) had no main area marked, so the "Skip to main content" link had
+  nowhere to go and screen readers couldn't jump to the content. Its outer box is now the page's
+  `<main id="main">`, like every other page (NFR-16). One line in Nora's `GodSelection.jsx`.
+
 ## 10 December 2026: Start again button in Zeus's chat, and the example questions taken out (George)
 
 **Added**
