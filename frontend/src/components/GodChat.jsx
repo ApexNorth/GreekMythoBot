@@ -16,8 +16,12 @@ import OfferingModal from './OfferingModal.jsx';
 import { moveParallax, resetParallax } from '../utils/parallaxMovement.js';
 import { loadRelationship, applyOfferingChange } from '../utils/favour.js';
 import { readQuizGod } from '../utils/serverReplies.js';
+import { playEffect, playGodSound } from '../utils/soundEffects.js';
 
 // How long the god "thinks" before the reply appears, counted from when the message was sent.
+// How long the gift sound plays before the god reacts to the offering
+const GIFT_SOUND_TIME = 1000;
+
 // Under a second, so a reply is never held back more than a second after it arrives (NFR-05).
 const THINKING_TIME = 900;
 
@@ -515,6 +519,9 @@ function GodChat({ avatar, userID = null }) {
       }
       // Show whether Zeus liked or disliked the offering
       const likedGift = gift.group === godGroup;
+      // The gift sound, then Zeus approves or grunts once it has played
+      playEffect('gift');
+      setTimeout(() => playGodSound(god, likedGift ? 'approval' : 'grunt'), GIFT_SOUND_TIME);
 
       setOfferingFeedback({
         positive: likedGift,
@@ -546,6 +553,8 @@ function GodChat({ avatar, userID = null }) {
     const startedAt = Date.now();
     addToChat(sentFor, [{ sender: 'user', text }], { isWaiting: true });
     setMessage('');
+    // A thoughtful hum while the god works out a reply
+    playGodSound(sentFor, 'thinking');
 
     sendChatMessage(userID, godID, text, chat.nextState)
       .then(async (reply) => {

@@ -9,6 +9,61 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 10 December 2026: Testing log for the sound effects (George)
+
+**Added**
+- Testing log section "Sound effects" (tests S1-S16), run on `feature/sounds` with the real
+  server: the clouds when signing up and logging in (and silence when logging in fails), each
+  god's voice in the quizzes, the gift sound, Zeus thinking and reacting to offerings he likes and
+  doesn't like, the sound on/off button by keyboard, sound really staying off, a sound file that
+  can't load, and the navbar from 360 to 1920 wide. All 16 passed.
+- 2 screenshots of the navbar with sound on and off.
+
+**Changed**
+- Totals: 180 browser tests, 179 passed; 182 unit tests (was 152). Log in checked again in
+  Lighthouse after adding the button: still 100 / 100 / 100.
+- "What we haven't tested yet" now says someone should listen to the sounds, because the tests
+  check which sound plays and when, not how it sounds.
+
+## 10 December 2026: Sound effects, step 4: sound on/off button (George)
+
+**Added**
+- A round speaker button in the navbar (`components/SoundToggle.jsx` + `.css`) turns every sound
+  effect on or off, logged in or out. Players in a classroom or a quiet room can switch sound off.
+  It works with the keyboard and tells screen readers whether sound is on (`aria-pressed`). When
+  sound is off, the ring goes dashed and the speaker shows a cross, so it isn't shown by the icon
+  alone. The choice lasts until the page is closed, because nothing is saved in the browser.
+
+**Changed**
+- Navbar on small phones (up to 400px): slightly tighter spacing and a smaller logo, so the
+  logged-in navbar with the new button still fits on one line at 360px (NFR-01).
+
+## 10 December 2026: Sound effects, step 3: Zeus's chat (George)
+
+**Added**
+- Zeus hums thoughtfully (`thinking_m`) while he works out a reply.
+- Making an offering plays the gift sound, then Zeus approves (`approval_m`) if he liked the
+  gift or grunts (`grunt_m`) if he didn't, matching the "pleased" / "displeased" message.
+
+## 10 December 2026: Sound effects, step 2: the quizzes (George)
+
+**Added**
+- Each god reacts to an answer in their own voice: approval for a right answer, a grunt for a
+  wrong one. Goddesses (Aphrodite, Athena, Rhea, Themis, Gaia, Nyx) use Alex's female sounds,
+  every other god the male ones (`voiceFor` and `playGodSound` in `utils/soundEffects.js`).
+- The gift sound plays when a quiz earns a gift.
+- 19 more unit tests for the voices (182 in total).
+
+## 10 December 2026: Sound effects, step 1: the clouds (George)
+
+**Added**
+- `utils/soundEffects.js`: plays Alex's sounds (`sound.jsx`) at a set volume (0.6), with one
+  on/off switch for every effect. The switch only lasts while the page is open, because the site
+  saves nothing in the browser (see the Privacy page). A sound that can't play never stops the page.
+- The clouds now make a whoosh as they part after logging in or signing up (`clouds.mp3`, in
+  `CloudGate`). Alex's sounds were on main but no page played them yet.
+- 11 unit tests for the sound helper (163 in total).
+
 ## 10 December 2026: Frontend requirements grouped (George)
 
 **Changed**
