@@ -9,6 +9,15 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 10 December 2026: Tidy-up (George)
+
+**Removed**
+- `frontend/src/data/gifts.js`: our copy of the old 16 gift groups. Nothing has used it since the
+  gift groups were cut to two on 9 December (the server now picks quiz gifts itself).
+- An unused `USE_FAKE_SERVER` switch in `ForgotPassword.jsx`, left over from the F3 fix (the page
+  already talks to the real server). It was one of the two lint errors; only Alex's `test()` in
+  `App.jsx` is left.
+
 ## 10 December 2026: Testing log for the sound effects (George)
 
 **Added**

@@ -6,9 +6,6 @@ import FormCard from '../components/FormCard.jsx';
 import {checkEmail} from '../utils/checks.js';
 import {fetchEmail} from '../../../backend/dbquery.js';
 
-// TODO BACKEND: set this to false once POST /api/forgot-password works on the server.
-const USE_FAKE_SERVER = true;
-
 /**
  * Asks the server about the email. Returns true if the server answered (whether or not the email
  * has an account), false if the reply made no sense. Throws an error if the server can't be reached.
@@ -19,8 +16,6 @@ async function sendResetRequest(email){
   const matched = Array.isArray(rows) && rows[0] ? rows[0].matched : null;
   return matched == 0 || matched == 1;
 }
-
-
 
 /** Forgot password page: the player types their email and gets sent a link to choose a new password. */
 function ForgotPassword(){
