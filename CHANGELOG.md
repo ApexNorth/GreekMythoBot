@@ -9,6 +9,15 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 10 December 2026: Sound effects, step 2: the quizzes (George)
+
+**Added**
+- Each god reacts to an answer in their own voice: approval for a right answer, a grunt for a
+  wrong one. Goddesses (Aphrodite, Athena, Rhea, Themis, Gaia, Nyx) use Alex's female sounds,
+  every other god the male ones (`voiceFor` and `playGodSound` in `utils/soundEffects.js`).
+- The gift sound plays when a quiz earns a gift.
+- 19 more unit tests for the voices (182 in total).
+
 ## 10 December 2026: Sound effects, step 1: the clouds (George)
 
 **Added**

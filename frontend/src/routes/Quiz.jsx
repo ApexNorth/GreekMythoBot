@@ -7,6 +7,7 @@ import {giftPicture} from '../utils/giftPictures.js';
 import {applyFavourChange} from '../utils/favour.js';
 import {readFavour, readRewardGift} from '../utils/serverReplies.js';
 import godIds from '../data/godIds.js';
+import {playEffect, playGodSound} from '../utils/soundEffects.js';
 import './Quiz.css';
 
 // TODO BACKEND: things the server can't save yet, so the quiz leaves them out for now (George, 7 Dec):
@@ -153,6 +154,8 @@ function GodQuiz({id, userID}){
     const correct = picked === question.answer;
     setResult({correct, answer: question.answer});
     if (correct) {setScore(score + 1);}
+    // The god approves of a right answer and grunts at a wrong one, in their own voice
+    playGodSound(id, correct ? 'approval' : 'grunt');
   };
 
   // Show the results (clearing the last answer, so the focus moves to the score heading)
@@ -192,6 +195,7 @@ function GodQuiz({id, userID}){
     try {
       const gift = readRewardGift(await claimQuizReward(userID));
       if (gift){
+        playEffect('gift');
         showResults({gift});
       } else {
         setHint('Something went wrong saving your gift. Please try again.');

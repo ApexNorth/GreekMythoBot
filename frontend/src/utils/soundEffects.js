@@ -26,3 +26,16 @@ export function playEffect(name){
     // A sound that can't play must never stop the page working
   }
 }
+
+// Goddesses use Alex's female voice (_f), every other god the male one (_m)
+const GODDESSES = ['aphrodite', 'athena', 'rhea', 'themis', 'gaia', 'nyx'];
+
+/** The voice for a god's sounds: 'f' for a goddess, 'm' for everyone else, e.g. 'athena' -> 'f'. */
+export function voiceFor(godId){
+  return GODDESSES.includes(String(godId).toLowerCase()) ? 'f' : 'm';
+}
+
+/** Plays a god's reaction ('approval', 'grunt' or 'thinking') in their own voice. */
+export function playGodSound(godId, reaction){
+  playEffect(`${reaction}_${voiceFor(godId)}`);
+}
