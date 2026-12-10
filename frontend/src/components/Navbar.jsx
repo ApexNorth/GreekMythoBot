@@ -40,38 +40,51 @@ function Navbar({isLoggedIn, onLogout, avatar}){
     startTransition(() => onLogout());
   };
 
+  // "Skip to main content": moves the keyboard focus past the navbar to the page's main part (WCAG 2.4.1)
+  const handleSkip = (event) => {
+    const main = document.querySelector('main') ?? document.querySelector('h1');
+    if (!main) {return;}
+    event.preventDefault();
+    main.setAttribute('tabindex', '-1');
+    main.focus();
+  };
+
   return (
-    <nav className="navbar" aria-label="Main">
-      {/* The logo always goes to the homepage, so players can get back to it after logging in */}
-      <NavLink to="/" end className="navbar-logo">The Descent</NavLink>
-      <div className={`server-status ${serverStatus}`} role="status">
-        <span className="server-status-dot" aria-hidden="true"></span>
+    <>
+      {/* Hidden until a keyboard user presses Tab, so they don't have to go through the navbar on every page */}
+      <a href="#main" className="skip-link" onClick={handleSkip}>Skip to main content</a>
+      <nav className="navbar" aria-label="Main">
+        {/* The logo always goes to the homepage, so players can get back to it after logging in */}
+        <NavLink to="/" end className="navbar-logo">The Descent</NavLink>
+        <div className={`server-status ${serverStatus}`} role="status">
+          <span className="server-status-dot" aria-hidden="true"></span>
 
-        {serverStatus === 'checking'
-          ? 'Reaching Olympus...'
-          : serverStatus === 'online'
-            ? 'Olympus connected'
-            : 'Olympus unreachable'}
-      </div>
+          {serverStatus === 'checking'
+            ? 'Reaching Olympus...'
+            : serverStatus === 'online'
+              ? 'Olympus connected'
+              : 'Olympus unreachable'}
+        </div>
 
-      {isLoggedIn ? (
-        // Logged in: back to the gods, your profile, and Log out
-        <div className="navbar-links">
-          <NavLink to={TRAVEL_PAGE} className="navbar-link">Gods</NavLink>
-          <NavLink to="/profile" className="navbar-link navbar-icon" aria-label="Profile">
-            {/* The player's profile picture; alt="" because the link already says "Profile" */}
-            <img src={avatarPicture(avatar)} alt="" width="40" height="40"/>
-          </NavLink>
-          <button type="button" className="navbar-link navbar-button" onClick={handleLogout}>Log out</button>
-        </div>
-      ) : (
-        // Logged out: Log in, and Register as a pill button
-        <div className="navbar-links">
-          <NavLink to="/login" className="navbar-link">Log in</NavLink>
-          <NavLink to="/registration" className="navbar-link navbar-button">Register</NavLink>
-        </div>
-      )}
-    </nav>
+        {isLoggedIn ? (
+          // Logged in: back to the gods, your profile, and Log out
+          <div className="navbar-links">
+            <NavLink to={TRAVEL_PAGE} className="navbar-link">Gods</NavLink>
+            <NavLink to="/profile" className="navbar-link navbar-icon" aria-label="Profile">
+              {/* The player's profile picture; alt="" because the link already says "Profile" */}
+              <img src={avatarPicture(avatar)} alt="" width="40" height="40"/>
+            </NavLink>
+            <button type="button" className="navbar-link navbar-button" onClick={handleLogout}>Log out</button>
+          </div>
+        ) : (
+          // Logged out: Log in, and Register as a pill button
+          <div className="navbar-links">
+            <NavLink to="/login" className="navbar-link">Log in</NavLink>
+            <NavLink to="/registration" className="navbar-link navbar-button">Register</NavLink>
+          </div>
+        )}
+      </nav>
+    </>
   );
 }
 

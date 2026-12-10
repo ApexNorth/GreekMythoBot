@@ -116,7 +116,7 @@ const godEras = [
  */
 function Home(){
   return (
-    <main className="home-page">
+    <main id="main" className="home-page">
       {/* Welcome section: Olympus picture with the name, what it is, and where to go next */}
       <section className="home-hero" aria-labelledby="home-title">
         {/* alt="" because the picture is only decoration */}

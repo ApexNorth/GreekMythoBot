@@ -5,7 +5,7 @@ import './FormCard.css';
 /** Navy card with a gold heading that holds a form (Log in, Register, Forgot and Reset password). Sits on the cloud wall. */
 function FormCard({title, onSubmit, children}){
   return (
-    <main className="form-page">
+    <main id="main" className="form-page">
       {/* noValidate: we show our own friendly messages instead of the browser's pop-ups */}
       <form className="form-card" onSubmit={onSubmit} noValidate>
         {/* The card's title is the page's main heading (the navbar already shows "The Descent") */}

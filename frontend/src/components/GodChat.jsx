@@ -15,6 +15,7 @@ import { zeusPoses, poseForFavour, TALKING_FRAMES } from '../data/zeusPoses.js';
 import OfferingModal from './OfferingModal.jsx';
 import { moveParallax, resetParallax } from '../utils/parallaxMovement.js';
 import { loadRelationship, applyOfferingChange } from '../utils/favour.js';
+import { readQuizGod } from '../utils/serverReplies.js';
 
 // How long the god "thinks" before the reply appears, counted from when the message was sent.
 // Under a second, so a reply is never held back more than a second after it arrives (NFR-05).
@@ -26,6 +27,11 @@ const TYPING_MAX_STEPS = 100;
 
 // How long each of Zeus's frames shows while he talks
 const FRAME_TIME = 200;
+
+// The conversation as it was when the player left the chat page (e.g. to take a quiz Zeus offered),
+// by player and god, so coming back shows every message, the guest god and where the talk was.
+// Only kept while the site is open: a refresh logs you out, and the last messages load from the server instead.
+const savedChats = new Map();
 
 /** True if the player has asked their device for less motion (NFR-04). */
 function prefersLessMotion() {
@@ -297,10 +303,38 @@ function GodChat({ avatar, userID = null }) {
   // Send waits until the god has finished "speaking", like in old games.
   const canChat = isChatLoaded && !isWaiting && !isTalking && userID !== null;
 
-  // Load the last messages with this god when the page opens (a new conversation if there are none or it fails)
+  // Remember the conversation for when the player comes back. Nothing types itself out again, and a
+  // reply still on its way isn't kept (it is saved on the server, so it loads from there instead).
+  useEffect(() => {
+    if (chat === null || chat.god !== god) return;
+    const key = `${userID}-${god}`;
+    if (chat.isWaiting) {
+      savedChats.delete(key);
+      return;
+    }
+    savedChats.set(key, {
+      ...chat,
+      isTalking: false,
+      isRestored: true,
+      messages: chat.messages.map((entry) => ({ ...entry, isNew: false }))
+    });
+  }, [chat, god, userID]);
+
+  // Load the last messages with this god when the page opens (a new conversation if there are none or it fails).
+  // If the player left this chat earlier in the visit, bring that conversation back instead.
   useEffect(() => {
     if (!godID) return;
     let isCurrent = true;
+
+    const saved = savedChats.get(`${userID}-${god}`);
+    if (saved) {
+      Promise.resolve(saved).then((savedChat) => {
+        if (isCurrent) setChat(savedChat);
+      });
+      return () => {
+        isCurrent = false;
+      };
+    }
 
     const startChat = (history) => {
       if (!isCurrent) return;
@@ -520,10 +554,12 @@ function GodChat({ avatar, userID = null }) {
         const godState = typeof reply.godState === 'string'
           ? reply.godState.toLowerCase()
           : null;
+        // Zeus offered a quiz (Nick's quizState): his message gets a button to it
+        const quizGod = readQuizGod(reply);
         await waitForThinking(startedAt);
         addToChat(
           sentFor,
-          [{ sender: 'god', text: reply.message, isNew: true }],
+          [{ sender: 'god', text: reply.message, isNew: true, quizGod }],
           {
             nextState,
             godState,
@@ -538,6 +574,16 @@ function GodChat({ avatar, userID = null }) {
       });
   }
 
+  /** Opens a god's quiz; its back link returns to this chat, where the conversation is kept. */
+  function openQuiz(quizGod) {
+    navigate(`/quiz/${quizGod}`, {
+      state: {
+        backPath: `/chat/${god}`,
+        backLabel: `Back to ${selectedGod.name}'s Chat`,
+      },
+    });
+  }
+
   // Zeus is the only god available for direct conversation
   if (god !== 'zeus') {
     return <Navigate to="/travel" replace />;
@@ -546,6 +592,7 @@ function GodChat({ avatar, userID = null }) {
 
   return (
     <main
+      id="main"
       ref={sceneRef}
       className={`god-chat-preview ${god}-chat-preview god-chat--${godEras[god] ?? 'olympians'}`}
       onMouseMove={(event) => moveParallax(event, activeLayers)}
@@ -623,14 +670,7 @@ function GodChat({ avatar, userID = null }) {
             <button
               type="button"
               className="god-interaction-button"
-              onClick={() =>
-                navigate(`/quiz/${god}`, {
-                  state: {
-                    backPath: `/chat/${god}`,
-                    backLabel: "Back to Zeus's Chat",
-                  },
-                })
-              }
+              onClick={() => openQuiz(god)}
             >
               <span aria-hidden="true">🎓</span> Take Quiz
             </button>
@@ -656,19 +696,33 @@ function GodChat({ avatar, userID = null }) {
               )}
 
               {isChatLoaded && chat.historyCount === 0 && (
-                <GodMessage name={selectedGod.name} picture={godAvatar} text={selectedGod.openingMessage} onTypingDone={stopTalking} />
+                <GodMessage
+                  name={selectedGod.name}
+                  picture={godAvatar}
+                  text={selectedGod.openingMessage}
+                  onTypingDone={chat.isRestored ? null : stopTalking}
+                />
               )}
 
               {messages.map((entry, index) => {
                 if (entry.sender === 'god') {
+                  // The quiz button appears once Zeus has finished saying the line that offers it
+                  const quizName = entry.quizGod ? godDetails[entry.quizGod]?.name ?? entry.quizGod : null;
+                  const showQuizButton = quizName && !(entry.isNew && isTalking);
                   return (
-                    <GodMessage
-                      key={index}
-                      name={selectedGod.name}
-                      picture={godAvatar}
-                      text={entry.text}
-                      onTypingDone={entry.isNew ? stopTalking : null}
-                    />
+                    <div key={index}>
+                      <GodMessage
+                        name={selectedGod.name}
+                        picture={godAvatar}
+                        text={entry.text}
+                        onTypingDone={entry.isNew ? stopTalking : null}
+                      />
+                      {showQuizButton && (
+                        <button type="button" className="god-chat-quiz-button" onClick={() => openQuiz(entry.quizGod)}>
+                          Start {quizName}'s quiz <span aria-hidden="true">→</span>
+                        </button>
+                      )}
+                    </div>
                   );
                 }
 

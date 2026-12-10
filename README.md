@@ -88,6 +88,14 @@ Then navigate to:`http://localhost:5173/`
 If you receive an error about SQLite. Run the following command:
 `npm install better-sqlite3`
 
+### Running the tests
+The front end has unit tests (small automated tests that check one function at a time, using Vitest).
+1. Open a terminal inside the `frontend` folder (run `npm install` there first if you haven't).
+2. Type `npm test`
+3. It runs every `*.test.js` file and tells you how many passed. You don't need the server running.
+
+Test files sit next to the code they test, e.g. `src/utils/checks.js` and `src/utils/checks.test.js`. If you change one of those files, run `npm test` before you push. The full list of what's tested is in `docs/testing/testing-log.md` ("Unit tests (Vitest)").
+
 Because React is well, Reactive. You don't need to restart the server when working with anything on the frontend all changes should display as soon as they saved.
 
 **This readme was written in Markdown, please continue to use this format for this file.*

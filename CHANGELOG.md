@@ -9,6 +9,251 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 9 December 2026: Testing log for the 9 December changes (George)
+
+**Added**
+- Testing log section "Chat quiz link, Profile info boxes and the reading pages" (tests D1-D25),
+  run on `main` with the real server: starting a quiz from Zeus's chat and coming back to the same
+  conversation, the Profile's god and gift info boxes (checked against the server's values), the
+  skip link, the footer on all 13 pages, About, Privacy, Terms, the Register links and Page not
+  found. All 25 passed (D9 after its fix).
+- 5 screenshots in `docs/testing/screenshots/`.
+
+**Changed**
+- Lighthouse run again on every page (9 December): 100 for accessibility, best practices and SEO
+  on all our pages, up from 96 / 83 on 29 November. Nora's Gods page: 96 (no main landmark).
+- Unit tests: 152 (was 142), totals: 164 browser tests, 163 passed.
+
+**Found and fixed**
+- D9: on the Profile, a god's info box opened over the god below it. Fixed (see the entry below)
+  and tested again: passed.
+
+## 9 December 2026: Profile info opens inside each god and gift (George)
+
+**Fixed**
+- On the Profile, a god's info box opened over the god below it, so moving the pointer straight
+  down from one god to the next kept the first box open and you couldn't reach the next one
+  (testing log D9). Gift boxes opened upwards, so moving up from a gift did the same. The info now
+  opens inside its own god or gift, which grows to show it, so it never covers anything around it.
+  Tab, Escape and tapping on a phone work as before.
+
+**Changed**
+- A gift's info no longer repeats its name (it's written just above); the description comes first,
+  in gold, like the gods'.
+- A short fade when the info opens, switched off with "reduce motion".
+
+## 9 December 2026: Skip link has a proper target on every page (George)
+
+**Fixed**
+- Each page's main area now has `id="main"`, so the "Skip to main content" link points at
+  something real. It already worked (it moves focus with code), but Lighthouse marked pages
+  down for it (Register scored 98 for accessibility). Added to the homepage, the form pages,
+  Profile, the quiz, and Nora's chat and god profile pages (one attribute each). The Gods page
+  has no `<main>` yet, so the link goes to its heading there.
+
+## 9 December 2026: Terms of Use, real links on Register, and a Page not found screen (George)
+
+**Added**
+- A Terms of Use page (`/terms`) in plain words: 13 and over, be respectful and keep personal
+  details out of the chat, Zeus is a character (and AI replies can be wrong), gifts and favour
+  have no real value, how to delete your account, and that the site is a student project.
+- A "Page not found" screen for any address the site doesn't have, with a link back to the
+  homepage. Before, a mistyped address showed an empty page (NFR-06).
+
+**Changed**
+- The Register checkbox now links to the Terms and the Privacy Policy. Before, you had to agree
+  to two pages that didn't exist. The links open in a new tab, so nothing you've typed in the
+  form is lost, and screen readers are told "opens in a new tab".
+
+## 9 December 2026: Privacy Policy page (George)
+
+**Added**
+- A Privacy Policy page (`/privacy`), written for teenagers in plain words, as the ICO
+  Children's Code asks. It starts with "the short version", then a table of everything the
+  server saves and why (email, username, hashed password, date of birth, join date, profile
+  picture, the chat with Zeus, favour, offerings and gifts), what we never ask for, cookies (none)
+  and how Delete account removes everything.
+- It explains the AI helper honestly: only if you say yes when Zeus offers to "consult a power
+  even mightier", the server sends OpenAI your username, your age and your recent messages with
+  Zeus. Never your email, password or date of birth. Checked against the backend code so the page
+  only says true things.
+
+## 9 December 2026: About page (George)
+
+**Added**
+- An About page (`/about`): what The Descent is, what you can do, who it's for (13+), how Zeus
+  answers (written by the team, with the AI helper only if you say yes), a note that myths have
+  more than one version, and that it's a student project with no ads and nothing to buy.
+
+## 9 December 2026: Footer on every page (George)
+
+**Added**
+- A footer on every page with links to About, Privacy and Terms, and "A Bournemouth University
+  student project, 2026", so the reading pages are always one click away. On Zeus's chat page it
+  sits just below the chat, where you scroll to see it.
+- `components/InfoPage.jsx`: one shared layout (navy card on Mount Olympus) for the About,
+  Privacy, Terms and Page not found pages, so they look the same and the code isn't repeated.
+  Footer links open the new page at the top straight away.
+
+## 9 December 2026: Gift info on the Profile page (George)
+
+**Added**
+- Hover over a gift on the Profile (or Tab to it, or tap it) to see what it is, what
+  offering it to Zeus does, and how you got it, e.g. "A bronze tool for measuring the stars
+  and telling the time. Lorecraft: not Zeus's kind of gift. Offering it lowers his favour by
+  16. Earned by scoring 3 or more in a quiz." The box opens above the gift, so it doesn't
+  run off the bottom of the page.
+- `data/giftDescriptions.js`: a short line for each of the 43 gifts, because the database
+  only stores a gift's name, value and group.
+- Which group Zeus likes comes from the server (GET /api/god/getGod), and the favour number
+  is the gift's real value, so the box says exactly what the chat's offering will do.
+- `readProfile` now keeps each gift's value; 1 new unit test (152 in total).
+
+**Not yet**
+- The server doesn't save which god's quiz a gift came from, so the box says "Earned by
+  scoring 3 or more in a quiz" (true, because quizzes are the only way to get a gift). A
+  `TODO BACKEND` note marks where "Earned in Athena's quiz" would go once it is saved.
+
+## 9 December 2026: God info on the Profile page (George)
+
+**Added**
+- Hover over one of the other gods on the Profile (or Tab to them, or tap them) to see who
+  they are and their symbols, e.g. "Goddess of Wisdom and Strategy. Symbols: Owl, olive tree
+  and shield." It uses the same god details as the god profile pages.
+- `components/HoverInfo.jsx`: one small reusable info box. It opens on hover, keyboard focus
+  or a tap, stays open while you move onto it, closes with Escape, and screen readers read
+  the same text, because hover-only boxes can't be used with a keyboard or on a phone
+  (WCAG 1.4.13). A closed box takes no room, so it can't cause sideways scrolling on phones.
+
+## 9 December 2026: "Skip to main content" link (George)
+
+**Added**
+- Pressing Tab on any page now first shows a "Skip to main content" link in the top corner.
+  It moves the keyboard focus straight past the navbar to the page itself, so keyboard users
+  don't have to go through the navbar links on every page (WCAG 2.4.1). On the Gods page,
+  which has no main section yet, it goes to the page heading. Hidden for everyone else.
+
+**Checked**
+- An accessibility check of every page (home, register, log in, forgot and reset password,
+  Gods, god profile, chat, quiz, Profile): every picture has alt text (described where it
+  matters, empty where it is only decoration or the name is written next to it), every
+  button and link has a name, every box has a label, and there are no repeated ids. Left
+  for Nora (her files): the god beside Zeus in the chat isn't announced to screen readers,
+  the Gods page has no `<main>`, and its pictures' alt text repeats the card names.
+
+## 9 December 2026: Zeus's quiz offers open the quiz, and the chat is kept (George)
+
+**Added**
+- When you ask Zeus to quiz you ("quiz me", "test me") and pick a god, his reply now has a
+  **"Start <god>'s quiz →"** button under it. Nick's server already said which god in each
+  reply (`quizState`, e.g. `athena`), but the chat page didn't use it, so nothing happened.
+  The button appears once Zeus has finished his line, so you can read it first, and the
+  quiz's back link says "Back to Zeus's Chat". It works for all 18 gods.
+- `readQuizGod` in `utils/serverReplies.js` reads `quizState` and only gives back a god we
+  have a quiz for, so a strange reply never shows a broken button (NFR-12). 9 new unit tests
+  (151 in total).
+
+**Changed**
+- Going from the chat to a quiz and back no longer loses the conversation. Before, only the
+  last 10 messages came back from the server, the god beside Zeus disappeared and the
+  conversation started over. Now every message, the guest god and where you were in the
+  conversation come back, and nothing types itself out again. This is only kept while the
+  site is open and for the same player (nothing is saved in the browser); after a refresh
+  the last 10 messages load from the server as before. The Take Quiz button uses the same
+  code.
+
+## 9 December 2026: Unit tests in the testing log and the README (George)
+
+**Added**
+- A "Unit tests (Vitest)" section in `docs/testing/testing-log.md`: what each of the 6 test
+  files checks, which requirement or test ID it comes from, the results (142 of 142 passed on
+  9 December, commit `c855b26`), the three mistakes put in on purpose to show the tests catch
+  them, and what the unit tests don't cover. "How we test", the summary and the final summary
+  mention them too, so the report can point to one place.
+- A "Running the tests" section in the README, so everyone on the team knows to run
+  `npm test` in the `frontend` folder before pushing a change to a tested file.
+
+## 9 December 2026: Unit tests for saving Zeus's favour (George)
+
+**Added**
+- `utils/favour.test.js` now also tests `applyFavourChange`, the code that saves Zeus's new
+  favour after a quiz answer. It uses a pretend server, so no real server is needed: it adds
+  the change to the latest favour and saves it for the right player and god, never saves more
+  than 100 or less than 0, saves nothing if the server can't say what the favour is, and gives
+  nothing back if the save failed (so the page never shows a favour that wasn't saved).
+- 8 new tests, 142 in total. To check they can catch a mistake, the 0-100 limit was taken out
+  on purpose: the "never more than 100" and "never less than 0" tests failed, then passed
+  again once it was put back.
+
+## 9 December 2026: Unit tests for reading the server's replies (George)
+
+**Changed**
+- The code that reads the server's replies on the Quiz (`readFavour`, `readRewardGift`) and
+  the Profile (`readProfile`, `readMetGods`) now lives in `frontend/src/utils/serverReplies.js`.
+  It was hidden inside the pages, so it couldn't be tested on its own. The code is exactly the
+  same, and both pages still show the real favour, gifts and picture from the server (checked
+  in the browser with a local test player).
+
+**Added**
+- `utils/serverReplies.test.js` (28 tests, 134 in total): each reader gets a normal reply (the
+  same shape as Alex's and Nick's routes) and broken ones: empty, an error message, numbers
+  written as text, favour above 100, gifts with no name, gods that don't exist. None of them
+  break the page; they are left out or replaced (NFR-12: don't break on unexpected data).
+
+## 9 December 2026: Unit tests for favour, Zeus's poses and the profile pictures (George)
+
+**Added**
+- `utils/relationship.test.js`: the favour words ("Dislikes you", "Neutral"...) on both sides
+  of every edge (0, 1, 33, 34, 66, 67, 100), plus "Not met yet" and values outside 0-100.
+  These edges match the ones Nick's chat server uses, so the page and Zeus's replies agree.
+- `data/zeusPoses.test.js`: the right pose for each favour (same edges), the neutral pose
+  when the favour hasn't loaded or is odd, and every pose has its 3 pictures.
+- `utils/favour.test.js`: favour is always a whole number from 0 to 100 before it is saved,
+  even after a big offering or a wrong-group gift.
+- `data/avatars.test.js`: each of the 6 profile pictures is saved as the right number and
+  comes back as the same picture, and anything unexpected from the server shows the owl
+  (NFR-12: don't break on unexpected data).
+- 61 new tests, 106 in total. To check they can catch a mistake, the 33 edge was moved to
+  32 on purpose: both the favour word test and the pose test failed (the pose depends on the
+  word), then passed again once it was put back.
+
+## 9 December 2026: Unit tests for the Register and Log in checks (George)
+
+**Changed**
+- The username, date of birth and captcha checks (from `Registration.jsx`), the "is the
+  password box empty" check (from `Login.jsx`) and `todayAsText` now live in
+  `frontend/src/utils/checks.js` with the other form checks. They were hidden inside the
+  pages, so they couldn't be tested on their own. The code is exactly the same and both
+  pages show the same messages as before (checked in the browser).
+
+**Added**
+- 23 more unit tests in `checks.test.js` (45 in total): the username length edges (2 and 21
+  characters refused, 3 and 20 accepted) and characters, the captcha and Log in password
+  boxes, and the dates. The date tests pretend today is 9 December 2026, so they give the
+  same result on any day: tomorrow is "in the future", 31 December 1899 is too old but
+  1 January 1900 is fine, and someone who turns 13 today can join but someone who turns 13
+  tomorrow can't (R7, the minimum age). To check the tests can catch a mistake, the age was
+  changed to 12 on purpose: the "turns 13 tomorrow" test failed, then passed again once 13
+  was put back.
+
+**Fixed**
+- The first unit test entry below said the email test was R4 in the testing log; it is R3
+  (R4 is the username rules).
+
+## 9 December 2026: Unit tests for the form checks (George)
+
+**Added**
+- Vitest, a test runner built on Vite (which we already use), as a development package in
+  `frontend/package.json`, plus an `npm test` command. Until now our tests were written down
+  in the testing log and run by hand or by browser scripts; unit tests can be re-run by anyone
+  in under a second after every change, so a broken rule shows up straight away.
+- `frontend/src/utils/checks.test.js`: 22 tests for the email, new password and confirm
+  password checks used by Register, Log in and Reset password. They test each rule, empty and
+  spaces-only boxes, and the edges of the password length (7 characters refused, 8 accepted).
+  The expected messages come from FE-03 and the testing log (R3, R5, R6), not from the code.
+  To check the tests can really catch a mistake, the 8-character rule was changed to 7 on
+  purpose: the length test failed, then passed again once the rule was put back.
+
 ## 7 December 2026: The gods stand on the ground in the three ages (George)
 
 **Fixed**

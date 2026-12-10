@@ -2,7 +2,8 @@
 
 This is a record of how we check that George's pages do what our requirements say. It
 covers the **Registration, Log in, Forgot password, Reset password, Navbar, Homepage,
-Profile, profile pictures and Quiz** pages, added in batches, plus Lighthouse scores,
+Profile, profile pictures and Quiz** pages, the **footer, About, Privacy, Terms and Page not
+found** pages and the chat's quiz button, added in batches, plus Lighthouse scores,
 security checks, the problems we found and a final summary at the end.
 
 Each test says which requirement it checks (the FE / NFR numbers from
@@ -13,6 +14,9 @@ Each test says which requirement it checks (the FE / NFR numbers from
 - **Automated browser tests:** every test is run by a script that opens Chrome and
   clicks, types and checks the result the same way a person would. That makes the tests
   quick to repeat after every change.
+- **Unit tests:** small automated tests (Vitest) that check one function at a time, such as
+  the form checks or the favour rules, without opening a browser. All 152 run in under a
+  second with `npm test`, so they can be run after every change (see "Unit tests (Vitest)").
 - **Checked by hand:** the most important tests are also done by hand by George, in a
   normal browser window. The "By hand" column shows which ones.
 - **Phone size first:** tests use a phone-sized window (390 × 844) unless they say
@@ -40,7 +44,11 @@ Each test says which requirement it checks (the FE / NFR numbers from
 | Re-check on `main` after merging | 29 November 2026 | `main`, commit `57d1fab` | 8 | 8 | None |
 | Whole journey with the real server | 6 December 2026 | `main`, commit `deb3835`, plus the chat connection | 15 | 14 | 1 (J3, in the server code) |
 | Zeus only, with the real server | 7 December 2026 | `feature/zeus-only`, commit `c88a0b7` (Z16 on `d3906c4`) | 19 | 19 | None (one bug found and fixed while testing, Z16) |
-| **Total** | | | **139** | **138** | **1 (J3, now passes: Z18)** |
+| Chat quiz link, Profile info boxes, reading pages | 9 December 2026 | `main`, commit `4ea842d` (D8, D9, D12, D13 again after the fix, `529b0ee`) | 25 | 25 | 1 found and fixed (D9) |
+| **Total** | | | **164** | **163** | **2 (J3, now passes: Z18; D9, fixed the same day)** |
+
+The table above is the browser tests. On top of those there are **152 unit tests** (9 December
+2026, `main`, commit `4ea842d`), all passing: see "Unit tests (Vitest)" below.
 
 Registration was tested on the branch where all of George's pages are joined together
 with Nora's god selection and chat, so everything was tested working together. From
@@ -53,7 +61,9 @@ row of links and an empty Home page), so on 27 November they were tested on
 quiz and profile pictures. On 6 December the whole journey (register, log in, chat with
 Zeus, log out) was tested with the real server for the first time. On 7 December the
 homepage, Profile and quiz were changed for "Zeus only" and tested again, with the quiz and
-Profile now on the real server too (tests Z1-Z19).
+Profile now on the real server too (tests Z1-Z19). On 9 December the chat's quiz button, the
+Profile's info boxes, the skip link and the new footer and reading pages were tested on `main`
+with the real server (tests D1-D25), and Lighthouse was run again on every page.
 
 ---
 
@@ -433,37 +443,151 @@ answered in the server's place.
 
 ---
 
+## Chat quiz link, Profile info boxes and the reading pages (9 December)
+
+**Tested:** 9 December 2026, on `main`, commit `4ea842d`, with the real server and database
+(port 5001 on our test Mac, the AirPlay problem). The player was a test player made through
+the Register page.
+
+![Zeus's "Start Kronos's quiz" button in the chat, on a phone](screenshots/chat-quiz-button.jpg)
+
+Three things were added on 9 December:
+
+- **The chat's quiz link (PR #70):** when you ask Zeus for a quiz, he asks which god, and a
+  "Start <god>'s quiz →" button under his reply opens that god's quiz. "Back to Zeus's Chat" brings
+  you back with the whole conversation still there.
+- **Info boxes on the Profile (PR #72):** hover over a god (or Tab to it, or tap it) to see who
+  they are and their symbols. Hover over a gift to see what it is, what offering it does to Zeus's
+  favour, and how you got it. The same PR added a "Skip to main content" link.
+- **The reading pages (PR #76):** a footer on every page, an About page, a Privacy Policy, Terms
+  of Use (now linked from the Register checkbox) and a "Page not found" screen.
+
+| ID | What we checked | What we did | What should happen | What happened | Result | By hand |
+|---|---|---|---|---|---|---|
+| D1 | Asking Zeus for a quiz | Typed "quiz me" in Zeus's chat | Zeus asks which group of gods | "...Choose between the Primordials, Titans or gods of Olympus." | ✅ | |
+| D2 | Picking a group | Typed "titans" | Zeus lists the Titans | "...Choose between Kronos, Rhea, Hyperion, Themis, Atlas or Prometheus..." | ✅ | |
+| D3 | The quiz button appears when Zeus has finished | Typed "kronos" and watched while Zeus typed his reply | No button while he types, then "Start Kronos's quiz →" | No button while typing, then the button under his reply | ✅ | |
+| D4 | NFR-03: the button by keyboard | Moved the focus to the button and pressed Enter | Kronos's quiz opens, with a way back to the chat | `/quiz/kronos`, "Kronos's quiz", "← Back to Zeus's Chat" | ✅ | |
+| D5 | The quiz from the chat saves its gift | Got 4 out of 4 | A gift saved in the database | "Kronos gave you a gift to offer Zeus: Hammered Gold Bullion Bar!", and it was on the Profile afterwards (D11) | ✅ | |
+| D6 | Back to the chat without losing it | Clicked "Back to Zeus's Chat" | The same conversation, not typed out again, and you can carry on | All 16 messages still there, the quiz button still under Zeus's reply, no re-typing, Send working | ✅ | |
+| D7 | FE-32: a god's info box on the Profile | Hovered over Athena | Who she is and her symbols | "Goddess of Wisdom and Strategy. Symbols: Owl, olive tree and shield." | ✅ | |
+| D8 | WCAG 1.4.13: you can move onto the info | Moved the pointer from Athena's name onto her info, then away | It stays open on the info and closes when you leave | Stayed open, closed when the pointer left (after the D9 fix the info is part of her row, so it can't close on the way) | ✅ | |
+| D9 | Moving down the list of gods | Rested on Aphrodite, then moved straight down onto Athena, Poseidon and Atlas; then back up; then the same down the right-hand column | Each god's info in turn | **First run: failed.** Aphrodite's box opened over Athena's row (box from 400 to 475 pixels down the screen, Athena's row from 405 to 495), so the pointer landed on Aphrodite's box and it stayed open. **Fixed** in commit `529b0ee`: the info now opens inside the god's own row, which grows. **Re-test: passed.** Down: Aphrodite, Athena, Poseidon, Atlas; up: the same in reverse; right column: Ares, Hermes. The god beside an open one keeps its size | ✅ | |
+| D10 | NFR-03: info boxes by keyboard and screen reader | Tabbed to Athena, pressed Escape | Opens on Tab, Escape closes it and the focus stays; screen readers are given the same text | Opened on Tab, closed on Escape, focus stayed on Athena; the row is described by the box (a "tooltip") | ✅ | |
+| D11 | A gift's info box matches the server | Hovered over both gifts and compared them with the server's reply | The right group and the gift's real value from the database | Bronze Astrolabe: "Lorecraft: not Zeus's kind of gift. Offering it lowers his favour by 16." Hammered Gold Bullion Bar: "Regalia: Zeus loves these. Offering it raises his favour by 20." The server said Lorecraft 16 and Regalia 20. Both: "Earned by scoring 3 or more in a quiz." | ✅ | |
+| D12 | Gift info doesn't run off the page or cover anything | Hovered over the gifts at the bottom of the Profile (after the D9 fix), at 1440, 768 and 360 wide | The info opens inside the gift's card; closed cards keep the name beside the picture | Opened inside the card, which grew; the Log out buttons moved down instead of being covered. Names beside the pictures at every width | ✅ | |
+| D13 | NFR-01: tapping a gift on a phone | Tapped a gift at 360 pixels wide (before and after the D9 fix) | The info opens and fits on the screen | Opened both times and fitted the screen, no sideways scrolling | ✅ | |
+| D14 | WCAG 2.4.1: the skip link | Opened the homepage, Register, Log in, About and Privacy, pressed Tab once, then Enter | "Skip to main content" appears first, and Enter jumps past the navbar | It appeared on screen on all five, and Enter moved the focus to the page's main area each time | ✅ | |
+| D15 | The footer on every page | Looked for it on the homepage, Register, Log in, Forgot password, About, Privacy, Terms, Page not found, the Gods page, Zeus's chat, a quiz, a god profile and the Profile | On every page; on the chat page just below the chat | On all 13; on the chat page it starts exactly at the bottom of the screen | ✅ | |
+| D16 | Footer links start the page at the top | Scrolled to the bottom of the homepage and clicked About, Privacy and Terms | The new page opens at the top | All three opened at the top (the first try didn't, because of the homepage's smooth scrolling; fixed before merging) | ✅ | |
+| D17 | NFR-03, NFR-09: the footer by keyboard | Tabbed through the footer links and pressed Enter | A visible focus ring, Enter opens the page, links easy to tap | Gold focus ring, Enter opened Privacy, links 44 pixels tall | ✅ | |
+| D18 | The About page | Opened `/about` | What the site is, who it's for, how Zeus answers, who made it | Sections: What is The Descent?, What can you do?, Who is it for?, How does Zeus answer?, About the myths, Who made it? | ✅ | |
+| D19 | NFR-13: the Privacy Policy says what's really saved | Opened `/privacy` and compared it with the database | Everything the server saves, and when the AI helper is sent anything | "Last updated: 9 December 2026", the short version, a table of 8 things that matches the database's tables, "Only if you say yes," for the AI helper, and no cookies | ✅ | |
+| D20 | The Privacy table on a phone | Looked at it 360 pixels wide | Easy to read, no sideways scrolling | The table turns into one item at a time (what, then why) | ✅ | |
+| D21 | The Terms of Use | Opened `/terms` | The rules, in plain words | "Last updated: 9 December 2026", the short version, Who can use The Descent, Being a good guest on Olympus, What Zeus says, Gifts, favour and quizzes, The pictures and words, Your account, Your privacy | ✅ | |
+| D22 | The Register checkbox links | Typed an email, clicked "Privacy Policy" in the checkbox, then clicked the checkbox's words | Opens in a new tab, the form keeps what you typed, the link doesn't tick the box, the words still do | New tab on the Privacy Policy, the email still there, box not ticked; clicking the words ticked it. Screen readers hear "I agree to the Terms (opens in a new tab) and the Privacy Policy (opens in a new tab)" | ✅ | |
+| D23 | NFR-06: an address that doesn't exist | Opened `/abc` | A message and a way home, not a blank page | "Page not found", "Go back to the homepage" (which worked), and the footer | ✅ | |
+| D24 | NFR-01: the new pages at every size | Checked About, Privacy, Terms and Page not found at 360, 768, 1440 and 1920 wide | No sideways scrolling | None on any page at any size | ✅ | |
+| D25 | No errors | Watched the browser's error log through all the tests above | No errors | None | ✅ | |
+
+![After the D9 fix: Aphrodite's info opens inside her row, and Athena's row moves down instead of being covered](screenshots/profile-god-info.jpg)
+
+![A gift's info on the Profile, with its real value from the server (after the D9 fix)](screenshots/profile-gift-info.jpg)
+
+![The Privacy Policy's table on a phone](screenshots/privacy-phone.jpg)
+
+![D9 before the fix: Aphrodite's info box covering Athena's row](screenshots/hover-covers-next.jpg)
+
+---
+
+## Unit tests (Vitest)
+
+**Run:** 9 December 2026, on `main`, commit `4ea842d` (first written on `feature/unit-tests`,
+commit `c855b26`, with 142 tests) · **Result:** 152 of 152 passed (in under a second) · **How to run them:** `npm test` in the `frontend` folder
+
+The browser tests above check whole pages. Unit tests check **one function at a time**: they
+give it an input and check what comes back. They need no browser and no server, so they are
+quick enough to run after every change. They use **Vitest**, the test tool made for Vite (the
+tool our front end is built with). Each test file sits next to the code it tests
+(`checks.js` and `checks.test.js`), and each test follows the same three steps: set up the
+input, call the function, check the answer.
+
+**Where the expected answers come from:** the requirements and the tests above (FE / NFR
+numbers and test IDs like R7), never from reading the code. A test that copies the code would
+pass even when the code is wrong.
+
+**Edges are tested on both sides.** Most bugs hide at the edge of a rule, so every rule with a
+limit is tested just inside and just outside it: a 2 and a 21 character username are refused
+but 3 and 20 are fine, favour 33 is "Dislikes you" but 34 is "Neutral", and someone who turns
+13 today can join but someone who turns 13 tomorrow can't.
+
+| File | What it checks | Requirement / test | Tests | Passed |
+|---|---|---|---|---|
+| `utils/checks.test.js` | The Register, Log in and Reset password checks: email, username (3-20 characters, letters, numbers and _), password rules (8+ characters, capital, small letter, symbol), passwords match, date of birth (not in the future, not before 1900, 13 or older), captcha and empty boxes. The date tests pretend today is 9 December 2026, so they give the same answer on any day | FE-01, FE-02, FE-03, R2-R7, L2, P2 | 45 | 45 |
+| `utils/relationship.test.js` | The favour words ("Dislikes you", "Neutral"...) on both sides of every edge (0, 1, 33, 34, 66, 67, 100), "Not met yet", and values outside 0-100. Same edges as Nick's chat server | FE-32, NFR-12 | 11 | 11 |
+| `data/zeusPoses.test.js` | The right picture of Zeus for each favour (same edges), the neutral picture while the favour loads or if it is odd, and every pose has its 3 pictures | FE-32, NFR-12 | 17 | 17 |
+| `utils/favour.test.js` | Favour is always a whole number from 0 to 100. Saving Zeus's favour after a quiz answer, with a pretend server: the right number for the right player, never above 100 or below 0, nothing saved if the server can't give the current favour, nothing shown if the save failed | NFR-06, NFR-12 | 17 | 17 |
+| `data/avatars.test.js` | The 6 profile pictures are saved as the numbers the database uses (0 = owl ... 5 = phoenix) and load back as the same picture; anything unexpected from the server shows the owl | PP1-PP8, NFR-12 | 24 | 24 |
+| `utils/serverReplies.test.js` | How the Quiz, Profile and chat read the server's replies: a normal reply (the same shape as Alex's and Nick's routes) and broken ones (empty, an error message, numbers written as text, favour above 100, gifts with no name or value, gods that don't exist). Also which god's quiz the chat's button opens (D3), including names in capitals or with spaces, and gods with no quiz. None of them break the page | NFR-12, D3, D11 | 38 | 38 |
+| **Total** | | | **152** | **152** |
+
+**Do the tests catch mistakes?** A test that can never fail proves nothing, so three mistakes
+were put into the code on purpose (when there were 142 tests), one at a time, and taken out again afterwards:
+
+| Mistake put in on purpose | Tests that failed | After putting it back |
+|---|---|---|
+| Minimum age changed from 13 to 12 | 1: "refuses someone who turns 13 tomorrow" | 142 of 142 passed |
+| The edge between "Dislikes you" and "Neutral" moved from 33 to 32 | 2: the favour word for 33 **and** Zeus's picture for 33 (the picture is chosen from the word, so one mistake breaks two pages) | 142 of 142 passed |
+| The 0-100 limit taken out of saving favour | 2: "never saves more than 100" and "never saves less than 0" | 142 of 142 passed |
+
+**Code moved so it could be tested.** Some checks were written inside the pages, where a
+test can't reach them. They were moved, unchanged, into their own files: the username, date of
+birth, captcha and Log in password checks into `utils/checks.js`, and the Quiz and Profile
+reply readers into `utils/serverReplies.js`. Register, Log in, the Quiz and Profile were
+checked in the browser afterwards and show exactly the same messages and data as before.
+
+**What the unit tests don't cover:** how the pages look and what happens when you click (the
+browser tests above do that), the chat page (Nora's) and the server itself (Alex's and
+Nick's).
+
+---
+
 ## Lighthouse scores
 
-**Tested:** 29 November 2026, on `main`, commit `57d1fab`, phone mode
+**Tested:** 9 December 2026, on `main`, commit `4ea842d`, phone mode (first run 29 November)
 
 Lighthouse is a checker built into Chrome. It scores a page out of 100 for accessibility
 (can everyone use it?), best practices (is it built safely and properly?) and SEO (can
 search engines understand it?). Pages you need to log in for were checked in "snapshot"
 mode after logging in, because reloading the page logs you out.
 
-| Page | Accessibility | Best Practices | SEO |
-|---|---|---|---|
-| Homepage | **100** | 96 | 83 |
-| Registration | **100** | 96 | 83 |
-| Log in | **100** | 96 | 83 |
-| Forgot password | **100** | 96 | 83 |
-| Reset password | **100** | 96 | 83 |
-| Profile (logged in) | **100** | **100** | 67 |
-| Quiz (logged in, on a question) | **100** | **100** | 67 |
-| Gods page (Nora's page, for comparison) | 98 | **100** | 67 |
+| Page | Accessibility | Best Practices | SEO | On 29 November |
+|---|---|---|---|---|
+| Homepage | **100** | **100** | **100** | 100 / 96 / 83 |
+| Registration | **100** | **100** | **100** | 100 / 96 / 83 |
+| Log in | **100** | **100** | **100** | 100 / 96 / 83 |
+| Forgot password | **100** | **100** | **100** | 100 / 96 / 83 |
+| Reset password | **100** | **100** | **100** | 100 / 96 / 83 |
+| About | **100** | **100** | **100** | new |
+| Privacy Policy | **100** | **100** | **100** | new |
+| Terms of Use | **100** | **100** | **100** | new |
+| Page not found | **100** | **100** | **100** | new |
+| Profile (logged in) | **100** | **100** | **100** | 100 / 100 / 67 |
+| Quiz (logged in, on a question) | **100** | **100** | **100** | 100 / 100 / 67 |
+| Zeus's chat (Nora's page, logged in) | **100** | **100** | **100** | not run |
+| Gods page (Nora's page, for comparison) | 96 | **100** | **100** | 98 / 100 / 67 |
 
-- **Why Best Practices is 96, not 100 (it was 100 on 22 November):** Lighthouse counts an
-  error in the browser on every page. It comes from a test line in `Chat.jsx` on `main`
-  that tries to save a test chat message to the server whenever the site loads. With no
-  server running, that fails. It isn't part of our pages, so we've passed it on (see
-  Problems found). Snapshot mode doesn't count it, which is why Profile and Quiz show 100.
-- **Why SEO isn't 100:** the same three things on every page, all for the whole website:
-  no short description of the site for search engines, and no proper `robots.txt` or
-  `llms.txt` file. Pages behind a login score lower in snapshot mode. A small whole-site
-  job for later.
-- **The gods page (98):** it has no "main" landmark, which screen readers use to jump to
-  the main content. It's Nora's page, so we've passed it on.
+- **Best Practices is back to 100:** the test line in `Chat.jsx` that caused an error on every
+  page has been removed.
+- **SEO is now 100:** the site has a description for search engines and a `robots.txt` file.
+- **The skip link:** on the first run today Register scored 98, because the skip link pointed at
+  `#main` and no part of the page had that name. Every page's main area now has `id="main"`
+  (PR #76), and Register scored 100 again.
+- **The Gods page (96):** it still has no "main" landmark, which screen readers use to jump to the
+  main content, so the skip link has nothing to jump to there either. It's Nora's page, so we've
+  passed it on.
+- Lighthouse also lists an `llms.txt` file (a note for AI tools) as missing. That's a newer
+  "agentic browsing" check, not part of the three scores.
 
 ---
 
@@ -488,13 +612,17 @@ mode after logging in, because reloading the page logs you out.
 
 | ID | Where | Problem | What happens next |
 |---|---|---|---|
-| Lighthouse | Gods page | No "main" landmark | Passed to Nora |
+| Lighthouse | Gods page | No "main" landmark, so the skip link has nothing to jump to there | Passed to Nora |
 
 ### Fixed since the first run
 
 - **The `Chat.jsx` test line** that saved a chat message on every page load (29 November):
-  removed from the code by 7 December. Lighthouse hasn't been run again yet, so the Best
-  Practices scores above are still from 29 November.
+  removed from the code by 7 December. Lighthouse on 9 December gave Best Practices 100 on every
+  page again.
+- **D9: Profile info boxes covered the next god** (9 December): the info now opens inside the god
+  or gift itself (commit `529b0ee`), and the re-test passed the same day.
+- **SEO 83 / 67** (29 November): the site now has a description for search engines and a
+  `robots.txt`, and every page scored 100 for SEO on 9 December.
 
 - **J3: a wrong password logged you in** (6 December): fixed in Nick's server. Test Z18
   found the wrong password refused on 7 December.
@@ -529,6 +657,9 @@ the problems that turned up and got fixed along the way:
 | Profile pictures | The database stores the picture as a number, but the pages used names | The pages now turn each picture into its number when talking to the server (commit `41b9802`, test M7) |
 | Quiz | After the real-server change, the keyboard focus was lost at the end of a quiz instead of moving to the score | Fixed in commit `d3906c4` (test Z16) |
 | Log in, Register | When merging into `main`, both pages clashed with Alex's server code | Alex's code was kept exactly, with our layout and "go to the gods page" added (commit `b0984c6`, tests M1-M8) |
+| Profile | A gift's info box ran off the bottom of the page, over the Log out button | Gift boxes opened above the gift; since the D9 fix the info opens inside the gift's card (test D12) |
+| Footer | A footer link at the bottom of the homepage opened the new page part of the way down, because the homepage scrolls smoothly | The reading pages jump to the top straight away (test D16) |
+| Skip link | The link pointed at `#main`, which didn't exist, so Lighthouse marked pages down | Every page's main area has `id="main"` (commit `b24ea4b`, test D14) |
 
 ---
 
@@ -538,8 +669,8 @@ the problems that turned up and got fixed along the way:
   quiz scores and "Met in Zeus's chat" are switched off until Nick's server can save them. They
   need testing once those routes exist. Profile pictures were not tested again with the real
   server.
-- **Guest gods in the chat.** Other gods appearing beside Zeus is Nora's chat work and isn't
-  finished yet.
+- **Guest gods and offerings in the chat.** Other gods appearing beside Zeus and making an
+  offering are Nora's chat work, and aren't in this log.
 - **Staying logged in after a refresh.** Refreshing the page logs you out at the moment.
   Keeping you logged in needs a login session on the server.
 - **Other browsers.** We only used Chrome. Safari (iPhone) and Firefox should get a quick
@@ -553,17 +684,22 @@ the problems that turned up and got fixed along the way:
 
 ## Final summary
 
-- **139 tests** across 9 pages, the merged `main`, the whole journey with the real server and
-  the "Zeus only" changes, **138 passed**. The one failure (J3, in the server code) passes now
-  (Z18). Every page was also checked by hand on its key tests (the "By
+- **152 unit tests** (Vitest), all passing in under a second, for the form checks, the
+  favour rules, Zeus's pictures, the profile pictures and reading the server's replies. Three
+  mistakes put in on purpose were each caught by the right tests.
+- **164 tests** across 9 pages, the merged `main`, the whole journey with the real server, the
+  "Zeus only" changes and the 9 December changes (the chat's quiz button, the Profile's info
+  boxes and the reading pages), **163 passed**. J3 (in the server code) passes now (Z18). D9 (an
+  info box covering the next god on the Profile) was found, fixed and passed again on 9 December. Every page was also checked by hand on its key tests (the "By
   hand" column).
-- **The real server:** registering, logging in, Forgot password, chatting with Zeus, the quiz
-  (Zeus's favour and saving gifts) and the Profile all work with the real server and database
-  (tests J1-J15 and Z1-Z19).
-- **Accessibility:** 100 in Lighthouse on all our pages, keyboard-only use works
-  everywhere, contrast is above 4.5 to 1, and "reduce motion" is respected.
+- **The real server:** registering, logging in, Forgot password, chatting with Zeus, starting a
+  quiz from the chat, the quiz (Zeus's favour and saving gifts) and the Profile all work with the
+  real server and database (tests J1-J15, Z1-Z19 and D1-D13).
+- **Accessibility:** 100 in Lighthouse on all our pages (9 December), keyboard-only use works
+  everywhere, a skip link on every page, contrast is above 4.5 to 1, and "reduce motion" is respected.
 - **Phones to big screens:** no sideways scrolling from 360 to 1920 pixels on any page.
 - **Security:** nothing typed by players is turned into page code, no passwords are saved
   in the browser, and there are no secrets in the code.
-- **No problems left in our pages:** F3 on Forgot password was fixed and passed again on
+- **No problems left in our pages:** D9 (the Profile's info boxes covering the next god) was
+  fixed the same day it was found. F3 on Forgot password was fixed and passed again on
   6 December, and J3, J5 and J9 were fixed by 7 December (tests Z5, Z18, Z19).

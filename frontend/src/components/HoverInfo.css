@@ -1,0 +1,58 @@
+/* The item the info belongs to. It wraps, so the info can open on its own line inside the item */
+.hover-info {
+  flex-wrap: wrap;
+  cursor: help;
+}
+
+.hover-info:focus-visible {
+  outline: 2px solid #e5b94c;
+  outline-offset: 2px;
+}
+
+/* The info: hidden until the item is hovered, focused or tapped, then a full-width line at the
+   bottom of the item. It sits inside the item, so it never covers the items around it (test D9).
+   Hidden with display: none, so a closed box takes no room. */
+.hover-info-box {
+  display: none;
+  flex: 1 0 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  background: #151a2a;
+  border: 1px solid #e9c56b;
+  border-radius: 8px;
+
+  color: #f8eddb;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  text-align: left;
+  cursor: auto;
+}
+
+.hover-info-open {
+  display: block;
+}
+
+.hover-info-box p {
+  margin: 0;
+}
+
+.hover-info-box p + p {
+  margin-top: 6px;
+}
+
+.hover-info-title {
+  color: #e9c56b;
+  font-weight: 700;
+}
+
+/* A quick fade in, except for people who have turned on "reduce motion" */
+@media (prefers-reduced-motion: no-preference) {
+  .hover-info-open {
+    animation: hover-info-in 0.15s ease-out;
+  }
+}
+
+@keyframes hover-info-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

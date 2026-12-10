@@ -1,0 +1,163 @@
+/* Page: Mount Olympus behind a navy card, like the Profile. flex: 1 fills the space under the navbar */
+.info-page {
+  flex: 1;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 16px;
+  color: #f8eddb;
+  color-scheme: dark;
+  background: #1c2742 url('../assets/clouds/olympus.webp') center / cover;
+}
+
+/* Card: see-through navy with a gold border; text on the left and a comfortable line length for reading */
+.info-card {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  box-sizing: border-box;
+  padding: 32px 40px;
+  text-align: left;
+  line-height: 1.6;
+  background: rgba(59, 73, 97, 0.96);
+  border: 2px solid #b59b65;
+  border-radius: 12px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+}
+
+.info-card h1,
+.info-card h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  letter-spacing: 0.5px;
+  color: #e9c56b;
+}
+
+.info-card h1 {
+  margin: 0;
+  text-align: center;
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.info-card h2 {
+  margin: 28px 0 8px;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.info-card p,
+.info-card ul {
+  margin: 0 0 12px;
+}
+
+.info-card ul {
+  padding-left: 22px;
+}
+
+.info-card li + li {
+  margin-top: 6px;
+}
+
+.info-card strong {
+  color: #ffe9b3;
+}
+
+.info-updated {
+  text-align: center;
+  font-size: 0.95rem;
+  color: #e9d5a5;
+}
+
+/* Links: gold and underlined, like the links on the form cards */
+.info-card a {
+  font-weight: 700;
+  color: #e9c56b;
+  text-decoration-color: #e9c56b;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.info-card a:hover {
+  text-decoration-thickness: 4px;
+}
+
+.info-card a:focus-visible {
+  outline: 3px solid #ffda77;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* "The short version" box at the top of Privacy and Terms */
+.info-summary {
+  margin: 8px 0 4px;
+  padding: 14px 18px;
+  background: rgba(21, 26, 42, 0.6);
+  border: 1px solid #b59b65;
+  border-radius: 8px;
+}
+
+.info-summary ul {
+  margin: 0;
+}
+
+/* Two-column table (what we save | why), which turns into stacked rows on phones */
+.info-table {
+  width: 100%;
+  margin: 4px 0 12px;
+  border-collapse: collapse;
+}
+
+.info-table th,
+.info-table td {
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(181, 155, 101, 0.5);
+}
+
+.info-table th {
+  color: #e9c56b;
+}
+
+.info-table td:first-child {
+  width: 34%;
+  font-weight: 700;
+}
+
+/* Mobile Screens */
+@media (max-width: 600px) {
+  .info-page {
+    padding: 24px 12px;
+  }
+
+  .info-card {
+    padding: 24px 20px;
+  }
+
+  .info-card h1 {
+    font-size: 1.8rem;
+  }
+
+  .info-table thead {
+    display: none;
+  }
+
+  .info-table tr {
+    display: block;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(181, 155, 101, 0.5);
+  }
+
+  .info-table td {
+    display: block;
+    width: auto;
+    padding: 2px 0;
+    border: none;
+  }
+
+  .info-table td:first-child {
+    width: auto;
+  }
+}
