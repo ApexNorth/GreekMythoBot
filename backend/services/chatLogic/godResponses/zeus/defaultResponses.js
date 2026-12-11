@@ -1,3 +1,7 @@
+/**
+ * @module backend/services/chatLogic/godResponses/zeus/defaultResponses
+ * @description Zeus' predefined replies for each default intent
+ */
 
 /**
  * Stores Zeus specific predefined responses for recognised user message

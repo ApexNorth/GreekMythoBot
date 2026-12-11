@@ -1,3 +1,8 @@
+/**
+ * @module backend/services/llm-fallback/apiConnection
+ * @description OpenAI client setup and sending prompts to the API
+ */
+
 require('dotenv').config();
 
 // Loading OpenAI module

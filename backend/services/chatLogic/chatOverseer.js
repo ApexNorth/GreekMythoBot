@@ -1,3 +1,8 @@
+/**
+ * @module backend/services/chatLogic/chatOverseer
+ * @description Central chat logic that picks a reply for each user message
+ */
+
 const { getFavourScore, getGodDetails } = require('../databaseFunctions/dbRequests');
 const { runLLM } = require('../llm-fallback/llmOverseer');
 const { checkIntent, checkStateIntent, checkSecondaryIntent } = require('./intentRecognition/intentCheckers');

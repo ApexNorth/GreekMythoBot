@@ -1,3 +1,8 @@
+/**
+ * @module backend/services/llm-fallback/llmOverseer
+ * @description Runs the LLM fallback with retries and validation
+ */
+
 const { sendMessage } = require('./apiConnection');
 const { buildPrompt } = require('./promptBuilder');
 const { getFallbackResponse } = require('../chatLogic/godResponses/fallbackResponses')

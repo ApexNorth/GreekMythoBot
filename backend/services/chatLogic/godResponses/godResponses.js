@@ -1,3 +1,8 @@
+/**
+ * @module backend/services/chatLogic/godResponses/godResponses
+ * @description Registry of every God's predefined responses
+ */
+
 const { zeus } = require('./zeus');
 
 

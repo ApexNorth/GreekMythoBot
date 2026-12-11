@@ -1,3 +1,7 @@
+/**
+ * @module backend/services/chatLogic/godResponses/fallbackResponses
+ * @description Fallback messages for each God when a reply cannot be made
+ */
 
 /**
  * Stores predefined fallback messages for each God. Used when

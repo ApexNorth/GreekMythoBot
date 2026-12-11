@@ -1,3 +1,7 @@
+/**
+ * @module backend/services/chatLogic/intentRecognition/sharedConversationIntents
+ * @description Conversation states and intent keywords shared by all Gods
+ */
 
 /**
  * Defines reusable confirmation and rejection inents and 

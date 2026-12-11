@@ -1,3 +1,8 @@
+/**
+ * @module backend/services/databaseFunctions/dbRequests
+ * @description Database reads and writes for Gods, users and messages
+ */
+
 const { user, god } = require('../../db.js');
 
 
