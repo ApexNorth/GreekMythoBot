@@ -1,3 +1,7 @@
+/**
+ * @module backend/services/chatLogic/validateMessages
+ * @description Checks that user messages and LLM replies are valid
+ */
 
 /**
  * Validates an incoming user message. Checks that

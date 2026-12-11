@@ -1,3 +1,8 @@
+/**
+ * @module backend/services/chatLogic/responseBuilder
+ * @description Favour levels and builders for predefined God replies
+ */
+
 const { godResponses } = require("./godResponses/godResponses")
 
 

@@ -1,3 +1,8 @@
+/**
+ * @module backend/services/chatLogic/intentRecognition/intentCheckers
+ * @description Keyword matching to find the intent of a user message
+ */
+
 const { intents } = require('./defaultIntents');
 const { sharedStates } = require('./sharedConversationIntents');
 const { godResponses } = require('../godResponses/godResponses');

@@ -1,3 +1,8 @@
+/**
+ * @module backend/services/chatLogic/godResponses/zeus/index
+ * @description Combines all of Zeus' responses, flows and states
+ */
+
 const { defaultResponses } = require('./defaultResponses');
 const { conversationFlows } = require('./conversationFlows');
 const { uniqueStates } = require('./uniqueStates');

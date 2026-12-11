@@ -1,3 +1,7 @@
+/**
+ * @module backend/services/chatLogic/godResponses/zeus/uniqueStates
+ * @description Zeus' conversation states and their intent keywords
+ */
 
 /**
  * Reusable negative response keywords shared across Zeus'

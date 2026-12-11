@@ -1,3 +1,7 @@
+/**
+ * @module backend/services/chatLogic/intentRecognition/defaultIntents
+ * @description Default intents with their keywords and weights
+ */
 
 /**
  * Defines the predefined intents used for keyword based intent recognition.

@@ -1,3 +1,8 @@
+/**
+ * @module backend/services/llm-fallback/promptBuilder
+ * @description Builds the system prompt and full prompt sent to the LLM
+ */
+
 const { getUserDetails, getConversationHistory } = require('../databaseFunctions/dbRequests');
 
 

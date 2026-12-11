@@ -1,4 +1,7 @@
-
+/**
+ * @module backend/services/chatLogic/godResponses/zeus/conversationFlows
+ * @description Zeus' conversation branch replies
+ */
 
 /**
  * Generates reusable quiz selection responses for a specified God.
