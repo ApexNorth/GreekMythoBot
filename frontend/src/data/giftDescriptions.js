@@ -1,4 +1,9 @@
 /**
+ * @module frontend/src/data/giftDescriptions
+ * @description A short description of each gift, shown on the Profile (FE-53).
+ */
+
+/**
  * A short line about each gift, shown when you hover over it on the Profile page.
  * The database only stores each gift's name, value and group, so the descriptions live here.
  * Keys are the gift names exactly as they are in the gifts table (backend/chatbot.db).

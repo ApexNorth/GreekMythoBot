@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/components/InfoPage
+ * @description Layout for the reading pages (About, Privacy, Terms, Page not found).
+ */
+
 import {useEffect} from 'react';
 import CardCorners from './CardCorners.jsx';
 import GoldDivider from './GoldDivider.jsx';

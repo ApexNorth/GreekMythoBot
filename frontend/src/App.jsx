@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/App
+ * @description The whole app: the pages and their addresses, who is logged in, and the parts every page shares (navbar, footer, clouds).
+ */
+
 import { useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Navbar from './components/Navbar.jsx';
@@ -23,6 +28,7 @@ import Terms from './routes/Terms.jsx';
 import NotFound from './routes/NotFound.jsx';
 import './App.css';
 
+/** Shows the given text in a pop-up (an early test helper, not used anywhere). */
 function test(test){
   alert(test);
 }

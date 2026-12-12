@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/components/FavourChange
+ * @description The favour change (for example "+12") that floats up next to Zeus's favour (FE-46).
+ */
+
 import {useState} from 'react';
 import './FavourChange.css';
 

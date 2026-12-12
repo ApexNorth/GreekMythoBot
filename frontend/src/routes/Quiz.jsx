@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/routes/Quiz
+ * @description Quiz page for any god: 4 questions, favour changes for Zeus and a gift for 3 or more right (FE-47 to FE-51).
+ */
+
 import {useState, useEffect, useRef} from 'react';
 import {Link, useParams, useLocation} from 'react-router-dom';
 import SelectionParallax from '../components/SelectionParallax.jsx';

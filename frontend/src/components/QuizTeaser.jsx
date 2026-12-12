@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/components/QuizTeaser
+ * @description "Can you answer this?" quiz question on the homepage, for visitors to try.
+ */
+
 import {useState} from 'react';
 import {Link} from 'react-router-dom';
 import quizzes from '../data/quizzes.js';

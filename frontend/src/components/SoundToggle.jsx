@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/components/SoundToggle
+ * @description Navbar button that turns the sound effects on or off (FE-54).
+ */
+
 import {useState} from 'react';
 import {setSoundOn, soundIsOn} from '../utils/soundEffects.js';
 import './SoundToggle.css';

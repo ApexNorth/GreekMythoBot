@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/routes/ForgotPassword
+ * @description Forgot password page: asks for an email to send a reset link to (FE-33).
+ */
+
 import {useState} from 'react';
 import {Link} from 'react-router-dom';
 import SingleInput from '../components/SingleInput.jsx';

@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/components/CloudGate
+ * @description Full-screen wall of clouds behind the Register and Log in forms, which parts to reveal Mount Olympus (FE-06).
+ */
+
 import {useEffect} from 'react';
 import {playEffect} from '../utils/soundEffects.js';
 import './CloudGate.css';

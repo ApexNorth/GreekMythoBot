@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/components/FormCard
+ * @description Navy card with a gold heading that holds a form (Log in, Register, Forgot and Reset password).
+ */
+
 import CardCorners from './CardCorners.jsx';
 import GoldDivider from './GoldDivider.jsx';
 import './FormCard.css';

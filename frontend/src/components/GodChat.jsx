@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/components/GodChat
+ * @description Zeus's chat page: messages, his poses and favour, guest gods, offerings, Retry and Start again.
+ */
+
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { useState, useRef, useEffect, useCallback } from 'react';
 import './GodChat.css';
@@ -185,7 +190,7 @@ const godEras = {
   ouranos: 'primordials'
 };
 
-// Reusable decorative corners for both panels
+/** Decorative gold corners for both chat panels. */
 function PanelCorners() {
   return (
     <>

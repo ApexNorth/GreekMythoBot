@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/utils/relationship
+ * @description Turns a favour number (0-100) into the words shown on the page, like "Likes you".
+ */
+
 // Only Zeus has favour and can receive gifts (team decision, 7 Dec). The other gods keep their quizzes.
 export const FAVOUR_GOD = 'Zeus';
 

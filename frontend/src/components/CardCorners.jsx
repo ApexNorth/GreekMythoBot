@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/components/CardCorners
+ * @description Gold Greek key corners for a card (decoration only).
+ */
+
 import corner from '../assets/ui/panel-corner.webp';
 import './CardCorners.css';
 

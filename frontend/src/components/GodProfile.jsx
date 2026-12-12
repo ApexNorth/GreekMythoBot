@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/components/GodProfile
+ * @description A god's own page: a short description, their symbols, a short myth and a link to their quiz (FE-40).
+ */
+
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { godDetails } from '../data/godDetails.js';
 import ParallaxScene from './ParallaxScene.jsx';

@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/components/DeleteAccount
+ * @description Delete account button on the Profile, with an "Are you sure?" box (FE-36).
+ */
+
 import {useState, useRef} from 'react';
 import {requestAccountDeletion} from '../utils/demoServer.js';
 import './DeleteAccount.css';

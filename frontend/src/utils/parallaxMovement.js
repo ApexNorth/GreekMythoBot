@@ -1,4 +1,9 @@
 /**
+ * @module frontend/src/utils/parallaxMovement
+ * @description Moves the background layers with the mouse.
+ */
+
+/**
  * Moves the parallax layers based on the mouse position
  * and each layer's movement depth.
  */

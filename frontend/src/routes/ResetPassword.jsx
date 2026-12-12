@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/routes/ResetPassword
+ * @description Reset password page, opened from the emailed link: choose a new password (FE-33).
+ */
+
 import {useState} from 'react';
 import {Link, useSearchParams} from 'react-router-dom';
 import SingleInput from '../components/SingleInput.jsx';

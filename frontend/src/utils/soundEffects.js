@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/utils/soundEffects
+ * @description Plays the sound effects, remembers the on/off setting and picks each god's voice.
+ */
+
 // Sound effects for the site, played through Alex's playSound (sound.jsx).
 // One switch turns them all on or off, kept only while the page is open (nothing is saved in the browser).
 import {playSound} from '../sound.jsx';

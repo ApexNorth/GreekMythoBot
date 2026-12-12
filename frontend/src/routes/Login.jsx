@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/routes/Login
+ * @description Log in page: email and password (FE-02).
+ */
+
 import {useState} from 'react';
 import {Link, useNavigate} from 'react-router-dom';
 import SingleInput from '../components/SingleInput.jsx';

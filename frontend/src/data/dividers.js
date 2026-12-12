@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/data/dividers
+ * @description The gold divider picture for each era (Olympians, Titans, Primordials).
+ */
+
 import dividerOlympians from '../assets/home/divider-olympians.webp';
 import dividerTitans from '../assets/home/divider-titans.webp';
 import dividerPrimordials from '../assets/home/divider-primordials.webp';

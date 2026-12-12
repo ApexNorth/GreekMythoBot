@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/routes/NotFound
+ * @description "Lost in Tartarus": the page for addresses the site doesn't have (FE-39).
+ */
+
 import {Link} from 'react-router-dom';
 import InfoPage from '../components/InfoPage.jsx';
 import tartarus from '../assets/gods/tartarus.webp';

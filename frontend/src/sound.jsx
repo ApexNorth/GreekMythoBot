@@ -1,3 +1,7 @@
+/**
+ * @module frontend/src/sound
+ * @description The sound files the site can play, by name, and a helper that plays one.
+ */
 
 /*README: Place all sounds into the frontend/public/sound
 All Sounds MUST be in .mp3, use online/offline software to convert, don't just change the file extension!

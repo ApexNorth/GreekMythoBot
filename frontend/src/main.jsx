@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/main
+ * @description Starting point of the front end: puts the App on the page.
+ */
+
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'

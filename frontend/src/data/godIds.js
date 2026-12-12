@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/data/godIds
+ * @description Each god's number in the database, by the name used in the page address.
+ */
+
 /** Each god's godID in the database (god table in backend/chatbot.db), by the name used in the page address. */
 const godIds = {
   aphrodite: 1,

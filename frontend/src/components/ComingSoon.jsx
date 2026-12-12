@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/components/ComingSoon
+ * @description "Coming soon" box for the gods you can't chat with yet.
+ */
+
 import './ComingSoon.css';
 
 // Small round pictures of the gods (assets/profile/athena.webp ...), shown greyed out because they're not ready yet

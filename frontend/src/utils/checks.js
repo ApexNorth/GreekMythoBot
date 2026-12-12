@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/utils/checks
+ * @description Form checks for email, username, password, date of birth and captcha, each returning an error message or ''.
+ */
+
 // Form checks for Register, Log in and Reset password, kept in one file so they can be unit tested
 // (checks.test.js). Each one returns an error message to show under the box, or '' if it's fine.
 

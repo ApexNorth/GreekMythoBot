@@ -1,3 +1,7 @@
+/**
+ * @module frontend/src/components/SelectionParallax
+ * @description Layered moving backgrounds for each era on the Pantheon.
+ */
 
 import './SelectionParallax.css';
 import olympusSky from '../assets/selection/olympus-sky.webp';

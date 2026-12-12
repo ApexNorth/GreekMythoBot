@@ -9,6 +9,16 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 12 December 2026: JSDoc module headers for the front end (George)
+
+**Added**
+- Every front-end file (58 of them) starts with a short `@module` and `@description` block, the same
+  format Nick and Alex used for the back end, so the documentation website can be generated for the
+  whole project. The only file left out is the empty `routes/dbtests.jsx`.
+- One-line JSDoc comments on the five functions that didn't have one (`test` in `App.jsx`, `Chat`,
+  `doNothing` in Profile, `generateCaptcha` in Register and `PanelCorners` in Zeus's chat). Comments
+  only: nothing works differently.
+
 ## 10 December 2026: Testing log linked to the new requirements (George)
 
 **Added**

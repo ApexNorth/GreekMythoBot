@@ -1,4 +1,9 @@
 /**
+ * @module frontend/src/data/avatars
+ * @description The 6 profile pictures a player can pick from, and the numbers the database saves them as (FE-52).
+ */
+
+/**
  * The 6 profile pictures a player can pick from (assets/avatars/owl.webp ...).
  * Players choose one of these, never an uploaded photo. The pages use the id (e.g. 'owl');
  * the database stores a number in user.avatar (0 = owl ... 5 = phoenix), so convert at the server.

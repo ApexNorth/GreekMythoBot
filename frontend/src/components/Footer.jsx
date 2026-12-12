@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/components/Footer
+ * @description Footer on every page, with links to About, Privacy and Terms (FE-38).
+ */
+
 import {Link} from 'react-router-dom';
 import './Footer.css';
 

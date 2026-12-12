@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/components/Celebration
+ * @description Laurel wreath and stars shown for a perfect quiz score (FE-51).
+ */
+
 import './Celebration.css';
 
 // How many gold stars burst out (their directions are set in Celebration.css)

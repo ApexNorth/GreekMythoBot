@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/utils/mythFacts
+ * @description Picks the "Did you know?" facts from the quizzes, never the same one twice in a row.
+ */
+
 // "Did you know?" facts for the Pantheon page, taken from the quizzes (each answer has one), so the
 // facts and the quizzes always agree. Each fact is {god, question, answer, text}: the fact explains the
 // answer, so it is shown with its question and answer to make sense on its own.

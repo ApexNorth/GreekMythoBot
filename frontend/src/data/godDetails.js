@@ -1,4 +1,9 @@
 /**
+ * @module frontend/src/data/godDetails
+ * @description Information about each god: a short description, their era, symbols, a short myth and Zeus's greeting.
+ */
+
+/**
  * Stores shared information about the Greek gods.
  * Used by the chat and Pantheon educational profiles.
  */

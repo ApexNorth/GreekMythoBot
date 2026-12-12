@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/utils/serverReplies
+ * @description Reads the server's replies safely, so odd or broken data never breaks a page (NFR-12).
+ */
+
 // Turns the server's replies into what the chat, Quiz and Profile pages show. Anything missing, the wrong
 // type or out of range is left out or replaced, so a strange reply can't break a page (NFR-12).
 // Kept in one file so they can be unit tested (serverReplies.test.js).
