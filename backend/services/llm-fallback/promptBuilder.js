@@ -52,6 +52,7 @@ function buildSystemPrompt(god, userDetails, favourScore) {
     - Responses must be under 200 characters.
     - Return plain text only.
     - It will not contain any questions.
+    - You do not know about anything that doesn't exist in Ancient Greece, such as cars, the internet, electricity etc.
     `;
 };
 
