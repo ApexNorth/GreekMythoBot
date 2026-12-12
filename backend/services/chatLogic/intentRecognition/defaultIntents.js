@@ -15,7 +15,7 @@ const intents = {
         weight: 4, keywords: ['you are stupid', 'youre stupid','you are an idiot', 'youre an idiot','i hate you', 'you suck','you are useless', 'youre useless','shut up', 'stupid god','you are pathetic', 'youre pathetic']
     },
     compliment: {
-        weight: 3, keywords: ['you are amazing', 'youre amazing','you are awesome', 'youre awesome','i like you', 'you are cool','your cool','youre cool','favourite god', 'favorite god','you are the best', 'youre the best']
+        weight: 3, keywords: ['you are amazing', 'youre amazing','you are awesome', 'youre awesome','i like you', 'you are cool','your cool','youre cool','favourite god', 'favorite god','you are the best', 'youre the best','i love you']
     },
     apology: {
         weight: 2, keywords: ['sorry', 'i apologise', 'i apologize','forgive me', 'my apologies','my fault', 'i didnt mean it']
@@ -132,7 +132,7 @@ const intents = {
         weight: 0, keywords:  ['no', 'nope', 'nah', 'not really']
     },
     quiz: {
-        weight: 4, keywords: ["quiz", "quizzes", "test me", "test my knowledge", "challenge me", "trivia", "knowledge test"],
+        weight: 4, keywords: ["quiz", "quizzes", "test me", "test my knowledge", "challenge me", "trivia", "knowledge test","give me a test"],
     }
 };
 
