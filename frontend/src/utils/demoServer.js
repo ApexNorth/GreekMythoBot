@@ -1,4 +1,9 @@
 /**
+ * @module frontend/src/utils/demoServer
+ * @description Pretend server for trying pages without the real one.
+ */
+
+/**
  * Pretend server for trying pages without the real one (USE_FAKE_SERVER in each page).
  * It only lives in memory: refreshing the page starts it again.
  * Field names match Alex's database (godName, favor, giftName, groupName).

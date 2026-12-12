@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/components/CloudTravel
+ * @description Clouds that close and open again when moving between the Pantheon and Zeus's chat (FE-10, FE-12).
+ */
+
 import {useState, useRef, useEffect, useCallback} from 'react';
 import {useNavigate} from 'react-router-dom';
 import {CloudTravelContext, CLOSE_TIME, OPEN_TIME, prefersReducedMotion} from '../utils/cloudTravel.js';

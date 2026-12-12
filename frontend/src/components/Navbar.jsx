@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/components/Navbar
+ * @description The bar at the top of every page: logo, links, profile picture, sound button and log out.
+ */
+
 import {NavLink, useNavigate} from 'react-router-dom';
 import './Navbar.css';
 import { startTransition } from 'react';

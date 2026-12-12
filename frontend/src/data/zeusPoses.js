@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/data/zeusPoses
+ * @description Zeus's pictures for each mood and the thinking pose, and which one his favour shows (FE-43).
+ */
+
 import { describeRelationship } from '../utils/relationship.js';
 // Zeus's pictures: assets/backgrounds/zeus/zeus-<pose>-<frame>.webp, e.g. zeus-happy-1.webp
 const framePictures = import.meta.glob('../assets/backgrounds/zeus/zeus-*-[123].webp', { eager: true, import: 'default' });

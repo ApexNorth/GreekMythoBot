@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/routes/Registration
+ * @description Register page: email, username, date of birth, password, captcha and Terms (FE-01, FE-34, FE-35).
+ */
+
 import {useState} from 'react';
 import {Link, useNavigate} from 'react-router-dom';
 import SingleInput from '../components/SingleInput.jsx';
@@ -8,6 +13,7 @@ import './Registration.css';
 import {addUser} from '../../../backend/dbquery.js';
 
 // TODO BACKEND: GET /api/captcha should give us the captcha. Fake code until then.
+/** Makes a random 6-letter captcha code (capital and small letters). */
 function generateCaptcha(){
   let code = '';
   const lowerAlphabet = Array.from({ length: 26 }, (_, i) => String.fromCharCode(97 + i));

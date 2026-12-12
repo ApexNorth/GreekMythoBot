@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/routes/Home
+ * @description Homepage: an advert for The Descent that anyone can explore without an account (FE-05, FE-37).
+ */
+
 import {Link} from 'react-router-dom';
 import olympusTemples from '../assets/home/olympus-temples.webp';
 import zeus from '../assets/home/zeus.webp';

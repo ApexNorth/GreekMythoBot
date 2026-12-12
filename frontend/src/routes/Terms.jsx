@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/routes/Terms
+ * @description Terms of Use: the rules for using The Descent, in plain words (FE-38).
+ */
+
 import {Link} from 'react-router-dom';
 import InfoPage from '../components/InfoPage.jsx';
 

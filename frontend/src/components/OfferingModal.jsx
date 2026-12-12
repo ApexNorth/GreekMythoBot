@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/components/OfferingModal
+ * @description Window where the player picks a gift from their inventory to offer Zeus (FE-26, FE-27).
+ */
+
 import { useState, useEffect, useRef } from 'react';
 import { giftPicture } from '../utils/giftPictures.js';
 import CardCorners from './CardCorners.jsx';

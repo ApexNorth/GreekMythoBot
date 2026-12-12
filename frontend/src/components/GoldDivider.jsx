@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/components/GoldDivider
+ * @description Gold divider with a star, placed under a heading (decoration only).
+ */
+
 import dividers from '../data/dividers.js';
 import './GoldDivider.css';
 

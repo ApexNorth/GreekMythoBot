@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/routes/About
+ * @description About page: what The Descent is, who it's for and how Zeus answers.
+ */
+
 import {Link} from 'react-router-dom';
 import InfoPage from '../components/InfoPage.jsx';
 

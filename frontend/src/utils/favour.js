@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/utils/favour
+ * @description Keeps favour between 0 and 100 and saves Zeus's favour changes to the server.
+ */
+
 import { updateFavor, updateRelationship } from '../../../backend/dbquery.js';
 
 /** Lowest and highest favour a god can have with a player. */

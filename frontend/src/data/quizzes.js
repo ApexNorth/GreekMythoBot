@@ -1,4 +1,9 @@
 /**
+ * @module frontend/src/data/quizzes
+ * @description The quiz questions, answers and facts for all 18 gods (FE-47).
+ */
+
+/**
  * Quiz questions for each god, by the id in the web address (/quiz/zeus).
  * era picks the background (Nora's SelectionParallax). Each question has 3 choices;
  * answer is the number of the right one (0, 1 or 2) and fact is shown after answering.

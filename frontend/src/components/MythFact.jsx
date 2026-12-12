@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/components/MythFact
+ * @description "Did you know?" box with a random myth fact and a button for another one (FE-41).
+ */
+
 import {useState, useMemo} from 'react';
 import {allFacts, pickFact} from '../utils/mythFacts.js';
 import './MythFact.css';

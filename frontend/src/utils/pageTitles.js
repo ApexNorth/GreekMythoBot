@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/utils/pageTitles
+ * @description Works out the browser tab title for every page address (NFR-15).
+ */
+
 // The browser tab's title for each page, e.g. "Log in · The Descent" (WCAG 2.4.2: every page has a title
 // that says what it is, which also helps people with several tabs open and screen reader users).
 import quizzes from '../data/quizzes.js';

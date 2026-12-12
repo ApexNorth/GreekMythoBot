@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/components/ParallaxScene
+ * @description Layered background that moves with the mouse, behind Zeus and the guest gods.
+ */
+
 import { useState, useEffect } from 'react';
 import './ParallaxScene.css';
 import { scenes, supportingGods } from './parallaxScenes.js';

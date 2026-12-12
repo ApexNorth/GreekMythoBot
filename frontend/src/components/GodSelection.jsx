@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/components/GodSelection
+ * @description The Pantheon: the Zeus card and a card for each god, grouped by era (FE-07, FE-13).
+ */
+
 import './GodSelection.css';
 import { useNavigate } from 'react-router-dom';
 import SelectionParallax from './SelectionParallax.jsx';

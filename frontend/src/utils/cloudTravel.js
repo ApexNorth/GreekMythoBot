@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/utils/cloudTravel
+ * @description The timings and the useCloudTravel helper behind the cloud travel between pages.
+ */
+
 // Moving between the Pantheon and Zeus's chat through the clouds (FE-10, FE-12): the clouds close
 // over the page you're leaving, the new page loads behind them, then they part to reveal it.
 import {createContext, useContext} from 'react';

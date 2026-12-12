@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/routes/Profile
+ * @description Profile page: Zeus's favour, the other gods, the player's gifts, profile picture, log out and delete account (FE-31, FE-32).
+ */
+
 import {useState, useEffect, useRef, startTransition} from 'react';
 import {Link, useNavigate} from 'react-router-dom';
 import {getProfile, saveAvatar} from '../utils/demoServer.js';
@@ -236,7 +241,7 @@ function GodStatus({name, isMet}){
   );
 }
 
-// Used when no onAvatarChange is passed (one shared function, so the page doesn't keep reloading)
+/** Used when no onAvatarChange is passed (one shared function, so the page doesn't keep reloading). */
 const doNothing = () => {};
 
 /**

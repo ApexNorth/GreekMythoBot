@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/components/parallaxScenes
+ * @description The background pictures for each scene, layer by layer.
+ */
+
 // Zeus images
 import sky from '../assets/backgrounds/zeus/sky.webp';
 import clouds from '../assets/backgrounds/zeus/distant-clouds.webp';

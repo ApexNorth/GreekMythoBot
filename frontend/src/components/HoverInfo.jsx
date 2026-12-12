@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/components/HoverInfo
+ * @description Opens more information about an item when it is hovered, reached with Tab or tapped.
+ */
+
 import {useEffect, useId, useState} from 'react';
 import './HoverInfo.css';
 

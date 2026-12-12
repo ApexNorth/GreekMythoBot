@@ -1,3 +1,8 @@
+/**
+ * @module frontend/src/routes/Privacy
+ * @description Privacy Policy: what The Descent saves and why, in plain words (FE-38).
+ */
+
 import {Link} from 'react-router-dom';
 import InfoPage from '../components/InfoPage.jsx';
 
