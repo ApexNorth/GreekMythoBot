@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Home</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Home</h1>
+
+    
+
+
+
+    
+
+
+    <h3> </h3>
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+    <section>
+        <article><h1>Greek Mythology Bot</h1>
+<p>Chat with a Greek God and learn about their life and their secrets.</p>
+<h2>Instructions</h2>
+<h2>MARKERS, PLEASE READ</h2>
+<h3>To run the chatbot, please follow these instructions:</h3>
+<ol>
+<li>Clone the repo</li>
+<li><code>cd GreekMythoBot</code></li>
+<li><code>npm install</code></li>
+<li><code>cd frontend</code></li>
+<li><code>npm install</code></li>
+<li><code>cd ..</code></li>
+</ol>
+<h4>API KEY (Program works without this key)</h4>
+<ol start="7">
+<li>create a <code>.env</code> file and paste the API key from the top of the Project Report into it.</li>
+<li><code>npm run dev</code></li>
+</ol>
+<p>If you have never used git before :</p>
+<h3>Installation</h3>
+<ol>
+<li>Download Git. https://git-scm.com/install/windows</li>
+</ol>
+<h3>Cloning the repo</h3>
+<h4>Option 1 - Using HTTPS:</h4>
+<ol>
+<li>Click on your profile picture-&gt;Settings-&gt;Developer Settings-&gt;Personal Access Tokens-&gt;Tokens(Classic)-&gt;Genereate New Token (Classic)</li>
+<li>Keep the token safe once you leave the page it will disappear</li>
+<li>Click the green &lt;&gt; Code button in the top right corner of this page.</li>
+<li>Under clone, click &quot;HTTPS&quot;</li>
+<li>Open terminal or command prompt and navigate to a folder of your choice or open terminal/cmd from a directory within file explorer.</li>
+<li>Type the following <code>git clone copiedlink</code> press enter.</li>
+<li>Enter you git username.</li>
+<li>Enter your git password.</li>
+<li>Open this folder, this will be the working directory.</li>
+</ol>
+<h4>Option 2 - Using SSH</h4>
+<p>After this setup you will not have to enter your user/password each time.</p>
+<ol>
+<li>Follow these instructions here page: https://docs.github.com/en/authentication/connecting-to-github-with-ssh</li>
+<li>Click the green &lt;&gt; Code button in the top right corner of this page.</li>
+<li>Under Clone click &quot;SSH&quot;</li>
+<li>Open terminal or command prompt and navigate to a folder of your choice or open terminal/cmd from a directory within file explorer.</li>
+<li>Type the following <code>git clone copiedlink</code> press enter.</li>
+<li>Open this folder, this will be the working directory.</li>
+</ol>
+<h3>Creating a branch</h3>
+<p>To avoid pushing buggy code to the main branch, you should work on a seperate branch instead.</p>
+<h4>Check you have the latest code</h4>
+<ol>
+<li>Switch to the main branch <code>git checkout main</code></li>
+<li>Pull the latest code <code>git pull origin main</code></li>
+</ol>
+<h4>Create a new branch</h4>
+<ol>
+<li>Type the following: <code>git checkout -b feature/feature-name</code>
+(The <code>-b</code> flag tells git to switch us to this branch after creation)</li>
+</ol>
+<p>You now have a branch to work on.</p>
+<h4>Commiting your changes.</h4>
+<ol>
+<li>(optional) type <code>git status</code> This will show you all the files you have changed, make sure this is correct and nothing has sneaked in.</li>
+<li>Add you changes <code>git add .</code></li>
+<li>Commit your changes <code>git commit -m &quot;SHORT message&quot;</code></li>
+</ol>
+<h4>Push your changes to the repo</h4>
+<ol>
+<li>Type <code>git push origin feature/feature-name</code> (<code>feature-name</code> is the EXACT same name you used to create the branch).</li>
+</ol>
+<h4>Merging with main</h4>
+<p>After the testing of the branch is complete.</p>
+<ol>
+<li>Head to the github repository on the website.</li>
+<li>There will be some message in a yellow box. Click on &quot;Compare &amp; Pull Request&quot;</li>
+<li>Write a note describing what you have changed or fixed.</li>
+<li>Click &quot;Create Pull Request&quot;</li>
+</ol>
+<p>Before merging PLEASE test that there is no bugs on your branch.</p>
+<h2>Bug Tracking</h2>
+<p>If you have found a bug, use the Issue Tracker (Click Issues at the top). The page is pretty self-explanatory, just remember to use labels. If there is a feature you would like to add we you can use the enhancement label. Later on we can use milestones to make it look more professional.</p>
+<h2>How to Run</h2>
+<p>To run the site you will need to setup a couple of things.</p>
+<h3>Setting up</h3>
+<ol>
+<li>Install NodeJS on your machine, you can get it from here:
+https://nodejs.org/en/download</li>
+<li>Clone the repo (If you followed the instructions above, you can skip this step)</li>
+<li>Open terminal/cmd within the folder you cloned (or navigate there)</li>
+<li>Type the following <code>npm install</code> to install the backend.</li>
+<li>Navigate to the <code>frontend</code> folder and open terminal.</li>
+<li>Type <code>npm install</code></li>
+</ol>
+<h3>Option 1: Running the app with two terminals</h3>
+<p>Running the app will require the use of two terminals.</p>
+<ol>
+<li>Navigate and open a terminal inside the repo root folder (the folder with <code>server.js</code> inside).</li>
+<li>Type <code>node server.js</code> To start the server.</li>
+<li>Navigate and open a terminal/cmd inside the <code>frontend</code> folder.</li>
+<li>Type <code>npm run dev</code> To start Vite.</li>
+<li>Open your web browser and navigate to <code>http://localhost:5173/</code></li>
+</ol>
+<h3>Option 2: Running the app with a single terminal.</h3>
+<p>You can streamline the process by entering the following command from terminal/cmd within the root folder.
+<code>npm run dev</code>
+Then navigate to:<code>http://localhost:5173/</code></p>
+<h3><em>NEW</em></h3>
+<p>If you receive an error about SQLite. Run the following command:
+<code>npm install better-sqlite3</code></p>
+<h3>Running the tests</h3>
+<p>The front end has unit tests (small automated tests that check one function at a time, using Vitest).</p>
+<ol>
+<li>Open a terminal inside the <code>frontend</code> folder (run <code>npm install</code> there first if you haven't).</li>
+<li>Type <code>npm test</code></li>
+<li>It runs every <code>*.test.js</code> file and tells you how many passed. You don't need the server running.</li>
+</ol>
+<p>Test files sit next to the code they test, e.g. <code>src/utils/checks.js</code> and <code>src/utils/checks.test.js</code>. If you change one of those files, run <code>npm test</code> before you push. The full list of what's tested is in <code>docs/testing/testing-log.md</code> (&quot;Unit tests (Vitest)&quot;).</p>
+<p>Because React is well, Reactive. You don't need to restart the server when working with anything on the frontend all changes should display as soon as they saved.</p>
+<p>*<em>This readme was written in Markdown, please continue to use this format for this file.</em></p></article>
+    </section>
+
+
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Modules</h3><ul><li><a href="module-backend_db.html">backend/db</a></li><li><a href="module-backend_dbquery.html">backend/dbquery</a></li><li><a href="module-backend_routes_user.html">backend/routes/user</a></li><li><a href="module-frontend_src_App.html">frontend/src/App</a></li><li><a href="module-frontend_src_main.html">frontend/src/main</a></li><li><a href="module-frontend_src_routes_About.html">frontend/src/routes/About</a></li><li><a href="module-frontend_src_routes_Chat.html">frontend/src/routes/Chat</a></li><li><a href="module-frontend_src_routes_ForgotPassword.html">frontend/src/routes/ForgotPassword</a></li><li><a href="module-frontend_src_routes_Home.html">frontend/src/routes/Home</a></li><li><a href="module-frontend_src_routes_Login.html">frontend/src/routes/Login</a></li><li><a href="module-frontend_src_routes_NotFound.html">frontend/src/routes/NotFound</a></li><li><a href="module-frontend_src_routes_Privacy.html">frontend/src/routes/Privacy</a></li><li><a href="module-frontend_src_routes_Profile.html">frontend/src/routes/Profile</a></li><li><a href="module-frontend_src_routes_Quiz.html">frontend/src/routes/Quiz</a></li><li><a href="module-frontend_src_routes_Registration.html">frontend/src/routes/Registration</a></li><li><a href="module-frontend_src_routes_ResetPassword.html">frontend/src/routes/ResetPassword</a></li><li><a href="module-frontend_src_routes_Terms.html">frontend/src/routes/Terms</a></li><li><a href="module-frontend_src_sound.html">frontend/src/sound</a></li><li><a href="module-server.html">server</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a> on Sun Dec 13 2026 00:03:18 GMT+0000 (Greenwich Mean Time)
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

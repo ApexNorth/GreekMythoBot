@@ -1,3 +1,9 @@
+/**
+ * @module server
+ * @description Holds the port number and connects the routes and starts the server.
+ */
+
+
 const express = require('express');
 const app = express();
 const Database = require('better-sqlite3');

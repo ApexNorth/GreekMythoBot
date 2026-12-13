@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: frontend/src/routes/Privacy.jsx</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: frontend/src/routes/Privacy.jsx</h1>
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>/**
+ * @module frontend/src/routes/Privacy
+ * @description Privacy Policy: what The Descent saves and why, in plain words (FE-38).
+ */
+
+import {Link} from 'react-router-dom';
+import InfoPage from '../components/InfoPage.jsx';
+
+// What the server saves for each player (the user, chatHistory, userRelationship and profile tables) and why.
+// Keep this in step with backend/chatbot.db: if the team saves something new, add it here (NFR-13).
+const savedData = [
+  {what: 'Your email', why: 'To log you in and to tell accounts apart.'},
+  {what: 'Your username', why: 'So Zeus knows what to call you. It also shows on your Profile.'},
+  {what: 'Your password', why: 'To log you in. It is saved scrambled (hashed), so nobody can read it, not even us.'},
+  {what: 'Your date of birth', why: "To check you're 13 or older. If you say yes to the AI helper, it is told your age (not your date of birth)."},
+  {what: 'The date you joined', why: 'So we know when your account was made.'},
+  {what: 'Your profile picture', why: 'Which of our 6 pictures you picked. We never ask for a photo of you.'},
+  {what: 'Your chat with Zeus', why: 'So the conversation can carry on where you left it next time.'},
+  {what: "Zeus's favour, your offerings and your gifts", why: 'So your progress in the game is saved.'},
+];
+
+/** Privacy page: what The Descent saves, why, the AI helper and what you can do about it, in plain words (ICO Children's Code). */
+function Privacy(){
+  return (
+    &lt;InfoPage title="Privacy Policy" updated="9 December 2026">
+      &lt;p>This page explains, in plain words, what The Descent saves about you, why we save it, and what you can do about it.&lt;/p>
+
+      &lt;div className="info-summary">
+        &lt;h2>The short version&lt;/h2>
+        &lt;ul>
+          &lt;li>We only save what we need for your account and the game.&lt;/li>
+          &lt;li>No ads, no tracking and no cookies.&lt;/li>
+          &lt;li>We never sell your information or share it with anyone for their own use.&lt;/li>
+          &lt;li>Your chat only leaves our website if you say yes to the AI helper (see below).&lt;/li>
+          &lt;li>You can delete everything at any time with &lt;strong>Delete account&lt;/strong> on your Profile.&lt;/li>
+        &lt;/ul>
+      &lt;/div>
+
+      &lt;h2>What we save and why&lt;/h2>
+      &lt;table className="info-table">
+        &lt;thead>
+          &lt;tr>&lt;th scope="col">What we save&lt;/th>&lt;th scope="col">Why&lt;/th>&lt;/tr>
+        &lt;/thead>
+        &lt;tbody>
+          {savedData.map((item) => (
+            &lt;tr key={item.what}>&lt;td>{item.what}&lt;/td>&lt;td>{item.why}&lt;/td>&lt;/tr>
+          ))}
+        &lt;/tbody>
+      &lt;/table>
+
+      &lt;h2>What we don&amp;apos;t ask for&lt;/h2>
+      &lt;p>
+        We never ask for your real name, address, phone number, school, location or photos of you. Please don&amp;apos;t
+        type things like that into the chat either: Zeus doesn&amp;apos;t need them.
+      &lt;/p>
+
+      &lt;h2>The AI helper&lt;/h2>
+      &lt;p>
+        Most of what Zeus says was written by our team. When he doesn&amp;apos;t know an answer, he may ask if he should
+        &amp;quot;consult a power even mightier than myself&amp;quot;.
+      &lt;/p>
+      &lt;ul>
+        &lt;li>
+          &lt;strong>Only if you say yes,&lt;/strong> our website sends OpenAI (the company that makes ChatGPT) your
+          username, your age and your recent messages with Zeus, so it can write a reply in his voice.
+        &lt;/li>
+        &lt;li>It is never sent your email, your password or your date of birth.&lt;/li>
+        &lt;li>&lt;strong>If you say no, nothing is sent.&lt;/strong>&lt;/li>
+        &lt;li>OpenAI looks after what it receives under its own privacy policy.&lt;/li>
+      &lt;/ul>
+
+      &lt;h2>Cookies and tracking&lt;/h2>
+      &lt;p>
+        The Descent doesn&amp;apos;t use cookies, doesn&amp;apos;t save anything in your browser, and has no ads, tracking
+        or analytics. That&amp;apos;s also why refreshing the page logs you out.
+      &lt;/p>
+
+      &lt;h2>Where it&amp;apos;s kept, and for how long&lt;/h2>
+      &lt;p>
+        Everything is kept in our website&amp;apos;s database for as long as you have an account. The Descent is a
+        student project, so the whole site and its database may be deleted once it has been marked.
+      &lt;/p>
+
+      &lt;h2>Your choices and your rights&lt;/h2>
+      &lt;ul>
+        &lt;li>&lt;strong>See your information:&lt;/strong> your Profile shows your picture, how Zeus feels about you and your gifts, and the chat shows your last messages with him.&lt;/li>
+        &lt;li>&lt;strong>Change your picture&lt;/strong> on your Profile at any time.&lt;/li>
+        &lt;li>&lt;strong>Delete everything:&lt;/strong> &lt;strong>Delete account&lt;/strong> on your Profile removes your account, your chat, Zeus&amp;apos;s favour and your gifts for good. It can&amp;apos;t be undone.&lt;/li>
+      &lt;/ul>
+      &lt;p>
+        UK data protection law gives you the right to see, correct and delete the information kept about you. If
+        anything on this page is unclear, ask a parent, carer or teacher to go through it with you.
+      &lt;/p>
+
+      &lt;h2>If you&amp;apos;re under 13&lt;/h2>
+      &lt;p>
+        You need to be 13 or older to make an account, and the sign-up page checks your date of birth. If
+        you&amp;apos;re younger, please don&amp;apos;t make an account. You can still read the homepage and
+        the &lt;Link to="/about">About&lt;/Link> page.
+      &lt;/p>
+
+      &lt;h2>Changes to this page&lt;/h2>
+      &lt;p>If we change what we save, we&amp;apos;ll update this page and the date at the top.&lt;/p>
+    &lt;/InfoPage>
+  );
+}
+
+export default Privacy;
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Modules</h3><ul><li><a href="module-backend_db.html">backend/db</a></li><li><a href="module-backend_dbquery.html">backend/dbquery</a></li><li><a href="module-backend_routes_user.html">backend/routes/user</a></li><li><a href="module-frontend_src_App.html">frontend/src/App</a></li><li><a href="module-frontend_src_main.html">frontend/src/main</a></li><li><a href="module-frontend_src_routes_About.html">frontend/src/routes/About</a></li><li><a href="module-frontend_src_routes_Chat.html">frontend/src/routes/Chat</a></li><li><a href="module-frontend_src_routes_ForgotPassword.html">frontend/src/routes/ForgotPassword</a></li><li><a href="module-frontend_src_routes_Home.html">frontend/src/routes/Home</a></li><li><a href="module-frontend_src_routes_Login.html">frontend/src/routes/Login</a></li><li><a href="module-frontend_src_routes_NotFound.html">frontend/src/routes/NotFound</a></li><li><a href="module-frontend_src_routes_Privacy.html">frontend/src/routes/Privacy</a></li><li><a href="module-frontend_src_routes_Profile.html">frontend/src/routes/Profile</a></li><li><a href="module-frontend_src_routes_Quiz.html">frontend/src/routes/Quiz</a></li><li><a href="module-frontend_src_routes_Registration.html">frontend/src/routes/Registration</a></li><li><a href="module-frontend_src_routes_ResetPassword.html">frontend/src/routes/ResetPassword</a></li><li><a href="module-frontend_src_routes_Terms.html">frontend/src/routes/Terms</a></li><li><a href="module-frontend_src_sound.html">frontend/src/sound</a></li><li><a href="module-server.html">server</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a> on Sun Dec 13 2026 00:03:18 GMT+0000 (Greenwich Mean Time)
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: frontend/src/routes/About.jsx</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: frontend/src/routes/About.jsx</h1>
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>/**
+ * @module frontend/src/routes/About
+ * @description About page: what The Descent is, who it's for and how Zeus answers.
+ */
+
+import {Link} from 'react-router-dom';
+import InfoPage from '../components/InfoPage.jsx';
+
+/** About page: what The Descent is, who it's for, how Zeus answers and who made it. Anyone can read it. */
+function About(){
+  return (
+    &lt;InfoPage title="About The Descent">
+      &lt;h2>What is The Descent?&lt;/h2>
+      &lt;p>
+        The Descent is a website where you talk with &lt;strong>Zeus&lt;/strong>, king of the Greek gods, and learn the
+        Greek myths as you go. Ask him about his family, his battles with the Titans, life on Mount Olympus, or
+        anything else you&amp;apos;re curious about.
+      &lt;/p>
+
+      &lt;h2>What can you do?&lt;/h2>
+      &lt;ul>
+        &lt;li>&lt;strong>Chat with Zeus.&lt;/strong> His mood depends on how you treat him: his favour goes from 0 to 100, and you can see it in his face and pose.&lt;/li>
+        &lt;li>&lt;strong>Meet the other gods.&lt;/strong> When Zeus talks about another god, they appear beside him.&lt;/li>
+        &lt;li>&lt;strong>Take quizzes&lt;/strong> on 18 gods and goddesses. Get 3 or more right and you earn a gift.&lt;/li>
+        &lt;li>&lt;strong>Make offerings.&lt;/strong> Give Zeus a gift he loves and his favour goes up. Give him one he doesn&amp;apos;t care for and it goes down.&lt;/li>
+        &lt;li>&lt;strong>Keep track on your Profile:&lt;/strong> your picture, how Zeus feels about you and the gifts you&amp;apos;ve earned.&lt;/li>
+      &lt;/ul>
+
+      &lt;h2>Who is it for?&lt;/h2>
+      &lt;p>
+        Teenagers aged &lt;strong>13 and over&lt;/strong> who are curious about Greek myths. You don&amp;apos;t need to know
+        anything about them before you start. Parents and carers can see exactly what we save on
+        the &lt;Link to="/privacy">Privacy&lt;/Link> page.
+      &lt;/p>
+
+      &lt;h2>How does Zeus answer?&lt;/h2>
+      &lt;p>
+        Almost everything Zeus says was written by our team. The website works out what you&amp;apos;re asking about,
+        picks a reply in Zeus&amp;apos;s voice and remembers where the conversation has got to, so your choices change
+        where it goes next.
+      &lt;/p>
+      &lt;p>
+        Sometimes Zeus won&amp;apos;t know the answer. He may then offer to &amp;quot;consult a power even mightier than
+        myself&amp;quot;. Only if you say yes, an AI service helps write his reply. If you say no, nothing is sent
+        anywhere. The &lt;Link to="/privacy">Privacy&lt;/Link> page explains what it gets.
+      &lt;/p>
+
+      &lt;h2>About the myths&lt;/h2>
+      &lt;p>
+        The Greek myths were told and retold for hundreds of years, so most stories have more than one version.
+        We use well-known versions and keep them simple. If a story catches your interest, books and museums are a
+        great place to find out more.
+      &lt;/p>
+
+      &lt;h2>Who made it?&lt;/h2>
+      &lt;p>
+        A team of four students made The Descent for the Software Engineering course at Bournemouth University in
+        2026. It&amp;apos;s coursework, not a business: there are no ads and nothing to buy, and the site may be taken
+        down once it has been marked.
+      &lt;/p>
+    &lt;/InfoPage>
+  );
+}
+
+export default About;
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Modules</h3><ul><li><a href="module-backend_db.html">backend/db</a></li><li><a href="module-backend_dbquery.html">backend/dbquery</a></li><li><a href="module-backend_routes_user.html">backend/routes/user</a></li><li><a href="module-frontend_src_App.html">frontend/src/App</a></li><li><a href="module-frontend_src_main.html">frontend/src/main</a></li><li><a href="module-frontend_src_routes_About.html">frontend/src/routes/About</a></li><li><a href="module-frontend_src_routes_Chat.html">frontend/src/routes/Chat</a></li><li><a href="module-frontend_src_routes_ForgotPassword.html">frontend/src/routes/ForgotPassword</a></li><li><a href="module-frontend_src_routes_Home.html">frontend/src/routes/Home</a></li><li><a href="module-frontend_src_routes_Login.html">frontend/src/routes/Login</a></li><li><a href="module-frontend_src_routes_NotFound.html">frontend/src/routes/NotFound</a></li><li><a href="module-frontend_src_routes_Privacy.html">frontend/src/routes/Privacy</a></li><li><a href="module-frontend_src_routes_Profile.html">frontend/src/routes/Profile</a></li><li><a href="module-frontend_src_routes_Quiz.html">frontend/src/routes/Quiz</a></li><li><a href="module-frontend_src_routes_Registration.html">frontend/src/routes/Registration</a></li><li><a href="module-frontend_src_routes_ResetPassword.html">frontend/src/routes/ResetPassword</a></li><li><a href="module-frontend_src_routes_Terms.html">frontend/src/routes/Terms</a></li><li><a href="module-frontend_src_sound.html">frontend/src/sound</a></li><li><a href="module-server.html">server</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a> on Sun Dec 13 2026 00:03:18 GMT+0000 (Greenwich Mean Time)
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

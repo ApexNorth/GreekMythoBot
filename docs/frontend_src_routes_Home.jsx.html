@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: frontend/src/routes/Home.jsx</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: frontend/src/routes/Home.jsx</h1>
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>/**
+ * @module frontend/src/routes/Home
+ * @description Homepage: an advert for The Descent that anyone can explore without an account (FE-05, FE-37).
+ */
+
+import {Link} from 'react-router-dom';
+import olympusTemples from '../assets/home/olympus-temples.webp';
+import zeus from '../assets/home/zeus.webp';
+import kronos from '../assets/home/kronos.webp';
+import chaos from '../assets/home/chaos.webp';
+import olympusSky from '../assets/home/olympus-sky.webp';
+import olympusMountains from '../assets/home/olympus-mountains.webp';
+import olympusCliffs from '../assets/home/olympus-cliffs.webp';
+import titansRuins from '../assets/home/titans-ruins.webp';
+import primordialsNight from '../assets/home/primordials-night.webp';
+import zeusThunder from '../assets/backgrounds/zeus/zeus-angry-3.webp';
+import zeusHappy from '../assets/home/zeus-mood-happy.webp';
+import zeusNeutral from '../assets/home/zeus-mood-neutral.webp';
+import zeusAnnoyed from '../assets/home/zeus-mood-annoyed.webp';
+import zeusAngry from '../assets/home/zeus-mood-angry.webp';
+import cloudFrame from '../assets/clouds/cloud-frame.webp';
+import cloudLeft from '../assets/clouds/cloud-left.webp';
+import cloudRight from '../assets/clouds/cloud-right.webp';
+import cloudLeftFront from '../assets/clouds/cloud-left-front.webp';
+import cloudRightFront from '../assets/clouds/cloud-right-front.webp';
+import GoldDivider from '../components/GoldDivider.jsx';
+import dividers from '../data/dividers.js';
+import CardCorners from '../components/CardCorners.jsx';
+import {giftPicture} from '../utils/giftPictures.js';
+import {avatars, avatarPicture} from '../data/avatars.js';
+import QuizTeaser from '../components/QuizTeaser.jsx';
+import ComingSoon from '../components/ComingSoon.jsx';
+import './Home.css';
+
+// Round portraits of all 18 gods (the same ones the Profile page uses)
+const godPictures = import.meta.glob('../assets/profile/*.webp', {eager: true, import: 'default'});
+
+// Zeus's four moods, from angry to happy, with the favour each one needs (the same groups as the Profile and the chat)
+const zeusMoods = [
+  {id: 'angry', picture: zeusAngry, word: 'Angry', range: 'Favour 0', text: 'He raises his thunderbolt and won’t talk to you at all.'},
+  {id: 'dislike', picture: zeusAnnoyed, word: 'Dislikes you', range: 'Favour 1 to 33', text: 'Hand on hip, he wags his finger at you.'},
+  {id: 'neutral', picture: zeusNeutral, word: 'Neutral', range: 'Favour 34 to 66', text: 'He explains things calmly, with an open palm.'},
+  {id: 'like', picture: zeusHappy, word: 'Likes you', range: 'Favour 67 to 100', text: 'He opens his arms wide to welcome you.'},
+];
+
+// Zeus's powers, shown as gold badges in Meet Zeus (each with a small outline icon)
+const zeusPowers = [
+  {text: 'King of Mount Olympus', icon: 'M3 18h18M4 18l-1-10 5 4 4-7 4 7 5-4-1 10'},
+  {text: 'Ruler of the sky', icon: 'M7 18a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.5A4 4 0 1 1 17 18z'},
+  {text: 'Master of the thunderbolt', icon: 'M13 2 4 14h7l-1 8 9-12h-7z'},
+];
+
+// Three of the gods who can appear beside Zeus, shown on the "Meet the other gods" card
+const guestGods = ['athena', 'poseidon', 'kronos'];
+
+// Three of Alex's 43 gifts, shown on the "Earn gifts" card
+const showcaseGifts = ['Cut Ruby Ring', 'Illuminated Philosophy Scroll', 'Rare Black Tahitian Pearl'];
+
+// The three ages of the gods under "The world of the myths", each with its own world behind it
+// (same gods and pictures as the god selection page)
+const godEras = [
+  {
+    id: 'olympians',
+    family: 'The Olympians',
+    title: 'Explore Olympus',
+    backgrounds: [olympusSky, olympusMountains, olympusCliffs],
+    god: zeus,
+    godText: 'Zeus holding lightning bolts, with an eagle on his shoulder',
+    story: 'High above the clouds, Zeus and the Olympian gods rule the world from their shining palaces on Mount Olympus. Each one looks after something different, from the sea to wisdom to love.',
+    gods: [
+      {id: 'zeus', name: 'Zeus', role: 'King of the gods'},
+      {id: 'athena', name: 'Athena', role: 'Goddess of wisdom'},
+      {id: 'poseidon', name: 'Poseidon', role: 'God of the sea'},
+      {id: 'aphrodite', name: 'Aphrodite', role: 'Goddess of love'},
+      {id: 'ares', name: 'Ares', role: 'God of war'},
+      {id: 'hermes', name: 'Hermes', role: 'Messenger of the gods'},
+    ],
+    artStyle: 'red-figure pottery',
+  },
+  {
+    id: 'titans',
+    family: 'The Titans',
+    title: 'The age of the Titans',
+    backgrounds: [titansRuins],
+    god: kronos,
+    godText: 'Kronos holding a scythe and an hourglass, with broken chains on his wrists',
+    story: 'Before the Olympians, the giant Titans ruled the world. Their king, Kronos, ruled over a golden age, until his son Zeus rose up and fought him for the throne.',
+    gods: [
+      {id: 'kronos', name: 'Kronos', role: 'King of the Titans'},
+      {id: 'rhea', name: 'Rhea', role: 'Mother of the gods'},
+      {id: 'atlas', name: 'Atlas', role: 'Holds up the sky'},
+      {id: 'prometheus', name: 'Prometheus', role: 'Gave fire to people'},
+      {id: 'hyperion', name: 'Hyperion', role: 'Titan of light'},
+      {id: 'themis', name: 'Themis', role: 'Titan of justice'},
+    ],
+    artStyle: 'black-figure pottery',
+  },
+  {
+    id: 'primordials',
+    family: 'The Primordials',
+    title: 'Where it all began',
+    backgrounds: [primordialsNight],
+    god: chaos,
+    godText: 'Chaos, a swirling figure in purple and gold holding a glowing orb',
+    story: 'Before the gods and the Titans, there was only Chaos. Then came the very first gods: Gaia the Earth, Nyx the Night and Tartarus, the deep, dark pit below the world.',
+    gods: [
+      {id: 'chaos', name: 'Chaos', role: 'The first of all'},
+      {id: 'gaia', name: 'Gaia', role: 'The Earth'},
+      {id: 'nyx', name: 'Nyx', role: 'The Night'},
+      {id: 'ouranos', name: 'Ouranos', role: 'The sky'},
+      {id: 'tartarus', name: 'Tartarus', role: 'The deep, dark pit'},
+      {id: 'chronos', name: 'Chronos', role: 'Time itself'},
+    ],
+    artStyle: 'geometric patterns',
+  },
+];
+
+/**
+ * Homepage: an advert for The Descent that anyone can explore without an account.
+ * It shows what the game is about, and signing up is only needed to actually play.
+ * isLoggedIn swaps the sign-up buttons for ways back into the game.
+ */
+function Home({isLoggedIn = false}){
+  return (
+    &lt;main id="main" className="home-page">
+      {/* Welcome section: Olympus picture with the name, what it is, and where to go next */}
+      &lt;section className="home-hero" aria-labelledby="home-title">
+        {/* alt="" because the picture is only decoration */}
+        &lt;img className="home-hero-picture" src={olympusTemples} alt=""/>
+
+        {/* Clouds that slide apart when the page opens, like after logging in (skipped with "reduce motion") */}
+        &lt;div className="home-hero-clouds" aria-hidden="true">
+          &lt;img className="hero-cloud-frame" src={cloudFrame} alt=""/>
+          &lt;img className="hero-cloud-left" src={cloudLeft} alt=""/>
+          &lt;img className="hero-cloud-right" src={cloudRight} alt=""/>
+          &lt;img className="hero-cloud-left hero-cloud-front" src={cloudLeftFront} alt=""/>
+          &lt;img className="hero-cloud-right hero-cloud-front" src={cloudRightFront} alt=""/>
+        &lt;/div>
+
+        &lt;div className="home-hero-card">
+          &lt;CardCorners/>
+          &lt;h1 id="home-title">The Descent&lt;/h1>
+          &lt;GoldDivider kind="olympians"/>
+          &lt;p className="home-tagline">Chat with Zeus, king of the gods.&lt;/p>
+          &lt;p className="home-intro">
+            Ask Zeus about his life and the famous myths, win his favour, and test what you know
+            about all 18 Greek gods in their quizzes. A fun new way to learn the Greek myths, made for ages 13 and up.
+          &lt;/p>
+          &lt;div className="home-actions">
+            {/* Main button scrolls down to explore; signing up (or, once logged in, Zeus's chat) is the second choice */}
+            &lt;a href="#meet-zeus" className="home-button home-button-main">Explore ↓&lt;/a>
+            {isLoggedIn
+              ? &lt;Link to="/chat/zeus" className="home-button">Chat with Zeus&lt;/Link>
+              : &lt;Link to="/registration" className="home-button">Sign up free&lt;/Link>}
+          &lt;/div>
+        &lt;/div>
+      &lt;/section>
+
+      {/* Meet Zeus: the god you chat with, an example conversation, his moods, and other gods appearing as he talks */}
+      &lt;section id="meet-zeus" className="home-zeus" aria-labelledby="zeus-title">
+        {/* Decoration: faint lightning bolts flashing in the stormy sky behind him */}
+        &lt;div className="zeus-storm" aria-hidden="true">
+          {['one', 'two', 'three'].map((bolt) => (
+            &lt;svg key={bolt} className={`zeus-bolt zeus-bolt-${bolt}`} viewBox="0 0 40 100">&lt;path d="M24 0 6 56h14L12 100 36 38H22z"/>&lt;/svg>
+          ))}
+        &lt;/div>
+
+        &lt;div className="home-section zeus-layout">
+          {/* Zeus, big, with a golden glow behind him */}
+          &lt;div className="zeus-figure">
+            &lt;img
+              className="zeus-intro-picture"
+              src={zeusThunder}
+              alt="Zeus standing on a cloud, raising a crackling thunderbolt above his head"
+              width="683"
+              height="1024"
+              loading="lazy"
+            />
+          &lt;/div>
+
+          &lt;div className="zeus-intro-details">
+            &lt;p className="zeus-eyebrow">King of the gods&lt;/p>
+            &lt;h2 id="zeus-title">Meet Zeus&lt;/h2>
+            &lt;GoldDivider kind="olympians"/>
+            &lt;p className="zeus-lead">Ruler of the sky and thunder, and your guide to the Greek myths.&lt;/p>
+
+            &lt;ul className="zeus-powers" role="list">
+              {zeusPowers.map((power) => (
+                &lt;li key={power.text}>
+                  &lt;svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">&lt;path d={power.icon}/>&lt;/svg>
+                  {power.text}
+                &lt;/li>
+              ))}
+            &lt;/ul>
+
+            {/* An example conversation with the same bubbles as the chat page */}
+            &lt;div className="zeus-example-chat">
+              &lt;p className="chat-bubble chat-bubble-god">&lt;span className="chat-speaker">Zeus&lt;/span>Who dares climb Olympus uninvited?&lt;/p>
+              &lt;p className="chat-bubble chat-bubble-player">&lt;span className="chat-speaker">You&lt;/span>Tell me about Athena!&lt;/p>
+              &lt;p className="chat-bubble chat-bubble-god">&lt;span className="chat-speaker">Zeus&lt;/span>My daughter Athena was born from my own head, fully grown and wearing armour!&lt;/p>
+              &lt;p className="zeus-guest">
+                {/* Decorative: the sentence says what happens */}
+                &lt;img src={godPictures['../assets/profile/athena.webp']} alt="" width="56" height="56" loading="lazy"/>
+                When Zeus talks about another god, their picture appears beside him.
+              &lt;/p>
+            &lt;/div>
+          &lt;/div>
+        &lt;/div>
+      &lt;/section>
+
+      {/* His mood follows your favour: Zeus's four moods side by side, from angry to happy, with a favour scale underneath */}
+      &lt;section className="home-moods" aria-labelledby="moods-title">
+        &lt;div className="home-section">
+          &lt;h2 id="moods-title">His mood follows your favour&lt;/h2>
+          &lt;GoldDivider kind="olympians"/>
+          &lt;p className="home-section-intro">
+            Zeus’s mood depends on how much he likes you, and you can see it in the way he stands while you chat.
+          &lt;/p>
+
+          &lt;ul className="mood-cards" role="list">
+            {zeusMoods.map((mood) => (
+              &lt;li key={mood.id} className={`mood-card mood-card-${mood.id}`}>
+                {/* Decorative: the mood is written underneath */}
+                &lt;div className="mood-picture">
+                  &lt;img src={mood.picture} alt="" width="122" height="220" loading="lazy"/>
+                &lt;/div>
+                &lt;h3>{mood.word}&lt;/h3>
+                &lt;p className="mood-range">{mood.range}&lt;/p>
+                &lt;p>{mood.text}&lt;/p>
+              &lt;/li>
+            ))}
+          &lt;/ul>
+
+          {/* Favour scale from 0 to 100 under the cards (decoration: the ranges are written on each card) */}
+          &lt;div className="mood-scale" aria-hidden="true">
+            &lt;span className="mood-scale-bar">&lt;/span>
+            &lt;span className="mood-scale-labels">&lt;span>0&lt;/span>&lt;span>More favour →&lt;/span>&lt;span>100&lt;/span>&lt;/span>
+          &lt;/div>
+        &lt;/div>
+      &lt;/section>
+
+      {/* The world of the myths: a short intro, then one big screen per age (to learn about, and each god has a quiz) */}
+      &lt;section id="world-of-the-myths" aria-labelledby="gods-title">
+        &lt;div className="home-section">
+          &lt;h2 id="gods-title">The world of the myths&lt;/h2>
+          &lt;GoldDivider kind="titans"/>
+          &lt;p className="home-section-intro">
+            Three ages of the Greek myths, with six gods in each. Zeus can tell you about all of them,
+            and every god has a quiz to take.
+          &lt;/p>
+        &lt;/div>
+
+        {godEras.map((era) => (
+          &lt;article key={era.id} className={`god-era god-era-${era.id}`} aria-labelledby={`${era.id}-title`}>
+            {/* The world behind the god: picture layers, back to front (decoration only) */}
+            {era.backgrounds.map((picture) => (
+              &lt;img key={picture} className="god-era-background" src={picture} alt="" loading="lazy"/>
+            ))}
+
+            &lt;img className="god-era-god" src={era.god} alt={era.godText} width="560" height="840" loading="lazy"/>
+
+            &lt;div className="god-era-card">
+              &lt;CardCorners/>
+              &lt;p className="god-era-family">{era.family}&lt;/p>
+              &lt;h3 id={`${era.id}-title`}>{era.title}&lt;/h3>
+              &lt;img className="god-era-divider" src={dividers[era.id]} alt="" width="220" height="25" loading="lazy"/>
+              &lt;p>{era.story}&lt;/p>
+              {/* Every god in this age: portrait, name and what they're the god of */}
+              &lt;ul className="god-era-gods" role="list">
+                {era.gods.map((god) => (
+                  &lt;li key={god.id}>
+                    &lt;img src={godPictures[`../assets/profile/${god.id}.webp`]} alt="" width="56" height="56" loading="lazy"/>
+                    &lt;span>
+                      &lt;strong>{god.name}&lt;/strong>
+                      {god.role}
+                    &lt;/span>
+                  &lt;/li>
+                ))}
+              &lt;/ul>
+              &lt;p className="god-era-quizzes">{era.gods.length} gods, {era.gods.length} quizzes to take&lt;/p>
+              &lt;p className="god-era-style">Art style: {era.artStyle}&lt;/p>
+            &lt;/div>
+          &lt;/article>
+        ))}
+      &lt;/section>
+
+      {/* What you can do: describes the game's features (an advert only, nothing here is clickable) */}
+      &lt;section className="home-features" aria-labelledby="features-title">
+        &lt;div className="home-section">
+          &lt;h2 id="features-title">What you can do&lt;/h2>
+          &lt;GoldDivider kind="primordials"/>
+          &lt;p className="home-section-intro">
+            Chat with Zeus, learn about every god, and collect gifts for the king of Olympus.
+          &lt;/p>
+
+          &lt;div className="feature-cards">
+            &lt;article className="feature-card">
+              {/* Little example chat; aria-hidden so screen readers only read the real text below */}
+              &lt;div className="feature-picture feature-chat" aria-hidden="true">
+                &lt;p className="chat-bubble chat-bubble-god">Who dares to climb Mount Olympus?&lt;/p>
+                &lt;p className="chat-bubble chat-bubble-player">It's me! Why do you throw lightning?&lt;/p>
+              &lt;/div>
+              &lt;h3>Talk to Zeus&lt;/h3>
+              &lt;p>Ask him about his life, his powers and his famous myths. He answers in his own way, and his mood shows how much he likes you.&lt;/p>
+            &lt;/article>
+
+            &lt;article className="feature-card">
+              &lt;div className="feature-picture feature-gifts" aria-hidden="true">
+                {showcaseGifts.map((name) => (
+                  &lt;img key={name} src={giftPicture(name)} alt="" width="84" height="84" loading="lazy"/>
+                ))}
+              &lt;/div>
+              &lt;h3>Earn gifts&lt;/h3>
+              &lt;p>Ruby rings, ancient scrolls, rare pearls... Score 3 out of 4 in any god&amp;apos;s quiz to earn one of 43 gifts. Collect them on your Profile and offer them to Zeus.&lt;/p>
+            &lt;/article>
+
+            &lt;article className="feature-card">
+              &lt;div className="feature-picture feature-favour" aria-hidden="true">
+                &lt;img src={giftPicture('Gilded Laurel Wreath')} alt="" width="84" height="84" loading="lazy"/>
+                &lt;div className="favour-meter">
+                  &lt;span className="favour-meter-label">Zeus's favour&lt;/span>
+                  &lt;span className="favour-meter-bar">&lt;span className="favour-meter-fill">&lt;/span>&lt;/span>
+                &lt;/div>
+              &lt;/div>
+              &lt;h3>Win Zeus&amp;apos;s favour&lt;/h3>
+              &lt;p>Your friendship with Zeus grows with what you say and the gifts you give him. Annoy him too much and he&amp;apos;ll stop talking to you!&lt;/p>
+            &lt;/article>
+
+            &lt;article className="feature-card">
+              {/* Example quiz question with the right answer ticked */}
+              &lt;div className="feature-picture feature-quiz" aria-hidden="true">
+                &lt;p className="quiz-example-question">What is Zeus the god of?&lt;/p>
+                &lt;p className="quiz-example-choice">The sea&lt;/p>
+                &lt;p className="quiz-example-choice quiz-example-right">✓ The sky and thunder&lt;/p>
+                &lt;p className="quiz-example-choice">The Underworld&lt;/p>
+              &lt;/div>
+              &lt;h3>Take 18 quizzes&lt;/h3>
+              &lt;p>All 18 gods have a short quiz about their myths. Get 3 out of 4 in any quiz to earn a gift for Zeus.&lt;/p>
+            &lt;/article>
+
+            &lt;article className="feature-card">
+              &lt;div className="feature-picture feature-companions" aria-hidden="true">
+                {avatars.map((avatar) => (
+                  &lt;img key={avatar.id} src={avatarPicture(avatar.id)} alt="" width="60" height="60" loading="lazy"/>
+                ))}
+              &lt;/div>
+              &lt;h3>Choose your companion&lt;/h3>
+              &lt;p>Pick your profile picture: an owl, a pegasus, a Cerberus pup, a dolphin, a hero's helmet or a phoenix. No photos needed.&lt;/p>
+            &lt;/article>
+
+            &lt;article className="feature-card">
+              &lt;div className="feature-picture feature-guests" aria-hidden="true">
+                {guestGods.map((id) => (
+                  &lt;img key={id} src={godPictures[`../assets/profile/${id}.webp`]} alt="" width="72" height="72" loading="lazy"/>
+                ))}
+              &lt;/div>
+              &lt;h3>Meet the other gods&lt;/h3>
+              &lt;p>When Zeus tells you about another god, they appear beside him. Your Profile keeps track of every god you&amp;apos;ve met.&lt;/p>
+            &lt;/article>
+          &lt;/div>
+
+          {/* What we plan next, so visitors know the other gods are on the way */}
+          &lt;ComingSoon
+            title="More gods to talk to"
+            gods={['athena', 'poseidon', 'aphrodite', 'hermes', 'kronos', 'gaia']}
+            now="Zeus is the only god you can chat with. Some of the other gods appear beside him when he talks about them, and all 18 gods have a quiz."
+          />
+        &lt;/div>
+      &lt;/section>
+
+      {/* Can you answer this? One real quiz question to try, so visitors can play before signing up */}
+      &lt;section className="home-section home-try" aria-labelledby="try-title">
+        &lt;h2 id="try-title">Can you answer this?&lt;/h2>
+        &lt;GoldDivider kind="olympians"/>
+        &lt;p className="home-section-intro">
+          Here's a question from one of the gods' quizzes. Have a go, no account needed.
+        &lt;/p>
+        &lt;QuizTeaser/>
+      &lt;/section>
+
+      {/* For parents: what the game is, who it's for and what we ask for (NFR-13) */}
+      &lt;section className="home-section home-parents" aria-labelledby="parents-title">
+        &lt;h2 id="parents-title">For parents and carers&lt;/h2>
+        &lt;GoldDivider kind="titans"/>
+        &lt;p className="home-section-intro">
+          The Descent is a learning game about Greek mythology. Players chat with Zeus, king of
+          the Greek gods, and learn about the other gods through his stories and short quizzes.
+        &lt;/p>
+        {/* role="list" keeps it a list for screen readers in Safari (the bullets are hidden) */}
+        &lt;ul className="parent-points" role="list">
+          &lt;li>
+            &lt;strong>Ages 13 and up.&lt;/strong> Everyone gives their date of birth when they sign up,
+            and younger children can't create an account.
+          &lt;/li>
+          &lt;li>
+            &lt;strong>Only what we need.&lt;/strong> We ask for an email, a username, a date of birth and
+            a password. Nothing else.
+          &lt;/li>
+          &lt;li>
+            &lt;strong>Real myths, made simple.&lt;/strong> Players learn the stories of the Greek gods by
+            asking questions, instead of reading long pages of text.
+          &lt;/li>
+        &lt;/ul>
+      &lt;/section>
+
+      {/* Begin your descent: the one big sign-up push at the very end (logged in: back into the game) */}
+      &lt;section className="home-signup" aria-labelledby="signup-title">
+        {isLoggedIn ? (
+          &lt;div className="home-section">
+            &lt;h2 id="signup-title">Your descent continues&lt;/h2>
+            &lt;GoldDivider kind="primordials"/>
+            &lt;p className="home-section-intro">
+              Zeus is waiting for you. Carry on your conversation, or meet the other gods in the Pantheon.
+            &lt;/p>
+            &lt;Link to="/chat/zeus" className="home-button home-button-signup">Chat with Zeus&lt;/Link>
+            &lt;p className="home-login">
+              Or &lt;Link to="/travel">visit the Pantheon&lt;/Link>
+            &lt;/p>
+          &lt;/div>
+        ) : (
+          &lt;div className="home-section">
+            &lt;h2 id="signup-title">Begin your descent&lt;/h2>
+            &lt;GoldDivider kind="primordials"/>
+            &lt;p className="home-section-intro">
+              Zeus is waiting. Create a free account to start chatting with him.
+            &lt;/p>
+            &lt;Link to="/registration" className="home-button home-button-signup">Create your free account&lt;/Link>
+            &lt;p className="home-login">
+              Already have one? &lt;Link to="/login">Log in&lt;/Link>
+            &lt;/p>
+          &lt;/div>
+        )}
+      &lt;/section>
+    &lt;/main>
+  );
+}
+
+export default Home;
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Modules</h3><ul><li><a href="module-backend_db.html">backend/db</a></li><li><a href="module-backend_dbquery.html">backend/dbquery</a></li><li><a href="module-backend_routes_user.html">backend/routes/user</a></li><li><a href="module-frontend_src_App.html">frontend/src/App</a></li><li><a href="module-frontend_src_main.html">frontend/src/main</a></li><li><a href="module-frontend_src_routes_About.html">frontend/src/routes/About</a></li><li><a href="module-frontend_src_routes_Chat.html">frontend/src/routes/Chat</a></li><li><a href="module-frontend_src_routes_ForgotPassword.html">frontend/src/routes/ForgotPassword</a></li><li><a href="module-frontend_src_routes_Home.html">frontend/src/routes/Home</a></li><li><a href="module-frontend_src_routes_Login.html">frontend/src/routes/Login</a></li><li><a href="module-frontend_src_routes_NotFound.html">frontend/src/routes/NotFound</a></li><li><a href="module-frontend_src_routes_Privacy.html">frontend/src/routes/Privacy</a></li><li><a href="module-frontend_src_routes_Profile.html">frontend/src/routes/Profile</a></li><li><a href="module-frontend_src_routes_Quiz.html">frontend/src/routes/Quiz</a></li><li><a href="module-frontend_src_routes_Registration.html">frontend/src/routes/Registration</a></li><li><a href="module-frontend_src_routes_ResetPassword.html">frontend/src/routes/ResetPassword</a></li><li><a href="module-frontend_src_routes_Terms.html">frontend/src/routes/Terms</a></li><li><a href="module-frontend_src_sound.html">frontend/src/sound</a></li><li><a href="module-server.html">server</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a> on Sun Dec 13 2026 00:03:18 GMT+0000 (Greenwich Mean Time)
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

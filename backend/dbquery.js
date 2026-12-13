@@ -1,3 +1,8 @@
+/**
+ * @module backend/dbquery
+ * @description Endpoints for inserting and retrieveing data from the database.
+ */
+
 /** Helper function to query database When passing data into these functions they MUST be in the correct order with the EXACT same name.
 So if URLSearchParams state {email, password} this is the order and names you must use. */
 

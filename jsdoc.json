@@ -1,0 +1,10 @@
+{
+  "source": {
+    "include": ["frontend/src", "frontend/src/routes", "server.js", "backend", "backend/routes"]
+  },
+  "plugins": ["plugins/markdown"],
+  "opts": {
+    "destination": "./docs",
+    "readme": "./README.md"
+  }
+}

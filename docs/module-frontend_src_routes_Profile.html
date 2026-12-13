@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Module: frontend/src/routes/Profile</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Module: frontend/src/routes/Profile</h1>
+
+    
+
+
+
+
+<section>
+
+<header>
+    
+        
+            
+        
+    
+</header>
+
+<article>
+    <div class="container-overview">
+    
+        
+            <div class="description"><p>Profile page: Zeus's favour, the other gods, the player's gifts, profile picture, log out and delete account (FE-31, FE-32).</p></div>
+        
+
+        
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="frontend_src_routes_Profile.jsx.html">frontend/src/routes/Profile.jsx</a>, <a href="frontend_src_routes_Profile.jsx.html#line1">line 1</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+    
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+        <h3 class="subsection-title">Methods</h3>
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="~AvatarPicker"><span class="type-signature">(inner) </span>AvatarPicker<span class="signature">()</span><span class="type-signature"></span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    <p>Lets the player pick one of the 6 profile pictures. Escape or Cancel closes it without saving.</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="frontend_src_routes_Profile.jsx.html">frontend/src/routes/Profile.jsx</a>, <a href="frontend_src_routes_Profile.jsx.html#line125">line 125</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="~FeatherIcon"><span class="type-signature">(inner) </span>FeatherIcon<span class="signature">()</span><span class="type-signature"></span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    <p>The feather icon from the wireframe, shown next to how a god feels about you.</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="frontend_src_routes_Profile.jsx.html">frontend/src/routes/Profile.jsx</a>, <a href="frontend_src_routes_Profile.jsx.html#line173">line 173</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="~GiftInfo"><span class="type-signature">(inner) </span>GiftInfo<span class="signature">()</span><span class="type-signature"></span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    <p>What the info box says about a gift: what it is, what offering it to Zeus does, and how you got it.
+zeusGroup is the gift group Zeus likes (null if it couldn't be loaded).</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="frontend_src_routes_Profile.jsx.html">frontend/src/routes/Profile.jsx</a>, <a href="frontend_src_routes_Profile.jsx.html#line78">line 78</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="~GiftItem"><span class="type-signature">(inner) </span>GiftItem<span class="signature">()</span><span class="type-signature"></span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    <p>One gift: its picture (or a gift box icon if we have no art for it), name and type. Hover, Tab or tap for more.</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="frontend_src_routes_Profile.jsx.html">frontend/src/routes/Profile.jsx</a>, <a href="frontend_src_routes_Profile.jsx.html#line101">line 101</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="~GodStatus"><span class="type-signature">(inner) </span>GodStatus<span class="signature">()</span><span class="type-signature"></span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    <p>One of the other gods: picture, name and whether you've met them in Zeus's chat.
+isMet is null when the server doesn't say yet, so nothing is shown.
+TODO BACKEND: the best quiz score can go here once the server saves it.</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="frontend_src_routes_Profile.jsx.html">frontend/src/routes/Profile.jsx</a>, <a href="frontend_src_routes_Profile.jsx.html#line211">line 211</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="~Profile"><span class="type-signature">(inner) </span>Profile<span class="signature">()</span><span class="type-signature"></span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    <p>Profile page: shows the logged-in player's name, how they're getting on with the gods
+and their gifts (FE-31, FE-32). onLogout runs when Log out is clicked (FE-04).
+onAvatarChange tells the navbar which profile picture to show.</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="frontend_src_routes_Profile.jsx.html">frontend/src/routes/Profile.jsx</a>, <a href="frontend_src_routes_Profile.jsx.html#line252">line 252</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="~ZeusCard"><span class="type-signature">(inner) </span>ZeusCard<span class="signature">()</span><span class="type-signature"></span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    <p>Zeus's card: the pose that matches how he feels about the player, the mood in words and his favour out of 100.</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="frontend_src_routes_Profile.jsx.html">frontend/src/routes/Profile.jsx</a>, <a href="frontend_src_routes_Profile.jsx.html#line182">line 182</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="~doNothing"><span class="type-signature">(inner) </span>doNothing<span class="signature">()</span><span class="type-signature"></span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    <p>Used when no onAvatarChange is passed (one shared function, so the page doesn't keep reloading).</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="frontend_src_routes_Profile.jsx.html">frontend/src/routes/Profile.jsx</a>, <a href="frontend_src_routes_Profile.jsx.html#line245">line 245</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="~loadProfile"><span class="type-signature">(async, inner) </span>loadProfile<span class="signature">()</span><span class="type-signature"></span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    <p>Asks the server for the logged-in player's profile. The server replies with
+{ok: true, username, avatar (a number, 0 = owl), relationships: [{godName, favor}], gifts: [{giftName, groupName}]}.
+Throws an error if the server can't be reached.</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="frontend_src_routes_Profile.jsx.html">frontend/src/routes/Profile.jsx</a>, <a href="frontend_src_routes_Profile.jsx.html#line41">line 41</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="~loadZeusGiftGroup"><span class="type-signature">(async, inner) </span>loadZeusGiftGroup<span class="signature">()</span><span class="type-signature"></span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    <p>Asks the server which gift group Zeus likes (Alex's route replies [{..., groupName}]). Returns the name or null.</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="frontend_src_routes_Profile.jsx.html">frontend/src/routes/Profile.jsx</a>, <a href="frontend_src_routes_Profile.jsx.html#line66">line 66</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="~savePicture"><span class="type-signature">(async, inner) </span>savePicture<span class="signature">()</span><span class="type-signature"></span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    <p>Saves the player's new profile picture. avatar is the picture's number (0-5), as the database stores it.
+Alex's route replies {updated: true, userID, avatar} or {updated: false, error}.</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="frontend_src_routes_Profile.jsx.html">frontend/src/routes/Profile.jsx</a>, <a href="frontend_src_routes_Profile.jsx.html#line54">line 54</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+    
+
+    
+
+    
+</article>
+
+</section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Modules</h3><ul><li><a href="module-backend_db.html">backend/db</a></li><li><a href="module-backend_dbquery.html">backend/dbquery</a></li><li><a href="module-backend_routes_user.html">backend/routes/user</a></li><li><a href="module-frontend_src_App.html">frontend/src/App</a></li><li><a href="module-frontend_src_main.html">frontend/src/main</a></li><li><a href="module-frontend_src_routes_About.html">frontend/src/routes/About</a></li><li><a href="module-frontend_src_routes_Chat.html">frontend/src/routes/Chat</a></li><li><a href="module-frontend_src_routes_ForgotPassword.html">frontend/src/routes/ForgotPassword</a></li><li><a href="module-frontend_src_routes_Home.html">frontend/src/routes/Home</a></li><li><a href="module-frontend_src_routes_Login.html">frontend/src/routes/Login</a></li><li><a href="module-frontend_src_routes_NotFound.html">frontend/src/routes/NotFound</a></li><li><a href="module-frontend_src_routes_Privacy.html">frontend/src/routes/Privacy</a></li><li><a href="module-frontend_src_routes_Profile.html">frontend/src/routes/Profile</a></li><li><a href="module-frontend_src_routes_Quiz.html">frontend/src/routes/Quiz</a></li><li><a href="module-frontend_src_routes_Registration.html">frontend/src/routes/Registration</a></li><li><a href="module-frontend_src_routes_ResetPassword.html">frontend/src/routes/ResetPassword</a></li><li><a href="module-frontend_src_routes_Terms.html">frontend/src/routes/Terms</a></li><li><a href="module-frontend_src_sound.html">frontend/src/sound</a></li><li><a href="module-server.html">server</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a> on Sun Dec 13 2026 00:03:18 GMT+0000 (Greenwich Mean Time)
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

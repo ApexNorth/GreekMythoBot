@@ -1,4 +1,7 @@
-/** Contains all the SQL queries */
+/**
+ * @module backend/db
+ * @description Contains all the SQL queries for the database.
+ */
 
 const path = require('path');
 const Database = require('better-sqlite3');

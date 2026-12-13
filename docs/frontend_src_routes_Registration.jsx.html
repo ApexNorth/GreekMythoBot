@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: frontend/src/routes/Registration.jsx</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: frontend/src/routes/Registration.jsx</h1>
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>/**
+ * @module frontend/src/routes/Registration
+ * @description Register page: email, username, date of birth, password, captcha and Terms (FE-01, FE-34, FE-35).
+ */
+
+import {useState} from 'react';
+import {Link, useNavigate} from 'react-router-dom';
+import SingleInput from '../components/SingleInput.jsx';
+import CloudGate from '../components/CloudGate.jsx';
+import FormCard from '../components/FormCard.jsx';
+import {checkEmail, checkNewPassword, checkConfirmPassword, checkUsername, checkDateOfBirth, checkCaptcha, todayAsText} from '../utils/checks.js';
+import './Registration.css';
+import {addUser} from '../../../backend/dbquery.js';
+
+// TODO BACKEND: GET /api/captcha should give us the captcha. Fake code until then.
+/** Makes a random 6-letter captcha code (capital and small letters). */
+function generateCaptcha(){
+  let code = '';
+  const lowerAlphabet = Array.from({ length: 26 }, (_, i) => String.fromCharCode(97 + i));
+  const upperAlphabet = Array.from({ length: 26 }, (_, i) => String.fromCharCode(65 + i));
+
+  const fullAlphabet = [...lowerAlphabet, ...upperAlphabet];
+
+  for (let i = 0; i &lt; 6; ++i){
+    switch (Math.floor(Math.random() * 2)){
+      case 0:
+        code += fullAlphabet[Math.floor(Math.random() * fullAlphabet.length)];
+        break;
+      case 1:
+        code += Math.floor(Math.random() * 10).toString();
+        break;
+    }
+  }
+  
+  return code;
+}
+
+const captchaCode = generateCaptcha();
+
+/**
+ * Sends the new account to the server. The server replies with
+ */
+async function sendRegistration(details){
+  return await addUser(details)
+}
+
+
+/** Registration page: the form a new user fills in to create an account. onLogin runs when it works. */
+function Registration({onLogin = () => {}}){
+  const [email, setEmail] = useState('');
+  const [username, setUsername] = useState('');
+  const [dateOfBirth, setDateOfBirth] = useState('');
+  const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [captcha, setCaptcha] = useState('');
+  const [agreed, setAgreed] = useState(false);
+  const [errors, setErrors] = useState({});
+  const [message, setMessage] = useState('');
+  const [isOpen, setIsOpen] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  const navigate = useNavigate();
+
+  // Runs when Register is clicked (or Enter is pressed): checks every field and shows any problems.
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const newErrors = {
+      email: checkEmail(email),
+      username: checkUsername(username),
+      'date-of-birth': checkDateOfBirth(dateOfBirth),
+      password: checkNewPassword(password),
+      'confirm-password': checkConfirmPassword(password, confirmPassword),
+      captcha: checkCaptcha(captcha),
+      terms: agreed ? '' : 'Please tick the box to agree before you register.',
+    };
+    setErrors(newErrors);
+
+    // Find the first field with a problem and move the cursor there
+    const firstProblem = Object.keys(newErrors).find((field) => newErrors[field] !== '');
+    if (firstProblem){
+      setMessage('Please fix the problems shown above.');
+      document.getElementById(firstProblem).focus();
+      return;
+    }
+
+    // Send to the server, then open the clouds or show what went wrong
+    setMessage('');
+    setIsSending(true);
+    try {
+      const reply = await sendRegistration({ email, username, dateOfBirth, password, date: todayAsText() });
+      if (reply) {
+        setIsOpen(true);
+        onLogin(reply);
+        // Navigate to god selection after the cloud animation
+        const waitTime = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1000 : 3000;
+        setTimeout(() => navigate('/travel'), waitTime);
+      } else if (captcha != captchaCode) {
+        setErrors({ captcha: "That code isn't right. Check it and try again." });
+        document.getElementById('captcha')?.focus();
+      } else {
+        setErrors({ email: 'That email already has an account. Try logging in instead.' });
+        document.getElementById('email')?.focus();
+      }
+    } catch (error) {
+      console.error("Registration request failed:", error);
+      setMessage("We can't reach the server right now. Please try again in a moment.");
+    } finally {
+      setIsSending(false);
+    }
+  };
+
+  return (
+    &lt;CloudGate isOpen={isOpen} openMessage={`Welcome, ${username}!`}>
+      {/* Registration form: same fields and order as the Figma wireframe */}
+      &lt;FormCard title="Register" onSubmit={handleSubmit}>
+        &lt;SingleInput id="email" label="Email" type="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} error={errors.email}/>
+        &lt;SingleInput id="username" label="Username" placeholder="Pick a name the gods will call you" value={username} onChange={(e) => setUsername(e.target.value)} error={errors.username}/>
+        &lt;SingleInput id="date-of-birth" label="Date of birth" type="date" max={todayAsText()} value={dateOfBirth} onChange={(e) => setDateOfBirth(e.target.value)} error={errors['date-of-birth']}/>
+        &lt;SingleInput id="password" label="Password" type="password" placeholder="8+ characters, A-Z, a-z and a symbol" value={password} onChange={(e) => setPassword(e.target.value)} error={errors.password}/>
+        &lt;SingleInput id="confirm-password" label="Confirm password" type="password" placeholder="Type your password again" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} error={errors['confirm-password']}/>
+
+        {/* Captcha: shows the code to copy. Becomes an image from the backend later. */}
+        &lt;p className="captcha-code">Captcha code: &lt;strong>{captchaCode}&lt;/strong>&lt;/p>
+        &lt;SingleInput id="captcha" label="Enter captcha" placeholder="Type the code above" value={captcha} onChange={(e) => setCaptcha(e.target.value)} error={errors.captcha}/>
+
+        &lt;div className="terms">
+          &lt;input id="terms" type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)}
+            aria-invalid={errors.terms ? 'true' : 'false'} aria-describedby={errors.terms ? 'terms-error' : undefined}/>
+          {/* The links open in a new tab, so nothing typed in the form is lost */}
+          &lt;label htmlFor="terms">
+            I agree to the &lt;Link to="/terms" target="_blank" rel="noopener noreferrer">Terms&lt;span className="new-tab-note"> (opens in a new tab)&lt;/span>&lt;/Link> and
+            the &lt;Link to="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy&lt;span className="new-tab-note"> (opens in a new tab)&lt;/span>&lt;/Link>
+          &lt;/label>
+        &lt;/div>
+        {errors.terms &amp;&amp; &lt;p id="terms-error" className="input-error terms-error">{errors.terms}&lt;/p>}
+
+        &lt;button type="submit" disabled={isSending}>{isSending ? 'Registering...' : 'Register'}&lt;/button>
+
+        {message &amp;&amp; &lt;p className="form-message" role="alert">{message}&lt;/p>}
+
+        &lt;p className="form-switch">Already have an account? &lt;Link to="/login">Log in&lt;/Link>&lt;/p>
+      &lt;/FormCard>
+    &lt;/CloudGate>
+  );
+}
+
+export default Registration;
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Modules</h3><ul><li><a href="module-backend_db.html">backend/db</a></li><li><a href="module-backend_dbquery.html">backend/dbquery</a></li><li><a href="module-backend_routes_user.html">backend/routes/user</a></li><li><a href="module-frontend_src_App.html">frontend/src/App</a></li><li><a href="module-frontend_src_main.html">frontend/src/main</a></li><li><a href="module-frontend_src_routes_About.html">frontend/src/routes/About</a></li><li><a href="module-frontend_src_routes_Chat.html">frontend/src/routes/Chat</a></li><li><a href="module-frontend_src_routes_ForgotPassword.html">frontend/src/routes/ForgotPassword</a></li><li><a href="module-frontend_src_routes_Home.html">frontend/src/routes/Home</a></li><li><a href="module-frontend_src_routes_Login.html">frontend/src/routes/Login</a></li><li><a href="module-frontend_src_routes_NotFound.html">frontend/src/routes/NotFound</a></li><li><a href="module-frontend_src_routes_Privacy.html">frontend/src/routes/Privacy</a></li><li><a href="module-frontend_src_routes_Profile.html">frontend/src/routes/Profile</a></li><li><a href="module-frontend_src_routes_Quiz.html">frontend/src/routes/Quiz</a></li><li><a href="module-frontend_src_routes_Registration.html">frontend/src/routes/Registration</a></li><li><a href="module-frontend_src_routes_ResetPassword.html">frontend/src/routes/ResetPassword</a></li><li><a href="module-frontend_src_routes_Terms.html">frontend/src/routes/Terms</a></li><li><a href="module-frontend_src_sound.html">frontend/src/sound</a></li><li><a href="module-server.html">server</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a> on Sun Dec 13 2026 00:03:18 GMT+0000 (Greenwich Mean Time)
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

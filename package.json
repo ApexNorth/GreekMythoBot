@@ -6,8 +6,9 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node server.js",
-    "dev": "concurrently \"node server.js\" \"npm run dev --prefix frontend\""
-  },
+    "dev": "concurrently \"node server.js\" \"npm run dev --prefix frontend\"",
+    "docs": "jsdoc -c jsdoc.json"  
+},
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ApexNorth/GreekMythoBot.git"
@@ -30,6 +31,7 @@
     "react-router-dom": "^7.18.5"
   },
   "devDependencies": {
-    "concurrently": "^10.0.6"
+    "concurrently": "^10.0.6",
+    "jsdoc": "^4.0.5"
   }
 }

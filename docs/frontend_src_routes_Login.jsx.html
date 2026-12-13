@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JSDoc: Source: frontend/src/routes/Login.jsx</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">Source: frontend/src/routes/Login.jsx</h1>
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>/**
+ * @module frontend/src/routes/Login
+ * @description Log in page: email and password (FE-02).
+ */
+
+import {useState} from 'react';
+import {Link, useNavigate} from 'react-router-dom';
+import SingleInput from '../components/SingleInput.jsx';
+import CloudGate from '../components/CloudGate.jsx';
+import FormCard from '../components/FormCard.jsx';
+import {checkEmail, checkPassword} from '../utils/checks.js';
+import {fetchUser} from '../../../backend/dbquery.js';
+
+/**
+ * Sends the email and password to the server. Returns the player {userID, username, avatar}
+ * if they're right ({} if the server didn't say who it is), or null if they aren't.
+ * Throws an error if the server can't be reached.
+ */
+async function sendLogin(details){
+  const rows = await fetchUser(details);
+  const player = Array.isArray(rows) ? rows[0] : null;
+  if (!player) return null;
+  if (typeof player.userID === 'number') return player;
+  // TODO BACKEND: the login reply should send {userID, username, avatar}; until then it only says {matched: 1}
+  return player.matched == 1 ? {} : null;
+}
+
+/**
+ * Pretend server, only used until the real one is ready. Waits 1 second, then replies.
+ * Any email and password log in, except wrong@example.com (wrong details)
+ * and offline@example.com (server can't be reached).
+ */
+/*
+
+
+/** Login page: the form a player with an account fills in to log in (email + password). onLogin runs when it works. */
+function Login({onLogin = () => {}}){
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [errors, setErrors] = useState({});
+  const [message, setMessage] = useState('');
+  const [username, setUsername] = useState('');
+  const [isOpen, setIsOpen] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  const navigate = useNavigate();
+
+  // Runs when Log in is clicked (or Enter is pressed): checks both boxes, then sends them.
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const newErrors = {
+      email: checkEmail(email),
+      password: checkPassword(password),
+    };
+    setErrors(newErrors);
+
+    // Find the first box with a problem and move the cursor there
+    const firstProblem = Object.keys(newErrors).find((field) => newErrors[field] !== '');
+    if (firstProblem){
+      setMessage('Please fix the problems shown above.');
+      document.getElementById(firstProblem).focus();
+      return;
+    }
+    // Send to the server, then open the clouds or show what went wrong
+    setMessage('');
+    setIsSending(true);
+    try {
+      const player = await sendLogin({email, password});
+      if (player){
+        // Only use the name if the server sent a real piece of text (NFR-12)
+        setUsername(typeof player.username === 'string' ? player.username : '');
+        setIsOpen(true);
+        onLogin(player);
+        // Navigate to god selection after the cloud animation
+        const waitTime = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1000 : 3000;
+        setTimeout(() => navigate('/travel'), waitTime);
+      } else{
+        // Don't say which one was wrong, so nobody can find out which emails have accounts
+        setMessage("That email or password isn't right. Check them and try again.");
+      }
+    } catch {
+      setMessage("We can't reach the server right now. Please try again in a moment.");
+    }
+    setIsSending(false);
+  };
+
+  return (
+    &lt;CloudGate isOpen={isOpen} openMessage={username ? `Welcome back, ${username}!` : 'Welcome back!'}>
+      &lt;FormCard title="Log in" onSubmit={handleSubmit}>
+        &lt;SingleInput id="email" label="Email" type="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} error={errors.email}/>
+        &lt;SingleInput id="password" label="Password" type="password" placeholder="Your password" value={password} onChange={(e) => setPassword(e.target.value)} error={errors.password}/>
+        &lt;p className="forgot-link">&lt;Link to="/forgot-password">Forgot your password?&lt;/Link>&lt;/p>
+
+        &lt;button type="submit" disabled={isSending}>{isSending ? 'Logging in...' : 'Log in'}&lt;/button>
+
+        {message &amp;&amp; &lt;p className="form-message" role="alert">{message}&lt;/p>}
+
+        &lt;p className="form-switch">New here? &lt;Link to="/registration">Create an account&lt;/Link>&lt;/p>
+      &lt;/FormCard>
+    &lt;/CloudGate>
+  );
+}
+
+export default Login;
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Modules</h3><ul><li><a href="module-backend_db.html">backend/db</a></li><li><a href="module-backend_dbquery.html">backend/dbquery</a></li><li><a href="module-backend_routes_user.html">backend/routes/user</a></li><li><a href="module-frontend_src_App.html">frontend/src/App</a></li><li><a href="module-frontend_src_main.html">frontend/src/main</a></li><li><a href="module-frontend_src_routes_About.html">frontend/src/routes/About</a></li><li><a href="module-frontend_src_routes_Chat.html">frontend/src/routes/Chat</a></li><li><a href="module-frontend_src_routes_ForgotPassword.html">frontend/src/routes/ForgotPassword</a></li><li><a href="module-frontend_src_routes_Home.html">frontend/src/routes/Home</a></li><li><a href="module-frontend_src_routes_Login.html">frontend/src/routes/Login</a></li><li><a href="module-frontend_src_routes_NotFound.html">frontend/src/routes/NotFound</a></li><li><a href="module-frontend_src_routes_Privacy.html">frontend/src/routes/Privacy</a></li><li><a href="module-frontend_src_routes_Profile.html">frontend/src/routes/Profile</a></li><li><a href="module-frontend_src_routes_Quiz.html">frontend/src/routes/Quiz</a></li><li><a href="module-frontend_src_routes_Registration.html">frontend/src/routes/Registration</a></li><li><a href="module-frontend_src_routes_ResetPassword.html">frontend/src/routes/ResetPassword</a></li><li><a href="module-frontend_src_routes_Terms.html">frontend/src/routes/Terms</a></li><li><a href="module-frontend_src_sound.html">frontend/src/sound</a></li><li><a href="module-server.html">server</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a> on Sun Dec 13 2026 00:03:18 GMT+0000 (Greenwich Mean Time)
+</footer>
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

@@ -1,3 +1,8 @@
+/**
+ * @module backend/routes/user
+ * @description Contains all user related routes.
+ */
+
 const express = require("express");
 const router = express.Router();
 const {user} = require('../db.js');
