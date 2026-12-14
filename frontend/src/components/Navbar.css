@@ -108,6 +108,32 @@
   border-radius: 999px;
 }
 
+/* Backend connection status */
+.server-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: #f8eddb;
+  white-space: nowrap;
+}
+
+.server-status-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #e9c56b;
+}
+
+.server-status.online .server-status-dot {
+  background: #6acb8b;
+}
+
+.server-status.offline .server-status-dot {
+  background: #ef6464;
+}
+
 /* Mobile Screens: smaller gaps so everything fits on one line at 360px */
 @media (max-width: 600px) {
   .navbar {
@@ -129,6 +155,9 @@
 
   .navbar-icon {
     padding: 0;
+  }
+  .server-status {
+    display: none;
   }
 }
 
