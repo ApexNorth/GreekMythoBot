@@ -9,6 +9,24 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 14 December 2026: Browser compatibility tests (George)
+
+**Added**
+- Tests B1-B10 in `Documentation/testing/frontEndTesting/testing-log.md`: every public page (computer
+  and phone size) and the whole journey (sign up, Gods page, a quiz, a god's page, chat with Zeus,
+  Profile, log out) run in Google Chrome and in Safari's engine (WebKit), on `main` with the real
+  server. Until now the log only used Chrome, and the marking asks whether the site works for
+  everyone. All 10 passed in both browsers, with no errors.
+- Three side-by-side screenshots of Chrome and Safari (`screenshots/browsers-*.jpg`). They look the
+  same apart from Safari's own style for the empty date box and the quiz answer circles.
+- Notes on Firefox (wouldn't start on our test Mac, so it's still to check by hand) and Internet
+  Explorer (retired by Microsoft in 2022 and not supported by React 19 or Vite 8).
+
+**Changed**
+- The summary now shows 215 browser tests, 214 passed. The requirements coverage table lists the new
+  tests, which makes 61 of 69 requirements covered (quick checks of Nora's god cards and god pages,
+  FE-08 and FE-40). "What we haven't tested yet" now asks for a Firefox check and a real iPhone.
+
 ## 12 December 2026: JSDoc module headers for the front end (George)
 
 **Added**
