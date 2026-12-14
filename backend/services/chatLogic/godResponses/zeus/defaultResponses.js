@@ -563,23 +563,23 @@ const defaultResponses = {
     question: {
         low: {
             message: [
-                "Ask me about the gods, Titans or Primordials, mortal. You may also ask about my powers, family, history, battles or achievements. Or ask whatever else comes to mind.",
+                "Ask me about the Gods mortal. You may also ask about my powers, family, history, battles or achievements. Or ask whatever else comes to mind.",
                 "Choose a subject, mortal. I can speak of the gods, Titans and Primordials, or tell you of my birth, siblings, children, allies and enemies. Ask whatever you wish.",
                 "Ask me about the gods, Titans or Primordials. Perhaps my domain, home, weaknesses, sacred symbols or worship interest you. Or choose a subject of your own."
             ]
         },
         medium: {
             message: [
-                "There is much to learn from the King of Olympus! Ask me about the gods, Titans or Primordials, my family, powers, greatest battles, achievements or legendary heroes. Or ask anything else that comes to mind!",
-                "Allow me to guide you, mortal. Ask me about the gods, Titans or Primordials. Perhaps my birth, marriage, children, siblings, allies or enemies interest you? Feel free to ask whatever you wish.",
-                "Ask me about the gods, Titans or Primordials, mortal. You may also explore my domain, home, sacred symbols, worship, hobbies, favourite food or favourite animal. Or choose any other subject that interests you!"
+                "There is much to learn from the King of Olympus! Ask me about the Gods, my family, powers, greatest battles, achievements or legendary heroes. Or ask anything else that comes to mind!",
+                "Allow me to guide you, mortal. Ask me about the Gods, perhaps my birth, marriage, children, siblings, allies or enemies interest you? Feel free to ask whatever you wish.",
+                "Ask me about the Gods, mortal. You may also explore my domain, home, sacred symbols, worship, hobbies, favourite food or favourite animal. Or choose any other subject that interests you!"
             ]
         },
         high: {
             message: [
-                "Ah, a curious mortal! Ask me about the gods, Titans or Primordials, my family, powers, greatest battles, achievements or legendary heroes. Whatever else sparks your curiosity, do not hesitate to ask!",
-                "Your thirst for knowledge delights me, young mortal! Ask me about the gods, Titans or Primordials, my birth, marriage, children, siblings, allies or enemies. Or ask anything else your curious mind can conjure!",
-                "Where shall we begin, young mortal? Ask me about the gods, Titans or Primordials, my home, sacred symbols, worship, hobbies, favourite food or favourite animal. You may even seek my divine advice! Whatever comes to mind, ask away!"
+                "Ah, a curious mortal! Ask me about the Gods, my family, powers, greatest battles, achievements or legendary heroes. Whatever else sparks your curiosity, do not hesitate to ask!",
+                "Your thirst for knowledge delights me, young mortal! Ask me about the Gods, my birth, marriage, children, siblings, allies or enemies. Or ask anything else your curious mind can conjure!",
+                "Where shall we begin, young mortal? Ask me about the Gods, my home, sacred symbols, worship, hobbies, favourite food or favourite animal. You may even seek my divine advice! Whatever comes to mind, ask away!"
             ]
         }
     },

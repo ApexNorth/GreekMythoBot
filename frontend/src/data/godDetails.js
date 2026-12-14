@@ -14,7 +14,7 @@ export const godDetails = {
     era: 'Olympian',
     symbols: 'Thunderbolt, eagle and oak tree',
     lore: 'Zeus was saved from his father Kronos by his mother Rhea. When he grew older, he freed his siblings and led the Olympians to victory against the Titans. He became ruler of Mount Olympus, controlling the skies, thunder and lightning.',
-    openingMessage: "Welcome to Olympus, mortal! Ask me of the Primordials, the mighty Titans, the Gods of Olympus, or anything else that sparks your curiosity.",
+    openingMessage: "Welcome to Olympus, mortal! Ask me of the Primordials, the mighty Titans, the Gods of Olympus, or ask what we may speak of!",
   },
   athena: {
     name: 'Athena',
