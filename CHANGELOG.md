@@ -9,6 +9,21 @@ Headings to use under each date: **Added** (new things), **Changed**
 
 ---
 
+## 14 December 2026: Edge and Firefox tested, and real browser screenshots (George)
+
+**Added**
+- Microsoft Edge 159 and Firefox 162 results for tests B1-B10: every check passed, the same as
+  Chrome and Safari. Firefox couldn't be tested earlier because it had never been opened on the test
+  Mac; once it had, it ran normally.
+- 68 screenshots of real browser windows (`screenshots/browsers/chrome`, `edge`, `firefox` and
+  `safari`): 17 pages in each browser, with the browser's own tabs and address bar showing, so it's
+  clear which browser each one comes from. Two overview pictures put all four side by side, and the
+  testing log has a table linking every screenshot.
+
+**Changed**
+- The browser compatibility section, summary, "What we haven't tested yet" and final summary now
+  cover all four browsers. Firefox is no longer listed as still to test; a real iPhone is.
+
 ## 14 December 2026: Browser compatibility tests (George)
 
 **Added**

@@ -12,7 +12,7 @@ Each test says which requirement it checks (the FE / NFR numbers from
 ## How we test
 
 - **Automated browser tests:** every test is run by a script that opens Chrome (and, for the
-  browser compatibility tests, Safari's engine too) and clicks, types and checks the result
+  browser compatibility tests, Safari's engine, Edge and Firefox too) and clicks, types and checks the result
   the same way a person would. That makes the tests
   quick to repeat after every change.
 - **Unit tests:** small automated tests (Vitest) that check one function at a time, such as
@@ -49,7 +49,7 @@ Each test says which requirement it checks (the FE / NFR numbers from
 | Sound effects | 10 December 2026 | `feature/sounds`, commit `f13baaf` | 16 | 16 | None (one found and fixed while building) |
 | Tab icon and mouse pointer | 10 December 2026 | `main`, commit `2d3e748` | 9 | 9 | None |
 | Finishing touches, Retry and Start again | 10 December 2026 | `main`, commit `9de8011` (T14 again after the fix, `6c4c020`) | 16 | 16 | 1 found and fixed (T14) |
-| Browser compatibility (Chrome and Safari) | 14 December 2026 | `main`, commit `988b461` | 10 | 10 | None (Firefox not run) |
+| Browser compatibility (Chrome, Edge, Firefox, Safari) | 14 December 2026 | `main`, commit `988b461` | 10 | 10 | None |
 | **Total** | | | **215** | **214** | **3 (J3, now passes: Z18; D9 and T14, fixed the same day)** |
 
 The table above is the browser tests. On top of those there are **217 unit tests** (10 December
@@ -74,8 +74,8 @@ and then the new tab icon and the stone mouse pointer on `main` (tests C1-C9). L
 touches (page titles, the logged-in homepage, the perfect-score laurel, the "page not found" page,
 "Did you know?", the floating favour change and the clouds between the Pantheon and the chat) and
 the chat's Retry and Start again buttons were tested on `main` with the real server (tests T1-T16).
-On 14 December the pages and the whole journey were run again in Safari's engine as well as Chrome
-(tests B1-B10).
+On 14 December the pages and the whole journey were run again in Safari's engine, Microsoft Edge
+and Firefox as well as Chrome (tests B1-B10), with screenshots of every page in a real window of each browser.
 
 ---
 
@@ -666,57 +666,99 @@ use Chrome (BENF-06 in Nick's back-end list asks for this too).
 
 | Browser | Version | Engine | Tested? |
 |---|---|---|---|
-| Google Chrome | 158 | Blink | ✅ Yes, the real Google Chrome |
-| Safari | WebKit 26.6 | WebKit | ✅ Yes, Safari's engine (WebKit), the same engine Safari uses on Mac, iPhone and iPad |
-| Microsoft Edge | (same engine as Chrome) | Blink | Covered by the Chrome results: Edge has been built on Chrome's engine since 2020 |
-| Firefox (Mozilla) | 155 and 162 | Gecko | ❌ Not run: Firefox wouldn't start on our test Mac (see below) |
+| Google Chrome | 158 | Blink | ✅ Yes |
+| Microsoft Edge | 159 | Blink (the same engine as Chrome) | ✅ Yes |
+| Firefox (made by Mozilla) | 162 | Gecko | ✅ Yes |
+| Safari | 27.2 | WebKit | ✅ Yes: the tests used Safari's engine (WebKit 26.6), the screenshots the real Safari app |
 | Internet Explorer | none | Trident | ❌ Not supported (see below) |
 
-**How we tested:** the same script ran in each browser. It opened all 9 public pages at desktop
+**How we tested:** the same steps and checks ran in each browser. It opened all 9 public pages at desktop
 size (1366 × 768) and phone size (390 × 844), then played the whole journey from sign-up to log
 out without reloading the page. On every page it watched for script errors, error messages in the
 browser's console, requests that failed and sideways scrolling. Then we put the screenshots from
 each browser side by side and compared them.
 
-| ID | What we checked | What we did | What should happen | Chrome | Safari (WebKit) | By hand |
-|---|---|---|---|---|---|---|
-| B1 | NFR-01, FE-37, FE-38, FE-39: public pages on a computer | Opened Homepage, About, Privacy, Terms, Log in, Register, Forgot password, Reset password and Page not found at 1366 × 768 | Each page shows its heading, no errors, no failed requests, no sideways scrolling | ✅ All 9 | ✅ All 9 | |
-| B2 | NFR-01: public pages on a phone | The same 9 pages at 390 × 844 | The same | ✅ All 9 | ✅ All 9 | |
-| B3 | FE-01, FE-06: sign up | Filled in Register (email, username, date of birth, password, captcha, Terms) and pressed Register | The clouds open and you land on the Gods page | ✅ | ✅ | |
-| B4 | FE-08: the Gods page | Looked at the Gods page after sign-up | All 18 gods with Explore and Quiz buttons, Speak with Zeus, no sideways scrolling | ✅ 18 gods | ✅ 18 gods | |
-| B5 | FE-47: a whole quiz | Took Aphrodite's quiz: picked an answer, Check answer, Next question, to the end | Right and wrong answers marked, "Did you know?" shown, then the score screen | ✅ 4 questions, score shown | ✅ 4 questions, score shown | |
-| B6 | FE-40: a god's page | Back to the Gods page, then Explore on Aphrodite | Her page opens with her picture, symbols and myth | ✅ | ✅ | |
-| B7 | FE-10, FE-14, FE-16: chat with Zeus | Speak with Zeus (clouds), waited for his greeting, sent "Who are your brothers?" | The clouds take you to the chat, Zeus thinks, then answers; no Retry button | ✅ Zeus answered | ✅ Zeus answered | |
-| B8 | FE-31, FE-32, NFR-01: Profile | Opened Profile from the navbar | The Profile with the player's name, picture and Zeus's favour, no sideways scrolling | ✅ | ✅ | |
-| B9 | FE-04: log out | Pressed Log out | Back on the homepage, logged out | ✅ | ✅ | |
-| B10 | NFR-08: looks the same | Put 14 screenshots from each browser side by side (4 computer pages, 4 phone pages, 6 journey pages) | Same layout, fonts, colours and pictures | ✅ | ✅ Same, apart from two built-in Safari styles (below) | |
+| ID | What we checked | What we did | What should happen | Chrome | Edge | Firefox | Safari (WebKit) | By hand |
+|---|---|---|---|---|---|---|---|---|
+| B1 | NFR-01, FE-37, FE-38, FE-39: public pages on a computer | Opened Homepage, About, Privacy, Terms, Log in, Register, Forgot password, Reset password and Page not found at 1366 × 768 | Each page shows its heading, no errors, no failed requests, no sideways scrolling | ✅ All 9 | ✅ All 9 | ✅ All 9 | ✅ All 9 | |
+| B2 | NFR-01: public pages on a phone | The same 9 pages at 390 × 844 | The same | ✅ All 9 | ✅ All 9 | ✅ All 9 | ✅ All 9 | |
+| B3 | FE-01, FE-06: sign up | Filled in Register (email, username, date of birth, password, captcha, Terms) and pressed Register | The clouds open and you land on the Gods page | ✅ | ✅ | ✅ | ✅ | |
+| B4 | FE-08: the Gods page | Looked at the Gods page after sign-up | All 18 gods with Explore and Quiz buttons, Speak with Zeus, no sideways scrolling | ✅ 18 gods | ✅ 18 gods | ✅ 18 gods | ✅ 18 gods | |
+| B5 | FE-47: a whole quiz | Took Aphrodite's quiz: picked an answer, Check answer, Next question, to the end | Right and wrong answers marked, "Did you know?" shown, then the score screen | ✅ 4 questions, score shown | ✅ 4 questions, score shown | ✅ 4 questions, score shown | ✅ 4 questions, score shown | |
+| B6 | FE-40: a god's page | Back to the Gods page, then Explore on Aphrodite | Her page opens with her picture, symbols and myth | ✅ | ✅ | ✅ | ✅ | |
+| B7 | FE-10, FE-14, FE-16: chat with Zeus | Speak with Zeus (clouds), waited for his greeting, sent "Who are your brothers?" | The clouds take you to the chat, Zeus thinks, then answers; no Retry button | ✅ Zeus answered | ✅ Zeus answered | ✅ Zeus answered | ✅ Zeus answered | |
+| B8 | FE-31, FE-32, NFR-01: Profile | Opened Profile from the navbar | The Profile with the player's name, picture and Zeus's favour, no sideways scrolling | ✅ | ✅ | ✅ | ✅ | |
+| B9 | FE-04: log out | Pressed Log out | Back on the homepage, logged out | ✅ | ✅ | ✅ | ✅ | |
+| B10 | NFR-08: looks the same | Put the screenshots side by side: 14 test screenshots in Chrome and Safari (4 computer pages, 4 phone pages, 6 journey pages), and the 17 real browser windows below in all four browsers | Same layout, fonts, colours and pictures | ✅ | ✅ | ✅ Same, apart from one line of homepage text wrapping differently (below) | ✅ Same, apart from two built-in Safari styles (below) | |
 
-**10 tests, all passed in both Chrome and Safari's engine.** No script errors, console errors or
-failed requests in either browser.
+**10 tests, all passed in all four browsers.** No script errors, console errors or failed requests
+in any of them. In Firefox, 9 pictures on the Gods page were stopped and started again while the
+clouds opened: that's how Firefox handles a page that changes while it's still loading, and every
+picture was showing at the end of each step (the test checks this).
 
-**Two small differences, both Safari's own built-in style, not mistakes in our code:**
+**Small differences, all from the browsers' own built-in styles, not mistakes in our code:**
 
 - **Date of birth on Register:** while the box is empty, Safari shows today's date in faint
   text where Chrome shows `dd/mm/yyyy`. The box is still empty (the form asks for a date if
   you leave it), but a player could think it's already filled in.
 - **Quiz answer circles:** the round buttons next to each answer are white in Safari and
   grey in Chrome.
+- **Homepage text in Firefox:** Firefox draws letters very slightly wider, so one line of the
+  homepage's welcome text wraps a word earlier. Nothing is cut off or hidden.
 
-**Firefox:** the script couldn't start Firefox on our test Mac. Both the test version of
-Firefox and Mozilla's own Firefox 162 stopped straight away with "Could not find profile
-folder", before opening any page, so this is a problem with the test Mac, not with the site.
-Firefox still needs checking (see "What we haven't tested yet").
+**Firefox:** at first the test tool couldn't start Firefox ("Could not find profile folder").
+Firefox had never been opened on the test Mac, so it had no profile yet. After opening it once,
+every test ran. Firefox is run by a different test tool (Puppeteer) from the other three
+(Playwright), because Playwright only works with its own special build of Firefox; the steps and
+checks are the same.
 
 **Internet Explorer:** not supported. Microsoft retired it on 15 June 2022 and it doesn't
 exist for Mac. The site is built with React 19 and Vite 8, which only work in modern browsers,
-so Internet Explorer would show an empty page. Microsoft Edge, which replaced it, uses the same
-engine as Chrome.
+so Internet Explorer would show an empty page. Microsoft Edge, which replaced it, passed every
+test above.
 
 ![Chrome and Safari side by side: Homepage, Register, Log in and Page not found on a computer](screenshots/browsers-public-desktop.jpg)
 
 ![Chrome and Safari side by side on a phone: Homepage, Register, About and Forgot password](screenshots/browsers-public-phone.jpg)
 
 ![Chrome and Safari side by side through the journey: Gods page, quiz question, quiz score, Aphrodite's page, Zeus's chat and Profile](screenshots/browsers-journey.jpg)
+
+### Real browser windows
+
+To make it clear which browser each picture comes from, every page was also captured as a whole
+real browser window, with the browser's own tabs, address bar and buttons: **17 pages × 4 browsers
+= 68 screenshots**, at 1440 × 900, on `main` commit `988b461` with the real server. They're in
+`screenshots/browsers/` (one folder per browser). Each browser signed up its own new test player,
+so the name on the Profile page is different in each.
+
+You can tell the browsers apart by their frames: Chrome's grey tab bar, Edge's rounded tab and
+address bar, Firefox's purple-striped address bar with a small robot icon (Firefox's way of
+showing a window is being run by a test tool) and Safari's address bar in the middle of the
+toolbar.
+
+![Ten pages in Chrome, Edge, Firefox and Safari side by side, part 1: Homepage, Register, Page not found, Gods page and a god's page](screenshots/browsers/all-browsers-1.jpg)
+
+![Part 2: quiz answer, quiz score, chat with Zeus, Profile and the homepage when logged in](screenshots/browsers/all-browsers-2.jpg)
+
+| Page | Chrome | Edge | Firefox | Safari |
+|---|---|---|---|---|
+| Homepage | [Chrome](screenshots/browsers/chrome/01-home.jpg) | [Edge](screenshots/browsers/edge/01-home.jpg) | [Firefox](screenshots/browsers/firefox/01-home.jpg) | [Safari](screenshots/browsers/safari/01-home.jpg) |
+| About | [Chrome](screenshots/browsers/chrome/02-about.jpg) | [Edge](screenshots/browsers/edge/02-about.jpg) | [Firefox](screenshots/browsers/firefox/02-about.jpg) | [Safari](screenshots/browsers/safari/02-about.jpg) |
+| Privacy Policy | [Chrome](screenshots/browsers/chrome/03-privacy.jpg) | [Edge](screenshots/browsers/edge/03-privacy.jpg) | [Firefox](screenshots/browsers/firefox/03-privacy.jpg) | [Safari](screenshots/browsers/safari/03-privacy.jpg) |
+| Terms of Use | [Chrome](screenshots/browsers/chrome/04-terms.jpg) | [Edge](screenshots/browsers/edge/04-terms.jpg) | [Firefox](screenshots/browsers/firefox/04-terms.jpg) | [Safari](screenshots/browsers/safari/04-terms.jpg) |
+| Log in | [Chrome](screenshots/browsers/chrome/05-login.jpg) | [Edge](screenshots/browsers/edge/05-login.jpg) | [Firefox](screenshots/browsers/firefox/05-login.jpg) | [Safari](screenshots/browsers/safari/05-login.jpg) |
+| Register | [Chrome](screenshots/browsers/chrome/06-register.jpg) | [Edge](screenshots/browsers/edge/06-register.jpg) | [Firefox](screenshots/browsers/firefox/06-register.jpg) | [Safari](screenshots/browsers/safari/06-register.jpg) |
+| Forgot password | [Chrome](screenshots/browsers/chrome/07-forgot-password.jpg) | [Edge](screenshots/browsers/edge/07-forgot-password.jpg) | [Firefox](screenshots/browsers/firefox/07-forgot-password.jpg) | [Safari](screenshots/browsers/safari/07-forgot-password.jpg) |
+| Reset password | [Chrome](screenshots/browsers/chrome/08-reset-password.jpg) | [Edge](screenshots/browsers/edge/08-reset-password.jpg) | [Firefox](screenshots/browsers/firefox/08-reset-password.jpg) | [Safari](screenshots/browsers/safari/08-reset-password.jpg) |
+| Page not found | [Chrome](screenshots/browsers/chrome/09-page-not-found.jpg) | [Edge](screenshots/browsers/edge/09-page-not-found.jpg) | [Firefox](screenshots/browsers/firefox/09-page-not-found.jpg) | [Safari](screenshots/browsers/safari/09-page-not-found.jpg) |
+| Gods page (logged in from here on) | [Chrome](screenshots/browsers/chrome/10-gods-page.jpg) | [Edge](screenshots/browsers/edge/10-gods-page.jpg) | [Firefox](screenshots/browsers/firefox/10-gods-page.jpg) | [Safari](screenshots/browsers/safari/10-gods-page.jpg) |
+| A god's page (Aphrodite) | [Chrome](screenshots/browsers/chrome/11-god-page.jpg) | [Edge](screenshots/browsers/edge/11-god-page.jpg) | [Firefox](screenshots/browsers/firefox/11-god-page.jpg) | [Safari](screenshots/browsers/safari/11-god-page.jpg) |
+| Quiz: start | [Chrome](screenshots/browsers/chrome/12-quiz-start.jpg) | [Edge](screenshots/browsers/edge/12-quiz-start.jpg) | [Firefox](screenshots/browsers/firefox/12-quiz-start.jpg) | [Safari](screenshots/browsers/safari/12-quiz-start.jpg) |
+| Quiz: an answer checked | [Chrome](screenshots/browsers/chrome/13-quiz-answer.jpg) | [Edge](screenshots/browsers/edge/13-quiz-answer.jpg) | [Firefox](screenshots/browsers/firefox/13-quiz-answer.jpg) | [Safari](screenshots/browsers/safari/13-quiz-answer.jpg) |
+| Quiz: score | [Chrome](screenshots/browsers/chrome/14-quiz-score.jpg) | [Edge](screenshots/browsers/edge/14-quiz-score.jpg) | [Firefox](screenshots/browsers/firefox/14-quiz-score.jpg) | [Safari](screenshots/browsers/safari/14-quiz-score.jpg) |
+| Chat with Zeus, after he answered | [Chrome](screenshots/browsers/chrome/15-chat-with-zeus.jpg) | [Edge](screenshots/browsers/edge/15-chat-with-zeus.jpg) | [Firefox](screenshots/browsers/firefox/15-chat-with-zeus.jpg) | [Safari](screenshots/browsers/safari/15-chat-with-zeus.jpg) |
+| Profile | [Chrome](screenshots/browsers/chrome/16-profile.jpg) | [Edge](screenshots/browsers/edge/16-profile.jpg) | [Firefox](screenshots/browsers/firefox/16-profile.jpg) | [Safari](screenshots/browsers/safari/16-profile.jpg) |
+| Homepage, logged in | [Chrome](screenshots/browsers/chrome/17-home-logged-in.jpg) | [Edge](screenshots/browsers/edge/17-home-logged-in.jpg) | [Firefox](screenshots/browsers/firefox/17-home-logged-in.jpg) | [Safari](screenshots/browsers/safari/17-home-logged-in.jpg) |
 
 ---
 
@@ -873,13 +915,13 @@ tests written before it had a number: the test labels above were updated to show
 | Requirement | Priority | Tests | Unit | Notes |
 |---|---|---|---|---|
 | FE-07: A card for each god | Must | Q1 | - |  |
-| FE-08: Name and picture on each card | Must | B4 | - | Nora's Pantheon page: only a quick check in two browsers (all 18 cards shown) |
+| FE-08: Name and picture on each card | Must | B4 | - | Nora's Pantheon page: only a quick check in four browsers (all 18 cards shown) |
 | FE-09: Zeus card opens the chat | Must | T10 | - |  |
 | FE-10: Clouds on the way to the chat | Should | T10, B7 | - |  |
 | FE-11: Back to the god selection | Must | N3, T11 | - |  |
 | FE-12: Clouds on the way back | Should | T11 | - |  |
 | FE-13: Olympians, Titans and Primordials | Must | - | - | Nora's Pantheon page: not in this log |
-| FE-40: A page for each god | Should | B6 | - | Nora's god pages: only a quick check of one page (Aphrodite) in two browsers |
+| FE-40: A page for each god | Should | B6 | - | Nora's god pages: only a quick check of one page (Aphrodite) in four browsers |
 | FE-41: "Did you know?" fact | Could | T5 | `mythFacts.test.js` |  |
 
 **Conversational Interface**
@@ -1039,10 +1081,9 @@ the problems that turned up and got fixed along the way:
   approval sound is 3 seconds long) don't get annoying.
 - **Delete account.** The button was tried when it was built (6 December) but isn't written up
   in this log yet (FE-36).
-- **Firefox.** Chrome and Safari's engine were tested on 14 December (tests B1-B10), but Firefox
-  wouldn't start on our test Mac. Someone with Firefox should click through the same journey
-  (sign up, Gods page, a quiz, a god's page, chat with Zeus, Profile, log out) before hand-in.
-  A real iPhone is also worth a quick try, since we tested Safari's engine on a Mac.
+- **A real iPhone.** Chrome, Edge, Firefox and Safari were all tested on a Mac on 14 December
+  (tests B1-B10). Safari on an iPhone uses the same engine, but a quick try on a real phone is still
+  worth doing.
 - **A real screen reader.** Lighthouse checks the labels and descriptions, but nobody has
   gone through the pages with VoiceOver yet.
 - **Real people.** The UX document plans user testing (register, pick a god, chat, give a
@@ -1063,7 +1104,7 @@ the problems that turned up and got fixed along the way:
   "Zeus only" changes, the 9 December changes (the chat's quiz button, the Profile's info
   boxes and the reading pages), the sound effects, the tab icon and mouse pointer, and the
   finishing touches with Retry and Start again (10 December) and the browser compatibility
-  check in Chrome and Safari (14 December), **214 passed**. J3 (in the server
+  check in Chrome, Edge, Firefox and Safari (14 December), **214 passed**. J3 (in the server
   code) passes now (Z18). D9 (an info box covering the next god on the Profile) was found, fixed
   and passed again on 9 December, and T14 (Start again leaving Send switched off) on 10 December. Every page was also checked by hand on its key tests (the "By
   hand" column).
@@ -1073,8 +1114,9 @@ the problems that turned up and got fixed along the way:
 - **Accessibility:** 100 in Lighthouse on all our pages (9 December), keyboard-only use works
   everywhere, a skip link on every page, contrast is above 4.5 to 1, and "reduce motion" is respected.
 - **Phones to big screens:** no sideways scrolling from 360 to 1920 pixels on any page.
-- **Browsers:** every public page and the whole journey work the same in Chrome and Safari's
-  engine (tests B1-B10, 14 December). Firefox is still to check; Internet Explorer isn't supported.
+- **Browsers:** every public page and the whole journey work the same in Chrome, Edge, Firefox and
+  Safari (tests B1-B10, 14 December), with a screenshot of every page in a real window of each.
+  Internet Explorer isn't supported (Microsoft retired it in 2022).
 - **Security:** nothing typed by players is turned into page code, no passwords are saved
   in the browser, and there are no secrets in the code.
 - **No problems left in our pages:** D9 (the Profile's info boxes covering the next god) was
